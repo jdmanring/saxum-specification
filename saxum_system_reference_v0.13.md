@@ -1309,8 +1309,9 @@ on a USB cable are not found. There is no screen reader and no input method.
 Both desktops name fonts for all these scripts, and the program that chooses
 fonts finds them. Nobody has seen them on the screen of a built system, and
 programs from Flatpak do not find them. The login does not open the store for
-passwords. XFCE has no network applet. No edition has a program for backups
-(§27.13), and none contains the list.
+passwords. XFCE has a network applet in the source, and no edition was built
+with it yet. No edition has a program for backups (§27.13), and none contains
+the list.
 
 The input method is to be fcitx5. Its source can be built with another event
 loop than systemd's. The package in nixpkgs has no setting for that, so it
@@ -5009,9 +5010,10 @@ the screen is locked. No deployment can demand the question, and nothing
 records what was connected during the installation. What a locked screen, the
 clipboard, and a recording show, and what a device can reach, has not been
 tested. The graphics part inside AMD's processors is exempt in the kernel
-itself, and no list says so. On XFCE the installed program for the screen lock
-is built for X11 alone, and ends as soon as the Wayland session starts it. The
-XFCE edition therefore does not lock at all.
+itself, and no list says so. The XFCE editions built so far do not lock at all,
+because their program for it was built for X11 alone. The source has a repaired
+one. It locked after its time and before a sleep, and opened for the right
+password only, in a test without the rest of the system.
 
 ### 18.3 Package trust model
 
@@ -5270,8 +5272,10 @@ no release is signed, so nothing is in a public record. Both copies of the
 cache's key are on one disk, and no recovery is written down. Whether a copy
 must be offline, and whether the key that signs releases may stay on a
 workstation, are for the system owner to decide before anyone outside this
-project uses the cache. There is no emergency key, and Nix has no list of keys
-that were withdrawn.
+project uses the cache. The command that updates a machine obeys the message of
+an emergency key, and hands Nix the keys that still count. Its test plays a
+theft with throwaway keys. The real emergency key does not exist, so no system
+accepts such a message yet.
 
 #### Published images
 
