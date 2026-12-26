@@ -5974,9 +5974,11 @@ cannot be read from this table.
 
 Some rules, such as CMMC, ask that certain data is protected by cryptography
 which a laboratory has tested. A certificate belongs to one module and never to
-a system. One for OpenSSL 3.5.9 exists (number 5586), and its security policy
-allows building the module again from the unchanged source. This system uses
-the same version of OpenSSL.
+a system. One for OpenSSL 3.5.9 exists (number 5586). It names the systems on
+which it was tested, and this one is not among them. NIST lets a user build
+the module from its unchanged source for a compatible system, and says nothing
+then about whether it works correctly. The module can be used with a newer
+OpenSSL, so it is a package of its own.
 
 **Rules:**
 
@@ -5988,10 +5990,11 @@ the same version of OpenSSL.
   such as the kernel for the disk
 - [18.10.1-17] the words "validated" and "FIPS" MUST NOT be used for the system
 
-Not met ([18.10.1-15], [18.10.1-16]): nixpkgs builds OpenSSL with patches of
-its own, and no module is built beside it. Whether the paths that Nix changes
-still count as following the policy is a question for somebody who does this
-for a living.
+Not met ([18.10.1-15], [18.10.1-16]): nixpkgs builds OpenSSL with three
+patches. One of them changes `include/internal/common.h`, which belongs to the
+source of the module. A module built from that tree is not the tested one.
+None is built beside it from the unchanged source. Whether the paths of Nix
+count as following the policy is a question for a testing laboratory.
 
 ##### Audit
 
