@@ -202,7 +202,7 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 
 | section | new rules | what they are about |
 |---|---|---|
-| §2.1 | 26 to 35 | a choice of three browsers, letters for the world's common scripts, typing Chinese, Japanese, and Korean, translations made by a machine, and documents from Windows |
+| §2.1 | 26 to 39 | a choice of three browsers, letters for the world's common scripts, typing Chinese, Japanese, and Korean, translations made by a machine, documents from Windows, and programs that were built for another distribution |
 | §3.3 | 1 to 4 | a second computer takes finished packages from the first |
 | §3.4.2 | 7, 8 | why a program is here, and what goes when it is removed |
 | §3.4.3 | 1 to 7 | a folder that brings its programs, for a developer, a course, or a paper |
@@ -217,7 +217,7 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 | §9.2 | 18 to 21 | a check that sees a change in memory, and one list of everything that starts by itself |
 | §9.3 | 17 | help from somebody who is elsewhere |
 | §14 | 33 to 36 | delay for musicians, honest comparisons, and nothing here is an emergency stop |
-| §17.2 | 2, 3 | an installed system leaves the partition table alone |
+| §17.2 | 2 to 4 | an installed system leaves the partition table alone, and starts without a further disk that is missing |
 | §18.2 | 23 to 25 | a dock that was there when the system was installed, a program that keeps its windows out of recordings, and a login delay that nobody can turn against somebody else |
 | §18.3 | 52 to 56 | a public record of every release, in which a stolen key shows, and the license of a program that comes ready-made |
 | §18.4 | 6 | additions to games are programs of strangers |
@@ -228,12 +228,14 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 | §18.12 | 1 to 7 | an account that somebody else looks after, and no question about age |
 | §19.3 | 1 to 8 | the one command that updates an installed machine, and the one that goes back |
 | §20.4 | 7 to 10 | firmware for radio and sound, a list of what is missing, and a kernel that finds it |
+| §20.5 | 6, 7 | a computer with two graphics cards |
+| §20.6 | 1, 2 | surround sound over a digital cable |
 | §21.4 | 2 | the word "real-time" |
 | §22.7 | 9 to 37 | what a person gets, their own copy of a game, collections, and objections |
 | §25.3 | 13 to 17 | radios, machines that can hurt somebody, and cameras where several people share a machine |
 | §25.6 | 23 | a failed login is not a login |
 | §25.8 | 6, 7 | a network change that goes back by itself |
-| §25.10 | 1 to 4 | containers without root |
+| §25.10 | 1 to 7 | containers without root, and virtual machines that a person adds |
 
 Three old rules are looser. [19.7-35] says what two updates at once must not
 do, and no longer how. [18.2-22] asks about a device on Thunderbolt only where
@@ -1329,7 +1331,7 @@ needs a change here. Nobody has built or tested it.
 | sound and video streams | PipeWire, also as PulseAudio, ALSA, and JACK | §3.7 |
 | windows | Wayland. X11 programs run through Xwayland | §3.1 |
 | what is on the screen, for a screen reader | AT-SPI, on the accessibility bus | [2.1-22] |
-| libraries | glibc. A program built for another distribution does not find its libraries here | §1 |
+| libraries | glibc. A program built for another distribution finds the few libraries of [2.1-36] | §1 |
 
 Where a row says "this table", the row is the whole requirement, and the
 standard it names defines the interface.
@@ -1347,6 +1349,32 @@ standard it names defines the interface.
 Not met ([2.1-12], [2.1-13]): no such check exists. `/etc/os-release` does not
 name the edition, and it has no address for reports of faults. Programs that
 use ALSA or JACK have not been tested.
+
+#### A program that was built for another distribution
+
+Many tools for developers come as one finished file: a compiler, a package
+manager of a programming language, an assistant for the command line. Such a
+file asks for a loader at a fixed address, `/lib64/ld-linux-x86-64.so.2`, and
+a Nix system has nothing there. The person then reads "No such file or
+directory" about a file that is plainly there.
+
+**Rules:**
+
+- [2.1-36] a desktop edition MUST start a program that a person downloaded, if
+  it was built for glibc and needs no other libraries than those of glibc and
+  the compiler's own (`libgcc_s`, `libstdc++`, `libatomic`). It runs with the
+  rights of that person
+- [2.1-37] where such a program needs another library, the message MUST name
+  that library, and MUST say that a Flatpak or a container can bring it
+- [2.1-38] nothing in a generation may depend on this. A program of the system
+  that asks for the loader at that address was packaged wrongly, and a check
+  MUST refuse it. What is set for a downloaded program MUST NOT reach programs
+  of the system that it starts
+- [2.1-39] a posture (§18.10) MUST be able to turn this off for a machine
+
+Not met ([2.1-36] to [2.1-39]): there is no loader at that address. Seventeen
+such programs from a developer's computer were started with the glibc and the
+compiler's libraries of this system's package set, and needed nothing else.
 
 #### The browser
 
@@ -4491,6 +4519,13 @@ start the medium -> answer the installer's pages -> confirm
 - [17.2-3] a program that changes a disk by itself MUST find that disk from
   what is mounted from it, or by a label. It MUST NOT use the kernel's name for
   it. At the next start that name can belong to another disk
+- [17.2-4] a person MUST be able to have a further disk mounted at each start,
+  at a place of their choice and without a terminal. When it is absent or
+  damaged, the machine MUST start all the same and MUST say which disk is
+  missing
+
+Not met ([17.2-4]): neither the declaration nor an edition has a place for such
+a disk.
 
 #### System
 
@@ -6753,9 +6788,44 @@ Not met ([20.5-1] to [20.5-5]): the login screen starts without a driver, and
 nobody has tested a desktop. Nothing tells the person, and there is no such
 entry.
 
+#### Two graphics cards
+
+Many processors contain a graphics card of their own, so a computer with a
+separate card has two. The kernel numbers them in the order in which it finds
+them. A login screen that takes the first one can stay black while the screen
+is connected to the other.
+
+**Rules:**
+
+- [20.5-6] the login screen and the desktop MUST appear on every connected
+  screen, whichever card it is connected to. No setting of the firmware may be
+  needed for this
+- [20.5-7] a program MUST find a card by where it is in the machine, or by
+  asking which one has a screen. It MUST NOT use the kernel's number for it
+
+Not met ([20.5-6], [20.5-7]): never tried. The virtual machines have one card.
+
 ### 20.6 Audio hardware model
 
 §3.7 defines the audio stack, and §25.6 the path to realtime priority.
+
+A receiver for surround sound is often connected by an optical cable. That
+cable carries two channels, or six that were compressed first. A receiver also
+needs a moment to recognize the signal, and when the output was switched off in
+a pause, the beginning of the next sound is lost.
+
+**Rules:**
+
+- [20.6-1] a person MUST be able to choose, in the settings of a desktop
+  edition, each output and input that a sound card has, and the form in which
+  it is used. For a digital output that includes surround sound compressed as
+  AC-3. The choice MUST survive a restart
+- [20.6-2] a person MUST be able to keep an output switched on in pauses, for
+  that output alone
+
+Not met ([20.6-1], [20.6-2]): nothing in an edition compresses sound for such
+an output, neither desktop has the second setting, and no sound card outside a
+virtual machine has been tried.
 
 ### 20.7 Network hardware model
 
@@ -8971,6 +9041,27 @@ Not met ([25.10-1] to [25.10-4]): no edition has the engine or the two
 programs, and nothing gives a person such a range.
 
 Flatpak does not meet it either. It confines applications (§3.4).
+
+#### Virtual machines
+
+A person who develops systems, or who needs one program from another system,
+runs that system in a virtual machine. QEMU does this, with the kernel's KVM
+and libvirt. An edition need not contain them.
+
+**Rules:**
+
+- [25.10-5] a person MUST be able to add them to the machine declaration as one
+  choice. The device that KVM needs, the service, and the network for the
+  guests come with it
+- [25.10-6] a guest MUST be able to reach the network, and the machine MUST NOT
+  accept more connections from outside because of it (§18.2). Which addresses
+  and ports are open to the guests MUST be in the list of [18.2-12]
+- [25.10-7] a change to a new generation MUST NOT stop a guest that is running.
+  Before a restart, the guests MUST be asked to shut down and given a stated
+  time
+
+Not met ([25.10-5] to [25.10-7]): no such choice exists. The firewall refuses
+what is to be forwarded, so a guest would have no network.
 
 ### 25.11 Measured boot, tpm and Secure boot
 
