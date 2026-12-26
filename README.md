@@ -1,0 +1,53 @@
+# Saxum Linux: the specification
+
+Saxum Linux is a Linux distribution without systemd. Nix builds the whole system from one description, s6
+starts and watches the services, and Limine is the bootloader. It has an edition with KDE Plasma 6, one with
+XFCE, and one for servers, all in development. A computer keeps earlier systems, and can go back to one of them
+when an update fails (section 19.7).
+
+This repository says what the system has to be, and why. **There is no release yet.** The system is developed
+by one person, James Manring, with the help of AI systems. The first release will be an alpha for developers.
+
+## Where to start
+
+| you want to | read |
+|---|---|
+| know what the system is | the first pages of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
+| know whether it is for you | sections 1, 11, and 14 |
+| see what does not work yet | the list that `python3 scripts/docform.py --unmet` prints |
+| build a part of it | section 0, which holds everywhere, then the section about your part |
+| check a claim about security | sections 18 and 23.8 |
+| compare it with other systems | [`reference/specification-comparison.md`](reference/specification-comparison.md) |
+| report an error or propose something | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+
+The text is long. `python3 scripts/publish.py` makes a web page of it, `build/saxum-0.13.html`, with a table of
+contents, a link on every reference, and an index. With `--pdf` it makes a book as well.
+
+## How to read it
+
+Every requirement is a rule with a number that never changes, such as [9.1-2]. MUST and MUST NOT leave no
+choice, SHOULD can be set aside for a reason, and MAY permits.
+
+- **Not met**: required, and not true of the system today
+- **Not decided**: an open question
+- **Not chosen**: considered and turned down, with the reason
+
+A rule without one of these is not a promise that somebody tested it. [`rule_register.tsv`](rule_register.tsv)
+has every rule with the way it was checked, and the result. The commits, scripts, and paths in it are those of the
+repository in which the system is built. That one is not public yet, so you cannot follow them today.
+
+## What is here
+
+| file or directory | what it is |
+|---|---|
+| `saxum_system_reference_v0.13.md` | the specification. Nothing else here binds anybody |
+| `rule_register.tsv` | all rules: how strongly each binds, whether it is met, and how that was checked |
+| [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |
+| [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
+| [`reference/`](reference/) | measurements, and a comparison with the specifications of other systems |
+| [`scripts/`](scripts/) | two programs: one checks the text, and one makes the web page and the book |
+| [`figures/`](figures/) | the drawings, as text |
+| [`LICENSE`](LICENSE), [`LICENSING.md`](LICENSING.md) | the licenses, CC BY-SA 4.0 for text and MPL-2.0 for code |
+
+The names of other products are the trademarks of their owners. None of them has reviewed this text.

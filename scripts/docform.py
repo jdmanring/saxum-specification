@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""The form of the reference document: rule numbers, examples, and the systemd list.
+
+    docform.py               check the document
+    docform.py --number      give every rule without a number the next free one
+    docform.py --rules       print every rule with its number, one to a line
+    docform.py --unmet       print what the system does not fulfill, with the rule
+    docform.py --terms       write Appendix E, the list of terms, from the text
+    docform.py --register    write rule_register.tsv, the list of rules, from the text
+    docform.py --selftest    check this script
+
+A RULE is a list item or a paragraph that stands under **Rule:** or **Rules:**, or
+that carries a BCP 14 key word. Every rule needs such a word. Its number is `[<section>-<n>]` at its start. The
+front matter and the lettered appendices have none.
+
+A TERM is marked where it is defined: `*term*` in a sentence, or `**term**:` at the
+start of an item under a heading Terms. A "Not met" names its rules in
+parentheses, or its section where it is about something without a number.
+
+THE REGISTER has four columns that this script writes and two that people write,
+`check` and `result`. Those two are kept when it is written again. A rule is
+"met" only when its check is named and its result starts with "passed".
+
+WHAT THIS DOES NOT SEE. It cannot tell that a rule was changed so much that it
+is another rule and needs a new number. A key word in a table row has no number
+and is reported, because the row cannot be cited.
+"""
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+# The one place a new version is named. Every script takes it from here.
+VERSION = "0.13"
+DEFAULT = f"saxum_system_reference_v{VERSION}.md"
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PARTS = ROOT.parent / "saxum/docs/systemd-parts.json"       # in the implementation, beside this repository
+MD_HEADER = re.compile(r"^#{2,6} (\d+(?:\.\d+)*)\.? \S")     # "### 0.3 System truth model"
+KEYWORD = re.compile(r"\b(?:MUST|SHALL|SHOULD|MAY|RECOMMENDED)\b")
+RULE_ID = re.compile(r"\[(\d+(?:\.\d+)*-\d+)\]")
+RULE_START = re.compile(r"^ *(?:- |\d+\. )?\[(\d+(?:\.\d+)*-\d+)\]", re.M)
+RULE_LABEL = re.compile(r"^\*\*Rules?\b[^.]*:\*\*$")
+HEAD = re.compile(r"^#{1,6} ")
+NO_TEXT = ("```", "#", "|", ">")              # code, a heading, a table, a quotation
+ITEM = re.compile(r"^( *)(- |\d+\. )")
+TERM_ITEM = re.compile(r"^- \*\*(.+?)\*\*: ")
+UNMET = re.compile(r"^Not met(?: \(([^)]*)\))?:")
+TERM = re.compile(r"(?<![\w/*])\*([A-Za-z][\w -]*)\*(?![\w/*])")
+REGISTER = "rule_register.tsv"
+COLUMNS = ["rule", "strength", "state", "check", "result", "text"]
+COMPONENTS = re.compile(r"^#+ Components\n\n((?:- .*\n)+)", re.M)
+NOT_A_RULE = re.compile(r"^(?:- )?(?:Not met|Not decided|Not chosen|STATUS|DISPOSITION)\b")
+
+
+def header_lines(text):
+    """[(line number from 1, number of the section)] for every heading with a number."""
+    return [(i, m.group(1)) for i, line in enumerate(text.splitlines(), 1) if (m := MD_HEADER.match(line))]
+
+
+def blocks(text):
+    """[(section, first line, end line, marker, is a rule)], lines from 0, end excluded."""
+    lines = text.split("\n")
+    heads = {n - 1: s for n, s in header_lines(text)}
+    out, sec, region, open_rule, i, code = [], "", None, None, 0, False
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("```"):
+            code = not code
+        elif not code and HEAD.match(line):
+            sec = heads.get(i) or ("" if line.startswith("## ") else sec)
+            region = open_rule = None
+        if code or not line.strip() or line.startswith(NO_TEXT) or not sec[:1].isdigit():
+            i += 1
+            continue
+        if RULE_LABEL.match(line):
+            region = "many" if line.startswith("**Rules") else "one"
+            open_rule, i = None, i + 1
+            continue
+        item = ITEM.match(line)
+        first, depth = i, len(item.group(1)) if item else -1
+        hang = " " * len(item.group(0)) if item else ""
+        i += 1
+        while i < len(lines) and lines[i].strip() and not lines[i].startswith(NO_TEXT):
+            here = ITEM.match(lines[i])
+            if here and (item or here.group(2) == "- "):
+                break
+            if not lines[i].startswith(hang) or (not item and lines[i].startswith("  ")):
+                break
+            i += 1
+        body = " ".join(x.strip() for x in lines[first:i])
+        if NOT_A_RULE.match(body):
+            region = open_rule = None
+            out.append((sec, first, i, "", False))
+            continue
+        # An item under a rule that ends in a colon is a part of that rule.
+        part = open_rule is not None and item is not None and depth >= open_rule
+        rule = not part and (region is not None or bool(KEYWORD.search(body)))
+        out.append((sec, first, i, item.group(0) if item else "", rule))
+        if not part:
+            open_rule = depth + 1 if rule and body.endswith(":") else None
+        if region == "one" or (region == "many" and not item):
+            region = None
+        if region == "many":
+            j = i
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j == len(lines) or not ITEM.match(lines[j]):
+                region = None
+    return lines, out
+
+
+def retired(text):
+    """The numbers in the table of Appendix D."""
+    tail = text.partition("\n## Appendix D ")[2]
+    return set(re.findall(r"^\| (\d+(?:\.\d+)*-\d+)\b", tail, re.M))
+
+
+def rules(text):
+    """[(number or None, section, 1-based line, the rule in one line)]"""
+    lines, found = blocks(text)
+    out = []
+    for sec, a, b, marker, rule in found:
+        if rule:
+            body = " ".join(x.strip() for x in lines[a:b])[len(marker.strip()):].strip()
+            m = RULE_ID.match(body)
+            out.append((m.group(1) if m else None, sec, a + 1,
+                        body[m.end():].strip() if m else body))
+    return out
+
+
+def unmet(text):
+    """[(its rules or its section, what is not met, line)]. "" where it names neither."""
+    lines, found = blocks(text)
+    out, more, last = [], False, 0
+    for sec, a, b, marker, rule in found:
+        body = " ".join(x.strip() for x in lines[a:b])
+        m = UNMET.match(body)
+        more, last = more and not any(HEAD.match(x) for x in lines[last:a]), b
+        if rule:
+            more = False
+        elif m:
+            out.append((m.group(1) or "", body[m.end():].strip(), a + 1))
+            more = body.endswith(":")
+        elif more and marker:                           # a list after the colon
+            out[-1] = (out[-1][0], f"{out[-1][1]} {body}".strip(), out[-1][2])
+        else:
+            more = False
+    return out
+
+
+def named(where):
+    """The rule numbers in the parentheses of a "Not met". `[1-2] to [1-5]` is four rules."""
+    out = []
+    for m in re.finditer(RULE_ID.pattern + r"(?: to " + RULE_ID.pattern + ")?", where):
+        sec, _, n = m.group(1).rpartition("-")
+        last = m.group(2).rpartition("-")[2] if m.group(2) else n
+        out += [f"{sec}-{k}" for k in range(int(n), int(last) + 1)]
+    return out
+
+
+def unmet_findings(text):
+    """Every "Not met" says what it is about, in a form that a script can read."""
+    out, every = [], unmet(text)
+    if not every:
+        return ["UNMET     no \"Not met\" was found, so this check ASKED NOTHING"]
+    for where, _, line in every:
+        if not where or re.sub(RULE_ID.pattern + r"|§\d+(?:\.\d+)*|, | to ", "", where):
+            out.append(f"UNMET     {line}: a \"Not met\" that names no rule and no section: "
+                       f"({where})")
+    return out
+
+
+def terms(text):
+    """[(term, section, line)] in the order of the text."""
+    out, sec, listed = [], "", False
+    heads = {n: s for n, s in header_lines(text)}
+    for n, line in enumerate(text.partition("\n## Appendix ")[0].split("\n"), 1):
+        if HEAD.match(line):
+            sec, listed = heads.get(n, sec), line.lstrip("# ") == "Terms"
+        elif sec[:1].isdigit():
+            listed = listed and line[:1] in ("", " ", "-")
+            if not listed:
+                out += [(m.group(1), sec, n) for m in TERM.finditer(re.sub(r"`[^`]*`", "", line))]
+            elif m := TERM_ITEM.match(line):
+                out.append((m.group(1), sec, n))
+    return out
+
+
+def term_table(text):
+    """The table of Appendix E as the text demands it."""
+    return "\n".join(["| term | defined in |", "|---|---|"]
+                     + [f"| {t} | §{s} |" for t, s, _ in sorted(terms(text), key=lambda x: x[0].lower())])
+
+
+def with_terms(text):
+    """The text with the table of Appendix E written again."""
+    head, mark, tail = text.partition("\n## Appendix E - Terms\n")
+    return head + mark + re.sub(r"\| term \|.*?(?=\n\n|\n?\Z)", lambda m: term_table(text), tail,
+                                count=1, flags=re.S) if mark else text
+
+
+def term_findings(text):
+    every, out = terms(text), []
+    if not every:
+        return ["TERMS     no marked term was found, so this check ASKED NOTHING"]
+    first = {}
+    for t, s, n in every:
+        if t.lower() in first:
+            out.append(f"TERMS     {n}: `{t}` is defined here and in §{first[t.lower()]}")
+        first.setdefault(t.lower(), s)
+    if term_table(text) not in text:
+        out.append("TERMS     Appendix E is not the list that the text gives, run docform.py --terms")
+    return out
+
+
+def register(text, old=""):
+    """The register as text. `check` and `result` come from OLD."""
+    kept = {r[0]: r[3:5] for r in (x.split("\t") for x in old.split("\n")[1:]) if len(r) == 6}
+    open_ = {n for where, _, _ in unmet(text) for n in named(where)}
+    out = ["\t".join(COLUMNS)]
+    for num, sec, _, body in rules(text):
+        words = set(KEYWORD.findall(body))
+        strength = ("MUST" if words & {"MUST", "SHALL"} else
+                    "SHOULD" if words & {"SHOULD", "RECOMMENDED"} else "MAY")
+        check, result = kept.get(num, ["", ""])
+        # An empty state would read as "met", which is how two broken rules went unnoticed.
+        state = ("not met" if num in open_ else
+                 "met" if check and result.startswith("passed") else "not checked")
+        out.append("\t".join([num or sec + "-?", strength, state, check, result, body.replace("\t", " ")]))
+    return "\n".join(out) + "\n"
+
+
+def register_findings(text, path):
+    if not path.exists():
+        return [f"REGISTER  {path.name} is not here, run docform.py --register"]
+    old = path.read_text(encoding="utf-8")
+    return [] if register(text, old) == old else [
+        f"REGISTER  {path.name} is not the list that the text gives, run docform.py --register"]
+
+
+def number_findings(text, before=""):
+    """Rules without a number, with a wrong, doubled, retired or lost one."""
+    out, live, gone = [], set(), retired(text)
+    every = rules(text)
+    if not every:
+        return ["RULENUM   no rule was found, so this check ASKED NOTHING"]
+    for num, sec, line, body in every:
+        if num is None:
+            out.append(f"RULENUM   {line}: a rule of §{sec} has no number, run "
+                       f"docform.py --number: {body[:60]}")
+        elif num.rpartition("-")[0] != sec:
+            out.append(f"RULENUM   {line}: [{num}] stands in §{sec}")
+        elif num in live:
+            out.append(f"RULENUM   {line}: [{num}] is used twice")
+        elif num in gone:
+            out.append(f"RULENUM   {line}: [{num}] was retired (Appendix D)")
+        if num:
+            live.add(num)
+        if not KEYWORD.search(body):
+            out.append(f"RULENUM   {line}: a rule of §{sec} has no key word, so nobody can "
+                       f"tell how strongly it binds: {body[:60]}")
+    body = text.partition("\n## Appendix D ")[0]
+    lines, found = blocks(text)
+    covered = {k for _, a, b, _, _ in found for k in range(a, b)}
+    for sec, a, b, _, _ in found:                       # the lists of these miss a buried one
+        if re.search(r"\S .*\bNot (?:met|decided|chosen)(?: \([^)]*\))?: ", " ".join(lines[a:b])):
+            out.append(f"RULENUM   {a + 1}: a \"Not met\", \"Not decided\", or \"Not chosen\" of "
+                       f"§{sec} stands inside another paragraph")
+    first = next((n for n, s in header_lines(text) if s[0].isdigit()), 1)
+    for k, line in enumerate(body.split("\n")):
+        if (k >= first and k not in covered and KEYWORD.search(line)
+                and re.search(r"[a-z]", line) and not RULE_LABEL.match(line)):
+            out.append(f"RULENUM   {k + 1}: a key word where no number can stand: "
+                       f"{line.strip()[:60]}")
+    # The front matter shows the form with one number. That one is checked too.
+    for num in sorted(set(RULE_ID.findall(body)) - live - gone):
+        out.append(f"RULENUM   [{num}] is cited and is no rule")
+    for num in sorted(set(RULE_START.findall(before)) - live - gone):
+        out.append(f"RULENUM   [{num}] was in the last commit and is neither here nor in "
+                   f"Appendix D")
+    return out
+
+
+def wrap(marker, words, width=79):
+    """One block again, at the width of the document. A backtick span stays whole."""
+    words = re.sub(r"`[^`]*`", lambda m: m.group(0).replace(" ", "\0"), words)
+    out, line = [], marker
+    for w in words.split():
+        if len(line) + len(w) + (line[-1:] not in ("", " ")) > width and line.strip():
+            out.append(line.rstrip())
+            line = " " * len(marker)
+        line += ("" if line[-1:] in ("", " ") else " ") + w
+    return [x.replace("\0", " ") for x in out + [line.rstrip()]]
+
+
+def number(text, before=""):
+    """The text with a number for every rule that has none."""
+    top = {}
+    for num in ({r[0] for r in rules(text)} | set(RULE_START.findall(before))
+                | retired(text) | retired(before)) - {None}:
+        sec, _, n = num.rpartition("-")
+        top[sec] = max(top.get(sec, 0), int(n))
+    lines, found = blocks(text)
+    new = {}
+    for sec, a, b, marker, rule in found:
+        body = " ".join(x.strip() for x in lines[a:b])[len(marker.strip()):].strip()
+        if rule and not RULE_ID.match(body):
+            top[sec] = top.get(sec, 0) + 1
+            new[a] = (b, wrap(marker, f"[{sec}-{top[sec]}] {body}"))
+    out, i = [], 0
+    while i < len(lines):
+        if i in new:
+            i, repl = new[i]
+            out += repl
+        else:
+            out.append(lines[i])
+            i += 1
+    return "\n".join(out)
+
+
+def section(text, name):
+    """The text of one section, without the ones below it."""
+    heads = [(n, s) for n, s in header_lines(text)]
+    for k, (n, s) in enumerate(heads):
+        if s == name:
+            end = heads[k + 1][0] - 1 if k + 1 < len(heads) else None
+            return "\n".join(text.split("\n")[n:end])
+    return ""
+
+
+def fields(text, name):
+    """The first column of the first table of a section headed `field`."""
+    m = re.search(r"^\| field \| meaning \|\n\|[-|]+\n(.*?)(?:\n\n|\Z)", section(text, name), re.M | re.S)
+    return re.findall(r"^\| ([a-z_]+) \|", m.group(1), re.M) if m else []
+
+
+def example(text, title):
+    """The JSON of one example in Appendix C, or None."""
+    m = re.search(rf"^### {re.escape(title)} .*?\n```json\n(.*?)\n```$", text, re.M | re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def example_findings(text):
+    """Each field of §9.1 and §9.2 is in its example, and every example can be read."""
+    out = []
+    for title, sec in (("C.2", "9.1"), ("C.3", "9.2")):
+        want = fields(text, sec)
+        try:
+            shown = example(text, title)
+        except ValueError as e:
+            out.append(f"EXAMPLE   {title} is not valid JSON: {e}")
+            continue
+        if not want or shown is None:
+            out.append(f"EXAMPLE   no fields in §{sec} or no example {title}, so this check "
+                       f"asked NOTHING")
+            continue
+        have = set(shown)
+        for s in shown["services"]:
+            have |= set(s) | set(s.get("state", {}))
+        out += [f"EXAMPLE   `{f}` is a field of §{sec} and is not in {title}"
+                for f in want if f not in have]
+    try:
+        if example(text, "C.4") is None:
+            out.append("EXAMPLE   no example C.4, so this check ASKED NOTHING")
+    except ValueError as e:
+        out.append(f"EXAMPLE   C.4 is not valid JSON: {e}")
+    return out
+
+
+def component_names(text):
+    """Every name under a heading Components of §25, in order."""
+    out = []
+    for n, s in header_lines(text):
+        if s.partition(".")[0] == "25":
+            for m in COMPONENTS.finditer(section(text, s) + "\n"):
+                out += re.findall(r"^- (.*)", m.group(1), re.M)
+    return out
+
+
+def component_rows(text):
+    """Names under a heading Components that do not have exactly one row below it."""
+    out = []
+    for n, s in header_lines(text):
+        if s.partition(".")[0] == "25":
+            body = section(text, s) + "\n"
+            for m in COMPONENTS.finditer(body):
+                for c in re.findall(r"^- (.*)", m.group(1), re.M):
+                    k = len(re.findall(rf"^\| {re.escape(c)} \|", body[m.end():], re.M))
+                    if k != 1:
+                        out.append(f"PARTS     `{c}` has {k} rows in the table of §{s}")
+    return out
+
+
+def component_findings(text, parts=PARTS):
+    """§25 names every part of systemd once. The implementation holds the list."""
+    if not parts.exists():
+        return [f"PARTS     {parts} cannot be read, so this check ASKED NOTHING"]
+    want = set(json.loads(parts.read_text(encoding="utf-8"))["src"])
+    have = component_names(text)
+    return ([f"PARTS     `{x}` has no disposition in §25" for x in sorted(want - set(have))]
+            + [f"PARTS     `{x}` is in §25 and is no part of systemd"
+               for x in sorted(set(have) - want)]
+            + [f"PARTS     `{x}` is listed twice in §25"
+               for x in sorted({x for x in have if have.count(x) > 1})]
+            + component_rows(text))
+
+
+def committed(root):
+    """The document as the last commit has it, under whatever version name."""
+    def git(*a):
+        return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
+    names = [x for x in git("ls-tree", "--name-only", "HEAD").stdout.split()
+             if re.fullmatch(r"saxum_system_reference_v[\d.]+\.(?:txt|md)", x)]
+    return git("show", f"HEAD:{names[-1]}").stdout if names else ""
+
+
+def form(root):
+    """Every finding about the document at ROOT."""
+    doc = root / DEFAULT
+    if not doc.exists():
+        return [f"RULENUM   {DEFAULT} is not here, so this check ASKED NOTHING"]
+    text = doc.read_text(encoding="utf-8")
+    return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
+            + register_findings(text, root / REGISTER) + example_findings(text)
+            + component_findings(text))
+
+
+def selftest():
+    doc = ("# T\n\n## 0. Kernel\n\n**Rules:**\n\n- a system MUST have one thing\n- it MAY have one other\n\n"
+           "Not met: it MUST have a third.\n\nA paragraph that MAY do something. "
+           + "word " * 20 + "\n\n"
+           "**Rule:**\n\nIt MUST NOT be:\n- red\n- blue\n\n| a table | that MUST not hide |\n\n"
+           "```text\n- MUST\n# no heading\n```\n\n"
+           "## 1. Next\n\nPlain text.\n\n**Rule:**\n\nThe end MUST come.\n\n"
+           "## Appendix D - Retired rules\n\n| 1-7 | 0.9 | nothing |\n")
+    assert [(r[0], r[1]) for r in rules(doc)] == [(None, "0")] * 4 + [(None, "1")], rules(doc)
+    done = number(doc)
+    assert [r[0] for r in rules(done)] == ["0-1", "0-2", "0-3", "0-4", "1-8"], done
+    assert number(done) == done
+    assert max(map(len, done.split("\n"))) <= 79
+    assert [x for x in number_findings(done) if "key word where" not in x] == []
+    assert len(number_findings(done)) == 1                      # the table row
+    assert re.sub(r"\[[\d.]+-\d+\] ", "", " ".join(done.split())) == " ".join(doc.split())
+    for old, new, say in (("[0-2]", "[0-1]", "used twice"), ("MUST come", "comes", "no key word"), ("[1-8]", "[1-7]", "was retired"),
+                          ("[1-8]", "[0-8]", "stands in"), ("[1-8] ", "", "has no number"),
+                          ("Plain text", "Plain [0-9] text", "is no rule")):
+        assert any(say in x for x in number_findings(done.replace(old, new))), say
+    lost = done.replace("- [0-2] it MAY have one other\n", "")
+    assert any("[0-2] was in the last commit" in x for x in number_findings(lost, done))
+    assert "ASKED NOTHING" in number_findings("")[0]
+    assert any("inside another" in x for x in number_findings(
+        done.replace("Plain text.", "Plain text. Not decided: which one.")))
+    assert [x[:2] for x in unmet(done)] == [("", "it MUST have a third.")], unmet(done)
+    assert "names no rule" in unmet_findings(done)[0]
+    shown = done.replace("Not met:", "Not met ([0-1], §1):")
+    assert unmet_findings(shown) == [] and unmet(shown)[0][0] == "[0-1], §1"
+    assert unmet(shown.replace("it MUST have a third.", "\n- one\n- two"))[0][1] == "- one - two"
+    assert named("[1.2-3] to [1.2-5], [2-1]") == ["1.2-3", "1.2-4", "1.2-5", "2-1"]
+    reg = register(shown)
+    assert [x.split("\t")[:3] for x in reg.split("\n")[1:3]] == [["0-1", "MUST", "not met"], ["0-2", "MAY", "not checked"]]
+    mine = reg.replace("0-1\tMUST\tnot met\t\t", "0-1\tMUST\tnot met\trun it\tfailed")
+    assert mine != reg and register(shown, mine) == mine
+    seen = register(shown, reg.replace("not checked\t\t", "not checked\trun it\tpassed 2026-01-01"))
+    assert "0-2\tMAY\tmet\trun it\tpassed" in seen and "not checked" not in seen.split("\n")[2]
+    words = ("## 0. Kernel\n\n#### Terms\n\n- **thing**: what is there\n  and more\n- **OTHER ONE**: x\n\n"
+             "A *fault* is a `*.sh` file, and a **bold** word is no term.\n\n## Appendix E - Terms\n\n| term |\n")
+    assert [x[:2] for x in terms(words)] == [("thing", "0"), ("OTHER ONE", "0"), ("fault", "0")], terms(words)
+    assert "is not the list" in term_findings(words)[0]
+    assert term_findings(with_terms(words)) == [], with_terms(words)
+    assert "defined here and in" in term_findings(with_terms(words.replace("A *fault*", "A *Thing*")))[0]
+    sample = ("### 9.1 A\n\n| field | meaning |\n|---|---|\n| name | x |\n| pid | y |\n\nEnd.\n\n"
+              "### C.2 B (X)\n\n```json\n{\n  \"services\": [{\"name\": 1}]\n}\n```\n")
+    assert any("`pid`" in x for x in example_findings(sample)), example_findings(sample)
+    assert not any("`name`" in x for x in example_findings(sample))
+    part = "### 25.1 Part one\n\n#### Components\n\n- a\n- b\n- c\n\n"
+    assert component_names(part + "Text.\n") == ["a", "b", "c"]
+    assert component_rows(part + "| a | OMITTED |\n| b | OMITTED |\n| b | N/A |\n") == [
+        "PARTS     `b` has 2 rows in the table of §25.1", "PARTS     `c` has 0 rows in the table of §25.1"]
+    print("docform: selftest passed")
+
+
+def main():
+    unknown = [a for a in sys.argv[1:] if a not in ("--selftest", "--rules", "--unmet", "--number",
+                                                "--terms", "--register")]
+    if unknown or len(sys.argv) > 2:
+        print("usage: docform.py [--selftest | --rules | --unmet | --number | --terms | --register]\n"
+              f"unrecognised argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
+        return 2
+    if "--selftest" in sys.argv:
+        return selftest()
+    doc = ROOT / DEFAULT
+    text = doc.read_text(encoding="utf-8")
+    if "--rules" in sys.argv:
+        for num, sec, line, body in rules(text):
+            print(f"{num or sec + '-?'}\t{body}")
+        return 0
+    if "--unmet" in sys.argv:
+        for where, body, _ in unmet(text):
+            print(f"{where}\t{body}")
+        return 0
+    if "--terms" in sys.argv:
+        doc.write_text(with_terms(text), encoding="utf-8")
+        return 0
+    if "--register" in sys.argv:
+        path = ROOT / REGISTER
+        path.write_text(register(text, path.read_text(encoding="utf-8") if path.exists() else ""),
+                        encoding="utf-8")
+        return 0
+    if "--number" in sys.argv:
+        doc.write_text(number(text, committed(ROOT)), encoding="utf-8")
+        return 0
+    found = form(ROOT)
+    if not PARTS.exists():
+        # Whoever has only this repository can check everything else.
+        print("docform: §25 was not compared with the list of systemd's parts, "
+              "which is in the implementation's repository", file=sys.stderr)
+        found = [x for x in found if str(PARTS) not in x]
+    print("\n".join(found) or f"docform: clean, {len(rules(text))} rules, "
+                               f"{len(terms(text))} terms")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

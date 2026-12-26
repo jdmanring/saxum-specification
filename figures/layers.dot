@@ -1,0 +1,14 @@
+// The layers of a running machine. It shows section 0.12 and says nothing that the section does not say.
+digraph layers {
+  graph [rankdir=BT, ranksep=0.32, nodesep=0.5, margin=0]
+  node [shape=box, width=4.6, height=0.6, margin="0.15,0.08"]
+  firmware  [label="1. Firmware\nstarts the hardware. The maker controls it"]
+  initramfs [label="2. Initramfs\nfinds the root filesystem. Keeps no state"]
+  kernel    [label="3. Kernel\nprocesses, memory, and devices"]
+  s6        [label="4. s6\nprocess 1. Runs the services of the generation"]
+  session   [label="5. Session of a person\nthe desktop and its programs, until logout"]
+  flatpak   [label="Flatpak and other\nindependent runtimes", style=dashed, width=2]
+  firmware -> initramfs -> kernel -> s6 -> session
+  {rank=same; s6; flatpak}
+  flatpak -> s6 [style=dashed, label="  uses its services  "]
+}

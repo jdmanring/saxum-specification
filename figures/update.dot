@@ -1,0 +1,16 @@
+// An update and the way back. It shows sections 19.3 and 19.7.
+digraph update {
+  graph [rankdir=TB, ranksep=0.3, nodesep=0.7, margin=0]
+  node [shape=box, width=3.2, height=0.45, margin="0.12,0.06"]
+  build   [label="Nix builds a new generation.\nThe running system does not change"]
+  next    [label="the new generation gets one start.\nEvery later start is the old one"]
+  boot    [label="the machine starts the new generation"]
+  test    [label="Does it work?\nroot filesystem, essential services, login", shape=box, style=rounded]
+  good    [label="it is recorded as CONFIRMED and\nis offered at every start"]
+  bad     [label="nothing is written. The next start\nis the old generation"]
+  told    [label="the next person who logs in\nis told that the machine went back"]
+  build -> next -> boot -> test
+  test -> good [label=" yes "]
+  test -> bad  [label=" no, or it crashed,\n hung, or lost power "]
+  bad -> told
+}

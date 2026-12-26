@@ -1,0 +1,24 @@
+// The start of a machine, and what happens when a step fails. It shows sections 5.2 and 16.
+digraph start {
+  graph [rankdir=TB, ranksep=0.25, nodesep=0.9, margin=0]
+  node [shape=box, width=2.6, height=0.5, margin="0.12,0.06"]
+  menu     [label="the boot menu selects\none generation"]
+  kernel   [label="kernel and initramfs"]
+  root     [label="root filesystem"]
+  s6       [label="s6 as process 1"]
+  services [label="s6-rc starts the services"]
+  login    [label="a way to log in"]
+  menu -> kernel -> root -> s6 -> services -> login [weight=10]
+  node [style=dashed, width=4.2]
+  edge [style=dashed]
+  f1 [label="An error: the machine restarts by itself into the fallback.\nNo reaction: switch it off and on, and the fallback starts"]
+  f2 [label="A root shell opens. After a restart the fallback starts"]
+  f3 [label="A root shell is open on the text console"]
+  f4 [label="None is offered: the next start is the fallback.\nIt refuses everybody: select the fallback in the boot menu"]
+  kernel   -> f1 [label=" fails "]
+  root     -> f2 [label=" not found "]
+  services -> f3 [label=" none starts "]
+  login    -> f4 [label=" fails "]
+  {rank=same; kernel; f1} {rank=same; root; f2} {rank=same; services; f3} {rank=same; login; f4}
+  f1 -> f2 -> f3 -> f4 [style=invis]
+}

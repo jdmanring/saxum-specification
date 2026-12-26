@@ -1,0 +1,62 @@
+# Contributing
+
+You can help without writing code. The most useful thing is an error in the text, or a rule that cannot be
+met.
+
+One person, James Manring, reads what arrives and decides what goes into the text, with a reason. An answer can
+take a while. No time is promised.
+
+## Report an error
+
+Open an issue and name:
+
+- the number of the rule, such as [9.1-2], or the section
+- the words that are wrong
+- how you know: a command with its output, or a source with the date on which you read it
+
+"I think this is wrong, and I could not find out" is welcome too.
+
+A flaw that puts people at risk is no subject for a public issue. [`SECURITY.md`](SECURITY.md) says where it goes.
+
+## Propose an idea
+
+New ideas are welcome at any time, whatever the state of the document. Say:
+
+- what a person could do afterward that they cannot do now
+- what the specification says today, or that it says nothing
+- the first step, and how one would see that it worked
+- what speaks against it
+
+An idea is not turned down for being unusual. When one is, the specification names the reason, under
+"Not chosen" or in the answer to the issue. With something new to say, you can bring it up again.
+
+## Change the text
+
+1. Look in [`SECTIONS.md`](SECTIONS.md) for the section that owns the subject. Each fact is in one place, and
+   every other place points there.
+2. Write a rule as one requirement that somebody can check, with MUST, MUST NOT, SHOULD, or MAY in capitals.
+   The reason stands beside it and is no rule.
+3. Do not type a number. `python3 scripts/docform.py --number` gives one to each new rule.
+4. If the system does not do it yet, add a paragraph: `Not met ([9.1-2]): what is missing.`
+5. Write what is true now, and not what it was before. Plain words, American spelling, 79 columns.
+6. Run these. Each has to end without a finding:
+
+```sh
+python3 scripts/docform.py --terms       # writes the list of terms again
+python3 scripts/docform.py --register    # writes rule_register.tsv again
+python3 scripts/docform.py               # checks the form
+python3 scripts/publish.py               # checks every reference
+```
+
+A rule keeps its number when only its words change. When it asks for something else, the old number is retired
+in Appendix D, and the new rule gets a new one.
+
+## Text from an AI system
+
+Much of this project is written with AI systems. The same holds for a contribution as for any other: a source
+for each claim, nothing from memory that could be looked up, and somebody who has read it and stands behind it.
+
+## License
+
+You keep the copyright to what you contribute, and offer it under the licenses of this repository. Send only what you may pass on. Where you took
+over text or code, name its origin and its license.
