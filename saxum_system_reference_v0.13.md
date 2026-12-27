@@ -794,7 +794,8 @@ in this generation.
   system runs, with the version of each: the first program, the service
   manager, the message bus, and the device manager at least. Where one of them
   differs, an activation MUST refuse to act on the running system, name the
-  part, and offer the next start. A person MAY override this
+  part, and offer the next start. A person MAY override this. An update that
+  waits for the next start anyway ([19.3-6]) is installed as usual
 
 Not met ([0.8-9], [0.8-10], [0.8-12], [0.8-13], [0.8-18]): an activation
 reports none of this, it refuses nothing, and it can restart a service that
@@ -5904,9 +5905,10 @@ is available on that machine then.
 - [18.10-37] where the medium is offered, and in the first chapter of the user
   guide, it MUST be said that the medium does not start while Secure Boot is
   on, as it is on most new computers. It MUST say what the screen shows then,
-  how to switch it off, how to switch it on again after the installation, and
-  that another system on the machine may ask for its recovery key after this
-  change
+  how to switch it off, and that another system on the machine may ask for its
+  recovery key after this change. Where the installed release starts with
+  Secure Boot on, it MUST say how to switch it on again, and otherwise that it
+  has to stay off
 - [18.10-20] an action that changes a key in the firmware, or turns Secure Boot
   off, MUST say beforehand which systems may no longer start
 - [18.10-24] when the owner's key is added, the keys that the maker of the
@@ -5963,8 +5965,8 @@ guide did not say MUST be added.
   MUST be said before it is turned on. A test MUST show that a foreign module
   is refused and that the graphics driver of the edition loads
 
-Not met ([18.10-21], [18.10-34], [18.10-37], [18.10-38]): there is no user
-guide.
+Not met ([18.10-21], [18.10-34], [18.10-37], [18.10-38]): the user guide says
+how to switch Secure Boot off, and nothing about keys. No page offers a medium.
 
 #### Which measurements the disk's key depends on ([25.9-3])
 
