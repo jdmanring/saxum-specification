@@ -6074,29 +6074,40 @@ needs another bootloader.
 checked, in one of these two ways. With a signature on the bootloader alone it
 starts and checks nothing that it loads.
 
-- the stored hash seals the configuration, which names the hash of every file.
-  The configuration changes with every generation, so the bootloader is signed
-  again at every rebuild, and the owner's key has to be on that machine
-- the configuration is not sealed, and the bootloader starts only files whose
-  signature the firmware checks. Kernel, initramfs, and command line are one
-  such file. The menu can then change without a key
+- the configuration names the hash of every file. It changes with every
+  generation, so the bootloader is signed again at every rebuild, and the
+  owner's key has to be on that machine
+- the configuration never changes between two releases of the bootloader. It
+  names fixed places on the boot filesystem, and the firmware checks the
+  signature of the file that lies there. Kernel, initramfs, and command line
+  are one such file. A new generation is a new file at one of these places, and
+  no key is needed for that
+
+In both ways the stored hash seals the configuration ([18.10-46]).
 
 **Rules:**
 
 - [18.10-43] a machine that takes the system as it was published ([19.3-2])
   MUST be able to run with Secure Boot on without any private key on it. The
-  project signs the bootloader, and one file for each entry that the menu
-  offers for a published generation, since the command lines differ. The owner
-  enrolls the public half
-- [18.10-45] a signed file MUST use only the command line inside it, and MUST
-  ignore one that the menu hands over. Anybody who can write to the boot
-  filesystem can change the menu, and a command line can start a shell as root
+  project signs the bootloader with its fixed configuration, and the file of
+  each published generation. The owner enrolls the public half
+- [18.10-46] the bootloader MUST NOT be signed without the hash of its
+  configuration. Without one it also starts a kernel that nobody signed
+- [18.10-47] the fixed configuration has places for two generations, one of
+  them FALLBACKBOOT, and an entry for [20.5-3] with each. Which one is the
+  default MUST be stored outside the configuration, and the menu or the screen
+  after it MUST show which generation starts
+- [18.10-45] a signed file MUST use only the command line inside it. Whoever
+  can add an entry to the firmware's own menu can start the file without the
+  bootloader and hand another one over, and a command line can start a shell as
+  root
 - [18.10-44] a published generation that is stopped ([18.10-7]) MUST be refused
   by the firmware or the bootloader, and not only be missing from the menu.
   Otherwise whoever can write to the boot filesystem can put its signed file
   back. The firmware has a list of files that it refuses. A new entry in it has
   to be signed, so the project publishes one with the release that withdraws a
-  generation. The room in that list is small
+  generation. How many entries that list can hold differs between machines, and
+  nobody here has measured it
 - [18.10-6] the project's build machines MUST NOT hold an owner's key
 - [18.10-7] it MUST be possible to stop an older generation with a known flaw
   from booting, even while its files are still in the store
@@ -6149,11 +6160,12 @@ has one. The bootloader does it when `measured_boot` is set, and always when
 Secure Boot is on and the hash of its configuration is stored.
 
 Not met ([18.10-7], [18.10-8], [18.10-19], [18.10-24] to [18.10-28],
-[18.10-39], [18.10-42] to [18.10-45]): nothing is signed, no key exists, and
-`measured_boot` is not set. Limine 12.11.3 can start signed files that the
-firmware checks. It lacks the other half of the second way: when its
-configuration is not sealed, it also starts kernels that nobody signed. Both
-were seen in a virtual machine with Secure Boot on.
+[18.10-39], [18.10-42] to [18.10-47]): nothing is signed, no key exists, and
+`measured_boot` is not set. Limine 12.11.3 can do the second way as it is. In
+a virtual machine with Secure Boot on it started two different files one after
+the other from the same place, under one sealed menu. A file that the firmware
+did not know was refused, and so was a changed menu. The hash of a file stood
+for its signature in this test.
 
 Not decided: which program joins the parts of a generation into one file. The
 usual one is systemd code.
@@ -6655,8 +6667,9 @@ The firmware of a BIOS machine cannot hold a selection for one start.
 - [19.7-37] until the bootloader can do that, the menu of a BIOS machine MUST
   be shown for at least five seconds. The new generation is the default there.
   Its initramfs MUST make FALLBACKBOOT the default again, after the passphrase
-  of the disk was accepted and before it mounts the root filesystem. The test
-  makes the new one the default for good
+  of the disk was accepted and before it mounts the root filesystem. Where the
+  start before this one ended at that question, it MUST do so before it asks
+  ([19.7-33]). The test makes the new one the default for good
 
 When the kernel fails before the initramfs has come that far, [19.7-37] does
 not help. A person selects FALLBACKBOOT in the menu then.
