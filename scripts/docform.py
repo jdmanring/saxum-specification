@@ -120,10 +120,15 @@ def retired(text):
 def rules(text):
     """[(number or None, section, 1-based line, the rule in one line)]"""
     lines, found = blocks(text)
-    out = []
+    out, more, last = [], False, 0
     for sec, a, b, marker, rule in found:
+        body = " ".join(x.strip() for x in lines[a:b])[len(marker.strip()):].strip()
+        more, last = more and bool(marker) and not any(HEAD.match(x) for x in lines[last:a]), b
+        if more and not rule:                           # a list after the colon
+            num, s, n, so_far = out[-1]
+            out[-1] = (num, s, n, so_far + (" " if so_far.endswith(":") else "; ") + body)
         if rule:
-            body = " ".join(x.strip() for x in lines[a:b])[len(marker.strip()):].strip()
+            more = body.endswith(":")
             m = RULE_ID.match(body)
             out.append((m.group(1) if m else None, sec, a + 1,
                         body[m.end():].strip() if m else body))
@@ -436,6 +441,7 @@ def selftest():
            "## 1. Next\n\nPlain text.\n\n**Rule:**\n\nThe end MUST come.\n\n"
            "## Appendix D - Retired rules\n\n| 1-7 | 0.9 | nothing |\n")
     assert [(r[0], r[1]) for r in rules(doc)] == [(None, "0")] * 4 + [(None, "1")], rules(doc)
+    assert rules(doc)[3][3] == "It MUST NOT be: red; blue", rules(doc)[3]
     done = number(doc)
     assert [r[0] for r in rules(done)] == ["0-1", "0-2", "0-3", "0-4", "1-8"], done
     assert number(done) == done
