@@ -27,6 +27,9 @@ New ideas are welcome at any time, whatever the state of the document. Say:
 - the first step, and how one would see that it worked
 - what speaks against it
 
+Look in [`reviews/`](reviews/README.md) first. The idea may be there already, with what the editor thinks of it, and a
+rebuttal is as welcome as a new idea.
+
 An idea is not turned down for being unusual. When one is, the specification names the reason, under
 "Not chosen" or in the answer to the issue. With something new to say, you can bring it up again.
 

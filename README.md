@@ -19,6 +19,7 @@ by one person, James Manring, with the help of AI systems. The first release wil
 | check a claim about security | sections 18 and 23.8 |
 | compare it with other systems | [`reference/specification-comparison.md`](reference/specification-comparison.md) |
 | report an error or propose something | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| argue with a judgment about a proposal | [`reviews/`](reviews/README.md) |
 
 The text is long. `python3 scripts/publish.py` makes a web page of it, `build/saxum-0.13.html`, with a table of
 contents, a link on every reference, and an index. With `--pdf` it makes a book as well.
@@ -45,6 +46,7 @@ repository in which the system is built. That one is not public yet, so you cann
 | [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
+| [`reviews/`](reviews/) | proposals, what the editor thinks of each, and how to improve or rebut that |
 | [`reference/`](reference/) | measurements, and a comparison with the specifications of other systems |
 | [`scripts/`](scripts/) | two programs: one checks the text, and one makes the web page and the book |
 | [`figures/`](figures/) | the drawings, as text |
