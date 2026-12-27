@@ -1727,6 +1727,45 @@ project keeps over it.
   the service directories, the compiled database, and the programs that
   activate a generation
 
+#### A build layer of the project's own
+
+SixOS is the base today. This project puts a layer of its own above it for the
+descriptions of the services, and replaces those parts of SixOS whose text
+reaches the finished system. s6 and s6-rc stay below. The reasons are that
+SixOS depends on one person, that the patches over it grow, and that its way of
+describing a service has no place for most of what §0.7 asks.
+
+The descriptions of the services come first, because every later step needs
+them and they are useful with SixOS too.
+
+**Rules:**
+
+- [3.2-8] a service MUST be described in a form that this project defines, and
+  whose fields have types. An error in a description MUST name the service and
+  the field. The form MUST NOT contain a construct of SixOS. What only one
+  service manager understands MUST be marked as written for it
+- [3.2-9] that form MUST have a field for everything that §0.7 lets a service
+  declare
+- [3.2-10] one component MUST turn the descriptions into the input of s6-rc. A
+  field that it cannot express MUST stop the build and MUST NOT be left out
+  silently
+- [3.2-11] a part of SixOS MUST be replaced by itself, and not together with
+  others. The replacement is used only when a system built with it passes every
+  test that the system built with SixOS passes, and every difference between
+  the two generations is explained
+- [3.2-12] until a replacement has carried one release, it MUST be possible to
+  build each edition with the part that it replaced
+- [3.2-13] whoever writes a replacement MUST NOT have read the part of SixOS
+  that it replaces, and works from a description of what it does. The license
+  of SixOS would otherwise apply to the new part. The record of the part MUST
+  say who wrote it and from what
+- [3.2-14] a description taken from another project MUST name that project,
+  the revision, and its license
+
+Not met ([3.2-8] to [3.2-14]): the services are written as an overlay of SixOS,
+and no replacement exists. A trial translated 94 service descriptions of
+another project for s6-rc and started three of them.
+
 #### Building
 
 **Rules:**
