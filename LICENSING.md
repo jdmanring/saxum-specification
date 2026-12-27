@@ -5,6 +5,9 @@ figures, is offered under CC BY-SA 4.0 in [`LICENSE`](LICENSE). The code, which 
 in the text, is offered under MPL-2.0 in [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt). Copyright James Manring.
 Who contributes keeps the copyright to their own part and offers it under the same licenses.
 
+Not covered are the requirements and objectives of NIST SP 800-171 and 800-171A in `reviews/`, which the government
+of the United States published, and short quotations from other projects, which name their source.
+
 The system that the specification describes is made of programs by many authors, and each has its own license.
 SixOS, which joins them into a system when it is built, is GPL-3.0-only. A release of Saxum Linux says which
 license applies to each of its packages. This repository contains none of them.

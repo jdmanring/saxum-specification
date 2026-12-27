@@ -5372,9 +5372,10 @@ computing time and no trust.
   finished package are four decisions. The record of each MUST say which of the
   four it is. A trusted machine does not make an unread source good
 
-Not met ([18.3-10], [18.3-11]): the desktop editions name the account `james`
-as a trusted user, and §18.10 allows root only. A file in the home of that
-account can therefore decide which sources are in force.
+Not met ([18.3-10], [18.3-11]): the desktop editions for development name the
+account of the developer as a trusted user, and §18.10 allows root only. A file
+in the home of that account can therefore decide which sources are in force.
+The editions that a medium installs do not name it.
 
 Not met ([18.3-13]): the packages that are built in small steps start their
 build through two paths that only the workstation of this project provides. An

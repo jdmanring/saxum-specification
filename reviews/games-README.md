@@ -13,6 +13,8 @@ SCOPE: data for the store of §22.7. It is for the implementation, which decides
 | `known-games-and-their-replacements.tsv` | a well-known commercial game, the free program that comes nearest, and what is missing in it | [22.7-29] |
 | `course-example/` | a course as a folder, with a checker | [3.4.3-1] to [3.4.3-7] |
 
+The public repository has only `games.tsv` and this page. The other lists follow when each line has its evidence.
+
 ## The games
 
 The column `group` says what a person gets. The specification has five kinds, and the list has a few
