@@ -5334,7 +5334,7 @@ them can read the host's files, which is what the sandbox is for.
 
 - **who has it**: every package that is split this way. The C compiler and the
   build tool itself are not
-- **what lists them**: `scripts/refuse-unresumable.py`
+- **what lists them**: a program of the implementation that checks each build
 
 **Rule:**
 

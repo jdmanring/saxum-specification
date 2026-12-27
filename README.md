@@ -35,7 +35,8 @@ choice, SHOULD can be set aside for a reason, and MAY permits.
 
 A rule without one of these is not a promise that somebody tested it. [`rule_register.tsv`](rule_register.tsv)
 has every rule with the way it was checked, and the result. The commits, scripts, and paths in it are those of the
-repository in which the system is built. That one is not public yet, so you cannot follow them today.
+repository in which the system is built. That one is private. A public copy of it is being prepared, with most of the
+scripts and without the old commits, so the commit numbers are only for the maintainer.
 
 ## What is here
 

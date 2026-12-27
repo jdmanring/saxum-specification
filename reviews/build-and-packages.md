@@ -204,7 +204,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 | IBP-14 | One interface for every machine that helps to build | implementation. It chooses the machines and the tools. [18.3-25] to [18.3-28] protect the result |
 | IBP-24 | Build one thin path through all layers first | implementation. We suggest building the storage program along one such path first, on Btrfs. Its plan has another order today |
 | RBF-3 | A scheduler that never spends money | implementation. The smallest form needs no program: machines that cost nothing are listed first, and one that costs money has a limit |
-| RBF-4 | A program that proposes updates and adapts the patches | implementation. Its docs/update-bot-spec.md describes the program, and it does not run today |
+| RBF-4 | A program that proposes updates and adapts the patches | implementation. It has a design of the program, which does not run today |
 
 ## Part 7: what the specification has already
 
