@@ -4790,6 +4790,10 @@ Not met ([17.6-1]): the installer lists the disks and determines nothing else.
 - [17.7-13] a failure during an install MUST abandon the install and leave the
   live environment running
 
+Not met ([17.7-13]): when mounting the new disk fails halfway, the command-line
+installer leaves mounted what it had mounted, and the next try refuses the
+disk.
+
 #### Why nothing is built or fetched
 
 What was started from the medium and what is installed come from one image. The
@@ -4823,6 +4827,11 @@ are not checked. The graphical installer divides the disk before it reads the
 machine declaration. The scripted installer does not show the disk's maker, its
 model, or what is on it, and can still be interrupted after its first write.
 Encryption is not offered.
+
+Not met ([17.7-14]): the page about the disk in the graphical installer can
+offer to replace a single partition, and to divide the disk by hand. Both put
+Saxum beside another system on the same disk, and no page says that this is not
+supported.
 
 #### Erasing a machine before it is given away
 
