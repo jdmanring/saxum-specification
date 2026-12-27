@@ -132,7 +132,7 @@ that can still be repaired.
   planned: the review asks for an organization and an expensive certificate.
 - A published generation is one signed file with kernel, early system, and command line. Limine shows the menu and
   starts these files, and the firmware checks them. Nobody who takes the system as published needs a private key
-  on the computer ([18.10-42] to [18.10-44]).
+  on the computer ([18.10-42] to [18.10-45]).
 
 **What the editor thinks:**
 
@@ -191,7 +191,7 @@ None.
 | SB-2 | Four ways to use it: with Windows, with own keys, for developers, for companies | §18.10. With the owner's own key |
 | SB-3 | Each key has a job, a replacement, and a way to withdraw it | [18.10-6], [18.3-14] |
 | SB-4 | The machine that builds never holds the most important keys | [18.10-6], [18.3-14] |
-| SB-5 | Kernel, early system, and command line in one signed file | [18.10-42] to [18.10-44], §25.11. For every published generation. The earlier judgment was wrong: Limine keeps its menu and the one trial start, because it can start such a file |
+| SB-5 | Kernel, early system, and command line in one signed file | [18.10-42] to [18.10-45], §25.11. For every published generation. The earlier judgment was wrong: Limine keeps its menu and the one trial start, because it can start such a file |
 | SB-6 | The command line of the kernel cannot be changed unnoticed | §18.10. The command line is in the configuration that the signature covers |
 | SB-7 | The early system is checked too | §18.10 |
 | SB-8 | All this works without systemd | §0.9, §5.1 |
@@ -282,8 +282,9 @@ None.
 - **[18.10-38]** (not met) before such a release it MUST also have been shown there that a generation which was stopped ([18.10-7]) does not start, that a bootloader which the firmware was told to refuse ([18.10-27]) does not start, and that after a change of the owner's key the system starts with the new one and a bootloader signed with the old one is refused
 - **[18.10-39]** (not met) a deployment with Secure Boot MUST be able to have the kernel refuse every module that does not belong to its generation, and every change of the running kernel by root. What stops working then, such as hibernation, MUST be said before it is turned on. A test MUST show that a foreign module is refused and that the graphics driver of the edition loads
 - **[18.10-42]** (not met) While Secure Boot is on, the bootloader MUST start only what was checked, in one of these two ways. With a signature on the bootloader alone it starts and checks nothing that it loads.
-- **[18.10-43]** (not met) a machine that takes the system as it was published ([19.3-2]) MUST be able to run with Secure Boot on without any private key on it. The project signs the bootloader and the file of each published generation, and the owner enrolls the public half
-- **[18.10-44]** (not met) a published generation that is stopped ([18.10-7]) MUST be refused by the firmware or the bootloader, and not only be missing from the menu. Otherwise whoever can write to the boot filesystem can put its signed file back
+- **[18.10-43]** (not met) a machine that takes the system as it was published ([19.3-2]) MUST be able to run with Secure Boot on without any private key on it. The project signs the bootloader, and one file for each entry that the menu offers for a published generation, since the command lines differ. The owner enrolls the public half
+- **[18.10-44]** (not met) a published generation that is stopped ([18.10-7]) MUST be refused by the firmware or the bootloader, and not only be missing from the menu. Otherwise whoever can write to the boot filesystem can put its signed file back. The firmware has a list of files that it refuses. A new entry in it has to be signed, so the project publishes one with the release that withdraws a generation. The room in that list is small
+- **[18.10-45]** (not met) a signed file MUST use only the command line inside it, and MUST ignore one that the menu hands over. Anybody who can write to the boot filesystem can change the menu, and a command line can start a shell as root
 - **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a change of a key that the system trusts, and a change of the state of Secure Boot
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation

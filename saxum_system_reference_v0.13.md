@@ -6079,18 +6079,24 @@ starts and checks nothing that it loads.
   again at every rebuild, and the owner's key has to be on that machine
 - the configuration is not sealed, and the bootloader starts only files whose
   signature the firmware checks. Kernel, initramfs, and command line are one
-  such file for each generation. The menu can then change without a key
+  such file. The menu can then change without a key
 
 **Rules:**
 
 - [18.10-43] a machine that takes the system as it was published ([19.3-2])
   MUST be able to run with Secure Boot on without any private key on it. The
-  project signs the bootloader and the file of each published generation, and
-  the owner enrolls the public half
+  project signs the bootloader, and one file for each entry that the menu
+  offers for a published generation, since the command lines differ. The owner
+  enrolls the public half
+- [18.10-45] a signed file MUST use only the command line inside it, and MUST
+  ignore one that the menu hands over. Anybody who can write to the boot
+  filesystem can change the menu, and a command line can start a shell as root
 - [18.10-44] a published generation that is stopped ([18.10-7]) MUST be refused
   by the firmware or the bootloader, and not only be missing from the menu.
   Otherwise whoever can write to the boot filesystem can put its signed file
-  back
+  back. The firmware has a list of files that it refuses. A new entry in it has
+  to be signed, so the project publishes one with the release that withdraws a
+  generation. The room in that list is small
 - [18.10-6] the project's build machines MUST NOT hold an owner's key
 - [18.10-7] it MUST be possible to stop an older generation with a known flaw
   from booting, even while its files are still in the store
@@ -6132,14 +6138,22 @@ starts and checks nothing that it loads.
   starts on it while Secure Boot stays on: the published medium, signed with
   the owner's key. It MUST offer this when a person turns Secure Boot on
 
+Neither way of [18.10-42] stops somebody who replaces the bootloader with
+another program that a key in the firmware accepts. The keys of Microsoft stay
+there ([18.10-24]), and many programs carry their signature. Measured boot
+notices it: a chip that opens the disk does not release its key then
+([25.9-3]).
+
 Measured boot records what was loaded in the machine's security chip, where it
 has one. The bootloader does it when `measured_boot` is set, and always when
 Secure Boot is on and the hash of its configuration is stored.
 
 Not met ([18.10-7], [18.10-8], [18.10-19], [18.10-24] to [18.10-28],
-[18.10-39], [18.10-42] to [18.10-44]): nothing is signed, no key exists, and
-`measured_boot` is not set. Limine lacks the second way of [18.10-42]: when its
-configuration is not sealed, it also starts kernels that nobody signed.
+[18.10-39], [18.10-42] to [18.10-45]): nothing is signed, no key exists, and
+`measured_boot` is not set. Limine 12.11.3 can start signed files that the
+firmware checks. It lacks the other half of the second way: when its
+configuration is not sealed, it also starts kernels that nobody signed. Both
+were seen in a virtual machine with Secure Boot on.
 
 Not decided: which program joins the parts of a generation into one file. The
 usual one is systemd code.
@@ -6607,7 +6621,7 @@ the implementation declares:
   watchdog MUST NOT run out while a shell is open for a repair
 - [19.7-26] when the test has not passed within a declared time, the machine
   MUST restart, if another generation is offered next and nobody has logged in.
-  Where the next start would be the same generation ([19.7-7], [19.7-37]), it
+  Where the next start would be the same generation ([19.7-7]), it
   MUST NOT, because it would restart without end
 - [19.7-27] the status report (§9.2) MUST say whether the machine has a
   watchdog. Without one, a person has to switch it off and on after a hang, and
