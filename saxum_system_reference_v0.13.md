@@ -132,29 +132,24 @@ behind each statement.
 
 A standard binds only as far as the section that names it says.
 
-| standard | edition | used in |
-|---|---|---|
-| BCP 14 (RFC 2119 and RFC 8174) | 1997, 2017 | the whole document |
-| POSIX.1 | 2024 | §1 |
-| XDG Base Directory | 0.8 | §2.1, §6.2.1 |
-| Desktop Entry, Menu | 1.5, 1.1 | §2.1 |
-| Icon Theme | 0.13 | §2.1 |
-| Shared MIME-info | 0.22 | §2.1 |
-| MIME Applications | 1.0.1 | §2.1 |
-| Autostart | 0.5 | §2.1, §25.2 |
-| Desktop Notifications | 1.3 | §2.1 |
-| Trash | 1.0 | §2.1 |
-| Common Alerting Protocol | 1.2 | §7.5 |
-| TAI64N time labels | undated | §3.8 |
-| NIST SP 800-171 | revisions 2 and 3 | §18.10, §25.6, as a measure and not as a claim |
-
-The government of the United States publishes the last one, and the rule for
-CMMC, which refers to it:
-
-- revision 2: <https://doi.org/10.6028/NIST.SP.800-171r2>
-- revision 3: <https://doi.org/10.6028/NIST.SP.800-171r3>
-- CMMC, 32 CFR part 170:
-  <https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170>
+| standard | edition | used in | published at |
+|---|---|---|---|
+| BCP 14 (RFC 2119 and RFC 8174) | 1997, 2017 | the whole document | <https://www.rfc-editor.org/info/bcp14> |
+| POSIX.1 | 2024 | §1 | <https://pubs.opengroup.org/onlinepubs/9799919799/> |
+| XDG Base Directory | 0.8 | §2.1, §6.2.1 | <https://specifications.freedesktop.org/basedir/0.8> |
+| Desktop Entry | 1.5 | §2.1 | <https://specifications.freedesktop.org/desktop-entry/1.5> |
+| Menu | 1.1 | §2.1 | <https://specifications.freedesktop.org/menu/1.1> |
+| Icon Theme | 0.13 | §2.1 | <https://specifications.freedesktop.org/icon-theme/0.13> |
+| Shared MIME-info | 0.22 | §2.1 | <https://specifications.freedesktop.org/shared-mime-info/0.22> |
+| MIME Applications | 1.0.1 | §2.1 | <https://specifications.freedesktop.org/mime-apps/1.0.1> |
+| Autostart | 0.5 | §2.1, §25.2 | <https://specifications.freedesktop.org/autostart/0.5> |
+| Desktop Notifications | 1.3 | §2.1 | <https://specifications.freedesktop.org/notification/1.3> |
+| Trash | 1.0 | §2.1 | <https://specifications.freedesktop.org/trash/1.0> |
+| Common Alerting Protocol | 1.2 | §7.5 | <https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html> |
+| TAI64N time labels | undated | §3.8 | <https://cr.yp.to/libtai/tai64.html> |
+| NIST SP 800-171 | revision 2 | §18.10, §25.6, as a measure and not as a claim | <https://doi.org/10.6028/NIST.SP.800-171r2> |
+| NIST SP 800-171 | revision 3 | §18.10, §25.6, as a measure and not as a claim | <https://doi.org/10.6028/NIST.SP.800-171r3> |
+| CMMC, 32 CFR part 170 | in force | §18.10, as a measure and not as a claim | <https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170> |
 
 ## Abbreviations
 
