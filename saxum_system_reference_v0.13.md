@@ -2733,7 +2733,7 @@ ISO 9660 and no other filesystem, so there is little in it to attack.
 
 | not chosen | why |
 |---|---|
-| GRUB | its configuration is a program in a language of its own. It reads many filesystems, unlocks an encrypted boot filesystem, and holds a selection for one start on BIOS too. The first two are not needed here, because the kernel and the initramfs do them. In February 2025 it published 73 patches for security flaws in one series, some of them in code for filesystems |
+| GRUB | its configuration is a program in a language of its own. It reads many filesystems, unlocks an encrypted boot filesystem, and holds a selection for one start on BIOS too. The first is not needed here, because the kernel does it. §25.9 says why the second is not needed either. In February 2025 it published 73 patches for security flaws in one series, some of them in code for filesystems |
 | systemd-boot | systemd code, and UEFI only |
 | rEFInd | UEFI only |
 | ZFSBootMenu | it starts systems from OpenZFS only |
@@ -4789,6 +4789,10 @@ Not met ([17.6-1]): the installer lists the disks and determines nothing else.
   software on the medium was built for (§18.3), and MUST refuse if it does not
   fit, saying why. The program that checks MUST itself run on a processor that
   does not fit
+- [17.7-28] on a medium this check MUST come before the first program that was
+  built for one kind of processor. The kernel of the medium, and everything
+  that runs before the check, MUST run on every 64-bit PC. Otherwise the wrong
+  computer shows a black screen in place of the reason
 - [17.7-2] each edition MUST state the least memory and storage it needs, and
   the installer MUST refuse a machine that has less
 - [17.7-3] the system on the medium MUST be verified, and so MUST the machine
@@ -4839,8 +4843,8 @@ write. A refusal to cancel without a gate before it would erase a disk that
 nobody agreed to erase. For an unattended install the gate is an explicit
 option on the command. A canceled install leaves nothing behind.
 
-Not met ([17.7-1] to [17.7-4], [17.7-6], [17.7-8], [17.7-12]): no edition
-states the least memory and storage it needs. No installer checks the
+Not met ([17.7-1] to [17.7-4], [17.7-6], [17.7-8], [17.7-12], [17.7-28]): no
+edition states the least memory and storage it needs. No installer checks the
 processor. The scripted one asks for less storage than the graphical one and
 does not look at the memory. It does not show the disk's maker, its model, or
 what is on it, and can still be interrupted after its first write. The
@@ -4873,10 +4877,19 @@ Encryption is not offered.
   `/home`, another disk, or swap, MUST be there at every start. If a separate
   `/home` cannot be mounted, the start MUST NOT put an empty one in its place
 
-Not met ([17.7-19] to [17.7-25]): the published tree has none of this. Its
-installer offers the four ways, and apart from the whole disk none was made to
-work. A repair is being tried on virtual disks, and the implementation decides
-about it.
+- [17.7-26] on a disk that already has partitions, no way that removes one MUST
+  be chosen in advance. Whoever only presses "Next" would otherwise lose the
+  other system
+- [17.7-27] a layout that will be refused MUST be refused on the page where it
+  was made, or the person MUST be able to go back to that page with everything
+  else that they entered
+
+Not met ([17.7-27]): the refusal of [17.7-24] comes after the last confirmation
+and ends the installer. Before it, a page says that one can continue.
+
+The other rules were tried with the graphical installer in virtual machines,
+and the register says how far. Nobody has tried them on a real computer or
+beside a real Windows.
 
 #### Erasing a machine before it is given away
 
@@ -5972,14 +5985,14 @@ machine without a session has no agent, and the program can then do nothing.
 A posture for a level of assurance, meaning how much isolation and evidence a
 deployment needs, is not in the set. Adding one is the system owner's decision.
 
-Not met ([18.10-1], [18.10-3], [18.10-22], [18.10-35], [18.10-41]):
+Not met ([18.10-1], [18.10-3], [18.10-22], [18.10-35]):
 
 - the boot menu has its editor on every edition, because Limine switches it on
   unless it is told otherwise
-- the setting `is-build-host` (§8.2) selects the rows about the Nix daemon and
-  `doas`. Both desktop editions have it. There `doas` asks for no password, and
-  one fixed account is trusted by the daemon. That was meant for development
-  only, and a medium still installs it. The repair waits as a patch
+- the desktop editions, as the project builds them for its own machine, have
+  `doas` without a password and one account that the Nix daemon trusts. What a
+  medium installs has neither ([18.10-41]). Nothing shows a deployment that it
+  has the looser setting
 - nothing selects the console, which is an open root shell on every edition
 - the row about Ctrl+Alt+Del is not built. The keys restart every edition, and
   nobody has to be logged in
@@ -6077,30 +6090,31 @@ starts and checks nothing that it loads.
 - the configuration names the hash of every file. It changes with every
   generation, so the bootloader is signed again at every rebuild, and the
   owner's key has to be on that machine
-- the configuration never changes between two releases of the bootloader. It
-  names fixed places on the boot filesystem, and the firmware checks the
-  signature of the file that lies there. Kernel, initramfs, and command line
-  are one such file. A new generation is a new file at one of these places, and
-  no key is needed for that
-
-In both ways the stored hash seals the configuration ([18.10-46]).
+- the firmware checks the signature of every file that the configuration names.
+  Kernel, initramfs, and command line are one such file. A new generation is a
+  new file, and no key is needed for that
 
 **Rules:**
 
 - [18.10-43] a machine that takes the system as it was published ([19.3-2])
   MUST be able to run with Secure Boot on without any private key on it. The
-  project signs the bootloader with its fixed configuration, and the file of
-  each published generation. The owner enrolls the public half
-- [18.10-46] the bootloader MUST NOT be signed without the hash of its
-  configuration. Without one it also starts a kernel that nobody signed
-- [18.10-47] the fixed configuration has places for two generations, one of
+  project signs the bootloader and the file of each published generation. The
+  owner enrolls the public half
+- [18.10-46] a bootloader that starts unchecked files as long as no hash of its
+  configuration is stored MUST NOT be signed without that hash. Limine up to
+  12.11.3 is one. Its configuration is then the same for every generation and
+  names fixed places on the boot filesystem
+- [18.10-47] such a fixed configuration has places for two generations, one of
   them FALLBACKBOOT, and an entry for [20.5-3] with each. Which one is the
   default MUST be stored outside the configuration, and the menu or the screen
   after it MUST show which generation starts
-- [18.10-45] a signed file MUST use only the command line inside it. Whoever
-  can add an entry to the firmware's own menu can start the file without the
-  bootloader and hand another one over, and a command line can start a shell as
-  root
+- [18.10-48] a kernel MUST NOT be signed by itself, neither by the project nor
+  on the owner's machine. Whoever can change the menu can give a signed kernel
+  an initramfs of their own. It starts, runs as root, and the kernel reports
+  that Secure Boot is on
+- [18.10-45] a signed file MUST use only the command line and the initramfs
+  inside it. Whoever can change the menu, or add an entry to that of the
+  firmware, can hand others over, and a command line can start a shell as root
 - [18.10-44] a published generation that is stopped ([18.10-7]) MUST be refused
   by the firmware or the bootloader, and not only be missing from the menu.
   Otherwise whoever can write to the boot filesystem can put its signed file
@@ -6160,12 +6174,21 @@ has one. The bootloader does it when `measured_boot` is set, and always when
 Secure Boot is on and the hash of its configuration is stored.
 
 Not met ([18.10-7], [18.10-8], [18.10-19], [18.10-24] to [18.10-28],
-[18.10-39], [18.10-42] to [18.10-47]): nothing is signed, no key exists, and
-`measured_boot` is not set. Limine 12.11.3 can do the second way as it is. In
-a virtual machine with Secure Boot on it started two different files one after
-the other from the same place, under one sealed menu. A file that the firmware
-did not know was refused, and so was a changed menu. The hash of a file stood
-for its signature in this test.
+[18.10-39], [18.10-42] to [18.10-48]): nothing is signed, no key exists, and
+`measured_boot` is not set. Both forms of the second way were tried with real
+signatures, in a virtual machine with Secure Boot on:
+
+| | Limine 12.11.3 | its development version of 2026-12-26 |
+|---|---|---|
+| an unsigned kernel, configuration not sealed | starts | refused |
+| a signed file, configuration not sealed and changed | starts | starts |
+| an unsigned file, sealed fixed configuration | refused | not tried |
+| a changed menu, sealed fixed configuration | refused | not tried |
+| a signed kernel with a foreign initramfs, not sealed | starts | starts |
+
+The development version is meant to become Limine 13. With it the menu can
+change without a key and show the version of each generation, so it is the
+better base for this work.
 
 Not decided: which program joins the parts of a generation into one file. The
 usual one is systemd code.
@@ -7103,9 +7126,12 @@ whether the console is visible afterward depends on that driver ([6.5-5]).
 - [20.5-4] before each release that entry MUST be started on hardware, once for
   each maker of graphics cards that the edition supports
 
-Not met ([20.5-1] to [20.5-5]): the login screen starts without a driver, and
-nobody has tested a desktop. Nothing tells the person, and there is no such
-entry.
+Not met ([20.5-1] to [20.5-5]): without a driver for the card, KDE Plasma shows
+its desktop. XFCE shows the login screen, and after it a black screen, because
+its compositor `xfwl4` refuses a card that only the processor draws for. The
+same happens in a virtual machine without 3D graphics. Its makers have declined
+to change that, so XFCE needs a patch. Both were seen in older images of the
+editions. Nothing tells the person, and there is no such entry.
 
 #### Two graphics cards
 
@@ -9318,6 +9344,31 @@ the same reason as `dissect`.
 - [25.9-4] swap MUST be encrypted when the root filesystem is
 - [25.9-5] the boot filesystem stays readable, so it MUST be protected by
   signatures (§18.10)
+- [25.9-11] the boot filesystem MUST NOT hold anything that is secret or tells
+  about a person: a key, a password, or the name of a person, an account, or a
+  network. This includes what is inside the initramfs. A test MUST read the
+  finished files
+- [25.9-12] where Secure Boot is off, or the machine has only BIOS, the
+  installer and the report of §18.10 MUST say what encryption then does: it
+  protects a computer that was stolen or lost, and not one that somebody had in
+  their hands and gave back
+
+#### Why the boot filesystem is not encrypted
+
+GRUB can ask for the passphrase itself, so that the kernel lies on the
+encrypted disk. Limine cannot, and its makers do not want it. What that would
+add, and what is asked for here instead:
+
+| somebody | GRUB opens the boot filesystem | the rules here |
+|---|---|---|
+| reads the disk of a computer that is off | sees GRUB, and nothing of the system | sees the kernel, the initramfs, and the menu, and nothing private in them ([25.9-11]) |
+| changes the boot files, without Secure Boot | replaces GRUB, which is not encrypted, and reads the passphrase at the next start | replaces the kernel or the bootloader, with the same result |
+| changes the boot files, with Secure Boot | the firmware refuses a changed GRUB | the firmware or the bootloader refuses every changed file ([18.10-42]) |
+
+An encrypted boot filesystem hides the kernel. It does not protect the program
+that asks for the passphrase, and only a signature does. The initramfs is also
+the better place to ask. It has all the memory, the drivers for the screen and
+the keyboard, and the layout that the person chose ([25.9-1]).
 
 #### How encryption is built
 
@@ -9333,10 +9384,11 @@ encryption apart from checksums and signatures.
 **Conformance**: the setting decides whether the initramfs opens a disk, so
 read the setting. That the program `cryptsetup` is present proves nothing.
 
-Not met ([25.9-1], [25.9-2], [25.9-4], [25.9-5], [25.9-7] to [25.9-10]):
+Not met ([25.9-1], [25.9-2], [25.9-4], [25.9-5], [25.9-7] to [25.9-12]):
 no edition sets it, and the installer does not offer encryption. The initramfs
 asks on the serial port only, with the US keyboard layout. Nothing on the boot
-filesystem is signed (§18.10).
+filesystem is signed (§18.10). Nobody has read the finished boot files for
+private text.
 
 ### 25.10 Containers and virtual machines
 

@@ -58,7 +58,7 @@ the project's list of decisions names James. For the others that list has nothin
 | building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS, and the newest change in the revision used here is of 2026-10-28. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
 | C library | glibc on every edition, because the desktops, the graphics driver, and Steam need it. The programs that run before the services, and the emergency shell, are to be static, with musl today (§1, [1-12]). James also wants an experiment with a third C library. LLVM's is the one that a proposal names (32bit-2) | James, on record. LLVM's library was not compared when glibc was chosen | The reasons for glibc do not hold for a server by themselves. There the argument is that people install the same packages of nixpkgs, which are built and tested with glibc |
 | processors | 64-bit x86. One set of packages for AMD Zen 4, and one for every 64-bit PC (§18.3) | James, on record | None. This is settled. CachyOS has offered packages for Zen 4 and Zen 5 since July 2024, names 5 to 20 percent for `x86-64-v3` over the lowest level, and more with AVX-512 where a program uses it (<https://wiki.cachyos.org/features/optimized_repos/>, read on 2026-12-26). The set for every 64-bit PC is there for the other machines |
-| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | the editor, on a question of James, 2026-12-27 | Two people make nearly all of its changes. It holds no selection for one start on old computers ([19.7-36]), and that needs a change to Limine. With Secure Boot its menu cannot show versions, or a private key lies on the computer ([18.10-42]) |
+| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | the editor, on a question of James, 2026-12-27 | Two people make nearly all of its changes. It holds no selection for one start on old computers ([19.7-36]), and that needs a change to Limine. It does not open encrypted disks, which §25.9 answers. With Secure Boot its menu cannot show versions before Limine 13 ([18.10-46]) |
 | desktops | KDE Plasma 6, and XFCE. neXtFCE is to grow out of XFCE, and none of it is built (§2.1) | James, on record | A desktop is years of work for one person. Improving XFCE itself may give people more, sooner |
 | X11 | XLibre, where an X11 session is offered (§3.1) | James, on record | None about the choice. XLibre is maintained: its stable series had a release on 2026-12-09 (25.1.12, <https://github.com/X11Libre/xserver/releases>). Artix dropped it in 2026 and named many fault reports. Its packages were weeks behind the releases of XLibre, and nobody has shown whether that caused the reports. What is missing is a test on this system, and a decision which of its series is followed |
 | sessions and seats | ConsoleKit2 and seatd, because elogind is systemd code (§25.4) | not on record | Few people work on ConsoleKit2, and this project already carries changes to it |
@@ -132,7 +132,7 @@ that can still be repaired.
   planned: the review asks for an organization and an expensive certificate.
 - A published generation is one signed file with kernel, early system, and command line. Limine shows the menu and
   starts these files, and the firmware checks them. Nobody who takes the system as published needs a private key
-  on the computer ([18.10-42] to [18.10-47]).
+  on the computer ([18.10-42] to [18.10-48]).
 
 **What the editor thinks:**
 
@@ -140,8 +140,10 @@ that can still be repaired.
   I thought that Limine would then lose its menu, the one trial start, and old computers. It loses none of them: it can
   start such a file like any other entry. The proposal was right.
 - **It works with Limine as it is**, with a menu that never changes: it names fixed places, and the firmware checks the
-  file that lies there. This was tried in a virtual machine. Such a menu cannot show the version of a system. Is there a
-  way that shows it and still needs no key on the computer?
+  file that lies there. Such a menu cannot show the version of a system. The next Limine, 13, refuses unchecked files by
+  itself, so its menu can change and show versions. Both were tried in a virtual machine with real signatures.
+- **A kernel must never be signed alone** ([18.10-48]). With either Limine, a signed kernel started with an initramfs that
+  nobody had signed, and it reported that Secure Boot was on. What else do we sign, or trust, that opens such a door?
 - **Microsoft's key (SB-2):** the review and the certificate are too much for a project of one person. Without it,
   the hardest step is left to the person who knows the least. I have no good answer to that.
 - **None of this is built.** So the most useful rebuttal is one that makes the first step smaller.
@@ -192,7 +194,7 @@ None.
 | SB-2 | Four ways to use it: with Windows, with own keys, for developers, for companies | §18.10. With the owner's own key |
 | SB-3 | Each key has a job, a replacement, and a way to withdraw it | [18.10-6], [18.3-14] |
 | SB-4 | The machine that builds never holds the most important keys | [18.10-6], [18.3-14] |
-| SB-5 | Kernel, early system, and command line in one signed file | [18.10-42] to [18.10-47], §25.11. For every published generation. The earlier judgment was wrong: Limine keeps its menu and the one trial start, because it can start such a file |
+| SB-5 | Kernel, early system, and command line in one signed file | [18.10-42] to [18.10-48], §25.11. For every published generation. The earlier judgment was wrong: Limine keeps its menu and the one trial start, because it can start such a file |
 | SB-6 | The command line of the kernel cannot be changed unnoticed | §18.10. The command line is in the configuration that the signature covers |
 | SB-7 | The early system is checked too | §18.10 |
 | SB-8 | All this works without systemd | §0.9, §5.1 |
@@ -283,11 +285,12 @@ None.
 - **[18.10-38]** (not met) before such a release it MUST also have been shown there that a generation which was stopped ([18.10-7]) does not start, that a bootloader which the firmware was told to refuse ([18.10-27]) does not start, and that after a change of the owner's key the system starts with the new one and a bootloader signed with the old one is refused
 - **[18.10-39]** (not met) a deployment with Secure Boot MUST be able to have the kernel refuse every module that does not belong to its generation, and every change of the running kernel by root. What stops working then, such as hibernation, MUST be said before it is turned on. A test MUST show that a foreign module is refused and that the graphics driver of the edition loads
 - **[18.10-42]** (not met) While Secure Boot is on, the bootloader MUST start only what was checked, in one of these two ways. With a signature on the bootloader alone it starts and checks nothing that it loads.
-- **[18.10-43]** (not met) a machine that takes the system as it was published ([19.3-2]) MUST be able to run with Secure Boot on without any private key on it. The project signs the bootloader with its fixed configuration, and the file of each published generation. The owner enrolls the public half
+- **[18.10-43]** (not met) a machine that takes the system as it was published ([19.3-2]) MUST be able to run with Secure Boot on without any private key on it. The project signs the bootloader and the file of each published generation. The owner enrolls the public half
 - **[18.10-44]** (not met) a published generation that is stopped ([18.10-7]) MUST be refused by the firmware or the bootloader, and not only be missing from the menu. Otherwise whoever can write to the boot filesystem can put its signed file back. The firmware has a list of files that it refuses. A new entry in it has to be signed, so the project publishes one with the release that withdraws a generation. How many entries that list can hold differs between machines, and nobody here has measured it
-- **[18.10-45]** (not met) a signed file MUST use only the command line inside it. Whoever can add an entry to the firmware's own menu can start the file without the bootloader and hand another one over, and a command line can start a shell as root
-- **[18.10-46]** (not met) the bootloader MUST NOT be signed without the hash of its configuration. Without one it also starts a kernel that nobody signed
-- **[18.10-47]** (not met) the fixed configuration has places for two generations, one of them FALLBACKBOOT, and an entry for [20.5-3] with each. Which one is the default MUST be stored outside the configuration, and the menu or the screen after it MUST show which generation starts
+- **[18.10-45]** (not met) a signed file MUST use only the command line and the initramfs inside it. Whoever can change the menu, or add an entry to that of the firmware, can hand others over, and a command line can start a shell as root
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
+- **[18.10-47]** (not met) such a fixed configuration has places for two generations, one of them FALLBACKBOOT, and an entry for [20.5-3] with each. Which one is the default MUST be stored outside the configuration, and the menu or the screen after it MUST show which generation starts
+- **[18.10-48]** (not met) a kernel MUST NOT be signed by itself, neither by the project nor on the owner's machine. Whoever can change the menu can give a signed kernel an initramfs of their own. It starts, runs as root, and the kernel reports that Secure Boot is on
 - **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a change of a key that the system trusts, and a change of the state of Secure Boot
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation
