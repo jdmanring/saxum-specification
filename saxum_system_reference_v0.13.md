@@ -8175,6 +8175,9 @@ use. It reads the kernel's own files under `/sys` and keeps no database.
 #### Why not the alternatives
 
 - udev is systemd's code, and eudev is a fork of it. §0.9 forbids both
+- gardendevd, which reads udev rules, contains code of udev. keventd, the
+  device daemon of finit, reads them with code of its own. It is a candidate
+  for a trial, and was not yet run under s6
 - mdevd comes from the author of s6 and s6-rc, so supervision and devices
   share one design
 
