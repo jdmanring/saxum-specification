@@ -535,6 +535,10 @@ by one of two routes, both declared at build time:
 - [0.7-6] the graph MUST NOT require readiness of every service (§23.8). Some
   daemons can neither signal nor be polled, and a check can run out of attempts
 
+Not met ([0.7-2], [0.7-4]): polkit, rtkit, and NetworkManager wait until
+ConsoleKit has started and not until it is ready. Its readiness check asks the
+message bus whether the name is taken, and asks ConsoleKit nothing.
+
 #### Service reload
 
 A running service can re-read its configuration without restarting.
@@ -556,6 +560,10 @@ A running service can re-read its configuration without restarting.
   startup, and a reload is not a startup. A service that must react to a change
   in another MUST declare its own reload and be reloaded explicitly
 
+Not met ([0.7-9]): the program that compares two definitions passes over a file
+that only the old one has. Such a service is reloaded where it has to be
+restarted.
+
 #### Service enablement
 
 Being present in a generation and starting at boot are separate facts. Every
@@ -574,6 +582,9 @@ service is in exactly one of four states:
   depend on a service that is not itself essential
 - [0.7-13] enablement MUST be resolved during evaluation and compiled into the
   database. A runtime command MUST NOT change what starts at boot
+
+Not met ([0.7-12]): the device manager is marked as essential and depends on
+three steps that are not: two mounts and the paths for foreign programs.
 
 #### Dependency classes
 
@@ -616,6 +627,9 @@ service is in exactly one of four states:
 - [0.7-20] two services that conflict MUST NOT be in one generation. Both
   present is a build failure
 
+Not met ([0.7-17], [0.7-19]): no capability and no role is declared, so four
+services name ConsoleKit itself.
+
 #### Start authority
 
 **Rules:**
@@ -656,9 +670,9 @@ without limit, and to remain down with a report.
 
 - [0.7-24] a service that SIGTERM does not stop correctly MUST declare the
   signal that does
-- [0.7-25] every service MUST bound the time between its stop signal and the
-  kill. A stop that never completes aborts the whole switch to a new
-  generation, and every service the switch had not reached stays down
+- [0.7-25] every supervised service ([9-19]) MUST bound the time between its
+  stop signal and the kill. A stop that never completes aborts the whole switch
+  to a new generation, and every service the switch had not reached stays down
 - [0.7-26] a finish action MUST exit zero, except to tell the supervisor that
   the restart policy has declared permanent failure (exit code 125 in s6). The
   up or down action of a oneshot MUST NOT exit nonzero. A failure that cannot
@@ -696,8 +710,9 @@ service therefore needs no readiness declaration from it.
   declarable as separate causes
 - [0.7-32] the supervisor MUST keep at least as many recorded deaths as the
   declared count, or the policy cannot be evaluated
-- [0.7-33] every service MUST have a recovery disposition. A service that
-  declares none gets the system's, which is itself declared
+- [0.7-33] every service of the compiled graph ([9-19]) MUST have a recovery
+  disposition. A service that declares none gets the system's, which is itself
+  declared
 - [0.7-34] the action is one of two: remain down, or pass the failure to a
   wider scope, which acts on it under its own disposition. The failure record
   MUST go with it. A wider scope is a named set of services that is declared
@@ -716,6 +731,13 @@ disposition. The system declares no disposition of its own, and no ceiling on
 resource limits is set at boot. One service declares a privilege restriction.
 
 Not met ([0.7-37]): nothing reports a service that is started again and again.
+
+Not met ([0.7-25]): the four services of the person's own audio tree have no
+limit.
+
+Not met ([0.7-26]): five oneshots can fail: the readiness check of ConsoleKit,
+swap, the check of the audit rules, the kernel settings, and the permissions of
+the supervisors.
 
 ### 0.8 Mutation model
 
@@ -801,6 +823,10 @@ Not met ([0.8-9], [0.8-10], [0.8-12], [0.8-13], [0.8-18]): an activation
 reports none of this, it refuses nothing, and it can restart a service that
 mounts a filesystem. Only the tool that
 deploys to a test machine computes the set.
+
+Not met ([0.8-11]): `bin/activate` does not compare the two. Only the tool that
+deploys to a test machine does. It refuses when they differ, and goes on with a
+warning when it cannot read one.
 
 Whether a disturbance is acceptable is the operator's decision. The build
 layer's `dry-activate` does not satisfy these rules: it is given no list of
@@ -891,6 +917,10 @@ can be right nearly every time, and nobody can say beforehand when it is not.
   system's own substitutions do not reach
 - [0.9-9] a component that requires systemd code MUST be remedied by the order
   below. There is no exception for a prebuilt third-party binary
+
+Not met ([0.9-8]): three further package sets do not get the substitution that
+keeps systemd out. They supply the kernel, the programs of s6, and zlib. No
+systemd code is known to have entered that way.
 
 #### Closure purity
 
@@ -1440,6 +1470,10 @@ Not met ([2.1-15], [2.1-16], [2.1-18], [2.1-19], [2.1-23], [2.1-25], [2.1-28]):
 none of the project's own programs has been tested for this, and none is
 translated.
 
+Not met ([2.1-20]): four programs of this project that run as root are written
+in C: the one for the power button, two that the device manager calls, and the
+date and time service.
+
 #### Failure
 
 If the message bus or the session tracker fails, the graphical session and the
@@ -1857,6 +1891,11 @@ warning, and nothing marks it as chosen for other hardware.
   definition, the machine declaration, or an act of a person that §10 or §3.4
   allows. Anything else that is found MUST be reported as a fault
 
+Not met ([3.2.2-3], [3.2.2-4]): every edition is marked as a virtual machine,
+which adds a mount option for a solid-state disk, and every machine says that
+it can build for Zen 4. The status report names services that nobody declared,
+and no other foreign file.
+
 #### 3.2.3 Evaluation phase (Nix)
 
 Nix performs:
@@ -2050,6 +2089,10 @@ does not read finds exactly the paths it will omit.
 Every daemon in the compiled database is supervised, including one that is
 LATENT (§0.7), which is supervised and down. A oneshot and a bundle have no
 process, so nothing supervises them.
+
+Not met ([3.2.8-3]): the status report gives the account and the dependencies
+from the new definition beside the state of the running service, and does not
+mark them as declared.
 
 ### 3.3 Binary cache & substitution model
 
@@ -2501,6 +2544,10 @@ service and is not a property of the system. No service uses it yet.
 
 The control center can show logs (§9). Nothing in this section needs it.
 
+Not met ([3.8-21]): ConsoleKit is exempt because it uses the system log socket,
+and does not depend on the service that offers it. Seven other exemptions carry
+no reason that the report could show.
+
 ## 4. AUR translation model
 
 STATUS: VISION (No dependency on this system's architecture. Candidate for a
@@ -2772,6 +2819,10 @@ login screen. The server edition has no session.
   Restarting the login screen's service ends every session, so it MUST be
   announced first ([6.2.1-18])
 
+Not met ([6.2.1-3]): the deployment tool says that sessions will end only when
+it is asked for a trial run. A real run lists the services and does not say it.
+If it cannot find out what else restarts, it says that nothing does.
+
 ##### The runtime directory
 
 `XDG_RUNTIME_DIR` belongs to a person and not to a session.
@@ -2823,7 +2874,8 @@ login screen. The server edition has no session.
 - [6.2.1-10] a program started by the message bus sees the bus's environment,
   not the session's. Whatever it reads MUST be in the system profile
 - [6.2.1-11] a variable that the login screen or its compositor needs MUST be
-  set in the login manager's own configuration, or be the program's default
+  set in the login manager's own configuration or by the service that starts
+  the login manager, or be the program's default
 - [6.2.1-12] a file that records a choice of session or a setting MUST name a
   path under `/run/current-system/sw`. A store path belongs to one generation
 
@@ -2855,6 +2907,10 @@ deployment runs as each user, and not a unit of the per-user tree. The script
 that starts every desktop session puts paths in the store into `PATH`,
 `FONTCONFIG_FILE`, and `LD_PRELOAD`, and the XFCE session does so for its
 settings schemas.
+
+Not met ([6.2.1-17], [6.2.1-18]): the tool compares the files of
+`XDG_CONFIG_DIRS` only. It is silent about the language, the keyboard, and the
+search path. The forecast does not say what changes in running sessions.
 
 ##### Order
 
@@ -3096,6 +3152,9 @@ known in advance make it unnecessary.
 
 Not met ([6.3-1], [6.3-6]): one tree is written by hand, for the first person.
 A second one can log in and has no audio.
+
+Not met ([6.3-4]): there is one directory, for account 1000. A second person,
+or a first one with another number, has none.
 
 #### Discovery contract
 
@@ -3381,6 +3440,7 @@ start.
 On Wayland, OBS Studio captures the screen through the ScreenCast interface of
 the desktop portal. That takes two parts: the portal frontend, which programs
 call, and a portal backend that implements ScreenCast for the desktop in use.
+The session bus starts both, and no service supervises them.
 
 **Rule:**
 
@@ -3723,6 +3783,9 @@ screen and the network, and ask for a second press. They stop the system log,
 the build service, and remote login at once, and say nothing. The log keeps who
 asked for what.
 
+Not met ([9-6]): both views show "down" for each service that does not run.
+They neither show LATENT nor say that they cannot.
+
 ### Permission to control a service
 
 The supervisor has three separate permissions for each service: to read its
@@ -3770,10 +3833,10 @@ declaration and uses fixed permissions. It does not report what it changed.
 
 - [9-17] the two MUST NOT be mixed, and neither is read from output meant for
   people
-- [9-18] for every service the system MUST be able to say whether it is
-  enabled, whether it runs, whether it is ready, its process and since when,
-  what it needs and what needs it, and where its definition and its working
-  copy are
+- [9-18] for every service of both populations ([9-19]) the system MUST be able
+  to say whether it is enabled, whether it runs, whether it is ready, its
+  process and since when, what it needs and what needs it, and where its
+  definition and its working copy are
 
 [9-19] **The two populations**. "Every service" can mean either, so a statement
 MUST say which:
@@ -3834,6 +3897,10 @@ needs them. A readiness check is not told apart from a service that signals by
 itself. The reload actions stand once for the manifest and not with each
 service.
 
+Not met ([9.1-2]): s6-rc adds two services of its own to the compiled graph.
+The manifest is made from the definitions and lacks both, and no build compares
+the two.
+
 ### 9.2 Runtime state (dynamic)
 
 STATUS: REQUIRED
@@ -3867,6 +3934,10 @@ STATUS: REQUIRED
 - [9.2-6] `generation` MUST come from the running system. Reading it from the
   manifest would compare the manifest with itself
 - [9.2-7] this state MUST NOT be given authority (§0.3)
+
+Not met ([9.2-5], [9.2-11], [9.2-12]): both views show a service whose
+supervisor died as "down". They ask on a timer and subscribe to nothing. Their
+sign follows the process and not its readiness.
 
 #### Reporting faults
 
@@ -4214,6 +4285,9 @@ become a second system.
 (§9). An interface for people and an interface for programs are two interfaces.
 Appendix B records the case against this.
 
+Not met ([11.4-1]): `saxum-update` searches the English messages of Nix in
+three places, and the status report takes the output of `s6-svperms` apart.
+
 ## 12. Hard system constraints
 
 STATUS: REQUIRED
@@ -4353,6 +4427,10 @@ STATUS: REQUIRED
 §23.8 defines what is observably true of every generation that booted.
 These criteria come on top of that.
 
+Not met ([14-1], [14-9]): the program that tests a release knows none of these
+criteria and has no place for an exception. The one that signs a release does
+not ask whether that test passed, and accepts a release without notes.
+
 ### A test that looks at the screen
 
 A desktop can run, report that it is ready, and show nothing (§23.8).
@@ -4450,6 +4528,11 @@ no edition has the NVIDIA driver. The other classes of §1 have no criterion of
 their own. The user guide is on every edition, and lacks three chapters:
 sharing the machine, keeping it safe, and the one for administrators. The
 commands of this project have no manual pages.
+
+Not met ([14-6]): three programs of binutils are installed without their pages.
+
+Not met ([14-8]): the chapters about the password and about adding software do
+not say what a person sees when it worked, or what to do when it did not.
 
 ## 15. State model
 
@@ -4636,6 +4719,10 @@ left to ask after the first start:
 Not met ([17.4-4]): the aids are not tested on the medium. The question about
 the software is not asked either.
 
+Not met ([17.4-3]): an unattended installation takes a layout that cannot type
+ASCII without adding `us`. No question for a passphrase exists yet when a disk
+is unlocked.
+
 ### 17.5 Default application state
 
 At the first start the machine has the software of its edition, and whatever
@@ -4773,6 +4860,9 @@ not overwrite the old data.
 
 §9 defines the surface for whoever manages the system.
 
+Not met ([17.8-1], [17.8-2]): a person adds software with the commands of Nix.
+Updates and going back exist as a command only.
+
 ### 17.9 Machine declaration boundary
 
 A *machine declaration* is the one file that gives an installation the values
@@ -4827,6 +4917,9 @@ start undoes the change.
 
 Not met (§17.9): the file carries the accounts and the values of §25.6 only.
 The disk and its filesystem are given to the installer separately.
+
+Not met ([17.9-5]): a further person can be added only with the hash of a
+password in this file, and nothing takes it out again.
 
 #### Two kinds of identity
 
@@ -4885,12 +4978,15 @@ key was refused. The same test with the check switched off is not recorded.
 | what failed | what still protects | what does not |
 |---|---|---|
 | the key of the package cache was stolen | nothing, until the key is withdrawn (§18.3) | every machine that takes updates |
+| the key for the releases was stolen | the key of the package cache, which signs each part | a machine can be led to an older release, with the flaws it had |
 | Secure Boot was bypassed | a disk that asks for its passphrase | a disk that the security chip opens |
+| somebody has the disk's passphrase or its recovery key, and the disk | nothing | everything on the disk |
 | the login password is known | an encrypted disk, as long as the machine is off | everything else |
 | a program of the person is hostile | the permissions between accounts, and the password for `doas` | that person's files. Where `doas` asks for no password, the whole machine |
 | root was taken on the running system | a live medium that was checked, and copies on other machines (§27.13) | the machine, and what a rollback returns to |
 | another account got around the permissions | copies on other machines (§27.13) | everything, as with root |
 | a service that listens on the network was taken over | the permissions of the account it runs as | what that account may read. As root, the whole machine |
+| a new USB device works while the screen is locked | the login password, and the wait after wrong ones | the kernel's driver for that device, and through it the machine |
 | a USB device typed on an unlocked screen | the password for `doas` | that person's files |
 | a device read the memory | nothing while the machine runs. An encrypted disk when it is off | all that is open, and the key of the disk |
 | a build machine was taken over | the list of what it built ([18.3-48]), so that it can be built again | every machine that installed it |
@@ -5069,6 +5165,10 @@ because their program for it was built for X11 alone. The source has a repaired
 one. It locked after its time and before a sleep, and opened for the right
 password only, in a test without the rest of the system.
 
+Not met ([18.2-10], [18.2-11]): a rebuild copies the hash of a person who was
+added later ([17.9-5]) into the store. On the live medium, `/tmp` and
+`/var/tmp` lie on a root that is mounted without either option.
+
 ### 18.3 Package trust model
 
 [18.3-1] All system packages MUST be:
@@ -5130,6 +5230,11 @@ Not met ([18.3-22], [18.3-23]): not every entry in the list of patches says
 what has to happen before the patch can be dropped, and most patches that
 belong in the original program have not been offered to its authors.
 
+Not met ([18.3-24], [18.3-37], [18.3-38]): the update of the build layer on
+2026-11-15 was used before its changes had been read. Its record does not list
+them and names no reader. Not every entry in the list of patches says whether
+the authors have made the change by now.
+
 #### How a package is built
 
 | setting | what it provides |
@@ -5175,6 +5280,10 @@ them can read the host's files, which is what the sandbox is for.
 configuration, together with the rule that selects the packages and a program
 that lists them.
 
+Not met ([18.3-8]): the settings also offer `kvm` and `uid-range`, which open
+more of the machine to a build. No rule selects the packages for them, and no
+program lists them.
+
 #### Where a built package may come from
 
 **Rules:**
@@ -5208,6 +5317,19 @@ computing time and no trust.
 - [18.3-28] trust in a source, in a recipe, in a machine that builds, and in a
   finished package are four decisions. The record of each MUST say which of the
   four it is. A trusted machine does not make an unread source good
+
+Not met ([18.3-10], [18.3-11]): the desktop editions name the account `james`
+as a trusted user, and §18.10 allows root only. A file in the home of that
+account can therefore decide which sources are in force.
+
+Not met ([18.3-13]): the packages that are built in small steps start their
+build through two paths that only the workstation of this project provides. An
+installed system cannot build them.
+
+Not met ([18.3-27], [18.3-28], [18.3-39]): the workstation still accepts
+packages from the cache of another project and signs whatever a system
+contains. No record of second builds exists. No record of trust says which of
+the four decisions it is.
 
 #### What can be said about a package
 
@@ -5383,6 +5505,10 @@ Not met ([18.3-16], [18.3-18], [18.3-21]): the reach set does not exist, and
 the build does not name its level. It is built before the first release to
 other people, or when a machine that needs it is added, whichever comes first.
 No image names its set.
+
+Not met ([18.3-19], [18.3-20]): no reach set exists, and kernel and packages
+are for Zen 4 only. The setting applies to the whole package set, and a list
+takes single tools out of it again.
 
 ### 18.4 Execution sandboxing
 
@@ -5723,6 +5849,10 @@ shown that the list is complete.
 Not met ([18.8-2]): nothing reads the finished programs, so nobody knows
 whether [18.8-1] holds.
 
+Not met ([18.8-3]): packets from addresses that cannot be reached are dropped
+for IPv4 only. The kernel has no such setting for IPv6, and the firewall has no
+rule in its place.
+
 ### 18.9 Design goal
 
 The system can be reproduced, and it changes only in ways that are known.
@@ -5849,6 +5979,11 @@ Not met ([18.10-1], [18.10-3], [18.10-22], [18.10-35]):
 
 Not met ([18.10-9] to [18.10-12], [18.10-23], [18.10-30], [18.10-31],
 [18.10-32], [18.10-36]): no such command exists.
+
+Not met ([18.10-14], [18.10-16]): the page of the implementation about CMMC
+does not say that a company is certified and never an operating system. After a
+start of the older system, a person is told that the update did not start, also
+when that person chose the older one.
 
 #### A second factor
 
@@ -6313,6 +6448,9 @@ Not met ([19.3-1]): the command `saxum-update` exists and has been tested with
 two stores and real keys. No place for releases has been chosen, so it cannot
 fetch one yet.
 
+Not met ([19.3-2]): the early system has no driver for eMMC and SD cards and
+none for Intel VMD, and it does not look for a disk of the first kind.
+
 ### 19.4 Failure handling
 
 | what fails | what happens |
@@ -6516,6 +6654,9 @@ project that writes boot sectors, for a kind of machine that is no longer made.
 Not met ([19.7-15]): the deployment tool's rollback option does this without
 asking.
 
+Not met ([19.7-14]): the deployment tool activates the older generation, sets
+NEXTBOOT, and calls this a rollback.
+
 #### What a rollback does not do
 
 - **Flatpak applications**: are not reversed, and may not work with the older
@@ -6606,6 +6747,10 @@ The oldest go first. Age plays no part.
 
 Not met ([19.8-12] to [19.8-15]): nobody can keep a generation, and
 the list does not exist. Nothing looks at the faults before it deletes.
+
+Not met ([19.8-5], [19.8-10]): the older entries are removed without a
+comparison with these three, and a failure is passed over in silence. Nothing
+removes old entries of a person's own profile.
 
 #### When the disk is full
 
@@ -6768,6 +6913,11 @@ device.
 
 Not met ([20.3-4]): no edition carries the driver yet, and sleep with it has
 not been tried on real hardware.
+
+Not met ([20.3-1], [20.3-3], [20.3-5]): the test of the driver's paths is not
+part of a build and does not read the path inside the driver's own file. No
+search path is checked where it is set. Nothing reconciles Flatpak
+applications.
 
 ### 20.4 Firmware
 
@@ -7073,7 +7223,8 @@ them back.
   turns it on. Finding a program, a setting, or a file by its name MUST work
   without it
 - [21.7-5] a service that the desktop can be used without MUST NOT delay the
-  login screen or the desktop. It starts beside them or after them
+  login screen or the desktop. It starts beside them or after them. The audit
+  rules are the one exception, because [18.10.1-2] orders them first
 
 Not met ([21.7-1], [21.7-4]): the control center's page and its panel applet
 ask on a timer (§9.2). KDE's index of files is not configured, and it reads
@@ -7134,6 +7285,10 @@ Proton and Wine run Windows programs (§7.1). They are not a source of Linux
 software and have no place in this order.
 
 §18.3 says how an AUR package is built.
+
+Not met ([22.4-1], [22.4-3]): no edition offers a Flatpak, and the catalog does
+not exist. The browser is the build of its authors, and no edition has a mail
+program.
 
 ### 22.5 User workflow continuity
 
@@ -7431,6 +7586,9 @@ when one is reviewed:
 - [23.2-15] one value MAY be applied to a whole class of services. The class
   MUST then be stated, and the built result MUST be checked for members that
   escaped it
+
+Not met ([23.2-12]): the Bluetooth service runs as root with every capability.
+The unit file of its authors allows three, and no difference is recorded.
 
 ### 23.3 Removed components
 
@@ -8262,6 +8420,9 @@ already. It runs after the device got its group, so a device that is named has
 to get no group until that step has seen it. No edition is made for several
 people at once yet, and nothing gives access by session.
 
+Not met ([25.3-3]): cameras and sound are granted by group on every machine,
+and the installer puts each person into both groups.
+
 #### Device rules and properties
 
 [25.3-5] Neither mdevd nor libudev-zero reads udev rules. A rule that a driver
@@ -8509,6 +8670,10 @@ declared.
 Not met ([25.4-14], [25.4-18]): the grace period, and teardown as a declared
 policy.
 
+Not met ([25.4-19]): the sweep looks at the name of the program that has the
+process number now. When another login got the number, a group that was left
+behind stays.
+
 **Conformance**: after a user logs out of a graphical session, no process of
 that session remains. Find the processes through the session record, not by
 name or parent. A healthy session also has processes whose parent is PID 1.
@@ -8644,6 +8809,11 @@ start, has its declared value.
 Not met ([25.6-1], [25.6-4]): only these rules have been listed. What else the
 replaced component did on behalf of other programs is not known. `/dev/mqueue`,
 where waiting messages can be seen, is not mounted.
+
+Not met ([25.6-3], [25.6-14]): two daemons each create the directory of the
+login records, and nothing sets the owner and mode of `/run/lock`. The check of
+the record's layout does not reach a program that was built with the header of
+the C library.
 
 #### The values of one machine
 
@@ -9246,8 +9416,8 @@ reason to do without it is recorded.
 | component | disposition |
 |---|---|
 | analyze | REQUIRED, NOT BUILT. §14 requires the time a start takes to be measured, and nothing measures it. The supervisor's own log has the time and the order in which services started (§3.8) |
-| cgls | OMITTED. It shows the tree of control groups |
-| cgtop | OMITTED, like `cgls` |
+| cgls | OMITTED. It shows which processes belong to a service. `saxum-status` names the first process of each service, and nothing lists the others |
+| cgtop | OMITTED. It shows what each service uses. Nothing reports that here. The usual programs show it for each process |
 
 #### What ends when a service is stopped
 
@@ -9322,6 +9492,9 @@ unit exists, and "no" is true here.
   be corrected too
 - [25.14-5] if a component is left out that reported something, this section
   MUST say what reports it now, or that nothing does
+
+Not met ([25.14-4]): the corrected answer about sleep lies in the system's
+defaults. An account that stored the old one keeps it.
 
 ### 25.15 Confinement
 
@@ -9523,6 +9696,10 @@ stored in their place is a defect.
 
 The decision that a service has failed permanently (§0.7) is the smallest such
 verdict. It is recorded as a fault object like any other.
+
+Not met ([26.3-1]): the verdict about crashes names the last record and a
+number, not each record. The record belongs to the person whose program
+crashed, who can change it.
 
 ### 26.4 Recovery is declared, not improvised
 
