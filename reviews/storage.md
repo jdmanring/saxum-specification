@@ -5,7 +5,11 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has everything about one subject. You do not need the original documents.
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
+that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This file calls
 whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong. Every rebuttal gets a written
@@ -35,9 +39,10 @@ Some words in the tables:
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
   `reference/` is in the folder of that name, in the same repository as this file.
-- The number of an idea that this file does not have, such as HW-6, belongs to another subject.
+- `infuse` is the small Nix library with which SixOS changes a description. Its author also wrote SixOS.
+- The number of an idea that belongs to another subject, such as HW-6, is explained at the end of part 7.
 - An idea can stand in several parts, because one half of it is accepted and another was turned down. The last column
-  then says which half is meant.
+  then says which half is meant. It can also have several lines in one part, one for each rule or half.
 
 ### What is decided for the whole project
 
@@ -52,10 +57,10 @@ the project's list of decisions names James. For the others that list has nothin
 | services | s6 and s6-rc start and watch them. Nothing of systemd runs, and no elogind (§0.7, [0.9-19], §25.4) | James, before the document existed | None about s6. Each part that expects systemd costs a replacement that this project then maintains |
 | building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS, and the newest change in the revision used here is of 2026-10-28. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
 | C library | glibc on every edition, because the desktops, the graphics driver, and Steam need it. The programs that run before the services, and the emergency shell, are to be static, with musl today (§1, [1-12]). James also wants an experiment with a third C library. LLVM's is the one that a proposal names (32bit-2) | James, on record. LLVM's library was not compared when glibc was chosen | The reasons for glibc do not hold for a server by themselves. There the argument is that people install the same packages of nixpkgs, which are built and tested with glibc |
-| processors | 64-bit x86. One set of packages for AMD Zen 4, and one for every 64-bit PC (§18.3) | James, on record | The first set has to be compiled whole. The editor found no measurement of what it gains |
+| processors | 64-bit x86. One set of packages for AMD Zen 4, and one for every 64-bit PC (§18.3) | James, on record | The first set has to be compiled whole. The editor found no measurement of what it gains. Only the first set exists today, so leaving it out would mean building the second one first |
 | bootloader | Limine, because its menu is a plain list without a script language (§5.1) | not on record | With Secure Boot it has to be signed again at every rebuild, so the owner's key has to be on that machine (§25.11). A signed file for each kernel would avoid that |
 | desktops | KDE Plasma 6, and XFCE. neXtFCE is to grow out of XFCE, and none of it is built (§2.1) | James, on record | A desktop is years of work for one person. Improving XFCE itself may give people more, sooner |
-| X11 | XLibre, where an X11 session is offered (§3.1) | James, on record | None about the choice. XLibre is maintained: its stable series had a release on 2026-12-09. Artix dropped it in 2026 and named many fault reports. Its packages were weeks behind the releases of XLibre, and nobody has shown whether that caused the reports. What is missing is a test on this system, and a decision which of its series is followed |
+| X11 | XLibre, where an X11 session is offered (§3.1) | James, on record | None about the choice. XLibre is maintained: its stable series had a release on 2026-12-09 (25.1.12, <https://github.com/X11Libre/xserver/releases>). Artix dropped it in 2026 and named many fault reports. Its packages were weeks behind the releases of XLibre, and nobody has shown whether that caused the reports. What is missing is a test on this system, and a decision which of its series is followed |
 | sessions and seats | ConsoleKit2 and seatd, because elogind is systemd code (§25.4) | not on record | Few people work on ConsoleKit2, and this project already carries changes to it |
 | filesystem | OpenZFS, until HAMMER2 has shown what §27.9 asks. Btrfs is the second one. HAMMER2 is to be the flagship | James, on record | What HAMMER2 has beyond OpenZFS is a license that fits the kernel, and copies kept in step between computers. Whether a person would notice is not shown. The word "flagship" could wait for that |
 | programs | First a build made for the processor, then the ordinary Nix package. Where a Flatpak exists too, the person can choose it (§22.4) | James, on record | None |
@@ -391,6 +396,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[11.4-1]** (not met) A program MUST NOT learn a fact by reading output meant for people (§9). An interface for people and an interface for programs are two interfaces. Appendix B records the case against this.
 - **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
 - **[14-16]** (not met) every criterion MUST also be tested on a machine with the least memory and storage that the edition states ([17.7-2]). Where one fails there and passes with more memory or storage, the stated number is wrong
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
 - **[19.7-8]** (met) an operator MAY confirm a generation by hand, and MAY withdraw that
 - **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one
 - **[19.7-30]** (not met) a deployment MUST be able to name further services that have to be ready before the test passes, such as the database that a server exists for. [19.7-3] does not apply to these
@@ -470,6 +476,11 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[27.13-1]** (not met) a backup MUST contain the persistent domain (§27.2), or the part of it that the person chose, the machine declaration (§17.9), and what the machine keeps outside both: the passwords, the identity (§24.7.1), and the networks that it knows, except where [27.13-6] leaves these out. The list of [24.5-10] names their files
 - **[27.13-3]** (not met) making one MUST NOT need an ability that only one filesystem has. It MAY read from a checkpoint where there is one
 - **[27.13-4]** (not met) it MUST be possible to restore it on another machine, and on another root filesystem than the one it came from. What the other filesystem cannot hold, such as extended attributes, MUST stay in the backup and MUST be named before the restore begins
+
+### Ideas of other files that are named here
+
+- **space-2**, in `space-and-resilience.md`: As few parts as possible that have to be trusted
+- **space-68**, in `space-and-resilience.md`: Everything else about spacecraft and space agencies
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 

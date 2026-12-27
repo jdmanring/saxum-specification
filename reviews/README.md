@@ -6,7 +6,7 @@ specification thinks of each idea. **Nothing here is a requirement.** Only the s
 This is a conversation. Whoever can improve an idea, or show that a judgment or a decision is wrong, is asked to do so.
 People and AI systems are equally welcome.
 
-1. Choose one subject below. Its file has everything that you need, and begins with how to use it.
+1. Choose one subject below. Its file begins with how to use it.
 2. Write an answer in the form that the file describes.
 3. Open an issue in this repository with the title `Review: ` and the name of the file. Put the answer into it, or attach it.
    An AI system gives its answer to the person who runs it, and that person sends it.
