@@ -132,7 +132,7 @@ that can still be repaired.
   planned: the review asks for an organization and an expensive certificate.
 - A published generation is one signed file with kernel, early system, and command line. Limine shows the menu and
   starts these files, and the firmware checks them. Nobody who takes the system as published needs a private key
-  on the computer ([18.10-42] to [18.10-48]).
+  on the computer ([18.10-42] to [18.10-49]).
 
 **What the editor thinks:**
 
@@ -156,6 +156,8 @@ that can still be repaired.
   it bearable without Microsoft's key, and how many makers support "setup mode" properly?
 - **Going back to an old system with a known flaw**: how can the bootloader refuse it without a second copy of
   the list of systems? [18.10-44] asks for it, and the list in the firmware is short.
+  Shim and GRUB use generation numbers inside each program for this (SBAT). Can Limine or the firmware compare such a
+  number without shim? Would a counter in the security chip do?
 - **Signatures that a quantum computer cannot forge**: which firmware can check one today?
 - **Which measurements to rely on**, and what happens to a disk key when the firmware is updated.
 
@@ -195,7 +197,7 @@ None.
 | SB-2 | Four ways to use it: with Windows, with own keys, for developers, for companies | §18.10. With the owner's own key |
 | SB-3 | Each key has a job, a replacement, and a way to withdraw it | [18.10-6], [18.3-14] |
 | SB-4 | The machine that builds never holds the most important keys | [18.10-6], [18.3-14] |
-| SB-5 | Kernel, early system, and command line in one signed file | [18.10-42] to [18.10-48], §25.11. For every published generation. The earlier judgment was wrong: Limine keeps its menu and the one trial start, because it can start such a file |
+| SB-5 | Kernel, early system, and command line in one signed file | [18.10-42] to [18.10-49], §25.11. For every published generation. The earlier judgment was wrong: Limine keeps its menu and the one trial start, because it can start such a file |
 | SB-6 | The command line of the kernel cannot be changed unnoticed | §18.10. The command line is in the configuration that the signature covers |
 | SB-7 | The early system is checked too | §18.10 |
 | SB-8 | All this works without systemd | §0.9, §5.1 |
@@ -292,6 +294,7 @@ None.
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[18.10-47]** (not met) such a fixed configuration has places for two generations, one of them FALLBACKBOOT, and an entry for [20.5-3] with each. Which one is the default MUST be stored outside the configuration, and the menu or the screen after it MUST show which generation starts
 - **[18.10-48]** (not met) a kernel MUST NOT be signed by itself, neither by the project nor on the owner's machine. Whoever can change the menu can give a signed kernel an initramfs of their own, which then runs as root. With a bootloader that checks the kernel, the kernel even reports that Secure Boot is on
+- **[18.10-49]** (not met) Where the firmware checks one joined file ([18.10-42]), the key of the disk MUST also depend on the record of that file. No other record says which generation started, so the chip would open the disk for a stopped one too, which has a valid signature.
 - **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a change of a key that the system trusts, and a change of the state of Secure Boot
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation

@@ -6174,7 +6174,7 @@ has one. The bootloader does it when `measured_boot` is set, and always when
 Secure Boot is on and the hash of its configuration is stored.
 
 Not met ([18.10-7], [18.10-8], [18.10-19], [18.10-24] to [18.10-28],
-[18.10-39], [18.10-42] to [18.10-48]): nothing is signed, no key exists, and
+[18.10-39], [18.10-42] to [18.10-49]): nothing is signed, no key exists, and
 `measured_boot` is not set. Both forms of the second way were tried with real
 signatures, in a virtual machine with Secure Boot on:
 
@@ -6226,9 +6226,14 @@ how to switch Secure Boot off, and nothing about keys. No page offers a medium.
 | record (PCR) | what is in it | used |
 |---|---|---|
 | 7 | whether Secure Boot is on, the firmware's lists of keys and of refused programs, and the key that was accepted | yes. An addition to these lists changes it |
-| 8 and 9 | the command line, the menu, the kernel, and the initramfs | yes. The machine writes the menu itself, also when it confirms a generation. The program that writes it works out the next values |
-| 4 | the bootloader | no. It is signed again at each rebuild, and the others already cover what it starts |
+| 8 and 9 | the menu, and in the first way of [18.10-42] also the command line, the kernel, and the initramfs | yes. The machine writes the menu itself, also when it confirms a generation. The program that writes it works out the next values |
+| 4 | every program that the firmware starts: the bootloader, and in the second way the joined file | in the first way no, because the bootloader is signed again at each rebuild and the others cover what it starts. In the second way yes ([18.10-49]) |
 | 0 to 3 | the mainboard's firmware | no. Every update of it would lock the disk |
+
+[18.10-49] Where the firmware checks one joined file ([18.10-42]), the key of
+the disk MUST also depend on the record of that file. No other record says
+which generation started, so the chip would open the disk for a stopped one
+too, which has a valid signature.
 
 Not chosen: a small program signed by Microsoft that starts ours ("shim"), so
 that nobody has to add a key. For it: Secure Boot would work without a visit to
@@ -9322,6 +9327,12 @@ the same reason as `dissect`.
 - [25.9-2] the installer MUST give the person a recovery key, separate from the
   passphrase, and MUST say that without either the data is lost
 - [25.9-3] a security chip MAY open the disk. It MUST NOT be the only way
+- [25.9-13] a person MUST be able to choose that the disk opens only with two
+  things together: the chip or a hardware key, and a passphrase. Whoever has
+  the computer then lacks the passphrase, and whoever saw the passphrase lacks
+  the computer. The recovery key still opens the disk alone ([25.9-2])
+- [25.9-14] the question for the passphrase SHOULD come with a sound, so that a
+  person who cannot see the screen knows when to type
 - [25.9-10] every action that changes what the chip measures MUST prepare the
   chip before the next start: an update, the confirmation of a generation, a
   change of the boot menu, and a change of the firmware's keys or lists. It
@@ -9364,6 +9375,8 @@ add, and what is asked for here instead:
 | reads the disk of a computer that is off | sees GRUB, and nothing of the system | sees the kernel, the initramfs, and the menu, and nothing private in them ([25.9-11]) |
 | changes the boot files, without Secure Boot | replaces GRUB, which is not encrypted, and reads the passphrase at the next start | replaces the kernel or the bootloader, with the same result |
 | changes the boot files, with Secure Boot | the firmware refuses a changed GRUB | the firmware or the bootloader refuses every changed file ([18.10-42]) |
+| takes the computer, whose chip opens the disk | the chip gives the key for the expected records only, and GRUB asks for the passphrase before its command line opens | the same ([25.9-7], [25.9-8]) |
+| takes the computer, or has seen the passphrase | can ask for a key from the chip together with a passphrase (manual of GRUB 2.16) | asked for by [25.9-13] |
 
 An encrypted boot filesystem hides the kernel. It does not protect the program
 that asks for the passphrase, and only a signature does. The initramfs is also
@@ -9384,7 +9397,7 @@ encryption apart from checksums and signatures.
 **Conformance**: the setting decides whether the initramfs opens a disk, so
 read the setting. That the program `cryptsetup` is present proves nothing.
 
-Not met ([25.9-1], [25.9-2], [25.9-4], [25.9-5], [25.9-7] to [25.9-12]):
+Not met ([25.9-1], [25.9-2], [25.9-4], [25.9-5], [25.9-7] to [25.9-14]):
 no edition sets it, and the installer does not offer encryption. The initramfs
 asks on the serial port only, with the US keyboard layout. Nothing on the boot
 filesystem is signed (§18.10). Nobody has read the finished boot files for
