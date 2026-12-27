@@ -55,3 +55,12 @@ processor.
 - nvdriver is worth a trial by itself, in a virtual machine that is given the card. Ask again when a desktop has run for
   weeks on an AD103, with sleep, and when it is clear whether its origin holds.
 - It should never be on by default while its own documents say that it can freeze the computer.
+
+## Sources
+
+- nvdriver at d41aeb47: <https://github.com/nvdriver/nvdriver/tree/d41aeb47e911>
+- nvdriver-windows at cf67d603: <https://github.com/nvdriver/nvdriver-windows/tree/cf67d6031cfe>
+- Linux at 87b69755cf: <https://github.com/torvalds/linux/tree/87b69755cfd3>
+- NVIDIA's open modules: <https://github.com/NVIDIA/open-gpu-kernel-modules>
+- NVK: <https://docs.mesa3d.org/drivers/nvk.html>
+- Chimera Linux: <https://chimera-linux.org/docs/>

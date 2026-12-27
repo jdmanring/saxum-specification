@@ -94,3 +94,13 @@ How fast each one starts, and how each behaves when it fails. Whether Finix star
 runit, and Shepherd, which do not come into question here: the first by decision, the others because they lack
 supervision with readiness, a fixed set, or both in the form that §0.7 needs. That sentence is from general knowledge
 and was not checked again.
+
+## Sources
+
+- dinit at da8eb0b: <https://github.com/davmac314/dinit/tree/da8eb0b23f4d>
+- finit at 550d732: <https://github.com/finit-project/finit/tree/550d732b65bc>
+- nitro at 9c9d2c4: <https://github.com/leahneukirchen/nitro/tree/9c9d2c4f5e3d>
+- s6: <https://skarnet.org/software/s6/>
+- s6-rc: <https://skarnet.org/software/s6-rc/>
+- Finix at d5349d0: <https://github.com/finix-community/finix/tree/d5349d0881f1>
+- SixOS at 26c564b4: <https://codeberg.org/amjoseph/sixos>

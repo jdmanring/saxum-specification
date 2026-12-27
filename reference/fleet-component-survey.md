@@ -107,3 +107,9 @@ for each choice. For devices and sessions, one reason is that no code of systemd
 Void was not measured, because its virtual machine got no network address at the time. The sound programs and boot
 loaders of most systems were not looked at. Distributions that are not named were not looked at, among them Devuan,
 Slackware, and Guix System.
+
+## Sources
+
+- Chimera Linux: <https://chimera-linux.org/>
+- Alpine: <https://alpinelinux.org/>
+- Artix Linux: <https://artixlinux.org/>

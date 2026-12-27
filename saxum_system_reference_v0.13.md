@@ -10580,7 +10580,7 @@ and no section may cite it as a rule.
 | source | what was taken | informs |
 |---|---|---|
 | Artix Linux, with s6-rc | KDE Plasma runs on s6 without systemd. A daemon is a bundle, a supervised service, and a logger, and declares its own readiness | §0.7, §6.2.1 |
-| Obarun, with 66 | a declared service compiled into s6 directories, optional dependencies, a supervision tree for each user, and a query that keeps enabled apart from running and started apart from ready | §0.7, §6.3, §9 |
+| Obarun, with 66 up to 0.8.2.2 | a declared service compiled into s6 directories, optional dependencies, a supervision tree for each user, and a query that keeps enabled apart from running and started apart from ready | §0.7, §6.3, §9 |
 
 WHY 66 IS NOT USED: it is not in nixpkgs, and it enables and disables services
 on the running system, which §0.8 forbids. Its set of fields was adopted and

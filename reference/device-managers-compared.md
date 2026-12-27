@@ -83,3 +83,13 @@ Saxum, and a libudev-zero that reads its database. The trial is won if a real de
 a telephone works at least as well as today, and the device-label step can go.
 
 **eudev stays out**, because it is udev. That it has releases again does not change this.
+
+## Sources
+
+- mdevd: <https://skarnet.org/software/mdevd/>
+- gardendevd: <https://codeberg.org/Gardenhouse/gardendevd>
+- libudev-garden: <https://codeberg.org/Gardenhouse/libudev-garden>
+- finit at 550d732: <https://github.com/finit-project/finit/tree/550d732b65bc>
+- eudev 3.3.2: <https://github.com/eudev-project/eudev/tree/v3.3.2>
+- libudev-zero: <https://github.com/illiliti/libudev-zero>
+- Finix, pull request 320: <https://github.com/finix-community/finix/pull/320>

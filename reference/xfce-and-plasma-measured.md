@@ -75,3 +75,9 @@ ship. Without it, icons are missing and no setting names the reason.
 
 - a new minor version of `xfwl4`, for the private interfaces and the idle processor time
 - a release of Saxum Linux, for the first table (§14 of the specification requires it then)
+
+## Sources
+
+- xfwl4 and xfce4-settings: <https://gitlab.xfce.org/xfce>
+- KDE Plasma: <https://invent.kde.org/plasma>
+- xdg-desktop-portal: <https://github.com/flatpak/xdg-desktop-portal>

@@ -262,3 +262,8 @@ git show v2.15.1.1:src/libs6/s6_servicedir_file_list.c
 git -C ../s6-rc show v0.8.0.2:src/libs6rc/s6rc_servicedir_internal.c
 git -C ../s6-rc grep -n -E 'flag-newpidns|flag-timeout-killpg|reload-signal' v0.8.0.2 -- src doc
 ```
+
+## Sources
+
+- s6: <https://skarnet.org/software/s6/>
+- s6-rc: <https://skarnet.org/software/s6-rc/>

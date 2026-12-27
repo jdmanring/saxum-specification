@@ -17,8 +17,9 @@ that supervisor is s6. 66 resolves dependencies itself: no file under `src/` at 
 s6-rc, and `doc/66-upgrade.md` records that support for it was removed. 66 and s6-rc are two answers to the same
 question.
 
-**66 is leaving s6.** Its development version has supervision of its own and no longer needs the package s6. The
-commit that says so is `1be9daa` of 2026-06-29. Everything on this page that was seen on a running system is about
+**66 has left s6.** Since the release 0.9.0.0 it "no longer links against skalibs, s6 or execline", says its author in
+"Why 66 left s6", of 2026-10-28. The commit is `1be9daa` of 2026-06-29. No release after 0.8.2.2 was read or run for
+this page. Everything on this page that was seen on a running system is about
 0.8.2.1 and 0.8.2.2, with s6 below.
 
 Saxum does not use 66. It is not in nixpkgs, and it enables and disables services while the system runs, which
@@ -238,3 +239,11 @@ The part of 66 that stores and starts services. The section `[Event]`, beyond it
 behave correctly under any system but antiX. A third service manager on s6, `anopa`.
 
 Check the fields again in a clone of 66: `git show f2ee469:src/include/66/enum_parser.h`.
+
+## Sources
+
+- "Why 66 left s6", Obarun news: <https://news.obarun.org/2026/10/28/why-66-left-s6.html>
+- 66 at f2ee469: <https://git.obarun.org/Obarun/66>
+- Obarun: <https://web.obarun.org/>
+- antiX: <https://antixlinux.com/>
+- Void Linux: <https://voidlinux.org/>

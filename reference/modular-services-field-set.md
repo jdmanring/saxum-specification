@@ -69,3 +69,8 @@ The options for systemd, in which a field may stand that would be useful in gene
 who work on it. Whether one of the nine packages would start under s6.
 
 Look again when a package that Saxum ships brings such a service.
+
+## Sources
+
+- nixpkgs at 23bf3288: <https://github.com/NixOS/nixpkgs/tree/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6>
+- the revision read first: <https://github.com/NixOS/nixpkgs/tree/83199d0d373d>

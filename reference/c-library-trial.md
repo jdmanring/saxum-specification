@@ -53,3 +53,10 @@ nixpkgs builds LLVM's library for speed and not for size, so another build of it
 - For the desktops, glibc is needed for the driver of NVIDIA. The documentation of Chimera Linux, which is built
   on musl, says that drivers "with userland parts will not work at all (most notably the NVIDIA graphics driver)", and
   that most proprietary programs need Flatpak or a container (chimera-linux.org, read 2026-12-26).
+
+## Sources
+
+- LLVM's C library: <https://libc.llvm.org/>
+- musl: <https://musl.libc.org/>
+- execline, s6, and s6-rc: <https://skarnet.org/software/>
+- nixpkgs at 23bf3288: <https://github.com/NixOS/nixpkgs/tree/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6>
