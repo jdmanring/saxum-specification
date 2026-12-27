@@ -4,7 +4,7 @@
 SOURCE: the source and documentation of dinit at da8eb0b (2026-12-26, after 0.23.0), finit at 550d732
   (2026-12-10, after 5.0-rc1), nitro at 9c9d2c4 (2026-11-28, after 0.9), s6 2.15.1.0, and s6-rc 0.7.0.0.
   Finix at d5349d0 (2026-12-24). SixOS at 26c564b4 (2026-10-28)
-MEASURED: 2026-12-26, by reading and counting. Nothing was started
+MEASURED: 2026-12-26, by reading and counting. Three services of Finix were started, as said below
 SCOPE: what decides for Saxum. Speed was not measured. Lines were counted with `wc`, comments included
 ```
 
@@ -46,11 +46,12 @@ Both make a system without systemd from nixpkgs.
 |---|---|---|
 | service manager | s6 and s6-rc | finit |
 | devices, seats | mdevd | mdevd, seatd |
+| first commit | 2024-12-31 | 2025-03-31 |
 | license | GPL-3.0-only | MIT |
 | commits, and those of the main author | 671, of which 669 | 1,092, of which 683 |
 | commits since 2025-12-26 | 254 | 745 |
 | how modules are written | its own way, without the module system of NixOS | the module system of NixOS |
-| folders under `modules/services` | does not apply | 84, among them SDDM, NVIDIA, ZFS, Flatpak, and polkit |
+| folders under `modules/services` | does not apply | 84, among them SDDM, NVIDIA, ZFS, Flatpak, and polkit. Its authors say that a number of them were not tested for some time |
 | exchangeable parts | tags | *providers*: a service names an ability, such as "devices", and not the program behind it |
 | services of each person | not looked at | planned for the next large version of finit |
 | a system that failed to start | nothing | nothing found |
@@ -65,12 +66,31 @@ Saxum carries 15 patches to SixOS. In September 2026 it carried 10.
   knows. It has finit where Saxum wants s6, and neither has the one trial start of §5.1.
 - The two can be separated. Four modules of Finix already ask for readiness in the way of s6. A program that turns
   the service descriptions of Finix into the input of `s6-rc-compile` would join its modules with s6.
-- **First step:** translate four services of Finix by hand, `seatd`, `dbus`, `networkmanager`, and `sddm`, and
-  write down each setting that s6-rc cannot express. That takes days and shows whether the rest is worth doing.
+
+## The services of Finix on s6-rc
+
+Tried on 2026-12-26. Finix's own modules were evaluated, a script of 66 lines translated the result, and
+`s6-rc-compile` read it.
+
+| question | answer |
+|---|---|
+| service modules that evaluate with nothing set but `enable` | 75 of 84 |
+| descriptions that they and the base system give | 94 |
+| accepted by `s6-rc-compile` | 94, which checks the structure and not the start scripts |
+| with nothing lost in the translation | 75 |
+| lost most often | waiting for the network (9), readiness through a file with a process number (5) |
+| needs code of our own | reloading (39 settings), run levels (26), control groups (24) |
+
+Three of them, `syslogd`, `seatd`, and `dbus`, were started under s6 in a namespace of their own. All three came up in order,
+`seatd` came back after it was killed, `dbus` answered a call, and all stopped. This was not a whole system, and `dbus`
+had a small configuration of its own.
+
+`dbus` reported that it was ready only with a repaired s6. `s6-notify-fd-from-socket` of 2.15.1.0 overlooks the message of
+systemd when no line ending follows it. The two newest commits of s6, up to 4ea3aea, correct that.
 
 ## What was not examined
 
-How fast each one starts, and how each behaves when it fails. Whether Finix starts on real hardware. systemd, OpenRC,
+How fast each one starts, and how each behaves when it fails. Whether Finix starts, on any hardware. systemd, OpenRC,
 runit, and Shepherd, which do not come into question here: the first by decision, the others because they lack
 supervision with readiness, a fixed set, or both in the form that §0.7 needs. That sentence is from general knowledge
 and was not checked again.
