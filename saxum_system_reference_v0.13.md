@@ -1740,10 +1740,15 @@ them and they are useful with SixOS too.
 
 **Rules:**
 
-- [3.2-8] a service MUST be described in a form that this project defines, and
-  whose fields have types. An error in a description MUST name the service and
-  the field. The form MUST NOT contain a construct of SixOS. What only one
-  service manager understands MUST be marked as written for it
+- [3.2-8] a service MUST be described in a form that this project defines, with
+  the module system of nixpkgs. That system is used for the services by
+  themselves, and the modules of NixOS are not loaded. An error in a
+  description MUST name the service and the field. The form MUST NOT contain a
+  construct of SixOS. What only one service manager understands MUST be marked
+  as written for it
+- [3.2-15] when two parts of a definition give one field different values, the
+  build MUST stop, unless one of them says that it overrides the other. A list
+  that a second part adds to MUST keep the entries of the first
 - [3.2-9] that form MUST have a field for everything that §0.7 lets a service
   declare
 - [3.2-10] one component MUST turn the descriptions into the input of s6-rc. A
@@ -1762,7 +1767,7 @@ them and they are useful with SixOS too.
 - [3.2-14] a description taken from another project MUST name that project,
   the revision, and its license
 
-Not met ([3.2-8] to [3.2-14]): the services are written as an overlay of SixOS,
+Not met ([3.2-8] to [3.2-15]): the services are written as an overlay of SixOS,
 and no replacement exists. A trial translated 94 service descriptions of
 another project for s6-rc and started three of them.
 
