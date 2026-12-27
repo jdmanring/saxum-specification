@@ -5502,6 +5502,11 @@ the signature yet.
   file name and in its boot menu. The installer compares the processor with
   that set (§17.7)
 
+The flagship set exists for speed. CachyOS offers packages for the same
+processors since July 2024. It names 5 to 20 percent for `x86-64-v3` over the
+lowest level, and more where a program uses AVX-512, which `znver4` adds (its
+wiki, read on 2026-12-26). How much one program gains depends on the program.
+
 One set that chooses at run time is rejected. It carries several versions of a
 function, which makes the known processor slower, and everything without such
 versions stays at the lowest level.
