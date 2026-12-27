@@ -143,7 +143,8 @@ that can still be repaired.
   file that lies there. Such a menu cannot show the version of a system. The next Limine, 13, refuses unchecked files by
   itself, so its menu can change and show versions. Both were tried in a virtual machine with real signatures.
 - **A kernel must never be signed alone** ([18.10-48]). With either Limine, a signed kernel started with an initramfs that
-  nobody had signed, and it reported that Secure Boot was on. What else do we sign, or trust, that opens such a door?
+  nobody had signed. With the newer one it even reported that Secure Boot was on. What else do we sign, or trust, that
+  opens such a door?
 - **Microsoft's key (SB-2):** the review and the certificate are too much for a project of one person. Without it,
   the hardest step is left to the person who knows the least. I have no good answer to that.
 - **None of this is built.** So the most useful rebuttal is one that makes the first step smaller.
@@ -290,7 +291,7 @@ None.
 - **[18.10-45]** (not met) a signed file MUST use only the command line and the initramfs inside it. Whoever can change the menu, or add an entry to that of the firmware, can hand others over, and a command line can start a shell as root
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[18.10-47]** (not met) such a fixed configuration has places for two generations, one of them FALLBACKBOOT, and an entry for [20.5-3] with each. Which one is the default MUST be stored outside the configuration, and the menu or the screen after it MUST show which generation starts
-- **[18.10-48]** (not met) a kernel MUST NOT be signed by itself, neither by the project nor on the owner's machine. Whoever can change the menu can give a signed kernel an initramfs of their own. It starts, runs as root, and the kernel reports that Secure Boot is on
+- **[18.10-48]** (not met) a kernel MUST NOT be signed by itself, neither by the project nor on the owner's machine. Whoever can change the menu can give a signed kernel an initramfs of their own, which then runs as root. With a bootloader that checks the kernel, the kernel even reports that Secure Boot is on
 - **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a change of a key that the system trusts, and a change of the state of Secure Boot
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation

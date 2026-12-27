@@ -2733,7 +2733,7 @@ ISO 9660 and no other filesystem, so there is little in it to attack.
 
 | not chosen | why |
 |---|---|
-| GRUB | its configuration is a program in a language of its own. It reads many filesystems, unlocks an encrypted boot filesystem, and holds a selection for one start on BIOS too. The first is not needed here, because the kernel does it. §25.9 says why the second is not needed either. In February 2025 it published 73 patches for security flaws in one series, some of them in code for filesystems |
+| GRUB | its configuration is a program in a language of its own. It reads many filesystems, opens an encrypted disk to read the boot files, and holds a selection for one start on BIOS too. The first is not needed here, because the kernel does it. §25.9 says why the second is not needed either. In February 2025 it published 73 patches for security flaws in one series, some of them in code for filesystems |
 | systemd-boot | systemd code, and UEFI only |
 | rEFInd | UEFI only |
 | ZFSBootMenu | it starts systems from OpenZFS only |
@@ -6110,8 +6110,8 @@ starts and checks nothing that it loads.
   after it MUST show which generation starts
 - [18.10-48] a kernel MUST NOT be signed by itself, neither by the project nor
   on the owner's machine. Whoever can change the menu can give a signed kernel
-  an initramfs of their own. It starts, runs as root, and the kernel reports
-  that Secure Boot is on
+  an initramfs of their own, which then runs as root. With a bootloader that
+  checks the kernel, the kernel even reports that Secure Boot is on
 - [18.10-45] a signed file MUST use only the command line and the initramfs
   inside it. Whoever can change the menu, or add an entry to that of the
   firmware, can hand others over, and a command line can start a shell as root
@@ -9359,7 +9359,7 @@ GRUB can ask for the passphrase itself, so that the kernel lies on the
 encrypted disk. Limine cannot, and its makers do not want it. What that would
 add, and what is asked for here instead:
 
-| somebody | GRUB opens the boot filesystem | the rules here |
+| somebody | GRUB opens the encrypted disk | the rules here |
 |---|---|---|
 | reads the disk of a computer that is off | sees GRUB, and nothing of the system | sees the kernel, the initramfs, and the menu, and nothing private in them ([25.9-11]) |
 | changes the boot files, without Secure Boot | replaces GRUB, which is not encrypted, and reads the passphrase at the next start | replaces the kernel or the bootloader, with the same result |
