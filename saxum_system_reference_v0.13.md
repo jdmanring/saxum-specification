@@ -560,10 +560,6 @@ A running service can re-read its configuration without restarting.
   startup, and a reload is not a startup. A service that must react to a change
   in another MUST declare its own reload and be reloaded explicitly
 
-Not met ([0.7-9]): the program that compares two definitions passes over a file
-that only the old one has. Such a service is reloaded where it has to be
-restarted.
-
 #### Service enablement
 
 Being present in a generation and starting at boot are separate facts. Every
@@ -674,9 +670,12 @@ without limit, and to remain down with a report.
   stop signal and the kill. A stop that never completes aborts the whole switch
   to a new generation, and every service the switch had not reached stays down
 - [0.7-26] a finish action MUST exit zero, except to tell the supervisor that
-  the restart policy has declared permanent failure (exit code 125 in s6). The
-  up or down action of a oneshot MUST NOT exit nonzero. A failure that cannot
-  be handled is recorded, not returned
+  the restart policy has declared permanent failure (exit code 125 in s6). So
+  MUST the down action of a oneshot. It records a failure that it cannot handle
+- [0.7-38] the up action of a oneshot MUST exit nonzero when what the oneshot
+  provides is not there. Its dependents start when it exits zero, and it is
+  then listed as up. Where only a part is missing, and everything that depends
+  on it still works, it MAY exit zero, and MUST record the failure
 - [0.7-27] the default scope MUST be the service process alone. A service whose
   children outlive it and that declares no wider scope is defective
 - [0.7-28] a process can leave the group its leader controls. It cannot leave
@@ -684,8 +683,9 @@ without limit, and to remain down with a report.
   MUST therefore declare the third scope. §25.13 says what each scope reaches
 
 Three things abort a switch: a stop that outlasts its bound, a oneshot that
-exits nonzero, and a service that does not come up in time. The first two can
-be ruled out when the system is built. The third is meant to fire.
+exits nonzero, and a service that does not come up in time. The first can be
+ruled out when the system is built. The other two are meant to fire: what the
+new generation promises is not there.
 
 A oneshot is READY when its up action exits zero. A dependent of a mount
 service therefore needs no readiness declaration from it.
@@ -734,10 +734,6 @@ Not met ([0.7-37]): nothing reports a service that is started again and again.
 
 Not met ([0.7-25]): the four services of the person's own audio tree have no
 limit.
-
-Not met ([0.7-26]): five oneshots can fail: the readiness check of ConsoleKit,
-swap, the check of the audit rules, the kernel settings, and the permissions of
-the supervisors.
 
 ### 0.8 Mutation model
 
@@ -2674,9 +2670,15 @@ on the kernel command line. It may load drivers early.
 - [5-4] a generation built for one machine MAY carry fewer. The list MUST then
   be derived from that machine (§17.6). It MUST NOT be a list written for
   another
+- [5-16] the initramfs MUST recognize the root filesystem by the label or the
+  pool name that the installer gave it. It MUST NOT take one because it can be
+  mounted. Other distributions also call their root subvolume `@`
 
 Not met ([5-3], [5-4]): one list is written by hand. It is correct for the
 virtual machines in use.
+
+Not met ([5-16]): the first Btrfs disk with a subvolume `@` is taken. Where
+that is the disk of another system, the machine does not start.
 
 ### 5.1 Boot selection model
 
@@ -4822,10 +4824,11 @@ supported. One on another disk stays as it is, and the installer MUST NOT
 remove its boot entry.
 
 Not met ([17.7-1] to [17.7-4], [17.7-6], [17.7-8], [17.7-12]): no edition
-states the least memory and storage it needs, and the processor and the memory
-are not checked. The graphical installer divides the disk before it reads the
-machine declaration. The scripted installer does not show the disk's maker, its
-model, or what is on it, and can still be interrupted after its first write.
+states the least memory and storage it needs. No installer checks the
+processor. The scripted one asks for less storage than the graphical one and
+does not look at the memory. It does not show the disk's maker, its model, or
+what is on it, and can still be interrupted after its first write. The
+graphical installer divides the disk before it reads the machine declaration.
 Encryption is not offered.
 
 Not met ([17.7-14]): the page about the disk in the graphical installer can
@@ -5176,7 +5179,7 @@ password only, in a test without the rest of the system.
 
 Not met ([18.2-10], [18.2-11]): a rebuild copies the hash of a person who was
 added later ([17.9-5]) into the store. On the live medium, `/tmp` and
-`/var/tmp` lie on a root that is mounted without either option.
+`/var/tmp` lie on a root that loses both options when it is made writable.
 
 ### 18.3 Package trust model
 
