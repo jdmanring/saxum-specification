@@ -152,6 +152,10 @@ A standard binds only as far as the section that names it says.
 | NIST SP 800-171 | revision 3 | §18.10, §25.6, as a measure and not as a claim | <https://doi.org/10.6028/NIST.SP.800-171r3> |
 | CMMC, 32 CFR part 170 | in force | §18.10, as a measure and not as a claim | <https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170> |
 
+What this document says about programs, laws, and projects of others has its
+sources in `reference/sources.md`. Where no source is given there, the
+statement was read or measured by this project and is only as good as that.
+
 ## Abbreviations
 
 The terms of this system are defined in section 0. These are general:
@@ -2743,11 +2747,12 @@ ISO 9660 and no other filesystem, so there is little in it to attack.
 | ZFSBootMenu | it starts systems from OpenZFS only |
 
 What Limine costs: it cannot hold a selection for one start on BIOS
-([19.7-36]). Nearly all of its changes in the year before August 2026 came from
-two people. The reviewers of shim, the starter that Microsoft signs, say that
-they "really only have experience with using GRUB2 or systemd-boot", and that
-anything else "is going to require some convincing". The choice is looked at
-again before the work on Secure Boot starts.
+([19.7-36]). In the year before August 2026, about nine of ten of its changes
+came from one person, and most of the rest from a second. The reviewers of
+shim, the starter that Microsoft signs, say that they "really only have
+experience with using GRUB2 or systemd-boot", and that anything else "is going
+to require some convincing". The choice is looked at again before the work on
+Secure Boot starts.
 
 [5.1-7] Only the step that writes the menu, and the step that installs the
 bootloader, MAY know the form of its files. Another bootloader can then take
@@ -5889,7 +5894,8 @@ is not write protection.
   the machine declares it. An ordinary account causes such a request when it
   opens a socket of a rare kind, asks the kernel for a cipher, or makes a
   network device in a namespace of its own. In 2026, three flaws in modules
-  that load this way each let every account become root. The module for a
+  that load this way each let every account become root (CVE-2026-31431,
+  CVE-2026-43284 with CVE-2026-43500, and CVE-2026-145930). The module for a
   device that is present comes from the device manager and not from a request,
   and still loads
 - [18.8-8] a request that was refused MUST be recorded with the name that was
@@ -6442,11 +6448,14 @@ until which day. These limits permit or refuse. They do not watch.
 Not met ([18.12-1] to [18.12-6]): no edition has such limits.
 
 **Age**: what is right for a child differs by family and by country. Laws of
-California (from 2027) and Colorado (from 2028) make the maker of an operating
-system ask for the age when an account is made. Both leave out systems that
-everybody may copy, change, and pass on. Colorado adds that the maker must not
-hinder anybody from installing a changed one. This reading of them is not a
-lawyer's.
+three states make the maker of an operating system ask for the age when an
+account is made. California (from 2027) and Colorado (from 2028) leave out
+systems that everybody may copy, change, and pass on. Colorado adds that the
+maker must not hinder anybody from installing a changed one. **Illinois (from
+2028) leaves nobody out**: its law names every "commercial or non-profit
+entity" that controls an operating system, "including the design, programming,
+or supply". This reading of them is not a lawyer's. `reference/sources.md`
+leads to the texts.
 
 **Rule:**
 
@@ -6454,8 +6463,9 @@ lawyer's.
   nothing in the system MAY depend on one. A deployment MAY add the question
   where a law demands it of that deployment
 
-Not decided: whether the store of §22.7 counts as an application store under these
-laws.
+Not decided: whether the store of §22.7 counts as an application store under
+these laws, whether the law of Illinois reaches a project of one person, and
+what an edition does there from 2028 if it does.
 
 ## 19. Update lifecycle engine
 
@@ -9725,8 +9735,8 @@ none of the mechanisms gives.
 
 Not chosen:
 
-- `firejail`. It runs with the privileges of root, and so adds more to attack
-  than it takes away
+- `firejail`. It is a setuid program, so an error in it can give somebody the
+  rights of root. `bubblewrap` needs no such bit here
 - `minijail` and `nsjail`. They use the same parts of the kernel as
   `bubblewrap`, which is already here
 

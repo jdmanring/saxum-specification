@@ -119,3 +119,16 @@ the four questions:
   `llama-server` as a model for decisions, and those of 1.3 need a changed llama.cpp.
 - An encoder such as V-JEPA 2 or DINOv2 answers another question, whether two pictures are alike. It was
   not compared here.
+
+## Sources
+
+The licenses were compared again on 2026-12-27, on the page of each model:
+
+- Nemotron 3.5 Decision 8B: <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16>
+- Clef Flash: <https://huggingface.co/cloudflare/clef-flash>
+- Qwen3.5-4B: <https://huggingface.co/Qwen/Qwen3.5-4B>
+- d1-Omni-2B: <https://huggingface.co/LiquidAI/d1-Omni-2B>
+- Kev-4B: <https://huggingface.co/jaredpalmer/kev-4b>
+- Laya: <https://huggingface.co/convaiinnovations/laya>
+- Julia-1: <https://huggingface.co/SupersonicLabs/Julia-1>
+- llama.cpp: <https://github.com/ggml-org/llama.cpp>

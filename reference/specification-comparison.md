@@ -147,3 +147,38 @@ bodies of the ECMAScript, Rust, and Ferrocene specifications. The MIME Applicati
 the manual page of `/etc/os-release`. The 9th edition of the ISO directives. Void Linux, Chimera Linux,
 OpenBSD, NetBSD, and the Windows hardware requirements. A later reading that finds something better
 belongs in the first table of this page.
+
+## Sources
+
+Most of these are the current text and move on. The editions that were read are in the table above. The sites marked
+with a star refuse programs, so those addresses were not opened again on 2026-12-27:
+
+- POSIX.1-2024: <https://pubs.opengroup.org/onlinepubs/9799919799/>
+- ISO/IEC Directives, Part 2 *: <https://www.iso.org/directives-and-policies.html>
+- FreeBSD: <https://docs.freebsd.org/en/books/handbook/>, <https://docs.freebsd.org/en/books/fdp-primer/>, and
+  <https://www.freebsd.org/security/>
+- Debian Policy: <https://www.debian.org/doc/debian-policy/>
+- Fedora: <https://fedoraproject.org/wiki/Fedora_Release_Criteria>,
+  <https://fedoraproject.org/wiki/Fedora_45_Final_Release_Criteria>, and *
+  <https://docs.fedoraproject.org/en-US/packaging-guidelines/>
+- Gentoo: <https://projects.gentoo.org/pms/9/pms.html> and <https://devmanual.gentoo.org/>
+- NixOS: <https://nixos.org/manual/nixos/stable/>. GNU Guix: <https://guix.gnu.org/manual/en/html_node/>
+- Alpine: <https://alpinelinux.org/releases/> and <https://security.alpinelinux.org/>
+- openSUSE: <https://en.opensuse.org/Lifetime> and <https://openqa.opensuse.org/>
+- Android 17: <https://source.android.com/docs/compatibility/17/android-17-cdd>
+- Protection profile 4.3:
+  <https://www.niap-ccevs.org/static_html/protection-profile/469/OS%204.3%20PP/index.html>
+- Filesystem Hierarchy Standard: <https://specifications.freedesktop.org/fhs/latest/>
+- Linux Standard Base *: <https://refspecs.linuxfoundation.org/lsb_5.0.0/>
+- UAPI Group: <https://uapi-group.org/specifications/>
+- freedesktop.org: <https://specifications.freedesktop.org/>
+- Fuchsia: <https://fuchsia.dev/fuchsia-src/concepts>. Qubes OS:
+  <https://doc.qubes-os.org/en/latest/developer/system/architecture.html>. Apple:
+  <https://support.apple.com/guide/security/welcome/web>
+- Rust: <https://doc.rust-lang.org/reference/> and <https://rust-lang.github.io/fls/>
+- RISC-V: <https://docs.riscv.org/reference/home/index.html> and
+  <https://github.com/riscv-software-src/riscv-tests>
+- ECMAScript: <https://tc39.es/ecma262/> and <https://github.com/tc39/test262>
+- RFC 2119 and RFC 8174: <https://www.rfc-editor.org/info/bcp14>
+- W3C Specification Guidelines: <https://www.w3.org/TR/2005/REC-qaframe-spec-20050817/>
+- NASA, Appendix C: <https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/>
