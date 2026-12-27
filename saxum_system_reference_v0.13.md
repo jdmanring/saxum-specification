@@ -790,9 +790,15 @@ in this generation.
   says so
 - [0.8-15] a change to how the service manager propagates restarts changes the
   disturbed set, and the rules above MUST then be established again
+- [0.8-18] a generation MUST name the parts that cannot be exchanged while the
+  system runs, with the version of each: the first program, the service
+  manager, the message bus, and the device manager at least. Where one of them
+  differs, an activation MUST refuse to act on the running system, name the
+  part, and offer the next start. A person MAY override this
 
-Not met ([0.8-9], [0.8-10], [0.8-12], [0.8-13]): an activation reports none of
-this, and it can restart a service that mounts a filesystem. Only the tool that
+Not met ([0.8-9], [0.8-10], [0.8-12], [0.8-13], [0.8-18]): an activation
+reports none of this, it refuses nothing, and it can restart a service that
+mounts a filesystem. Only the tool that
 deploys to a test machine computes the set.
 
 Whether a disturbance is acceptable is the operator's decision. The build
