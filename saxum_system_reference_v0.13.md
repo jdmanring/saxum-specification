@@ -5177,9 +5177,8 @@ because their program for it was built for X11 alone. The source has a repaired
 one. It locked after its time and before a sleep, and opened for the right
 password only, in a test without the rest of the system.
 
-Not met ([18.2-10], [18.2-11]): a rebuild copies the hash of a person who was
-added later ([17.9-5]) into the store. On the live medium, `/tmp` and
-`/var/tmp` lie on a root that loses both options when it is made writable.
+Not met ([18.2-10]): a rebuild copies the hash of a person who was added later
+([17.9-5]) into the store.
 
 ### 18.3 Package trust model
 
