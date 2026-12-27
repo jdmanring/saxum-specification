@@ -1402,8 +1402,8 @@ owner decided on 2026-12-26 which ones are offered:
 - [2.1-35] where the browser cannot be fetched, the page MUST say why, MUST
   offer to try again, and MUST NOT leave a button that does nothing
 
-Not met ([2.1-31] to [2.1-35]): both desktop editions have the first of the
-three, and no choice.
+The choice is built, and has been tried with a made-up browser only. LibreWolf
+is part of both desktop editions. The other two are fetched from their makers.
 
 #### A program that this project writes
 
@@ -2520,8 +2520,9 @@ immutable generation.
   it to protect
 
 Not met ([5-8], [5-12], [5-15]): the medium starts any image that has the right
-file name, and compares nothing. No edition carries a user guide. The medium is
-defined to open its desktop by itself, and none has been built since.
+file name, and compares nothing. The steps of [5-12] are in the user guide, and
+no release exists for which they were tried. The medium is defined to open its
+desktop by itself, and none has been built since.
 
 **A live medium is also the tool for repair**. A person whose machine does not
 start has no other:
@@ -4395,8 +4396,9 @@ Not met ([14-2] to [14-5], [14-11] to [14-28], [14-30] to [14-36]): no figure
 is measured, and there is no list of checks and no signed record. A test cannot
 ask the desktop yet (§9.3). Gaming and streaming cannot be tested yet, because
 no edition has the NVIDIA driver. The other classes of §1 have no criterion of
-their own. There is no user guide, and the commands of this project have no
-manual pages.
+their own. The user guide is on every edition, and lacks three chapters:
+sharing the machine, keeping it safe, and the one for administrators. The
+commands of this project have no manual pages.
 
 ## 15. State model
 
@@ -4677,11 +4679,12 @@ option on the command. A canceled install leaves nothing behind.
 supported. One on another disk stays as it is, and the installer MUST NOT
 remove its boot entry.
 
-Not met ([17.7-1], [17.7-2], [17.7-4], [17.7-6], [17.7-7]): no edition states
-the least memory and storage it needs, and the processor and the memory are not
-checked. The scripted installer does not show the disk's maker, its model, or
-what is on it. Encryption is not offered, and an unattended installation runs
-without a declaration.
+Not met ([17.7-1] to [17.7-4], [17.7-6], [17.7-8], [17.7-12]): no edition
+states the least memory and storage it needs, and the processor and the memory
+are not checked. The graphical installer divides the disk before it reads the
+machine declaration. The scripted installer does not show the disk's maker, its
+model, or what is on it, and can still be interrupted after its first write.
+Encryption is not offered.
 
 #### Erasing a machine before it is given away
 
@@ -8885,8 +8888,8 @@ are still found.
 
 Not met ([25.8-1] to [25.8-4], [25.8-6], [25.8-7]): nothing notices that a
 network wants a sign-in, and nothing opens its page. No setting changes which
-servers are asked for the time (§25.7), and there is no user guide that names
-them. A real VPN, IPv6, and WPA3 have not been tested. Answers are not verified
+servers are asked for the time (§25.7), and the user guide does not name them.
+A real VPN, IPv6, and WPA3 have not been tested. Answers are not verified
 (DNSSEC), and questions are not encrypted.
 
 Accounts from a directory service are a separate matter ([18.6-14]).
