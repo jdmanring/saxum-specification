@@ -2674,11 +2674,7 @@ on the kernel command line. It may load drivers early.
   pool name that the installer gave it. It MUST NOT take one because it can be
   mounted. Other distributions also call their root subvolume `@`
 
-Not met ([5-3], [5-4]): one list is written by hand. It is correct for the
-virtual machines in use.
-
-Not met ([5-16]): the first Btrfs disk with a subvolume `@` is taken. Where
-that is the disk of another system, the machine does not start.
+Not met ([5-4]): one list, written by hand, is used for every machine.
 
 ### 5.1 Boot selection model
 
@@ -4620,13 +4616,26 @@ that disk. §5 defines the live medium's own boot.
 | path | for whom | what it is |
 |---|---|---|
 | graphical | a person installing one computer | Calamares, on the medium of a desktop edition |
-| unattended | many computers, or a machine without a screen. The server edition has only this one | `saxum-install.sh`, which takes a machine declaration (§17.9) |
+| text | a person at a computer without graphics, at a serial line, or over the network. The server edition | a program of our own for the terminal |
+| unattended | many computers, or nobody in front of one | `saxum-install.sh`, which takes a machine declaration (§17.9) |
 
-Both end in the same program: Calamares calls `saxum-install.sh` to lay the
-system down.
+All three end in the same program: `saxum-install.sh` lays the system down for
+the other two.
+
+**Rules:**
+
+- [17-1] every medium MUST have the text installer. It MUST be able to do what
+  the graphical one can: ask the same questions, offer the same ways to use the
+  disk ([17.7-19]), refuse the same mistakes, and hand the same machine
+  declaration to the same program
+- [17-2] the text installer MUST be usable on a text console of 80 by 24
+  characters, over a serial line, and with a screen reader
 
 Not met (§17): the image of a live medium has never been built from the
 system's own definition.
+
+Not met ([17-1], [17-2]): there is no text installer. The server edition has
+the unattended path only.
 
 ### 17.1 Design goal
 
@@ -4781,7 +4790,7 @@ Not met ([17.6-1]): the installer lists the disks and determines nothing else.
 
 **Rules:**
 
-- [17.7-8] both paths of this section MUST follow the rules below
+- [17.7-8] every path of this section MUST follow the rules below
 - [17.7-9] an installer MUST lay down a closure that is already present in the
   environment it is running from, and MUST NOT build or fetch during an install
 - [17.7-10] an installation MUST produce a first immutable generation
@@ -4791,10 +4800,6 @@ Not met ([17.6-1]): the installer lists the disks and determines nothing else.
   gate, and MUST refuse it once the first destructive action has been taken
 - [17.7-13] a failure during an install MUST abandon the install and leave the
   live environment running
-
-Not met ([17.7-13]): when mounting the new disk fails halfway, the command-line
-installer leaves mounted what it had mounted, and the next try refuses the
-disk.
 
 #### Why nothing is built or fetched
 
@@ -4817,12 +4822,6 @@ write. A refusal to cancel without a gate before it would erase a disk that
 nobody agreed to erase. For an unattended install the gate is an explicit
 option on the command. A canceled install leaves nothing behind.
 
-#### Sharing and erasing
-
-[17.7-14] Installing beside another operating system on the same disk is not
-supported. One on another disk stays as it is, and the installer MUST NOT
-remove its boot entry.
-
 Not met ([17.7-1] to [17.7-4], [17.7-6], [17.7-8], [17.7-12]): no edition
 states the least memory and storage it needs. No installer checks the
 processor. The scripted one asks for less storage than the graphical one and
@@ -4831,10 +4830,36 @@ what is on it, and can still be interrupted after its first write. The
 graphical installer divides the disk before it reads the machine declaration.
 Encryption is not offered.
 
-Not met ([17.7-14]): the page about the disk in the graphical installer can
-offer to replace a single partition, and to divide the disk by hand. Both put
-Saxum beside another system on the same disk, and no page says that this is not
-supported.
+#### Ways to use the disk
+
+**Rules:**
+
+- [17.7-19] the installer MUST offer four ways: beside another system, whose
+  partition is made smaller; in place of one partition, or in free space; the
+  whole disk; and partitions made by hand. Each MUST end in a computer that
+  starts Saxum
+- [17.7-20] each way MUST offer every filesystem that §27.9 allows for the root
+- [17.7-21] Saxum MUST have a boot partition of its own. The partitions of
+  another system MUST stay as they are, its boot partition included, except the
+  one that the person chose to make smaller or to replace
+- [17.7-22] the installer MUST NOT change or remove a boot entry of another
+  system. The firmware starts Saxum first, and Saxum's boot menu MUST offer the
+  other systems
+- [17.7-23] where another system can no longer be started afterward, the
+  installer MUST say so before the gate of [17.7-12]. This happens on a computer
+  that starts through BIOS, when the loader of another Linux is in the first
+  sectors of the disk
+- [17.7-24] partitions from which Saxum could not start MUST be refused before
+  the first write, with every reason. A warning that can be passed over is not
+  enough
+- [17.7-25] what the person gave a place in the system, such as a separate
+  `/home`, another disk, or swap, MUST be there at every start. If a separate
+  `/home` cannot be mounted, the start MUST NOT put an empty one in its place
+
+Not met ([17.7-19] to [17.7-25]): the published tree has none of this. Its
+installer offers the four ways, and apart from the whole disk none was made to
+work. A repair is being tried on virtual disks, and the implementation decides
+about it.
 
 #### Erasing a machine before it is given away
 
@@ -4929,9 +4954,6 @@ start undoes the change.
 
 Not met (§17.9): the file carries the accounts and the values of §25.6 only.
 The disk and its filesystem are given to the installer separately.
-
-Not met ([17.9-5]): a further person can be added only with the hash of a
-password in this file, and nothing takes it out again.
 
 #### Two kinds of identity
 
@@ -5176,9 +5198,6 @@ itself, and no list says so. The XFCE editions built so far do not lock at all,
 because their program for it was built for X11 alone. The source has a repaired
 one. It locked after its time and before a sleep, and opened for the right
 password only, in a test without the rest of the system.
-
-Not met ([18.2-10]): a rebuild copies the hash of a person who was added later
-([17.9-5]) into the store.
 
 ### 18.3 Package trust model
 
@@ -5918,11 +5937,12 @@ one of §8's presets, and no preset changes it.
   giving a password or a second factor. A deployment that allows it MUST
   declare it, and the report below MUST show it. While a password is
   remembered, a program in the same terminal can use it
+- [18.10-41] what a medium installs MUST NOT have the looser setting. It is for
+  the machine on which this system is developed, whose tests become root without
+  a person
 
-A machine for tests, or one that a single person uses for building this system,
-can declare the looser setting. Building packages does not need it: a person
-who may use the daemon can build, and only a trusted one can bring in packages
-without a signature.
+Building packages does not need it: a person who may use the daemon can build,
+and only a trusted one can bring in packages without a signature.
 
 Where strangers can reach the machine, a list of accounts on the login screen
 tells them who has one.
@@ -5935,13 +5955,14 @@ machine without a session has no agent, and the program can then do nothing.
 A posture for a level of assurance, meaning how much isolation and evidence a
 deployment needs, is not in the set. Adding one is the system owner's decision.
 
-Not met ([18.10-1], [18.10-3], [18.10-22], [18.10-35]):
+Not met ([18.10-1], [18.10-3], [18.10-22], [18.10-35], [18.10-41]):
 
 - the boot menu has its editor on every edition, because Limine switches it on
   unless it is told otherwise
 - the setting `is-build-host` (§8.2) selects the rows about the Nix daemon and
   `doas`. Both desktop editions have it. There `doas` asks for no password, and
-  one fixed account is trusted by the daemon
+  one fixed account is trusted by the daemon. That was meant for development
+  only, and a medium still installs it. The repair waits as a patch
 - nothing selects the console, which is an open root shell on every edition
 - the row about Ctrl+Alt+Del is not built. The keys restart every edition, and
   nobody has to be logged in
@@ -6463,9 +6484,6 @@ machine only fetches the result.
 Not met ([19.3-1]): the command `saxum-update` exists and has been tested with
 two stores and real keys. No place for releases has been chosen, so it cannot
 fetch one yet.
-
-Not met ([19.3-2]): the early system has no driver for eMMC and SD cards and
-none for Intel VMD, and it does not look for a disk of the first kind.
 
 ### 19.4 Failure handling
 
@@ -10761,6 +10779,7 @@ A number in this table is never used again.
 | 3.8-9 | 0.10 | [3.8-24]. The answer of one server was enough for a jump |
 | 6.2.3-7 | none | only a draft of 0.9 had it. See [6.2.3-3] |
 | 6.5-10 | 0.10 | [6.5-14]. It gave a wrong reason, and did not ask for a larger font on request |
+| 17.7-14 | 0.13 | [17.7-19] to [17.7-25]. It did not support another system on the same disk |
 | 17.9-2 | 0.9 | [17.9-5] and [17.9-6]. It wrote a changed password to a file that a rebuild copies into the store |
 | 18.2-16 | 0.10 | [18.2-22]. It kept a known dock off while the screen was locked, and said nothing about a machine with an IOMMU |
 | 18.4-1 | 0.10 | [18.4-3]. It let what a terminal shows change the clipboard |

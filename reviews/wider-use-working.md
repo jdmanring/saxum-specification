@@ -1,6 +1,6 @@
 # The wider use of Saxum: companies, developers, devices, and the project itself
 
-`wider-use-working.md`, made on 2026-12-26 from draft 0.13 of the specification.
+`wider-use-working.md`, made on 2026-12-27 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -342,9 +342,9 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[14-36]** (not met) a page that compares Saxum Linux with other systems MUST take what it says about Saxum Linux from the rules of this document and their "Not met". Each statement about another system MUST have its source and the date on which it was read. The page MUST say how many people maintain Saxum Linux, and what remains if they stop
 - **[17.7-2]** (not met) each edition MUST state the least memory and storage it needs, and the installer MUST refuse a machine that has less
 - **[17.9-1]** (not checked) A machine declaration MUST NOT define any field another section owns. It carries values. What a value means, what limits it, and what its default is stay with the owner. A tool that changes one of these on the installed system MUST change this file, or one that §25.6 puts before it. Otherwise the next start undoes the change.
-- **[17.9-5]** (not met) on an installed machine the file MUST NOT hold a password or its hash. A rebuild copies the file into the store, where every account can read it ([18.2-10])
+- **[17.9-5]** (not checked) on an installed machine the file MUST NOT hold a password or its hash. A rebuild copies the file into the store, where every account can read it ([18.2-10])
 - **[18.2-5]** (not met) the system MUST declare a default-deny position at the network interface for each posture, and MUST name what each posture opens. A machine that opens nothing declares that too. Otherwise nobody can tell a decision from an omission, and a component added later opens a port unnoticed
-- **[18.2-10]** (not met) a password hash MUST NOT be readable by ordinary accounts. Whoever can read one can guess at it without being slowed down
+- **[18.2-10]** (not checked) a password hash MUST NOT be readable by ordinary accounts. Whoever can read one can guess at it without being slowed down
 - **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard, if there is one. That one can answer while the system is off
 - **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
 - **[18.3-2]** (not checked) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.

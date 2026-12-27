@@ -79,7 +79,9 @@ The first column says what others require and version 0.8 did not. The second sa
 | the processor, the memory, and the storage are checked before anything is written | [17.7-1] [17.7-2] |
 | encryption offered by the installer, swap included | [17.7-6] and §25.9 |
 | the chosen keyboard layout works when a disk is unlocked | [17.4-3] [25.9-1] |
-| a system beside another one on the same disk | declined, with what happens on two disks [17.7-14] |
+| a system beside another one on the same disk, and both in one start menu | [17.7-19] to [17.7-23] |
+| partitions made by hand, and a refusal of those that cannot start | [17.7-19] [17.7-24] [17.7-25] |
+| an installer for the terminal beside the graphical one | [17-1] |
 | erasing a person's data before a machine is given away | not decided (§17.7) |
 | a changed password survives a restart, an update, and a return | [18.6-9] |
 | number ranges for accounts, and service numbers that never change | [18.6-10] [18.6-11] |

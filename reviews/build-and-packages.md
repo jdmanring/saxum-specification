@@ -1,6 +1,6 @@
 # Building and packages
 
-`build-and-packages.md`, made on 2026-12-26 from draft 0.13 of the specification.
+`build-and-packages.md`, made on 2026-12-27 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -290,7 +290,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source, digest, and license, in SPDX or CycloneDX
 - **[18.5-6]** (not met) the list MUST name the revision of the definition that the image was made from
 - **[18.5-7]** (not met) what came without source, such as firmware and the NVIDIA driver, MUST be in the list and marked
-- **[19.3-2]** (not met) a machine whose owner has not changed its definition MUST take the system exactly as it was published. The command MUST NOT evaluate or build anything there. What belongs to one machine is read when it starts (§17.9). A published system therefore carries the early drivers for every machine, like a medium ([5-3])
+- **[19.3-2]** (not checked) a machine whose owner has not changed its definition MUST take the system exactly as it was published. The command MUST NOT evaluate or build anything there. What belongs to one machine is read when it starts (§17.9). A published system therefore carries the early drivers for every machine, like a medium ([5-3])
 - **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one
 - **[19.7-16]** (not met) Where a new version of a service changes its stored data so that the older version cannot read it, the update MUST say so before it is activated, and a copy of that data SHOULD be kept until the generation is CONFIRMED. The menu that performs a rollback cannot warn anybody.
 - **[19.7-21]** (not met) After a rollback the status report (§9.2) MUST name each service whose data its older version cannot read. While there is one, the rollback MUST NOT be called complete.
