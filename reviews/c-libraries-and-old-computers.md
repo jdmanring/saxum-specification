@@ -312,11 +312,11 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[20.3-2]** (met) the search path for drivers names a directory for 64-bit and one for 32-bit programs. The generation MUST create both. Without the second, Steam does not start
-- **[20.5-1]** (not met) a desktop edition and its live medium MUST still show a desktop. The processor draws it then, on the simple framebuffer, and it is slower
-- **[20.5-2]** (not met) such a session MUST tell the person that the card is not in use, and why
-- **[20.5-3]** (not met) the boot menu of a desktop edition and of its live medium MUST have an entry that starts the same system without the driver of the graphics card. Its name MUST say in plain words what it is for. Most black screens come from a driver that loads and then fails, and not from one that is absent
+- **[20.5-1]** (not checked) a desktop edition and its live medium MUST still show a desktop. The processor draws it then, on the simple framebuffer, and it is slower
+- **[20.5-2]** (not checked) such a session MUST tell the person that the card is not in use, and why
+- **[20.5-3]** (not checked) the boot menu of a desktop edition and of its live medium MUST have an entry that starts the same system without the driver of the graphics card. Its name MUST say in plain words what it is for. Most black screens come from a driver that loads and then fails, and not from one that is absent
 - **[20.5-4]** (not met) before each release that entry MUST be started on hardware, once for each maker of graphics cards that the edition supports
-- **[20.5-5]** (not met) a start through this entry MUST NOT make a generation CONFIRMED (§19.7). The driver was not tried, and a new system whose screen stays black would become the one that starts by default
+- **[20.5-5]** (not checked) a start through this entry MUST NOT make a generation CONFIRMED (§19.7). The driver was not tried, and a new system whose screen stays black would become the one that starts by default
 - **[21.7-1]** (not met) a program or a service that this project adds MUST wait to be told of a change, wherever the kernel, the supervisor, or the message bus can tell it. It MUST NOT ask on a timer
 - **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An exception MUST be recorded with its reason
 - **[21.7-3]** (not checked) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion

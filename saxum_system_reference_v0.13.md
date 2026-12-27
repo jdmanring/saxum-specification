@@ -1380,9 +1380,9 @@ standard it names defines the interface.
 - [2.1-14] a person MUST be able to choose which program opens a type of file,
   and an update MUST NOT change that choice
 
-Not met ([2.1-12], [2.1-13]): no such check exists. `/etc/os-release` does not
-name the edition, and it has no address for reports of faults. Programs that
-use ALSA or JACK have not been tested.
+Not met ([2.1-12], [2.1-13]): no such check exists. `/etc/os-release` has no
+address for help or for reports of faults, because there is no public one yet.
+Programs that use ALSA or JACK have not been tested.
 
 #### A program that was built for another distribution
 
@@ -4843,13 +4843,10 @@ write. A refusal to cancel without a gate before it would erase a disk that
 nobody agreed to erase. For an unattended install the gate is an explicit
 option on the command. A canceled install leaves nothing behind.
 
-Not met ([17.7-1] to [17.7-4], [17.7-6], [17.7-8], [17.7-12], [17.7-28]): no
-edition states the least memory and storage it needs. No installer checks the
-processor. The scripted one asks for less storage than the graphical one and
-does not look at the memory. It does not show the disk's maker, its model, or
-what is on it, and can still be interrupted after its first write. The
-graphical installer divides the disk before it reads the machine declaration.
-Encryption is not offered.
+Not met ([17.7-1], [17.7-3], [17.7-6], [17.7-8], [17.7-12], [17.7-28]): no
+installer checks the processor. The one for the terminal can still be
+interrupted after its first write. The graphical installer divides the disk
+before it reads the machine declaration. Encryption is not offered.
 
 #### Ways to use the disk
 
@@ -4884,11 +4881,8 @@ Encryption is not offered.
   was made, or the person MUST be able to go back to that page with everything
   else that they entered
 
-Not met ([17.7-27]): the refusal of [17.7-24] comes after the last confirmation
-and ends the installer. Before it, a page says that one can continue.
-
-The other rules were tried with the graphical installer in virtual machines,
-and the register says how far. Nobody has tried them on a real computer or
+These rules were tried with the graphical installer in virtual machines, and the
+register says how far. Nobody has tried them on a real computer or
 beside a real Windows.
 
 #### Erasing a machine before it is given away
@@ -5751,8 +5745,8 @@ is an alpha.
 - [18.5-17] a release that does not offer to encrypt the disk ([17.7-6]) MUST
   NOT be called final
 
-Not met ([18.5-13] to [18.5-16]): nothing has been published, and nothing in
-the build knows these names.
+Nothing has been published yet. The register says how far these rules were
+tried.
 
 ### 18.6 Privilege model
 
@@ -7131,12 +7125,13 @@ whether the console is visible afterward depends on that driver ([6.5-5]).
 - [20.5-4] before each release that entry MUST be started on hardware, once for
   each maker of graphics cards that the edition supports
 
-Not met ([20.5-1] to [20.5-5]): without a driver for the card, KDE Plasma shows
-its desktop. XFCE shows the login screen, and after it a black screen, because
-its compositor `xfwl4` refuses a card that only the processor draws for. The
-same happens in a virtual machine without 3D graphics. Its makers have declined
-to change that, so XFCE needs a patch. Both were seen in older images of the
-editions. Nothing tells the person, and there is no such entry.
+Not met ([20.5-4]): nobody has started the entry on hardware.
+
+KDE Plasma shows its desktop without a driver for the card. The compositor of
+XFCE, `xfwl4`, refuses a card that only the processor draws for, and the screen
+stays black. The same happens in a virtual machine without 3D graphics. Its
+makers have declined to change that, so XFCE carries a patch. Both were seen in
+virtual machines with older images of the editions.
 
 #### Two graphics cards
 
