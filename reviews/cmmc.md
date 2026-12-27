@@ -125,6 +125,16 @@ divide the work, a summary at the end, and praise.
 How a system can help a company to meet the security standard of the U.S. defense industry. The standard
 certifies a company and never an operating system.
 
+What the government of the United States publishes, and what counts:
+
+| document | where |
+|---|---|
+| SP 800-171, revision 2, the requirements | <https://doi.org/10.6028/NIST.SP.800-171r2> |
+| SP 800-171A of 2018, the questions of an assessor for them | <https://doi.org/10.6028/NIST.SP.800-171A> |
+| SP 800-171, revision 3 | <https://doi.org/10.6028/NIST.SP.800-171r3> |
+| SP 800-171A, revision 3 | <https://doi.org/10.6028/NIST.SP.800-171Ar3> |
+| the CMMC program, 32 CFR part 170 | <https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170> |
+
 **Decided for this subject:**
 
 - There is no switch with the name of a standard (§18.10). What a company needs can be turned on by anybody, each

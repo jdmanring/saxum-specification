@@ -1,7 +1,13 @@
 # The 320 assessment objectives, each classified and given its evidence artifact
 
-From NIST SP 800-171A (June 2018), read on 2026-08-18. MECH means that a system could do it, and not
-that this one does. `cmmc.md` says in part 7 what is met.
+The words of the objectives are those of NIST: Ross R, Dempsey K, Pillitteri V (2018), *Assessing Security
+Requirements for Controlled Unclassified Information*, NIST Special Publication 800-171A, National Institute of
+Standards and Technology, <https://doi.org/10.6028/NIST.SP.800-171A>. Republished courtesy of the National
+Institute of Standards and Technology. They were compared with that document on 2026-12-27. Without "Determine if",
+each is quoted whole. The classes, the evidence, and what is marked "Our remark" are ours, and NIST has not
+reviewed them.
+
+MECH means that a system could do it, and not that this one does. `cmmc.md` says in part 7 what is met.
 
 ## Method: how an objective's class was derived
 
@@ -107,7 +113,7 @@ re-checked against the rule.
 | 3.1.2[b] | IMPL | MECH | E-CFG+E-VER | system access is limited to the defined types of transactions and functions for authorized users. |
 | 3.1.3[a] | DEF | ASSIST | E-SSP | information flow control policies are defined. |
 | 3.1.3[b] | DEF | MECH | E-CFG | methods and enforcement mechanisms for controlling the flow of CUI are defined. |
-| 3.1.3[c] | DEF | ASSIST | E-SSP | designated sources and destinations (e.g., networks, individuals, and devices) for CUI within the system and between interconnected systems are identi |
+| 3.1.3[c] | DEF | ASSIST | E-SSP | designated sources and destinations (e.g., networks, individuals, and devices) for CUI within the system and between interconnected systems are identified. |
 | 3.1.3[d] | DEF | ASSIST | E-SSP | authorizations for controlling the flow of CUI are defined. |
 | 3.1.3[e] | IMPL | MECH | E-CFG+E-VER | approved authorizations for controlling the flow of CUI are enforced. |
 | 3.1.4[a] | DEF | ASSIST | E-SSP | the duties of individuals requiring separation are defined. |
@@ -116,7 +122,7 @@ re-checked against the rule.
 | 3.1.5[a] | DEF | ASSIST | E-SSP | privileged accounts are identified. |
 | 3.1.5[b] | IMPL | MECH | E-CFG+E-VER | access to privileged accounts is authorized in accordance with the principle of least privilege. |
 | 3.1.5[c] | DEF | MECH | E-CFG | security functions are identified. |
-| 3.1.5[d] | IMPL | MECH | E-CFG+E-VER | access to security functions is authorized in accordance with the principle of |
+| 3.1.5[d] | IMPL | MECH | E-CFG+E-VER | access to security functions is authorized in accordance with the principle of least privilege. |
 | 3.1.6[a] | DEF | MECH | E-CFG | nonsecurity functions are identified. |
 | 3.1.6[b] | IMPL | MECH | E-CFG+E-VER | users are required to use non-privileged accounts or roles when accessing nonsecurity functions. |
 | 3.1.7[a] | DEF | MECH | E-CFG | privileged functions are defined. |
@@ -175,7 +181,7 @@ re-checked against the rule.
 | 3.2.1[a] | DEF | ORG | E-ORG | security risks associated with organizational activities involving CUI are identified. |
 | 3.2.1[b] | DEF | ORG | E-ORG | policies, standards, and procedures related to the security of the system are identified. |
 | 3.2.1[c] | IMPL | ORG | E-ORG | managers, systems administrators, and users of the system are made aware of the security risks associated with their activities. |
-| 3.2.1[d] | IMPL | ORG | E-ORG | managers, systems administrators, and users of the system are made aware of the applicable policies, standards, and procedures related to the security |
+| 3.2.1[d] | IMPL | ORG | E-ORG | managers, systems administrators, and users of the system are made aware of the applicable policies, standards, and procedures related to the security of the system. |
 | 3.2.2[a] | DEF | ORG | E-ORG | information security-related duties, roles, and responsibilities are defined. |
 | 3.2.2[b] | IMPL | ORG | E-ORG | information security-related duties, roles, and responsibilities are assigned to designated personnel. |
 | 3.2.2[c] | IMPL | ORG | E-ORG | personnel are adequately trained to carry out their assigned information security-related duties, roles, and responsibilities. |
@@ -186,8 +192,8 @@ re-checked against the rule.
 
 | objective | kind | class | evidence | text |
 |---|---|---|---|---|
-| 3.3.1[a] | DEF | MECH | E-CFG | audit logs needed (i.e., event types to be logged) to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system |
-| 3.3.1[b] | DEF | MECH | E-CFG | the content of audit records needed to support monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity is defin |
+| 3.3.1[a] | DEF | MECH | E-CFG | audit logs needed (i.e., event types to be logged) to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity are specified. |
+| 3.3.1[b] | DEF | MECH | E-CFG | the content of audit records needed to support monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity is defined. |
 | 3.3.1[c] | IMPL | MECH | E-LOG | audit records are created (generated). |
 | 3.3.1[d] | IMPL | MECH | E-LOG | audit records, once created, contain the defined content. |
 | 3.3.1[e] | DEF | MECH | E-CFG | retention requirements for audit records are defined. |
@@ -199,8 +205,8 @@ re-checked against the rule.
 | 3.3.3[c] | IMPL | ASSIST | E-SSP | event types being logged are updated based on the review. |
 | 3.3.4[a] | DEF | ASSIST | E-SSP | personnel or roles to be alerted in the event of an audit logging process failure are identified. |
 | 3.3.4[b] | DEF | MECH | E-CFG | types of audit logging process failures for which alert will be generated are defined. |
-| 3.3.4[c] | IMPL | MECH | E-CFG+E-LOG | identified personnel or roles are alerted in the event of an audit logging process failure. Mechanism named 2026-08-22, unbuilt: a fault object of a declared type, per 26.1's scope clause reaching a supervised auditd, surfaced on section 11's Control Center notification and CLI warning path. |
-| 3.3.5[a] | DEF | ASSIST | E-SSP | audit record review, analysis, and reporting processes for investigation and response to indications of unlawful, unauthorized, suspicious, or unusual |
+| 3.3.4[c] | IMPL | MECH | E-CFG+E-LOG | identified personnel or roles are alerted in the event of an audit logging process failure. **Our remark:** named on 2026-08-22 and not built: a fault of the audit log that the control center and the command line show (§11, §26.1). |
+| 3.3.5[a] | DEF | ASSIST | E-SSP | audit record review, analysis, and reporting processes for investigation and response to indications of unlawful, unauthorized, suspicious, or unusual activity are defined. |
 | 3.3.5[b] | IMPL | MECH | E-LOG | defined audit record review, analysis, and reporting processes are correlated. |
 | 3.3.6[a] | IMPL | MECH | E-LOG | an audit record reduction capability that supports on-demand analysis is provided. |
 | 3.3.6[b] | IMPL | MECH | E-LOG | a report generation capability that supports on-demand reporting is provided. |
@@ -221,7 +227,7 @@ re-checked against the rule.
 | objective | kind | class | evidence | text |
 |---|---|---|---|---|
 | 3.4.1[a] | DEF | MECH | E-CFG | a baseline configuration is established. |
-| 3.4.1[b] | IMPL | MECH | E-CFG+E-VER | the baseline configuration includes hardware, software, firmware, and |
+| 3.4.1[b] | IMPL | MECH | E-CFG+E-VER | the baseline configuration includes hardware, software, firmware, and documentation. |
 | 3.4.1[c] | IMPL | MECH | E-CFG+E-VER | the baseline configuration is maintained (reviewed and updated) throughout the system development life cycle. |
 | 3.4.1[d] | DEF | MECH | E-CFG | a system inventory is established. |
 | 3.4.1[e] | IMPL | MECH | E-CFG+E-VER | the system inventory includes hardware, software, firmware, and documentation. |
@@ -324,7 +330,7 @@ re-checked against the rule.
 | 3.7.2[c] | IMPL | ASSIST | E-SSP | mechanisms used to conduct system maintenance are controlled. |
 | 3.7.2[d] | IMPL | ASSIST | E-SSP | personnel used to conduct system maintenance are controlled. |
 | 3.7.3[-] | IMPL | ORG | E-ORG | equipment to be removed from organizational spaces for off-site maintenance is sanitized of any CUI. |
-| 3.7.4[-] | IMPL | ASSIST | E-SSP | media containing diagnostic and test programs are checked for malicious code before being used in organizational systems that process, store, or trans |
+| 3.7.4[-] | IMPL | ASSIST | E-SSP | media containing diagnostic and test programs are checked for malicious code before being used in organizational systems that process, store, or transmit CUI. |
 | 3.7.5[a] | IMPL | MECH | E-CFG+E-VER | multifactor authentication is used to establish nonlocal maintenance sessions via external network connections. |
 | 3.7.5[b] | IMPL | MECH | E-CFG+E-VER | nonlocal maintenance sessions established via external network connections are terminated when nonlocal maintenance is complete. |
 | 3.7.6[-] | IMPL | ORG | E-ORG | maintenance personnel without required access authorization are supervised during maintenance activities. |
@@ -384,7 +390,7 @@ re-checked against the rule.
 | objective | kind | class | evidence | text |
 |---|---|---|---|---|
 | 3.11.1[a] | DEF | ORG | E-ORG | the frequency to assess risk to organizational operations, organizational assets, and individuals is defined. |
-| 3.11.1[b] | IMPL | ORG | E-ORG | risk to organizational operations, organizational assets, and individuals resulting from the operation of an organizational system that processes, sto |
+| 3.11.1[b] | IMPL | ORG | E-ORG | risk to organizational operations, organizational assets, and individuals resulting from the operation of an organizational system that processes, stores, or transmits CUI is assessed with the defined frequency. |
 | 3.11.2[a] | DEF | ASSIST | E-SSP | the frequency to scan for vulnerabilities in organizational systems and applications is defined. |
 | 3.11.2[b] | IMPL | ASSIST | E-SSP | vulnerability scans are performed on organizational systems with the defined frequency. |
 | 3.11.2[c] | IMPL | ASSIST | E-SSP | vulnerability scans are performed on applications with the defined frequency. |
@@ -438,13 +444,13 @@ re-checked against the rule.
 | 3.13.5[b] | IMPL | ASSIST | E-CFG+E-VER | subnetworks for publicly accessible system components are physically or logically separated from internal networks. |
 | 3.13.6[a] | IMPL | MECH | E-CFG+E-VER | network communications traffic is denied by default. |
 | 3.13.6[b] | IMPL | MECH | E-CFG+E-VER | network communications traffic is allowed by exception. |
-| 3.13.7[-] | IMPL | MECH | E-CFG+E-VER | remote devices are prevented from simultaneously establishing non-remote connections with the system and communicating via some other connection to re |
+| 3.13.7[-] | IMPL | MECH | E-CFG+E-VER | remote devices are prevented from simultaneously establishing non-remote connections with the system and communicating via some other connection to resources in external networks (i.e., split tunneling). |
 | 3.13.8[a] | DEF | MECH | E-CFG | cryptographic mechanisms intended to prevent unauthorized disclosure of CUI are identified. |
 | 3.13.8[b] | DEF | ASSIST | E-SSP | alternative physical safeguards intended to prevent unauthorized disclosure of CUI are identified. |
 | 3.13.8[c] | IMPL | MECH | E-CFG+E-VER | either cryptographic mechanisms or alternative physical safeguards are implemented to prevent unauthorized disclosure of CUI during transmission. |
 | 3.13.9[a] | DEF | MECH | E-CFG | a period of inactivity to terminate network connections associated with communications sessions is defined. |
 | 3.13.9[b] | IMPL | MECH | E-CFG+E-VER | network connections associated with communications sessions are terminated at the end of the sessions. |
-| 3.13.9[c] | IMPL | MECH | E-CFG+E-VER | network connections associated with communications sessions are terminated |
+| 3.13.9[c] | IMPL | MECH | E-CFG+E-VER | network connections associated with communications sessions are terminated after the defined period of inactivity. |
 | 3.13.10[a] | IMPL | MECH | E-CFG+E-VER | cryptographic keys are established whenever cryptography is employed. |
 | 3.13.10[b] | IMPL | MECH | E-CFG+E-VER | cryptographic keys are managed whenever cryptography is employed. |
 | 3.13.11[-] | IMPL | MECH | E-CFG+E-VER | FIPS-validated cryptography is employed to protect the confidentiality of CUI. |
@@ -464,8 +470,8 @@ re-checked against the rule.
 |---|---|---|---|---|
 | 3.14.1[a] | DEF | MECH | E-CFG | the time within which to identify system flaws is specified. |
 | 3.14.1[b] | IMPL | MECH | E-CFG+E-VER | system flaws are identified within the specified time frame. |
-| 3.14.1[c] | DEF | ASSIST | E-SSP | the time within which to report system flaws is specified. Re-measured 2026-08-22, was MECH/E-CFG. |
-| 3.14.1[d] | IMPL | ASSIST | E-SSP | system flaws are reported within the specified time frame. Re-measured 2026-08-22, was MECH/E-CFG+E-VER. |
+| 3.14.1[c] | DEF | ASSIST | E-SSP | the time within which to report system flaws is specified. **Our remark:** until 2026-08-22 this said MECH and E-CFG. |
+| 3.14.1[d] | IMPL | ASSIST | E-SSP | system flaws are reported within the specified time frame. **Our remark:** until 2026-08-22 this said MECH and E-CFG+E-VER. |
 | 3.14.1[e] | DEF | MECH | E-CFG | the time within which to correct system flaws is specified. |
 | 3.14.1[f] | IMPL | MECH | E-CFG+E-VER | system flaws are corrected within the specified time frame. |
 | 3.14.2[a] | DEF | MECH | E-CFG | designated locations for malicious code protection are identified. |

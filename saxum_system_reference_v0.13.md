@@ -148,6 +148,14 @@ A standard binds only as far as the section that names it says.
 | TAI64N time labels | undated | §3.8 |
 | NIST SP 800-171 | revisions 2 and 3 | §18.10, §25.6, as a measure and not as a claim |
 
+The government of the United States publishes the last one, and the rule for
+CMMC, which refers to it:
+
+- revision 2: <https://doi.org/10.6028/NIST.SP.800-171r2>
+- revision 3: <https://doi.org/10.6028/NIST.SP.800-171r3>
+- CMMC, 32 CFR part 170:
+  <https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170>
+
 ## Abbreviations
 
 The terms of this system are defined in section 0. These are general:

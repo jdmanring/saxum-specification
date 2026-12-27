@@ -61,8 +61,11 @@ class Page:
 
     def inline(self, s, note=True):
         """Text to HTML: code, references, rule numbers and key words."""
-        parts = re.split(r"(`[^`]*`)", s)
+        parts = re.split(r"(`[^`]*`|<https://[^>\s]+>)", s)
         for k, p in enumerate(parts):
+            if p.startswith("<https://"):
+                parts[k] = f'<a href="{html.escape(p[1:-1])}">{html.escape(p[1:-1])}</a>'
+                continue
             if p.startswith("`") and p.endswith("`") and len(p) > 1:
                 if note and self.sec and self.sec not in self.index[p[1:-1]]:
                     self.index[p[1:-1]].append(self.sec)
@@ -400,6 +403,7 @@ def selftest():
         wrong = doc.replace("What it covers", f"See {lost}")
         assert faults(wrong, *page(wrong)) == [f"{lost} is not there"], faults(wrong, *page(wrong))
     assert "<th scope=col>a</th>" in out and "<td>d</td>" in out
+    assert p.inline("at <https://a.b/C.1-2>, <x>") == 'at <a href="https://a.b/C.1-2">https://a.b/C.1-2</a>, &lt;x&gt;'
     assert out.count("it is not.") == 2                       # in its place, and in the list
     assert faults(doc, out.replace("What it covers.", "What it."), p)
     assert "<pre>| no | &lt;table&gt;</pre>" in out and "<strong>last</strong>" in out
