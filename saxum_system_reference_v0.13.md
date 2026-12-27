@@ -2726,10 +2726,27 @@ a machine from ever starting.
 #### Why Limine
 
 Its configuration is a flat list of entries without scripting, which is close
-to "performs no evaluation" and simple to generate correctly. GRUB satisfies
-the requirement too. It would add reading Btrfs from the menu and unlocking an
-encrypted boot filesystem, and neither is needed here. A capability calls for
-a particular bootloader only when it must exist before the kernel runs.
+to "performs no evaluation" and simple to generate correctly. It starts UEFI
+and BIOS machines, takes a selection for one start from UEFI firmware, and
+compares every file that it loads with a stored hash (§18.10). It reads FAT and
+ISO 9660 and no other filesystem, so there is little in it to attack.
+
+| not chosen | why |
+|---|---|
+| GRUB | its configuration is a program in a language of its own. It reads many filesystems, unlocks an encrypted boot filesystem, and holds a selection for one start on BIOS too. The first two are not needed here, because the kernel and the initramfs do them. In February 2025 it published 73 patches for security flaws in one series, some of them in code for filesystems |
+| systemd-boot | systemd code, and UEFI only |
+| rEFInd | UEFI only |
+| ZFSBootMenu | it starts systems from OpenZFS only |
+
+What Limine costs: it cannot hold a selection for one start on BIOS
+([19.7-36]). Nearly all of its changes in the year before August 2026 came from
+two people. The reviewers of shim, the starter that Microsoft signs, accept
+GRUB and systemd-boot and ask for convincing reasons for anything else. The
+choice is looked at again before the work on Secure Boot starts.
+
+[5.1-7] Only the step that writes the menu, and the step that installs the
+bootloader, MAY know the form of its files. Another bootloader can then take
+its place without a change anywhere else.
 
 §27.10 owns what each selection resolves to on disk.
 
@@ -4573,10 +4590,10 @@ STATUS: REQUIRED
 
 The return to FALLBACKBOOT without a person is for a generation that was never
 CONFIRMED or that keeps failing ([19.7-29]), on a machine whose firmware can
-hold a selection for one start. In every other case a person selects the
-fallback entry in the boot menu (§5.1). Each entry is a complete system with
-its own kernel and initramfs, so a broken kernel in one does not affect the
-other.
+hold a selection for one start, or whose bootloader can ([19.7-36]). In every
+other case a person selects the fallback entry in the boot menu (§5.1). Each
+entry is a complete system with its own kernel and initramfs, so a broken
+kernel in one does not affect the other.
 
 **Rule:**
 
@@ -6053,16 +6070,27 @@ needs another bootloader.
 
 **Rule:**
 
-[18.10-5] The signature and the stored hash MUST be used together. With the
-signature alone the bootloader starts under Secure Boot and checks nothing that
-it loads.
+[18.10-42] While Secure Boot is on, the bootloader MUST start only what was
+checked, in one of these two ways. With a signature on the bootloader alone it
+starts and checks nothing that it loads.
 
-The configuration changes with every generation, so the bootloader is signed
-again at every rebuild. The machine's owner holds and enrolls the key, which
-is available on that machine then.
+- the stored hash seals the configuration, which names the hash of every file.
+  The configuration changes with every generation, so the bootloader is signed
+  again at every rebuild, and the owner's key has to be on that machine
+- the configuration is not sealed, and the bootloader starts only files whose
+  signature the firmware checks. Kernel, initramfs, and command line are one
+  such file for each generation. The menu can then change without a key
 
 **Rules:**
 
+- [18.10-43] a machine that takes the system as it was published ([19.3-2])
+  MUST be able to run with Secure Boot on without any private key on it. The
+  project signs the bootloader and the file of each published generation, and
+  the owner enrolls the public half
+- [18.10-44] a published generation that is stopped ([18.10-7]) MUST be refused
+  by the firmware or the bootloader, and not only be missing from the menu.
+  Otherwise whoever can write to the boot filesystem can put its signed file
+  back
 - [18.10-6] the project's build machines MUST NOT hold an owner's key
 - [18.10-7] it MUST be possible to stop an older generation with a known flaw
   from booting, even while its files are still in the store
@@ -6108,9 +6136,13 @@ Measured boot records what was loaded in the machine's security chip, where it
 has one. The bootloader does it when `measured_boot` is set, and always when
 Secure Boot is on and the hash of its configuration is stored.
 
-Not met ([18.10-5], [18.10-7], [18.10-8], [18.10-19], [18.10-24] to
-[18.10-28], [18.10-39]): nothing is signed, no key exists, and
-`measured_boot` is not set.
+Not met ([18.10-7], [18.10-8], [18.10-19], [18.10-24] to [18.10-28],
+[18.10-39], [18.10-42] to [18.10-44]): nothing is signed, no key exists, and
+`measured_boot` is not set. Limine lacks the second way of [18.10-42]: when its
+configuration is not sealed, it also starts kernels that nobody signed.
+
+Not decided: which program joins the parts of a generation into one file. The
+usual one is systemd code.
 
 **Rule:**
 
@@ -6505,7 +6537,7 @@ rebuild the whole operating system.
 - a failed update changes none of the references of §0.3. That protects the
   system's identity and not its availability (§0.8)
 - an update that does not pass the test of §19.7 is returned from without a
-  person on a UEFI machine. On a BIOS machine a person selects FALLBACKBOOT
+  person. A BIOS machine needs [19.7-36] for that
 - an update that was CONFIRMED and is later found to be wrong is not returned
   from automatically. A person selects the older generation
 
@@ -6575,7 +6607,7 @@ the implementation declares:
   watchdog MUST NOT run out while a shell is open for a repair
 - [19.7-26] when the test has not passed within a declared time, the machine
   MUST restart, if another generation is offered next and nobody has logged in.
-  Where the next start would be the same generation ([19.7-7], [19.7-9]), it
+  Where the next start would be the same generation ([19.7-7], [19.7-37]), it
   MUST NOT, because it would restart without end
 - [19.7-27] the status report (§9.2) MUST say whether the machine has a
   watchdog. Without one, a person has to switch it off and on after a hang, and
@@ -6601,9 +6633,23 @@ the implementation declares:
   may just be away. A second one in a row MUST use it up, because an update can
   also break the screen or the keyboard at this question
 
-[19.7-9] The firmware of a BIOS machine cannot hold a selection for one start.
-There the new generation stays the default, a person selects FALLBACKBOOT, and
-the menu MUST be shown for at least five seconds.
+The firmware of a BIOS machine cannot hold a selection for one start.
+
+- [19.7-36] on a BIOS machine the bootloader itself MUST hold the selection for
+  one start. It MUST erase it before it starts the kernel, and MUST NOT change
+  the structure of a filesystem for that
+- [19.7-37] until the bootloader can do that, the menu of a BIOS machine MUST
+  be shown for at least five seconds. The new generation is the default there.
+  Its initramfs MUST make FALLBACKBOOT the default again, after the passphrase
+  of the disk was accepted and before it mounts the root filesystem. The test
+  makes the new one the default for good
+
+When the kernel fails before the initramfs has come that far, [19.7-37] does
+not help. A person selects FALLBACKBOOT in the menu then.
+
+Not met ([19.7-36], [19.7-37]): on a BIOS machine the new generation stays the
+default, whether it works or not. Limine never writes to a disk there. A change
+to it is offered to its makers first.
 
 Not met ([19.7-5], [19.7-17], [0.3-6], [19.7-25] to [19.7-33]): the test looks
 at the login only. It checks neither the root filesystem nor the ESSENTIAL
@@ -9361,7 +9407,7 @@ DISPOSITION: REQUIRED, NOT BUILT
 | bootctl | REPLACED by `boot.loader.update`, the build layer's step that writes the menu |
 | kernel-install | REPLACED by the same step, which copies a generation's kernel and initramfs to the boot filesystem |
 | bless-boot | REPLACED by `boot-trial`: a new generation gets one start and has to prove itself (§19.7) |
-| ukify | OMITTED. It joins kernel, initramfs and command line into one signed file (below) |
+| ukify | REQUIRED, NOT BUILT, by a program that is not systemd code. It joins kernel, initramfs and command line into one signed file (below) |
 | sbsign | REQUIRED, NOT BUILT. It signs the bootloader. The signature covers what every generation boots (§18.5) |
 | keyutil | REQUIRED, NOT BUILT. It handles the keys for that |
 | pcrextend | REQUIRED, NOT BUILT. It records what was started. Limine does so when `measured_boot` is set |
@@ -9373,11 +9419,16 @@ DISPOSITION: REQUIRED, NOT BUILT
 
 #### What it costs
 
-Limine carries a hash of its configuration, and the configuration changes with
-every generation. The bootloader is therefore signed again at every rebuild,
-and the owner's key has to be on that machine. A unified kernel image would be
-signed once for each kernel. It is declined, because Limine's signature and
-hash protect the same things.
+Where an owner builds a system of their own, Limine carries a hash of its
+configuration, and the configuration changes with every generation. The
+bootloader is therefore signed again at every rebuild, and the owner's key has
+to be on that machine.
+
+A published generation is one file that the project signs once ([18.10-43]), so
+no private key lies on the machine. Limine still shows the menu and takes the
+selection for one start, and BIOS machines, which have no Secure Boot, are not
+affected. An earlier version declined such files, because it took them for a
+replacement of the bootloader.
 
 The build layer offers nothing for Secure Boot or measured boot, so this work
 is the project's own.
@@ -10580,7 +10631,7 @@ component that takes the place of another one in §3 gets its line here.
 | s6-linux-init | a first program written by hand, which would do the same work without its author's tests. Nothing supervises it, so an error in it cannot be repaired in place |
 | execline | a shell. None stays in memory for each service, and nothing splits words or expands names (B.3.3) |
 | SixOS | the service modules of NixOS, which write systemd units (§3.2.2) |
-| Limine | GRUB, which has a script language (§5.1), and systemd-boot, which is systemd code |
+| Limine | GRUB, systemd-boot, rEFInd, and ZFSBootMenu. §5.1 has the reasons |
 | mdevd, libudev-zero | systemd's udev, and eudev, which is a fork of it (§0.9) |
 | dbus-broker | dbus-daemon, which opens files, looks up users, and starts programs in the process that passes the messages. Here a separate launcher does that (§6.2.3). busd was not ready and could not start a service |
 | ConsoleKit2 | elogind, which is systemd code (§0.9), and turnstile, which does not track seats and has no library for programs that ask about sessions |
@@ -10784,7 +10835,9 @@ A number in this table is never used again.
 | 18.2-16 | 0.10 | [18.2-22]. It kept a known dock off while the screen was locked, and said nothing about a machine with an IOMMU |
 | 18.4-1 | 0.10 | [18.4-3]. It let what a terminal shows change the clipboard |
 | 18.10-4 | 0.10 | [18.10-22]. It allowed a desktop to give every program of a person the rights of root |
+| 18.10-5 | 0.13 | [18.10-42]. It allowed only the way that needs the owner's key on the machine |
 | 18.8-6 | 0.13 | [18.8-7]. It named only network protocols, and the kernel loads other modules on request too |
+| 19.7-9 | 0.13 | [19.7-36] and [19.7-37]. It left the return on a BIOS machine to a person |
 | 22.4-4 | none | only a draft of 0.9 had it. See [18.3-1] |
 | 25.4-17 | none | only a draft of 0.9 had it |
 | 25.9-6 | 0.10 | [25.9-10]. It named only an update, and other actions change what the chip measures too |

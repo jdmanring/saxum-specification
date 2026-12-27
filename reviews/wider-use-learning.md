@@ -1,6 +1,6 @@
 # The wider use of Saxum: learning, teaching, and research
 
-`wider-use-learning.md`, made on 2026-12-26 from draft 0.13 of the specification.
+`wider-use-learning.md`, made on 2026-12-27 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -58,7 +58,7 @@ the project's list of decisions names James. For the others that list has nothin
 | building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS, and the newest change in the revision used here is of 2026-10-28. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
 | C library | glibc on every edition, because the desktops, the graphics driver, and Steam need it. The programs that run before the services, and the emergency shell, are to be static, with musl today (§1, [1-12]). James also wants an experiment with a third C library. LLVM's is the one that a proposal names (32bit-2) | James, on record. LLVM's library was not compared when glibc was chosen | The reasons for glibc do not hold for a server by themselves. There the argument is that people install the same packages of nixpkgs, which are built and tested with glibc |
 | processors | 64-bit x86. One set of packages for AMD Zen 4, and one for every 64-bit PC (§18.3) | James, on record | None. This is settled. CachyOS has offered packages for Zen 4 and Zen 5 since July 2024, names 5 to 20 percent for `x86-64-v3` over the lowest level, and more with AVX-512 where a program uses it (<https://wiki.cachyos.org/features/optimized_repos/>, read on 2026-12-26). The set for every 64-bit PC is there for the other machines |
-| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | not on record | With Secure Boot it has to be signed again at every rebuild, so the owner's key has to be on that machine (§25.11). A signed file for each kernel would avoid that |
+| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | the editor, on a question of James, 2026-12-27 | Two people make nearly all of its changes. It holds no selection for one start on old computers ([19.7-36]), and it starts unsigned kernels when its menu is not sealed ([18.10-42]). Both need a change to Limine |
 | desktops | KDE Plasma 6, and XFCE. neXtFCE is to grow out of XFCE, and none of it is built (§2.1) | James, on record | A desktop is years of work for one person. Improving XFCE itself may give people more, sooner |
 | X11 | XLibre, where an X11 session is offered (§3.1) | James, on record | None about the choice. XLibre is maintained: its stable series had a release on 2026-12-09 (25.1.12, <https://github.com/X11Libre/xserver/releases>). Artix dropped it in 2026 and named many fault reports. Its packages were weeks behind the releases of XLibre, and nobody has shown whether that caused the reports. What is missing is a test on this system, and a decision which of its series is followed |
 | sessions and seats | ConsoleKit2 and seatd, because elogind is systemd code (§25.4) | not on record | Few people work on ConsoleKit2, and this project already carries changes to it |
@@ -305,6 +305,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[18.6-14]** (not met) where accounts come from a directory service, the machine declaration MUST name it. A name that the service has MUST NOT be a local account too. Somebody who has logged in on this machine before MUST still be able to when the service does not answer
 - **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
 - **[18.10-14]** (not met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
+- **[18.10-42]** (not met) While Secure Boot is on, the bootloader MUST start only what was checked, in one of these two ways. With a signature on the bootloader alone it starts and checks nothing that it loads.
 - **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
 - **[18.11-2]** (not met) a program of an edition that can do this MUST be shipped with it switched off
 - **[18.11-4]** (not checked) installing, using, and updating the system MUST NOT need an account with any company
@@ -314,6 +315,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[18.12-4]** (not met) setting, changing, or removing a limit MUST NOT change or remove a file of the account
 - **[18.12-5]** (not met) a limit MUST NOT be set, changed, or removed without the privilege of §18.6. More than one person MAY have it
 - **[18.12-7]** (not checked) making an account MUST NOT ask for an age or a day of birth, and nothing in the system MAY depend on one. A deployment MAY add the question where a law demands it of that deployment
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.11-1]** (not met) a person MUST be able to start any kept generation so that nothing which is written during that session is there after the next start
 - **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be replaced or left out, or the program is not offered as complete
 - **[22.7-11]** (not met) a program that is "free of charge" or "from its makers" MUST NOT be on an installation medium, because somebody may sell the medium. The project's cache MUST NOT hold a file of the kind "from its makers", and a test MUST ask the cache for each

@@ -24,7 +24,7 @@ An answer is offered under the license of this repository, like any other contri
 | [`games.md`](games.md) | Games and their preservation | 2 | 1 | 5 | 15 |
 | [`local-ai.md`](local-ai.md) | A model that sees the screen | 3 | 0 | 0 | 13 |
 | [`next-desktop.md`](next-desktop.md) | The next desktop: neXtFCE | 17 | 6 | 1 | 86 |
-| [`secure-boot.md`](secure-boot.md) | Secure Boot | 3 | 0 | 0 | 45 |
+| [`secure-boot.md`](secure-boot.md) | Secure Boot | 2 | 0 | 0 | 46 |
 | [`space-and-resilience.md`](space-and-resilience.md) | Space systems and resilience | 7 | 6 | 8 | 102 |
 | [`storage.md`](storage.md) | Storage | 6 | 2 | 6 | 138 |
 | [`text-console.md`](text-console.md) | The text console | 0 | 0 | 1 | 23 |

@@ -1,6 +1,6 @@
 # The wider use of Saxum: games, and playing together
 
-`wider-use-playing.md`, made on 2026-12-26 from draft 0.13 of the specification.
+`wider-use-playing.md`, made on 2026-12-27 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -58,7 +58,7 @@ the project's list of decisions names James. For the others that list has nothin
 | building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS, and the newest change in the revision used here is of 2026-10-28. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
 | C library | glibc on every edition, because the desktops, the graphics driver, and Steam need it. The programs that run before the services, and the emergency shell, are to be static, with musl today (§1, [1-12]). James also wants an experiment with a third C library. LLVM's is the one that a proposal names (32bit-2) | James, on record. LLVM's library was not compared when glibc was chosen | The reasons for glibc do not hold for a server by themselves. There the argument is that people install the same packages of nixpkgs, which are built and tested with glibc |
 | processors | 64-bit x86. One set of packages for AMD Zen 4, and one for every 64-bit PC (§18.3) | James, on record | None. This is settled. CachyOS has offered packages for Zen 4 and Zen 5 since July 2024, names 5 to 20 percent for `x86-64-v3` over the lowest level, and more with AVX-512 where a program uses it (<https://wiki.cachyos.org/features/optimized_repos/>, read on 2026-12-26). The set for every 64-bit PC is there for the other machines |
-| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | not on record | With Secure Boot it has to be signed again at every rebuild, so the owner's key has to be on that machine (§25.11). A signed file for each kernel would avoid that |
+| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | the editor, on a question of James, 2026-12-27 | Two people make nearly all of its changes. It holds no selection for one start on old computers ([19.7-36]), and it starts unsigned kernels when its menu is not sealed ([18.10-42]). Both need a change to Limine |
 | desktops | KDE Plasma 6, and XFCE. neXtFCE is to grow out of XFCE, and none of it is built (§2.1) | James, on record | A desktop is years of work for one person. Improving XFCE itself may give people more, sooner |
 | X11 | XLibre, where an X11 session is offered (§3.1) | James, on record | None about the choice. XLibre is maintained: its stable series had a release on 2026-12-09 (25.1.12, <https://github.com/X11Libre/xserver/releases>). Artix dropped it in 2026 and named many fault reports. Its packages were weeks behind the releases of XLibre, and nobody has shown whether that caused the reports. What is missing is a test on this system, and a decision which of its series is followed |
 | sessions and seats | ConsoleKit2 and seatd, because elogind is systemd code (§25.4) | not on record | Few people work on ConsoleKit2, and this project already carries changes to it |
@@ -271,11 +271,13 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[18.2-9]** (met) a home directory MUST NOT be readable by another ordinary account
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
 - **[18.4-6]** (not met) where a game or another program can load additions from strangers that contain programs, the store MUST offer it with these switched off, and MUST say that such an addition can do whatever the program can do
+- **[18.10-42]** (not met) While Secure Boot is on, the bootloader MUST start only what was checked, in one of these two ways. With a signature on the bootloader alone it starts and checks nothing that it loads.
 - **[18.12-1]** (not met) a limit MUST be shown to the person whose account it is, in plain words, with who set it and since when
 - **[18.12-2]** (not met) the system MUST NOT report to whoever set a limit what the person does, reads, or writes. It MAY count the time that the limit is about, and both MUST see that number
 - **[18.12-5]** (not met) a limit MUST NOT be set, changed, or removed without the privilege of §18.6. More than one person MAY have it
 - **[19.7-23]** (not met) a service whose stored data changes its form with its version MUST declare where the data lies, and which versions can read it
 - **[19.7-24]** (not met) while [19.7-21] names a service, the system MUST offer to bring back the copy that [19.7-16] asks for. It MUST first say when the copy was made, and that everything written since then is lost. A person starts this. Where no copy was kept, it MUST say so before the older generation starts
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[22.7-9]** (not met) the page of a program MUST say its kind in plain words before anything else
 - **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be replaced or left out, or the program is not offered as complete
 - **[22.7-11]** (not met) a program that is "free of charge" or "from its makers" MUST NOT be on an installation medium, because somebody may sell the medium. The project's cache MUST NOT hold a file of the kind "from its makers", and a test MUST ask the cache for each
