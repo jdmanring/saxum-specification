@@ -40,4 +40,4 @@ The numbers count judgments. An idea can have two, when one half of it was accep
 | `games.md` | [`games.tsv`](games.tsv), [`games-README.md`](games-README.md) | the list of games, and how to correct it |
 | `cmmc.md` | [`sp800-171r2-evidence-inventory.md`](sp800-171r2-evidence-inventory.md) | the 320 questions of an assessor, and who can answer each |
 
-A program makes these files, so a change to one of them is lost. Propose it in an issue.
+A program makes every file in this directory, so a change to one of them is lost. Propose it in an issue.

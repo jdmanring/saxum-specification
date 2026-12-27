@@ -25,9 +25,10 @@ Define a reproducible, systemd-free Linux architecture with:
 - applications from Nix, Flatpak, and converted packages (§22.4)
 
 This document states what the system must be and why. What has been built, how
-to build it, and how to run it are in the implementation repository. Where the
-two disagree about what is required, this document is right. Where they
-disagree about what exists, the implementation is.
+to build it, and how to run it are in the implementation repository, `saxum`.
+`README.md` says whether it is public. Where the two disagree about what is
+required, this document is right. Where they disagree about what exists, the
+implementation is.
 
 ## Scope
 
@@ -2743,9 +2744,10 @@ ISO 9660 and no other filesystem, so there is little in it to attack.
 
 What Limine costs: it cannot hold a selection for one start on BIOS
 ([19.7-36]). Nearly all of its changes in the year before August 2026 came from
-two people. The reviewers of shim, the starter that Microsoft signs, accept
-GRUB and systemd-boot and ask for convincing reasons for anything else. The
-choice is looked at again before the work on Secure Boot starts.
+two people. The reviewers of shim, the starter that Microsoft signs, say that
+they "really only have experience with using GRUB2 or systemd-boot", and that
+anything else "is going to require some convincing". The choice is looked at
+again before the work on Secure Boot starts.
 
 [5.1-7] Only the step that writes the menu, and the step that installs the
 bootloader, MAY know the form of its files. Another bootloader can then take

@@ -309,10 +309,13 @@ def tool(name, package):
     here = shutil.which(name)
     if here:
         return here
+    if not shutil.which("nix"):
+        raise SystemExit(f"publish: {name} is missing. Install {package.split('.')[-1]}")
+    print(f"publish: {name} is not installed, so Nix fetches {package}", file=sys.stderr)
     got = subprocess.run(["nix", "build", "--max-jobs", "0", "--no-link", "--print-out-paths",
                           "nixpkgs#" + package], capture_output=True, text=True)
     if got.returncode:
-        raise SystemExit(f"publish: {name} is not installed, and Nix could not fetch it:\n{got.stderr}")
+        raise SystemExit(f"publish: Nix could not fetch {package}. Install it yourself:\n{got.stderr}")
     return got.stdout.split()[0] + "/bin/" + name
 
 

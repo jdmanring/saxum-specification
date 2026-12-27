@@ -21,8 +21,10 @@ by one person, James Manring, with the help of AI systems. The first release wil
 | report an error or propose something | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | argue with a judgment about a proposal | [`reviews/`](reviews/README.md) |
 
-The text is long. `python3 scripts/publish.py` makes a web page of it, `build/saxum-0.13.html`, with a table of
-contents, a link on every reference, and an index. With `--pdf` it makes a book as well.
+The text is long, and GitHub shows it without links between the rules. A web page with a table of contents, a link on
+every reference, and an index is on the
+[Releases page](https://github.com/jdmanring/saxum-specification/releases), together with a book as PDF.
+`python3 scripts/publish.py --pdf` makes both in `build/`.
 
 ## How to read it
 
