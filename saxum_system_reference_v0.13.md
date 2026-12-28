@@ -8699,6 +8699,8 @@ It takes no device or subsystem as an argument, so it does not replace a
 | cameras, sound | groups `video` and `audio`, but see [25.3-3] |
 | optical drives, serial ports | groups `cdrom` and `dialout` |
 | a phone or a camera on USB | group `video`, but see [25.3-3] |
+| the brightness of a monitor on a cable (the i2c buses of a graphics card) | group `video` |
+| the i2c buses of the mainboard, which lead to memory and voltage | root |
 | receivers for television and radio | group `radio` |
 | a radio that can transmit, as [7.5-1] means it | group `radio-tx` |
 | the adapter that controls a television through its cable (HDMI-CEC) | group `cec` |
