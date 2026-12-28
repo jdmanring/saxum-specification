@@ -304,7 +304,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[14-29]** (not checked) an exception MUST NOT cover a failure that loses a person's data, that keeps a supported machine from starting or from going back, or that makes a protection weaker than in the release before. That a machine is old is no reason for one
 - **[17.4-4]** (not met) the live medium MUST offer the same aids as the installed desktop: a screen reader, magnification, and high contrast (§2.1)
 - **[17.6-1]** (not met) The installer MUST determine, about the machine it installs on: the graphics processor (NVIDIA, AMD, or Intel); the audio hardware; the network interfaces; the storage devices; the processor and the memory
-- **[18.3-16]** (met) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a Zen 4 can run this system
+- **[18.3-16]** (not checked) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a Zen 4 can run this system
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
 - **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done

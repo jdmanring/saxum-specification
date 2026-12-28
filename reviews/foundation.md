@@ -568,5 +568,3 @@ When Saxum must create a new interface, that interface should itself be:
 * implementation-independent;
 * designed for long-term compatibility.
 ~~~~
-
-No chapter was found for SIX-16. If one of them is yours, send its text again.

@@ -171,7 +171,7 @@ Good, and work on them helps now:
 | idea | what it is | what is missing |
 |---|---|---|
 | XA-1 | As capable as Plasma and as light as XFCE | neXtFCE. The goal of neXtFCE itself. Research comes first and is read before a part is written. First steps, each useful alone: a list of what the edition has and lacks ([2.1-21]), a record of the interfaces that it needs ([3.1-13], [3.5-1]), a copy before a panel or the shortcuts are replaced ([24.5-15]), and a command that describes the desktop ([9.3-1]) |
-| XA-4 | Small programs on the panel and the desktop that cannot bring it down | neXtFCE. The panel can already run every plugin as a program of its own on Wayland, and starts it again after a crash. It is off as shipped (setting /force-all-external). First step: switch it on in a guest, end one plugin, and write down what looks wrong and how much memory it takes |
+| XA-4 | Small programs on the panel and the desktop that cannot bring it down | neXtFCE. The panel can already run every plugin as a program of its own on Wayland, and starts it again after a crash. XFCE ships with this switched off (the setting `force-all-external` of its panel). First step: switch it on in a guest, end one plugin, and write down what looks wrong and how much memory it takes |
 | XA-5 | One search field for programs, files, settings, and windows | neXtFCE. The search field, after the command of [9.3-1] exists. First step: that command, reading only |
 | XA-6 | Whole workplaces to switch between, such as Work and Gaming | neXtFCE. A panel arrangement, a set of settings, and a group of programs together, after [24.5-16] and [24.5-19]. First step: a script that starts such a group |
 | XA-14 | Each arrangement of screens is remembered | neXtFCE. Workspaces, panels, and wallpaper of its own for each screen. First step: write down which of these xfwl4, the panel, and xfdesktop can do today |
@@ -179,7 +179,7 @@ Good, and work on them helps now:
 | XA-16 | The settings program also manages the system | §9. The pages of the control center, with services, updates, features, and logs first. First step: the commands behind them, which a page only calls |
 | XA-22 | Fewer effects on battery, in a game, and when memory is short | neXtFCE. A setting, off as shipped, that also uses fewer effects on battery or in a game. The person switches it on, so nothing changes unasked. First step: measure what the effects cost on battery |
 | XA-30 | A table that compares every feature with the best one elsewhere | neXtFCE. The best program for each task. First step: the list of [2.1-21]. Its gaps say where to look |
-| XA-31 | What a file manager has to be able to do | neXtFCE. Thunar is recommended to him. It has tabs, two panes, undo, a file highlight, and an editor for the order of its menu. First step: compare the list in chapter 24 with Thunar 4.21.9 and name what is missing, then open a folder with 100,000 files and write down the time and the memory |
+| XA-31 | What a file manager has to be able to do | neXtFCE. The editor recommends Thunar, the file manager of XFCE. It has tabs, two panes, undo, a file highlight, and an editor for the order of its menu. First step: compare the list in chapter 24 with Thunar 4.21.9 and name what is missing, then open a folder with 100,000 files and write down the time and the memory |
 | XA-40 | Which toolkit and which language a new part of the desktop uses | neXtFCE. The two documents disagree. One wants Qt first, the other the best one for each part. First step: for the first new part, write down which one was chosen and why |
 | XN-1 | A modern desktop made from XFCE | neXtFCE. With XA-1 |
 | XN-7 | One settings program that finds every setting | neXtFCE. One program for all of them. First step: one searchable list that opens the pages which exist |
@@ -217,7 +217,7 @@ None.
 |---|---|---|
 | XA-2 | What XFCE lacks is taken from the best existing program, and written only as a last step | §3.1. The system is put together from existing parts |
 | XA-5 | One search field for programs, files, settings, and windows | §2.1. Both desktops ship a launcher that finds programs |
-| XA-11 | One interface to windows for X11 and Wayland | §3.1. The library of XFCE for this is part of the edition |
+| XA-11 | One interface to windows for X11 and Wayland | §3.1. The library of XFCE for this is among the packages that the edition declares |
 | XA-18 | Accessibility is planned from the beginning | §2.1, §14 |
 | XA-20 | When a part of the desktop crashes, the rest goes on and says so | [26.1-4], §6.5. Every crash leaves a record |
 | XA-22 | Fewer effects on battery, in a game, and when memory is short | [21.7-3]. A person's setting for less motion is followed |

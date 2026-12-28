@@ -5,164 +5,173 @@ programs you use. They say that it protects children. Saxum Linux will not do it
 there will be none.
 
 You do not have to take our word for the reasons. Every statement about somebody else on this page links to its
-source: laws, court orders, government agencies, and the companies' own pages. Where something is not proven, the
-page says so. All of it was read on 27 and 28 December 2026.
+source, and a number leads to [the full list](#sources) with author, date, page, and a stored copy. Most sources are
+laws, court papers, government agencies, and the companies' own pages. A few are news reports, and what a Linux project
+says is often on its blog or in its forum. Where something is not proven, the page [says so](#what-is-not-proven). All
+of it was read on 27 and 28 December 2026.
 
 ## The case in short
 
 - **It is meant for your computer, not only for websites.** A bill in the Congress of the United States would
-  [require "any user of the operating system"](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
+  [require "any user of the operating system"](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250]
   to give a date of birth. Meta, the company behind Facebook and Instagram, argues for the check ["at the App
-  Store/OS level"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/). OS means operating system.
+  Store/OS level"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026]. OS means operating system.
 - **Age is advertising data.** Meta said in 2023: ["Age and location will be the only information about a teen that
-  we'll use to show them ads."](https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/) It makes
+  we'll use to show them ads."](https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/)[^meta-2023] It makes
   ["substantially all of our
-  revenue"](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm) with advertising.
+  revenue"](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)[^meta-10k] with advertising.
 - **The promise of safety was made before.** Facebook asked for telephone numbers to protect accounts, and [used
   them for advertising without saying
-  so](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook),
+  so](https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_complaint_filed_7-24-19.pdf)[^fb-complaint],
   the government of the United States charged. [Twitter did the
-  same](https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads),
+  same](https://www.ftc.gov/system/files/ftc_gov/pdf/2023062TwitterComplaint.pdf)[^tw-complaint],
   it charged. Facebook settled for 5 billion dollars, and Twitter for 150 million.
 - **Those who pay for the campaign stay in the dark.** The director of a group that works for such laws confirmed
   to lawmakers that technology companies pay for it, and [would not name
-  them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html).
+  them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare].
 - **Experts doubt that it protects children.** 438 scientists who work on security and privacy call such checks
-  ["easy to bypass"](https://csa-scientist-open-letter.org/ageverif-Feb2026), and fear that the rules "might cause
+  ["easy to bypass"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists], and fear that the rules "might cause
   more harm than good".
 
 ## What is being asked of your computer
 
 | where | what the operating system has to do | state in December 2026 | open systems |
 |---|---|---|---|
-| Brazil | [ask for the age and check it "by a reliable method"](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm) (our translation), then pass a signal to makers of apps | in force since March 2026 | no exception found |
-| Illinois | [ask for the age](https://www.ilga.gov/Legislation/PublicActs/View/104-0664), and pass on an age group | law, from January 2028 | no exception |
-| California | [ask for the age](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856), and pass on an age group | law, from January 2027 | left out by section 1798.500 (g)(2) |
-| Colorado | [ask for the age](https://leg.colorado.gov/bills/sb26-051), and pass on an age group | law, from 2028 | left out, [if the provider does not hinder the installation of changed versions](https://leg.colorado.gov/bill_files/115998/download) (a scan, section 6-30-105 (3)(e)) |
-| United States | [require "the date of birth"](https://www.congress.gov/bill/119th-congress/house-bill/8250/text) to set up an account and to use the system | a bill, not voted on | no exception |
+| Brazil | [ask for the age and check it "by a reliable method"](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm)[^brazil] (our translation), then pass a signal to makers of apps | in force since March 2026 | no exception found |
+| Illinois | [ask for the age](https://www.ilga.gov/Legislation/PublicActs/View/104-0664)[^illinois], and pass on an age group | law, from January 2028 | no exception |
+| California | [ask for the age](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)[^california], and pass on an age group | law, from January 2027 | left out by section 1798.500 (g)(2) |
+| Colorado | [ask for the age](https://leg.colorado.gov/bills/sb26-051)[^colorado], and pass on an age group | law, from 2028 | left out, [if the provider does not hinder the installation of changed versions](https://leg.colorado.gov/bill_files/115998/download)[^colorado-act], section 6-30-105 (3)(e) |
+| United States | [require "the date of birth"](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250] to set up an account and to use the system | a bill, not voted on | no exception |
 
 Other laws put the duty on app stores. The one in Texas makes them check ages, and a federal appeals court has [let
 it take
-effect](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)
+effect](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]
 while the case goes on.
 
-This is our reading. We are not lawyers.
+This is our reading. We are not lawyers, and no lawyer has reviewed this page.
 
 ## The pattern: first safety, then advertising
 
 In 2022 the head of the Federal Trade Commission said this about Twitter: it ["obtained data from users on the
 pretext of harnessing it for security purposes but then ended up also using the data to target users with
-ads"](https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads).
+ads"](https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads)[^tw-ftc].
 More than 140 million people were affected.
 
 Twitter is not alone.
 
 | who | what people were told, or not told | what the authority or the jury says happened | how it ended |
 |---|---|---|---|
-| Facebook, 2019 | the telephone number is for a security feature | [also used for advertising](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook) | 5 billion dollars, settled, for this and other charges |
-| Twitter, 2022 | the telephone number and e-mail address are for the safety of your account | [also used for advertising](https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads) | 150 million dollars, settled |
-| Facebook, 2026 | it does not give your personal information to advertisers | a jury found that this and other statements were [false or misleading, and willfully so](https://nmdoj.gov/press-release/jury-finds-facebook-violated-new-mexico-consumer-protection-law-faces-billions-in-potential-civil-penalties/) | [25 billion dollars](https://iapp.org/news/a/new-mexico-court-orders-meta-to-pay-25b-over-cambridge-analytica-incident), first court, in the case of New Mexico about Cambridge Analytica and what followed. The sum is also for statements about hate speech and false information. Meta expects a reversal |
-| Meta, 2022 | what it relied on was "not clearly outlined to users" | [advertising based on behavior](https://www.dataprotection.ie/en/news-media/data-protection-commission-announces-conclusion-two-inquiries-meta-ireland) without a valid legal basis | 390 million euros, decided by the authority. In December 2026 a court of the European Union called this processing ["particularly intrusive"](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62024TJ0008) in a related case |
-| LinkedIn, which belongs to Microsoft, 2024 | consent was not "sufficiently informed" | [targeted advertising](https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million) without a valid legal basis | 310 million euros, decided by the authority |
-| Google, 2026 | people "could have been unaware" | their location was used to ["influence them with ads"](https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location) | 403 million euros, decided by the authority |
+| Facebook, 2019 | the telephone number is for a security feature | [also used for advertising](https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_complaint_filed_7-24-19.pdf)[^fb-complaint] | [5 billion dollars](https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_order_filed_7-24-19.pdf)[^fb-order], settled, for this and other charges |
+| Twitter, 2022 | the telephone number and e-mail address are for the safety of your account | [also used for advertising](https://www.ftc.gov/system/files/ftc_gov/pdf/2023062TwitterComplaint.pdf)[^tw-complaint] | [150 million dollars](https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads)[^tw-ftc], settled |
+| Facebook, 2026 | ["We do not sell data or give your personal data to advertisers, period."](https://nmdoj.gov/wp-content/uploads/meta_facebook-verdict_Redacted.pdf)[^nm-verdict] | an unfair or deceptive practice, and a willful one. The jury found the same of 25 other statements | [25 billion dollars](https://nmdoj.gov/wp-content/uploads/Facebook-Judgement.pdf)[^nm-judgment], first court, New Mexico, for all 26. Others were about hate speech and false information. Meta [expects a reversal](https://iapp.org/news/a/new-mexico-court-orders-meta-to-pay-25b-over-cambridge-analytica-incident)[^iapp] |
+| Meta, 2022 | what it relied on was "not clearly outlined to users" | [advertising based on behavior](https://www.dataprotection.ie/en/news-media/data-protection-commission-announces-conclusion-two-inquiries-meta-ireland)[^ie-meta] without a valid legal basis | 390 million euros, decided by the authority. In December 2026 a court of the European Union called this processing ["particularly intrusive"](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62024TJ0008)[^eu-t824] in a related case |
+| LinkedIn, which belongs to Microsoft, 2024 | consent was not "sufficiently informed" | [targeted advertising](https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million)[^ie-linkedin] without a valid legal basis | 310 million euros, decided by the authority |
+| Google, 2026 | people "could have been unaware" | their location was used to ["influence them with ads"](https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location)[^ie-google] | 403 million euros, decided by the authority |
 
 With children:
 
 | who | what the authorities charged | how it ended |
 |---|---|---|
-| YouTube, 2019 | it followed children across the web without asking their parents, and [earned millions with ads aimed at them](https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law) | 170 million dollars, settled |
-| Microsoft, 2023 | children under 13 who signed up for Xbox saw [a pre-checked box "to share user data with advertisers"](https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-will-require-microsoft-pay-20-million-over-charges-it-illegally-collected-personal-information), until 2019 | 20 million dollars, settled |
-| Amazon, 2023 | it kept the voices of children, against the wish of their parents, [and trained its software with them](https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever) | 25 million dollars, settled |
-| Meta, 2026 | it [collected and used the data of children under 13](https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-transformative-17-billion-settlement-meta), and misled the public about safety | [about 18 billion dollars](https://about.fb.com/news/2026/08/agreement-with-state-attorneys-general-supporting-teens/) by Meta's own count, settled |
+| YouTube, 2019 | it followed children across the web without asking their parents, and [earned "close to $50 million" with such ads](https://www.ftc.gov/system/files/documents/cases/youtube_complaint.pdf)[^yt-complaint] on a few channels that were given as examples | [170 million dollars](https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law)[^yt-ftc], settled |
+| Microsoft, 2023 | before 2019, people who opened an Xbox account saw a box that was already checked: ["Enhance my online experiences by letting Microsoft Advertising use my account information."](https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftcomplaintcivilpenalties.pdf)[^ms-complaint] Children under 13 saw it before anybody asked for a parent | [20 million dollars](https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftproposedstiporder.pdf)[^ms-order], settled |
+| Amazon, 2023 | it kept what children had said, in writing, when parents had asked it to delete the recordings, [and trained its software with them](https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Complaint-%28Dkt.1%29.pdf)[^az-complaint] | [25 million dollars](https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Proposed-Stipulated-Order-%28Dkt.-2-1%29.pdf)[^az-order], settled |
+| Meta, 2026 | it [collected and used the data of children under 13](https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-transformative-17-billion-settlement-meta)[^ca-meta], and misled the public about safety | [about 18 billion dollars](https://about.fb.com/news/2026/08/agreement-with-state-attorneys-general-supporting-teens/)[^meta-agreement] by Meta's own count, settled |
 
-A settlement is not a finding of guilt.
+A settlement is not a finding of guilt. Facebook, YouTube, Microsoft, and Amazon neither admitted nor denied the
+charges, and Meta [denies](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent] those of the states.
+
+New Mexico is different, because there a jury and a judge decided. The judge wrote that what Facebook had said about
+the control of people over their data was ["a systematic pattern of deception at the core of Facebook's business
+model"](https://nmdoj.gov/wp-content/uploads/Facebook-Judgement.pdf)[^nm-judgment]. A higher court can still change that.
 
 The penalties came years after the data was used. The complaints against Meta in Europe were made [on the first day
 of the new law, 25 May
-2018](https://www.dataprotection.ie/en/news-media/data-protection-commission-announces-conclusion-two-inquiries-meta-ireland),
+2018](https://www.dataprotection.ie/en/news-media/data-protection-commission-announces-conclusion-two-inquiries-meta-ireland)[^ie-meta],
 and decided at the end of 2022. The decision about Google is from 2026, and looks at [the time up to February
-2020](https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location).
+2020](https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location)[^ie-google].
 
 ## Who asks for these laws
 
-This is a business now. In 2021 not one lobbying report to the Congress of the United States named "age
-verification". In 2025 there were 31, and in 2026 there are [64 so
-far](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2026&page_size=1).
+This is a business now. In 2021 [not one](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2021&page_size=1)[^lda-2021]
+lobbying report to the Congress of the United States named "age verification". In 2025 there were
+[31](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2025&page_size=1)[^lda-2025], and in 2026 there are [64 so
+far](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2026&page_size=1)[^lda-2026].
 That is our count in the official register, for and against together. The companies that sell such checks have [an
-association of their own, with more than 35 members](https://avpassociation.com/), and one of its stated aims is to
+association of their own, with more than 35 members](https://avpassociation.com/)[^avpa], and one of its stated aims is to
 represent them to lawmakers.
 
 **Meta** (Facebook, Instagram, WhatsApp) says it openly. In May 2026 it wrote: ["legislation should require app
 stores to verify age and provide apps and developers with this
-information"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/), and it argued for the check "at the App
+information"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026], and it argued for the check "at the App
 Store/OS level", and called that ["privacy-preserving"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/).
 In 2025 it praised California's first law, because it ["would centralize age verification within app stores and
 operating systems, which Meta
-supports"](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks).
+supports"](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks)[^wicks].
 That law had no exception for open systems. [The exception came a year
-later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law).
+later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law)[^eff].
 
-- Bloomberg reported that Meta [lobbied for the laws of Utah and
-  Louisiana](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm), and that similar proposals
+- Bloomberg, whose article we read in the Insurance Journal, reported that Meta [lobbied for the laws of Utah and
+  Louisiana](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)[^bloomberg], and that similar proposals
   which Meta backs were introduced in 20 states.
-- In the same article, three people familiar with the funding said that Meta helps to pay for the Digital Childhood
+- In the same article, [three people familiar with the
+  funding](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)[^bloomberg] said that Meta helps to pay for the Digital Childhood
   Alliance, a group that campaigns for such laws. Neither answered the question directly. Meta said that it has
   worked with the group.
 - A senator of the state of Louisiana asked the director of that group who pays for it. She confirmed that
   technology companies do, and [would not name
-  them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html). She said that
+  them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare]. She said that
   the group had worked on the law before Meta cared about it.
 - That group explains how a store could check an age: with ["data already collected under existing privacy
-  policies, such as device usage patterns or purchase history"](https://www.digitalchildhoodalliance.org/faq/). A
+  policies, such as device usage patterns or purchase history"](https://www.digitalchildhoodalliance.org/faq/)[^dca]. A
   check like that reads what you do and what you buy.
 - The Family Online Safety Institute wrote in 2025 that Meta ["has mounted a large-scale media and lobbying
-  campaign"](https://fosi.org/online-assurance-comes-of-age/) to put the check into app stores. [Its
-  members](https://fosi.org/membership/) include Apple, Google, and Microsoft, which compete with Meta.
+  campaign"](https://fosi.org/online-assurance-comes-of-age/)[^fosi] to put the check into app stores. [Its
+  members](https://fosi.org/membership/)[^fosi-members] include Apple, Google, and Microsoft, which compete with Meta.
 - Meta spent [26.29 million dollars on lobbying in
-  Washington](https://lda.gov/api/v1/filings/?client_name=Meta+Platforms&filing_year=2025&registrant_name=Meta+Platforms)
+  Washington](https://lda.gov/api/v1/filings/?client_name=Meta+Platforms&filing_year=2025&registrant_name=Meta+Platforms)[^lda-meta-2025]
   in 2025, on all subjects together. That is our sum of its reports for the four quarters,
   the second as corrected.
-- Meta's [lobbying report](https://lda.gov/filings/public/filing/de1c1bae-7ae1-4902-8168-8c6c78696409/print/) for
+- Meta's [lobbying report](https://lda.gov/filings/public/filing/de1c1bae-7ae1-4902-8168-8c6c78696409/print/)[^lda-meta-q3] for
   the third quarter of 2026 names both bills in Congress that put the duty on operating systems. It does not say
   for or against.
 
 **Google** fought the law of Utah for app stores, and called Meta's campaign ["an effort to offload their own
-responsibilities to keep kids safe"](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm). It also
+responsibilities to keep kids safe"](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)[^bloomberg]. It also
 warned of ["the potential for bad actors to sell the
-data"](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/).
+data"](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/)[^google-utah].
 Then it [praised the law of
-California](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks),
+California](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks)[^wicks],
 which is about operating systems.
 
 **Microsoft** has built the signal already. Windows 11 has a function by which [programs can learn the age group of
-the person who is signed in](https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/), if that
+the person who is signed in](https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/)[^ms-signals], if that
 person allows it. In 2024 the same company had warned that such checks risk ["undermining online anonymity and
 freedom of
-expression"](https://blogs.microsoft.com/on-the-issues/2024/01/16/youth-online-safety-ai-safer-internet/). Its
-[privacy statement](https://www.microsoft.com/en-us/privacy/privacystatement) says that it takes "age range signals
+expression"](https://blogs.microsoft.com/on-the-issues/2024/01/16/youth-online-safety-ai-safer-internet/)[^ms-2024]. Its
+[privacy statement](https://www.microsoft.com/en-us/privacy/privacystatement)[^ms-privacy] says that it takes "age range signals
 received from app stores", and that it may share age groups with apps of others, as a protection. Its [lobbying
-report](https://lda.gov/filings/public/filing/ad3bb2ee-1374-49e2-b90c-be6f247cfad8/print/) names the federal bill
+report](https://lda.gov/filings/public/filing/ad3bb2ee-1374-49e2-b90c-be6f247cfad8/print/)[^lda-ms] names the federal bill
 on app stores, and does not say for or against.
 
 Microsoft also backed a bill that prepares the ground. In January 2024 its president wrote about the Kids Online
 Safety Act: ["Microsoft supports this legislation, encourages its
-passage"](https://www.linkedin.com/posts/bradsmi_technology-can-be-a-powerful-tool-for-learning-activity-7158198793702621184-AxX7).
+passage"](https://www.linkedin.com/posts/bradsmi_technology-can-be-a-powerful-tool-for-learning-activity-7158198793702621184-AxX7)[^ms-smith].
 Section 9 of [that bill, as it stood
-then](https://www.govinfo.gov/content/pkg/BILLS-118s1409rs/html/BILLS-118s1409rs.htm), orders the government to
+then](https://www.govinfo.gov/content/pkg/BILLS-118s1409rs/html/BILLS-118s1409rs.htm)[^kosa-2023], orders the government to
 study "systems to verify age at the device or operating system level". It is a study and not a duty, it has to look
 at the risks to privacy as well, and the statement of Microsoft does not mention it. The [bill of
-2025](https://www.govinfo.gov/content/pkg/BILLS-119s1748is/html/BILLS-119s1748is.htm) has the same section. We
+2025](https://www.govinfo.gov/content/pkg/BILLS-119s1748is/html/BILLS-119s1748is.htm)[^kosa-2025] has the same study in section 107. We
 found no statement in which Microsoft asks for the check itself to be made law.
 
 **OpenAI**, the maker of ChatGPT, shows how support can be made to look like a movement of parents. In 2026 groups
 that work for the safety of children were asked to join the Parents & Kids Safe AI Coalition, which called for age
 verification among other things. It ["was funded entirely by
-OpenAI"](https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/), the San Francisco Standard reported,
+OpenAI"](https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/)[^sfstandard], the San Francisco Standard reported,
 and many of the e-mails did not say so. Two groups said that they asked to be taken off the list of supporters when
 they found out. A spokesperson of the coalition answered that its "supporters and financial backers alike are
 proudly speaking up to protect kids". This was about chatbots, and not about operating systems. [Microsoft held
 about 27
-percent](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/) of
+percent](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)[^ms-openai] of
 OpenAI in October 2025. Nothing that we read says that Microsoft took part in this.
 
 In the pages linked above, each of the four gives the safety of children or teenagers as the reason.
@@ -173,67 +182,91 @@ Each of these is the company's own statement.
 
 | company | its words |
 |---|---|
-| Meta | ["Age and location will be the only information about a teen that we'll use to show them ads."](https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/) It announced this in 2023 as a restriction, because it stopped using gender and interests |
-| Snap | On its guess of a person's age: it ["helps us keep our younger Snapchatters safe"](https://values.snap.com/privacy/ads-privacy), and in the next sentence, "Advertisers might want to market certain products to certain age groups" |
-| Microsoft | ["You can target customers by age so that your ads are displayed more frequently to people who will be interested in them."](https://learn.microsoft.com/en-us/advertising/guides/show-ads-target-audience) [The groups begin at 18](https://learn.microsoft.com/en-us/advertising/campaign-management-service/agerange) |
-| Google | Advertisers can choose [people "within a particular age range"](https://support.google.com/google-ads/answer/2580383), also from 18 |
+| Meta | ["Age and location will be the only information about a teen that we'll use to show them ads."](https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/)[^meta-2023] It announced this in 2023 as a restriction, because it stopped using gender and interests |
+| Snap | On its guess of a person's age: it ["helps us keep our younger Snapchatters safe"](https://values.snap.com/privacy/ads-privacy)[^snap], and in the next sentence, "Advertisers might want to market certain products to certain age groups" |
+| Microsoft | ["You can target customers by age so that your ads are displayed more frequently to people who will be interested in them."](https://learn.microsoft.com/en-us/advertising/guides/show-ads-target-audience)[^ms-ads] [The groups begin at 18](https://learn.microsoft.com/en-us/advertising/campaign-management-service/agerange)[^ms-agerange] |
+| Google | Advertisers can choose [people "within a particular age range"](https://support.google.com/google-ads/answer/2580383)[^google-ads], also from 18 |
 
 Advertising is what pays for two of them. Meta makes ["substantially all of our
-revenue"](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm) with it, and Google
-["more than 70%"](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm).
+revenue"](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)[^meta-10k] with it, and Google
+["more than 70%"](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)[^google-10k].
 
 A federal appeals court put it like this: ["Detailed user data, including that of minors, is the lifeblood of the
 app store monetization
-ecosystem."](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)
+ecosystem."](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]
 The court wrote that in favor of the law of Texas, as a reason why the state may regulate app stores.
 
 ## Does it protect children?
 
 We want children to be safe, and so do the people who object to these laws. The question is whether this does it.
 
-- **It is easy to get around.** The [438 scientists](https://csa-scientist-open-letter.org/ageverif-Feb2026) name
+- **It is easy to get around.** The [438 scientists](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists] name
   the ways: a VPN, which is a detour through another country, a borrowed or bought account, or a changed picture.
   Where the law only asks for a date, a child can type another one. System76, which makes computers with Linux,
   says about the laws of California and Colorado: ["There is no actual age
-  verification."](https://system76.com/blog/post/system76-on-age-verification)
+  verification."](https://system76.com/blog/post/system76-on-age-verification)[^system76-march]
 - **It can make children less safe.** The scientists write that such checks ["can actually diminish safety online
-  by exposing users to malware and scams"](https://csa-scientist-open-letter.org/ageverif-Feb2026), because people
+  by exposing users to malware and scams"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists], because people
   move to places that do not check.
 - **It tells strangers that a child is there.** Google said about the law of Utah that it makes stores tell every
   maker of apps ["if a user is a kid or
-  teenager"](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/).
+  teenager"](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/)[^google-utah].
   Its example: "a weather app doesn't need to know if a user is a kid".
 - **Everybody has to answer, to find the few.** So it is a matter for all of us, and not only for children. Apple
   wrote that ["all users would have to hand over their sensitive personally identifying information to
-  us"](https://developer.apple.com/support/downloads/Helping-Protect-Kids-Online-2025.pdf).
+  us"](https://developer.apple.com/support/downloads/Helping-Protect-Kids-Online-2025.pdf)[^apple].
 - **A question today can become a check tomorrow.** The Electronic Frontier Foundation, which defends civil rights
   on the internet, says about the first law of California that it does not demand a check, but that the threat of
   fines ["will push those services to verify users'
-  ages"](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law).
+  ages"](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law)[^eff].
 - **It moves the duty away from those who cause the harm.** Google says that the law of Utah ["helps social media
   companies avoid that
-  responsibility"](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/).
+  responsibility"](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/)[^google-utah].
   Google has an interest of its own here, because it runs a store. But the scientists say much the same. They would
-  rather have rules about ["algorithmic practices"](https://csa-scientist-open-letter.org/ageverif-Feb2026) of
+  rather have rules about ["algorithmic practices"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists] of
   social networks.
 
 **Parents can do this better.** The scientists name this among the better ways: ["to improve the support for
 parents to locally prevent access to non-age-appropriate content or
-apps"](https://csa-scientist-open-letter.org/ageverif-Feb2026), without a check by the services. That is our plan
+apps"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists], without a check by the services. That is our plan
 too. With Saxum Linux a parent will be able to decide which programs a child may start, which kinds of content, and
 at which hours. The computer never has to ask how old the child is. Programs in a sandbox, stores, and websites
 will learn only that something was refused, and the child can see each limit and who set it. This is planned and
 not built yet.
+
+## The best arguments for these laws
+
+The people who want these laws have reasons, and some are good. These are the strongest that we found, with our answers.
+
+- **One check in one place tells less than a check in every app.** Meta calls the app store or the operating system
+  ["a centralized, consistent, and privacy-preserving place"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] for it. It is true that one check is better than
+  a hundred. But then the question is put to everybody who owns a computer, also to those who never use such an app, and
+  the answer can go to every app that asks. A limit that parents set on the device needs no answer at all.
+- **It is only a question, and nobody has to prove anything.** The author's office describes California's law as a ["simple,
+  non-invasive"](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks)[^wicks] signal. For that law this is right. But a child can answer it
+  falsely, so it protects little. And the Electronic Frontier Foundation expects that the fines in the law ["will push
+  those services to verify users' ages"](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law)[^eff].
+- **A court found that it serves its purpose.** The federal appeals court wrote about the law of Texas that the check of
+  age, the consent of parents, and the ratings for apps ["likely directly and materially advances Texas's substantial interest in
+  protecting children's data, safety, and privacy"](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]. It was an early decision, on whether the law may take
+  effect while the case goes on, and about app stores. It says that Texas will probably win. It does not say that no
+  better way exists.
+- **Parents want it.** Meta says that [88 percent of the parents in the United States](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] support its approach. We
+  have not looked at how they were asked. We believe that parents want help, and that they should have it without telling a
+  company about their child.
+- **Every law that protects children online needs to know who is a child.** Meta [says so](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] too. For a service that
+  treats children differently, that is so. A computer does not have to be such a service. The parent who sets it up
+  knows how old the child is.
 
 ## What happens to proof of age
 
 Data that was never collected cannot be stolen.
 
 - **Discord:** about [70,000 people may have had photos of their identity cards
-  exposed](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service).
+  exposed](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)[^discord].
   They had sent them in to prove their age.
 - **IDScan.net:** strangers had access to a part of its systems [for five
-  months](https://idscan.net/notification-data-security-incident/). The company scans identity documents for other
+  months](https://idscan.net/notification-data-security-incident/)[^idscan]. The company scans identity documents for other
   businesses. Names, days of birth, and numbers of passports may be among the data.
 
 ## What we conclude
@@ -253,7 +286,7 @@ A law can forbid the use for advertising, and some of these do. The rules that w
 rules too.
 
 There is a second effect. The scientists warn that with checks in the operating system, [the makers of the system
-"would gain even more control"](https://csa-scientist-open-letter.org/ageverif-Feb2026). Such a system can also be
+"would gain even more control"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists]. Such a system can also be
 turned to other ends: ["In the wrong hands, such as an authoritarian government, this influence could be used to
 censor information"](https://csa-scientist-open-letter.org/ageverif-Feb2026), they write. A large company can pay
 for all this. A project of volunteers cannot. The large companies would be the ones left standing.
@@ -279,35 +312,35 @@ We are not alone, and we were not the first.
 
 | system | its words |
 |---|---|
-| Artix Linux | a developer: ["We'll NEVER require any verification or identification from the user."](https://forum.artixlinux.org/index.php/topic,9304.msg55607.html#msg55607) |
-| GrapheneOS | as quoted in the news: it will ["remain usable by anyone around the world without requiring personal information, identification or an account"](https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/) |
-| System76, which makes Pop!_OS and COSMIC | they ["will not include Age Verification or Age Attestation"](https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/), since the laws leave open systems out. Before that it had said that it [follows the law](https://system76.com/blog/post/system76-on-age-verification), and hoped that a court would end it |
-| Parrot OS | ["We will do absolutely nothing to accommodate these restrictions until we are legally forced to do so."](https://parrotsec.org/blog/2026-04-02-our-statement-about-age-verification/) If it is forced, it wants a solution that the user can easily get around |
-| Solus | ["We have no plans to implement age verification"](https://getsol.us/2026/04/solus-and-age-verification/) |
-| Garuda Linux | it ["will not implement any age verification measures"](https://forum.garudalinux.org/t/a-statement-on-age-verification-the-state-of-the-community-discourse/47652), because no law where it is based asks for them |
+| Artix Linux | a developer: ["We'll NEVER require any verification or identification from the user."](https://forum.artixlinux.org/index.php/topic,9304.msg55607.html#msg55607)[^artix] |
+| GrapheneOS | as quoted in the news: it will ["remain usable by anyone around the world without requiring personal information, identification or an account"](https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/)[^grapheneos] |
+| System76, which makes Pop!_OS and COSMIC | they ["will not include Age Verification or Age Attestation"](https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/)[^system76-may], since the laws leave open systems out. Before that it had said that it [follows the law](https://system76.com/blog/post/system76-on-age-verification)[^system76-march], and hoped that a court would end it |
+| Parrot OS | ["We will do absolutely nothing to accommodate these restrictions until we are legally forced to do so."](https://parrotsec.org/blog/2026-04-02-our-statement-about-age-verification/)[^parrot] If it is forced, it wants a solution that the user can easily get around |
+| Solus | ["We have no plans to implement age verification"](https://getsol.us/2026/04/solus-and-age-verification/)[^solus] |
+| Garuda Linux | it ["will not implement any age verification measures"](https://forum.garudalinux.org/t/a-statement-on-age-verification-the-state-of-the-community-discourse/47652)[^garuda], because no law where it is based asks for them |
 
 Others have not decided.
-[Ubuntu](https://discourse.ubuntu.com/t/ubuntus-response-to-californias-digital-age-assurance-act-ab-1043/77948) is
-asking its lawyers. [AlmaLinux](https://almalinux.org/blog/2026-04-21-california-age-verification-law/) does not
+[Ubuntu](https://discourse.ubuntu.com/t/ubuntus-response-to-californias-digital-age-assurance-act-ab-1043/77948)[^ubuntu] is
+asking its lawyers. [AlmaLinux](https://almalinux.org/blog/2026-04-21-california-age-verification-law/)[^almalinux] does not
 like the law of California, and waits.
-[EndeavourOS](https://endeavouros.com/news/whats-new-in-endeavouros-titan-release/) waits too. It says that keeping
+[EndeavourOS](https://endeavouros.com/news/whats-new-in-endeavouros-titan-release/)[^endeavouros] waits too. It says that keeping
 track of its users "goes against FOSS fundamentals", which means the principles of free software. That deserves
 patience. Most projects are run by volunteers, and the fines are high.
 
 ### Scientists and organizations
 
-- [438 scientists from 32 countries](https://csa-scientist-open-letter.org/ageverif-Feb2026), among them Ronald
+- [438 scientists from 32 countries](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists], among them Ronald
   Rivest, one of the inventors of RSA, ask for "a moratorium on deployment plans" until science has settled what
   such checks do for good and for harm.
 - The [Open Source Initiative, the Apereo Foundation, the FreeBSD Foundation, and
-  OSTIF](https://www.apereo.org/news/2026/open-source-organizations-weigh-age-attestation) warn that such laws
+  OSTIF](https://www.apereo.org/news/2026/open-source-organizations-weigh-age-attestation)[^osi] warn that such laws
   "risk shutting down smaller Open Source projects", and leave a field in which "only the large, proprietary
   vendors with significant resources can participate".
-- The [Free Software Foundation](https://www.fsf.org/blogs/community/stop-the-guard-act) has nothing against a
+- The [Free Software Foundation](https://www.fsf.org/blogs/community/stop-the-guard-act)[^fsf] has nothing against a
   check on a website that respects freedom and privacy. On building it into software it says: "There is no
   situation in which it is appropriate."
 - The [Electronic Frontier
-  Foundation](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law):
+  Foundation](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law)[^eff]:
   "no one should have to provide or verify their age to access the internet." It dropped its opposition to the
   change of the law in California, partly because open systems are left out now. It still holds the law itself to
   be unconstitutional.
@@ -319,20 +352,20 @@ have built signals of their own that tell an age group to apps. But they run the
 what they say about such a check.
 
 - **Apple**, on [checks in the app
-  store](https://developer.apple.com/support/downloads/Helping-Protect-Kids-Online-2025.pdf): "all users would have
+  store](https://developer.apple.com/support/downloads/Helping-Protect-Kids-Online-2025.pdf)[^apple]: "all users would have
   to hand over their sensitive personally identifying information to us - regardless of whether they actually want
   to use one of these limited set of apps." And: "we ask merchants who sell alcohol in a mall to verify a buyer's
   age by checking IDs - we don't ask everyone to turn their date of birth over to the mall if they just want to go
   to the food court."
 - **Google**, on [the law of Utah that Meta
-  praised](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/):
+  praised](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/)[^google-utah]:
   it tells "millions of individual companies" whether somebody is a child, "without parental consent or rules on
   how the information is used". That creates "the potential for bad actors to sell the data or use it for other
   nefarious purposes".
 
 ### Resistance works
 
-System76 [talked with lawmakers](https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/)
+System76 [talked with lawmakers](https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/)[^system76-may]
 in Colorado and exchanged drafts with people in California. Both laws now leave open systems out. Its reason is
 ours too: "We don't want to know the user's birthday because a username and birthday could identify an individual."
 
@@ -342,21 +375,35 @@ A page that exaggerates helps those it is written against. So:
 
 - We found no case in which a company was shown to have used the result of an age check for advertising.
 - No document that we found shows a company planning it.
+- The settlement between Meta and the states forbids Meta to use what it collects to find children under 13 for
+  ["ads targeting and delivery"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent]. What it collects to check
+  the age of others has to be deleted soon after. But these limits ["shall not pertain to the user's stated date of birth, stated
+  age, nor the outcome"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf) of the check. That does not prove that Meta will use
+  the age for advertising. It shows that this section does not forbid it.
 - Some rules forbid it. One of the two bills in Congress [bans "targeted
-  advertising"](https://www.congress.gov/bill/119th-congress/senate-bill/5090/text) with this data. The other [does
-  not mention advertising](https://www.congress.gov/bill/119th-congress/house-bill/8250/text). Brazil forbids any
+  advertising"](https://www.congress.gov/bill/119th-congress/senate-bill/5090/text)[^s5090] with this data. The other [does
+  not mention advertising](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250]. Brazil forbids any
   other use.
 - Google forbids makers of apps to use its age signal for
-  ["advertising"](https://developer.android.com/google/play/age-signals/overview), and Apple allows its own ["only
+  ["advertising"](https://developer.android.com/google/play/age-signals/overview)[^google-play], and Apple allows its own ["only
   for the purposes of providing age-appropriate content and/or
-  features"](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/), or to obey a
+  features"](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/)[^apple-license], or to obey a
   law. Neither text says what the company does itself.
 - Microsoft says that what players in the United Kingdom give for the check on Xbox is ["not stored or used for any
-  other purpose"](https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/), and that [people whose account
-  says they are under 18](https://www.microsoft.com/en-us/privacy/privacystatement) get no personalized
+  other purpose"](https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/)[^xbox], and that [people whose account
+  says they are under 18](https://www.microsoft.com/en-us/privacy/privacystatement)[^ms-privacy] get no personalized
   advertising.
 - Nobody outside Meta knows how much of its lobbying money went to laws on age. A figure of two billion dollars is
   often repeated. We do not use it, because its source does not support it.
+
+## How this page was made
+
+It was written with the assistance of AI tools, and James Manring decides what it says. A program compares every quotation with a
+saved copy of its source. Sums and counts that are ours say so. Where a court paper or the text of a law could be had,
+it is cited in place of a report about it.
+
+If something here is wrong or out of date, please [open an issue](../CONTRIBUTING.md) with a source. A mistake is
+corrected here, and the history of this file shows the change.
 
 ## What you can do
 
@@ -364,3 +411,87 @@ A page that exaggerates helps those it is written against. So:
   Colorado and California.
 - Ask them one question: where in the text is it forbidden to use the age for advertising, and who checks that?
 - Set limits for your children yourself. No company has to know how old they are.
+
+## Sources
+
+Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
+is gone. For 15 of the 78 it had none. The project keeps copies of all of them.
+
+[^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
+[^meta-2026]: Meta, *New AI-Powered Age Assurance Measures to Place Teens in Age-Appropriate Experiences*, 5 May 2026, changed 31 July 2026: <https://about.fb.com/news/2026/05/ai-age-assurance-teens/>. [Stored copy](https://web.archive.org/web/20261216183556/https://about.fb.com/news/2026/05/ai-age-assurance-teens/)
+[^meta-2023]: Meta, *Continuing to Create Age-Appropriate Ad Experiences for Teens*, 10 January 2023: <https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/>. [Stored copy](https://web.archive.org/web/20261207203234/https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/)
+[^meta-10k]: Meta Platforms, Inc., annual report on Form 10-K for 2025, Securities and Exchange Commission, "Revenue and Investments": <https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm>. [Stored copy](https://web.archive.org/web/20261222062012/https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)
+[^fb-complaint]: *United States v. Facebook, Inc.*, No. 19-cv-2184 (D.D.C.), complaint, 24 July 2019, paragraphs 131 to 139: <https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_complaint_filed_7-24-19.pdf>. [Stored copy](https://web.archive.org/web/20261111104223/https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_complaint_filed_7-24-19.pdf)
+[^tw-complaint]: *United States v. Twitter, Inc.* (N.D. Cal.), complaint, May 2022, paragraphs 2, 27, and 29: <https://www.ftc.gov/system/files/ftc_gov/pdf/2023062TwitterComplaint.pdf>. [Stored copy](https://web.archive.org/web/20261003074312/https://www.ftc.gov/system/files/ftc_gov/pdf/2023062TwitterComplaint.pdf)
+[^centersquare]: Nolan McKendry, *Senator presses Digital Childhood Alliance on tech industry ties*, The Center Square, 29 May 2025: <https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html>. [Stored copy](https://web.archive.org/web/20261203231726/https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)
+[^scientists]: *Joint statement of scientists and researchers on Age Assurance*, 2 March 2026, with the signatures of 9 March 2026: <https://csa-scientist-open-letter.org/ageverif-Feb2026>. [Stored copy](https://web.archive.org/web/20261223225310/https://csa-scientist-open-letter.org/ageverif-Feb2026)
+[^brazil]: Brazil, *Decreto n.º 12.880*, 18 March 2026, in Portuguese: <https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm>. [Stored copy](https://web.archive.org/web/20261209000537/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm)
+[^illinois]: Illinois, Public Act 104-0664, sections 5, 10, and 25: <https://www.ilga.gov/Legislation/PublicActs/View/104-0664>. [Stored copy](https://web.archive.org/web/20261217183517/https://www.ilga.gov/Legislation/PublicActs/View/104-0664)
+[^california]: California, Assembly Bill 1856, chapter 184, approved 10 September 2026, Civil Code sections 1798.500 and 1798.501: <https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856>. No stored copy was found.
+[^colorado]: Colorado General Assembly, *SB26-051 Age Attestation on Computing Devices*, summary: <https://leg.colorado.gov/bills/sb26-051>. [Stored copy](https://web.archive.org/web/20261217144009/https://leg.colorado.gov/bills/sb26-051)
+[^colorado-act]: Colorado, Senate Bill 26-051, signed act, section 6-30-105 (3)(e): <https://leg.colorado.gov/bill_files/115998/download>. [Stored copy](https://web.archive.org/web/20261115032534/https://leg.colorado.gov/bill_files/115998/download)
+[^ccia]: *Computer & Communications Industry Association v. Paxton*, Nos. 25-51073 and 26-50001 (5th Cir.), order that lets the law take effect, 4 June 2026, pages 4 and 5: <https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/>. No stored copy was found.
+[^tw-ftc]: Federal Trade Commission, *FTC Charges Twitter with Deceptively Using Account Security Data to Sell Targeted Ads*, May 2022: <https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads>. [Stored copy](https://web.archive.org/web/20261223043550/https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads)
+[^fb-order]: *United States v. Facebook, Inc.*, No. 19-cv-2184 (D.D.C.), stipulated order as filed 24 July 2019, pages 2 and 3: <https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_order_filed_7-24-19.pdf>. [Stored copy](https://web.archive.org/web/20261124025016/https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_order_filed_7-24-19.pdf)
+[^nm-verdict]: *State of New Mexico ex rel. Torrez v. Meta Platforms, Inc.*, No. D-101-CV-2021-00132 (First Judicial District Court, Santa Fe County), special verdict form, 2026, question 3: <https://nmdoj.gov/wp-content/uploads/meta_facebook-verdict_Redacted.pdf>. [Stored copy](https://web.archive.org/web/20261208191428/https://nmdoj.gov/wp-content/uploads/meta_facebook-verdict_Redacted.pdf)
+[^nm-judgment]: *State of New Mexico ex rel. Torrez v. Meta Platforms, Inc.*, No. D-101-CV-2021-00132 (First Judicial District Court, Santa Fe County), findings of fact, conclusions of law, and judgment, 21 October 2026, findings 8, 20, and 37, and page 20: <https://nmdoj.gov/wp-content/uploads/Facebook-Judgement.pdf>. [Stored copy](https://web.archive.org/web/20261209233524/https://nmdoj.gov/wp-content/uploads/Facebook-Judgement.pdf)
+[^iapp]: Joe Duball, *New Mexico court orders Meta to pay $25B over Cambridge Analytica incident*, IAPP, 22 October 2026: <https://iapp.org/news/a/new-mexico-court-orders-meta-to-pay-25b-over-cambridge-analytica-incident>. No stored copy was found.
+[^ie-meta]: Data Protection Commission of Ireland, *Data Protection Commission announces conclusion of two inquiries into Meta Ireland*, on decisions IN-18-5-5 and IN-18-5-7 of 31 December 2022. The [decision about Facebook](https://www.dataprotection.ie/sites/default/files/uploads/2023-04/Meta%20FINAL%20DECISION%20%28ADOPTED%29%2031-12-22%20-%20IN-18-5-5%20%28Redacted%29.pdf) has 188 pages: <https://www.dataprotection.ie/en/news-media/data-protection-commission-announces-conclusion-two-inquiries-meta-ireland>. [Stored copy](https://web.archive.org/web/20261219111523/https://www.dataprotection.ie/en/news-media/data-protection-commission-announces-conclusion-two-inquiries-meta-ireland)
+[^eu-t824]: General Court of the European Union, *Meta Platforms Ireland v European Data Protection Board*, case T-8/24, judgment of 9 December 2026, paragraph 342: <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62024TJ0008>. No stored copy was found.
+[^ie-linkedin]: Data Protection Commission of Ireland, *Irish Data Protection Commission fines LinkedIn Ireland €310 million*, October 2024: <https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million>. [Stored copy](https://web.archive.org/web/20261219111528/https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million)
+[^ie-google]: Data Protection Commission of Ireland, *Data Protection Commission fines Google €403 million following Inquiry into Google's processing of location data*, 2026: <https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location>. [Stored copy](https://web.archive.org/web/20261223200641/https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location)
+[^yt-complaint]: *Federal Trade Commission and People of the State of New York v. Google LLC and YouTube, LLC*, No. 1:19-cv-2642 (D.D.C.), complaint, 4 September 2019, paragraphs 20 and 41: <https://www.ftc.gov/system/files/documents/cases/youtube_complaint.pdf>. [Stored copy](https://web.archive.org/web/20261206065944/https://www.ftc.gov/system/files/documents/cases/youtube_complaint.pdf)
+[^yt-ftc]: Federal Trade Commission, *Google and YouTube Will Pay Record $170 Million for Alleged Violations of Children's Privacy Law*, September 2019: <https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law>. [Stored copy](https://web.archive.org/web/20261216095842/https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law)
+[^ms-complaint]: *United States v. Microsoft Corporation*, No. 2:23-cv-00836 (W.D. Wash.), complaint, 2023, paragraphs 16 and 17: <https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftcomplaintcivilpenalties.pdf>. [Stored copy](https://web.archive.org/web/20261210110813/https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftcomplaintcivilpenalties.pdf)
+[^ms-order]: *United States v. Microsoft Corporation*, No. 2:23-cv-00836 (W.D. Wash.), proposed stipulated order, 2023, pages 3 and 15: <https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftproposedstiporder.pdf>. [Stored copy](https://web.archive.org/web/20261210110817/https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftproposedstiporder.pdf)
+[^az-complaint]: *United States v. Amazon.com, Inc.*, No. 2:23-cv-00811 (W.D. Wash.), complaint, 2023, paragraphs 3 and 22, and page 3: <https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Complaint-%28Dkt.1%29.pdf>. [Stored copy](https://web.archive.org/web/20261211021344/https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Complaint-%28Dkt.1%29.pdf)
+[^az-order]: *United States v. Amazon.com, Inc.*, No. 2:23-cv-00811 (W.D. Wash.), proposed stipulated order, 2023, pages 2 and 14: <https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Proposed-Stipulated-Order-%28Dkt.-2-1%29.pdf>. [Stored copy](https://web.archive.org/web/20261210130947/https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Proposed-Stipulated-Order-%28Dkt.-2-1%29.pdf)
+[^ca-meta]: Attorney General of California, *Attorney General Bonta Secures Transformative $17 Billion Settlement with Meta*, 26 August 2026: <https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-transformative-17-billion-settlement-meta>. [Stored copy](https://web.archive.org/web/20261215160032/https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-transformative-17-billion-settlement-meta)
+[^meta-agreement]: Meta, *Our Agreement With Bipartisan Attorneys General*, 26 August 2026: <https://about.fb.com/news/2026/08/agreement-with-state-attorneys-general-supporting-teens/>. [Stored copy](https://web.archive.org/web/20261223203518/https://about.fb.com/news/2026/08/agreement-with-state-attorneys-general-supporting-teens/)
+[^meta-consent]: Proposed consent judgment and settlement agreement between Meta and the states, No. 4:23-cv-05448-YGR (N.D. Cal.), document 572-1, 26 August 2026, page 4, and section II.A.8 (a) on page 28: <https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf>. [Stored copy](https://web.archive.org/web/20261220064019/https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)
+[^lda-2021]: United States Congress, lobbying disclosure database, our search for "age verification" in the reports of 2021: <https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2021&page_size=1>. No stored copy was found.
+[^lda-2025]: The same search for 2025: <https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2025&page_size=1>. No stored copy was found.
+[^lda-2026]: The same search for 2026: <https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2026&page_size=1>. No stored copy was found.
+[^avpa]: Age Verification Providers Association, front page: <https://avpassociation.com/>. [Stored copy](https://web.archive.org/web/20261213152024/https://avpassociation.com/)
+[^wicks]: Office of Assemblymember Buffy Wicks, *Google, Meta Among Tech Leaders and Child Advocates Voicing Support for Wicks' Digital Age Assurance Act*, 9 September 2025: <https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks>. [Stored copy](https://web.archive.org/web/20261214210053/https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks)
+[^eff]: Rindala Alajaji, *California Steps Back From Dangerous Expansion of its Age-Gating Law*, Electronic Frontier Foundation, 15 July 2026: <https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law>. [Stored copy](https://web.archive.org/web/20261228011845/https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law)
+[^bloomberg]: Emily Birnbaum, *Meta Clashes With Apple, Google Over Child Age Check Legislation*, Bloomberg, reprinted by Insurance Journal, 25 July 2025: <https://www.insurancejournal.com/news/national/2025/07/25/833246.htm>. [Stored copy](https://web.archive.org/web/20261205165008/https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)
+[^dca]: Digital Childhood Alliance, questions and answers: <https://www.digitalchildhoodalliance.org/faq/>. [Stored copy](https://web.archive.org/web/20260316215532/https://www.digitalchildhoodalliance.org/faq/)
+[^fosi]: Stephen Balkam, *Online Assurance Comes of Age*, Family Online Safety Institute, 27 March 2025: <https://fosi.org/online-assurance-comes-of-age/>. [Stored copy](https://web.archive.org/web/20260722133420/https://fosi.org/online-assurance-comes-of-age/)
+[^fosi-members]: Family Online Safety Institute, *Membership*: <https://fosi.org/membership/>. [Stored copy](https://web.archive.org/web/20261208053450/https://fosi.org/membership/)
+[^lda-meta-2025]: United States Congress, lobbying disclosure database, the reports of Meta Platforms, Inc. for 2025: <https://lda.gov/api/v1/filings/?client_name=Meta+Platforms&filing_year=2025&registrant_name=Meta+Platforms>. No stored copy was found.
+[^lda-meta-q3]: Meta Platforms, Inc., lobbying report for the third quarter of 2026: <https://lda.gov/filings/public/filing/de1c1bae-7ae1-4902-8168-8c6c78696409/print/>. No stored copy was found.
+[^google-utah]: Kareem Ghanem, *Google's legislative proposal for keeping kids safe online*, Google, 12 March 2025: <https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/>. [Stored copy](https://web.archive.org/web/20261028181158/https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/)
+[^ms-signals]: Microsoft, *Age signals overview*, documentation of Windows: <https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/>. [Stored copy](https://web.archive.org/web/20261228011746/https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/)
+[^ms-2024]: Courtney Gregoire, *Advancing youth online safety and wellness*, Microsoft, 16 January 2024: <https://blogs.microsoft.com/on-the-issues/2024/01/16/youth-online-safety-ai-safer-internet/>. [Stored copy](https://web.archive.org/web/20260302062740/https://blogs.microsoft.com/on-the-issues/2024/01/16/youth-online-safety-ai-safer-internet/)
+[^ms-privacy]: Microsoft, *Microsoft Privacy Statement*, as it stood on 28 December 2026: <https://www.microsoft.com/en-us/privacy/privacystatement>. [Stored copy](https://web.archive.org/web/20261228054758/https://www.microsoft.com/en-us/privacy/privacystatement)
+[^lda-ms]: Microsoft Corporation, lobbying report, 2026: <https://lda.gov/filings/public/filing/ad3bb2ee-1374-49e2-b90c-be6f247cfad8/print/>. No stored copy was found.
+[^ms-smith]: Brad Smith, post on LinkedIn, 30 January 2024: <https://www.linkedin.com/posts/bradsmi_technology-can-be-a-powerful-tool-for-learning-activity-7158198793702621184-AxX7>. [Stored copy](https://web.archive.org/web/20240612222803/https://www.linkedin.com/posts/bradsmi_technology-can-be-a-powerful-tool-for-learning-activity-7158198793702621184-AxX7)
+[^kosa-2023]: United States, Senate, *Kids Online Safety Act*, S. 1409, 118th Congress, as reported December 2023, section 9: <https://www.govinfo.gov/content/pkg/BILLS-118s1409rs/html/BILLS-118s1409rs.htm>. [Stored copy](https://web.archive.org/web/20260713155102/https://www.govinfo.gov/content/pkg/BILLS-118s1409rs/html/BILLS-118s1409rs.htm)
+[^kosa-2025]: United States, Senate, *Kids Online Safety Act*, S. 1748, 119th Congress, as introduced 14 May 2025, section 107: <https://www.govinfo.gov/content/pkg/BILLS-119s1748is/html/BILLS-119s1748is.htm>. [Stored copy](https://web.archive.org/web/20261016092625/https://www.govinfo.gov/content/pkg/BILLS-119s1748is/html/BILLS-119s1748is.htm)
+[^sfstandard]: Emily Shugerman, *Kids groups say they didn't know OpenAI was behind their child safety coalition*, The San Francisco Standard, 1 April 2026: <https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/>. [Stored copy](https://web.archive.org/web/20261210072947/https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/)
+[^ms-openai]: Microsoft, *The next chapter of the Microsoft-OpenAI partnership*, 28 October 2025: <https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/>. [Stored copy](https://web.archive.org/web/20261222091808/https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)
+[^snap]: Snap, *Snapchat Ads Transparency*: <https://values.snap.com/privacy/ads-privacy>. [Stored copy](https://web.archive.org/web/20261223183536/https://values.snap.com/privacy/ads-privacy)
+[^ms-ads]: Microsoft, *Show Ads to Your Target Audience*, documentation of Microsoft Advertising: <https://learn.microsoft.com/en-us/advertising/guides/show-ads-target-audience>. No stored copy was found.
+[^ms-agerange]: Microsoft, *AgeRange Value Set*, documentation of Microsoft Advertising: <https://learn.microsoft.com/en-us/advertising/campaign-management-service/agerange>. No stored copy was found.
+[^google-ads]: Google, *About demographic targeting*, Google Ads Help: <https://support.google.com/google-ads/answer/2580383>. [Stored copy](https://web.archive.org/web/20261221180435/https://support.google.com/google-ads/answer/2580383)
+[^google-10k]: Alphabet Inc., annual report on Form 10-K for 2025, Securities and Exchange Commission, "Risk Factors": <https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm>. No stored copy was found.
+[^system76-march]: System76, *System76 on Age Verification Laws*, 5 March 2026: <https://system76.com/blog/post/system76-on-age-verification>. [Stored copy](https://web.archive.org/web/20261126060712/https://system76.com/blog/post/system76-on-age-verification)
+[^apple]: Apple, *Helping Protect Kids Online*, 2025: <https://developer.apple.com/support/downloads/Helping-Protect-Kids-Online-2025.pdf>. [Stored copy](https://web.archive.org/web/20261215155000/https://developer.apple.com/support/downloads/Helping-Protect-Kids-Online-2025.pdf)
+[^discord]: Discord, *Update on a Security Incident Involving Third-Party Customer Service*, 3 October 2025, changed 9 October 2025: <https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service>. [Stored copy](https://web.archive.org/web/20261218185944/https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)
+[^idscan]: IDScan.net, notice of a security incident, 2026: <https://idscan.net/notification-data-security-incident/>. [Stored copy](https://web.archive.org/web/20261208024231/https://idscan.net/notification-data-security-incident/)
+[^artix]: Artix Linux Forum, *THAT law and it's copies here and abroad*, post of a developer, March 2026: <https://forum.artixlinux.org/index.php/topic,9304.msg55607.html#msg55607>. [Stored copy](https://web.archive.org/web/20260320174750/https://forum.artixlinux.org/index.php/topic,9304.msg55607.html)
+[^grapheneos]: Fria Reyes, *GrapheneOS Won't Implement Age Verification*, Privacy Guides, 23 March 2026, which quotes a post of GrapheneOS: <https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/>. [Stored copy](https://web.archive.org/web/20261201202423/https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/)
+[^system76-may]: System76, *Colorado and California Exempt Open Source from Age Attestation*, 26 May 2026: <https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/>. [Stored copy](https://web.archive.org/web/20261125211047/https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/)
+[^parrot]: Parrot OS, *Age verification statement*, 2 April 2026: <https://parrotsec.org/blog/2026-04-02-our-statement-about-age-verification/>. [Stored copy](https://web.archive.org/web/20260905030201/https://parrotsec.org/blog/2026-04-02-our-statement-about-age-verification/)
+[^solus]: Solus, *Solus and Age Verification*, 8 April 2026: <https://getsol.us/2026/04/solus-and-age-verification/>. [Stored copy](https://web.archive.org/web/20261211100609/https://getsol.us/2026/04/solus-and-age-verification/)
+[^garuda]: Garuda Linux, *A statement on age verification & the state of the community discourse*, 23 March 2026: <https://forum.garudalinux.org/t/a-statement-on-age-verification-the-state-of-the-community-discourse/47652>. [Stored copy](https://web.archive.org/web/20261015172027/https://forum.garudalinux.org/t/a-statement-on-age-verification-the-state-of-the-community-discourse/47652)
+[^ubuntu]: Ubuntu, *Ubuntu's response to California's Digital Age Assurance Act (AB 1043)*, 4 March 2026: <https://discourse.ubuntu.com/t/ubuntus-response-to-californias-digital-age-assurance-act-ab-1043/77948>. No stored copy was found.
+[^almalinux]: AlmaLinux, *California's New Age Verification Law: What It Means for AlmaLinux*, 21 April 2026: <https://almalinux.org/blog/2026-04-21-california-age-verification-law/>. [Stored copy](https://web.archive.org/web/20261114004327/https://almalinux.org/blog/2026-04-21-california-age-verification-law/)
+[^endeavouros]: EndeavourOS, *What's New in EndeavourOS Titan Release?*, 12 March 2026: <https://endeavouros.com/news/whats-new-in-endeavouros-titan-release/>. [Stored copy](https://web.archive.org/web/20261120082843/https://endeavouros.com/news/whats-new-in-endeavouros-titan-release/)
+[^osi]: Open Source Initiative, Apereo Foundation, FreeBSD Foundation, and Open Source Technology Improvement Fund, *Open Source Organizations Weigh in on Age Attestation*, 27 May 2026: <https://www.apereo.org/news/2026/open-source-organizations-weigh-age-attestation>. [Stored copy](https://web.archive.org/web/20261016131137/https://www.apereo.org/news/2026/open-source-organizations-weigh-age-attestation)
+[^fsf]: Greg Farough, *Stop the GUARD Act and age verification laws worldwide*, Free Software Foundation, 2026: <https://www.fsf.org/blogs/community/stop-the-guard-act>. [Stored copy](https://web.archive.org/web/20261208223959/https://www.fsf.org/blogs/community/stop-the-guard-act)
+[^s5090]: United States, Senate, *Digital Age Assurance Act of 2026*, S. 5090, 119th Congress, as introduced 22 July 2026, sections 6 and 7: <https://www.congress.gov/bill/119th-congress/senate-bill/5090/text>. No stored copy was found.
+[^google-play]: Google, *Play Age Signals*, documentation for developers: <https://developer.android.com/google/play/age-signals/overview>. [Stored copy](https://web.archive.org/web/20261228011821/https://developer.android.com/google/play/age-signals/overview)
+[^apple-license]: Apple, *Apple Developer Program License Agreement*, as it stood on 28 December 2026: <https://developer.apple.com/support/terms/apple-developer-program-license-agreement/>. [Stored copy](https://web.archive.org/web/20261228152958/https://developer.apple.com/support/terms/apple-developer-program-license-agreement/)
+[^xbox]: Microsoft, *Age Verification in the UK and Xbox's Ongoing Commitment to Player Safety*, 28 July 2025: <https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/>. [Stored copy](https://web.archive.org/web/20261223192259/https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/)

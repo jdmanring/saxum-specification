@@ -5627,9 +5627,8 @@ The level is the lowest one for two reasons. Nobody with a 64-bit PC is turned
 away, and nixpkgs builds for this level too, so its public cache has every
 package that this project does not change. Today that saves nothing. The
 kernel headers and the compiler settings of this project change every package,
-so the reach set takes as long to build as the flagship. Without either, a KDE
-edition would still build 3,156 packages in place of 4,517 (counted on
-2026-12-28). The reach set therefore keeps both.
+so the reach set takes as long to build as the flagship. Leaving them out would
+spare only a part of the work, so the reach set keeps both.
 
 Not met ([18.3-18], [18.3-21]): the reach set is defined and not built. The
 page that offers an image does not exist, and no image has been built that

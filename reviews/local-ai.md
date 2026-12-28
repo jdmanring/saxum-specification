@@ -569,5 +569,3 @@ That is the intended architecture.
 
 ---
 ~~~~
-
-No chapter was found for JP-11. If one of them is yours, send its text again.

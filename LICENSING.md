@@ -10,6 +10,9 @@ States. NIST lets everybody reprint its publications, and asks to be named:
 <https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications>.
 Short quotations from other projects name their source.
 
+The proposals quoted in `reviews/` were written by AI systems, at the request of James Manring. As far as James has rights
+to them, they are offered under the same licenses.
+
 The system that the specification describes is made of programs by many authors, and each has its own license.
 SixOS, which joins them into a system when it is built, is GPL-3.0-only. A release of Saxum Linux says which
 license applies to each of its packages. This repository contains none of them.

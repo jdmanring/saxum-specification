@@ -1370,5 +1370,3 @@ This last case is critical: **cryptographic authenticity is not equivalent to mi
 
 ---
 ~~~~
-
-No chapter was found for space-30, space-66, space-68, space-72, space-74. If one of them is yours, send its text again.
