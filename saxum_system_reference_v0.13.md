@@ -5286,10 +5286,16 @@ built under the same rules. Where its source comes from MUST be recorded.
 
 Not met ([18.3-1], [18.3-3], [18.3-4], [18.3-56], [18.3-58]): no edition has
 been built twice and compared, and nothing collects the licenses or the
-sources. No image has been published. The XFCE edition contains the ready-made
-Brave Origin. nixpkgs calls it free (MPL-2.0). The terms that its makers
-publish for the finished program give "a personal, non-exclusive license to
-install and use" it and no right to its name (read on 2026-12-26).
+sources. No image has been published. Both desktop editions contain the
+start program of Steam. nixpkgs says that it may be passed on. The only terms
+that Valve ships with it are the
+[Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/).
+As read on 2026-12-28 it allows personal use, and its part 2.G says "you may
+not, in whole or in part, copy, [...] distribute" the software "without the
+prior consent, in writing, of Valve".
+
+Brave Origin has such terms too. It is no longer in the image: the person who
+chooses it fetches it from its makers.
 
 #### A patch that this project carries
 
@@ -5596,16 +5602,18 @@ versions stays at the lowest level.
 
 The level is the lowest one for two reasons. Nobody with a 64-bit PC is turned
 away, and nixpkgs builds for this level too, so its public cache has every
-package that this project does not change.
+package that this project does not change. Today that saves nothing. The
+kernel headers and the compiler settings of this project change every package,
+so the reach set takes as long to build as the flagship. Without either, a KDE
+edition would still build 3,156 packages in place of 4,517 (counted on
+2026-12-28). The reach set therefore keeps both.
 
-Not met ([18.3-16], [18.3-18], [18.3-21]): the reach set does not exist, and
-the build does not name its level. It is built before the first release to
-other people, or when a machine that needs it is added, whichever comes first.
-No image names its set.
+Not met ([18.3-18], [18.3-21]): the reach set is defined and not built. The
+page that offers an image does not exist, and no image has been built that
+names its set.
 
-Not met ([18.3-19], [18.3-20]): no reach set exists, and kernel and packages
-are for Zen 4 only. The setting applies to the whole package set, and a list
-takes single tools out of it again.
+Not met ([18.3-20]): the setting of the flagship applies to the whole package
+set, and a list takes single tools out of it again.
 
 ### 18.4 Execution sandboxing
 
