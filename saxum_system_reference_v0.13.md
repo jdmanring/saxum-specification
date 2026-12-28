@@ -233,7 +233,7 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 | §18.6 | 13, 14 | removing an account, and accounts from a directory |
 | §18.8 | 7, 8 | the kernel loads a module on request only when it is declared |
 | §18.10 | 40 | a smart card as the second factor |
-| §18.12 | 1 to 6, 8 to 10 | an account that somebody else looks after, and no check of age or identity |
+| §18.12 | 1 to 6, 8 to 11 | an account that somebody else looks after, and no check of age or identity |
 | §19.3 | 1 to 8 | the one command that updates an installed machine, and the one that goes back |
 | §20.4 | 7 to 10 | firmware for radio and sound, a list of what is missing, and a kernel that finds it |
 | §20.5 | 6, 7 | a computer with two graphics cards |
@@ -6485,6 +6485,14 @@ every computer hands out will end up in advertising too, whatever a law says
 about its use. That is a judgment and not a finding. `reference/sources.md` has
 the sources, and says what is not shown.
 
+Other projects refuse too, and this one follows them. A developer of Artix
+Linux wrote: "We'll NEVER require any verification or identification from the
+user." GrapheneOS says that it "will remain usable by anyone around the world
+without requiring personal information, identification or an account".
+System76, which makes Pop!_OS, leaves such checks out, and helped to write the
+exceptions for open systems in the laws of Colorado and California. That is the
+example to follow where a new law is being written.
+
 Parts that come from others can bring such a check. Since March 2026, systemd
 has a field for the day of birth in its records of users. The change names laws
 about age as its reason, and AccountsService and the desktop portal as related
@@ -6502,23 +6510,29 @@ work. That is one more reason for §0.9, but leaving out systemd is not enough.
   be built without it, or be left out. A new release of a component that
   handles accounts, sessions, or portals MUST be looked at for this before it
   is taken
+- [18.12-11] the project MUST NOT keep anybody from installing or starting a
+  changed version of the system on a machine of their own, neither by technical
+  means, Secure Boot included, nor by contract
 
 These rules are about the system. What a person writes into a calendar, or
 tells a website, is the person's own matter.
 
 They hold in every place. Laws of at least three states of the USA ask for such
 a question. California (from 2027) and Colorado (from 2028) leave out systems
-that everybody may copy, change, and pass on. Illinois (from 2028) leaves
-nobody out: its law names every "commercial or non-profit entity" that controls
-an operating system. Two bills in the Congress of the United States, S. 5090
-and H.R. 8250, ask for it too, and neither text has an exception for open
-systems. Neither is law. This reading is not a lawyer's, and
-`reference/sources.md` leads to the texts.
+that everybody may copy, change, and pass on. In Colorado this holds only where
+the provider does not hinder the installation of changed versions, and
+[18.12-11] keeps to that. Illinois (from 2028) leaves nobody out: its law names
+every "commercial or non-profit entity" that controls an operating system. Two
+bills in the Congress of the United States, S. 5090 and H.R. 8250, ask for it
+too, and neither text has an exception for open systems. Neither is law. This
+reading is not a lawyer's, and `reference/sources.md` leads to the texts.
 
 **Where a law demands such a check and leaves no exception, the project stops
 offering the system there. It does not add the check.** Whoever wants one can
 build it into a copy of their own, which the license allows. The license itself
-shuts nobody out by place, because the licenses of many parts forbid that.
+shuts nobody out by place. The license of the kernel, for one, says to those
+who pass it on: "You may not impose any further restrictions on the recipients'
+exercise of the rights granted herein."
 
 Not decided: whether the law of Illinois reaches a project of one person.
 

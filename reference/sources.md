@@ -15,7 +15,9 @@ Most of what the specification says about its own parts was read in their source
 |---|---|---|
 | §18.12 | California asks an operating system for the age from 2027, and leaves out what everybody may copy, change, and pass on | AB 1856, chapter 184, approved 2026-09-10: <https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1856> |
 | §18.12 | the words of the exception: "license terms that permit a recipient to copy, redistribute, and modify the software" | quoted from the bill by Phoronix. The state's page did not show this paragraph to the program that read it: <https://www.phoronix.com/news/California-AB-1856-Passes> |
-| §18.12 | Colorado asks for it from July 2028 | SB26-051. The state's summary. The exception was read in the tracker of Ageless Linux, <https://agelesslinux.org/map.html>: <https://leg.colorado.gov/bills/sb26-051> |
+| §18.12 | Colorado asks for it from July 2028 | SB26-051, the state's summary: <https://leg.colorado.gov/bills/sb26-051> |
+| §18.12 | the exception of Colorado: terms "that permit a recipient to copy, redistribute, and modify the software without any platform-imposed technical or contractual restrictions imposed by the provider or developer on installing all modified versions" | section 6-30-105 (3) (e) of the act, <https://leg.colorado.gov/bill_files/115998/download>. That file is a scan. The words were compared in two copies made from it, one of them here: <https://sekin.in/colorados-age-attestation-law-what-the-open-source-exemption-covers/> |
+| §18.12 | "You may not impose any further restrictions on the recipients' exercise of the rights granted herein." | GNU General Public License, version 2, section 6: <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html> |
 | §18.12 | Illinois asks for it from 2028 and has no exception for open systems | Public Act 104-0664, sections 5, 10, and 25, read whole: <https://www.ilga.gov/Legislation/PublicActs/View/104-0664> |
 
 ## Who supports laws on age, and what happened to such data before
@@ -31,6 +33,17 @@ Most of what the specification says about its own parts was read in their source
 | §18.12 | the charge against Facebook, which settled: it collected telephone numbers "to enable a security feature, but did not disclose that it also used those numbers for advertising purposes" | Federal Trade Commission, 2019: <https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook> |
 | §18.12 | Twitter was charged with "deceptively using account security data for targeted advertising", and settled for 150 million dollars | the same, 2022: <https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads> |
 | §18.12 | S. 5090 and H.R. 8250 make an operating system ask for the day of birth, with no exception for open systems. Both are in committee | <https://www.govinfo.gov/content/pkg/BILLS-119s5090is/xhtml/BILLS-119s5090is.html> and <https://www.govinfo.gov/content/pkg/BILLS-119hr8250ih/xhtml/BILLS-119hr8250ih.html> |
+
+Other projects that took a position:
+
+| project | what it says | source |
+|---|---|---|
+| Artix Linux | "We'll NEVER require any verification or identification from the user." | a developer in the project's forum, 2026-03-07: <https://forum.artixlinux.org/index.php/topic,9304.msg55607.html> |
+| GrapheneOS | it "will remain usable by anyone around the world without requiring personal information, identification or an account" | the project, quoted by Privacy Guides, 2026-03-23: <https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/> |
+| System76, Pop!_OS and COSMIC | they "will not include Age Verification or Age Attestation". Its head tells how the exceptions in Colorado and California came about | <https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/> |
+| Solus | "We have no plans to implement age verification" | <https://getsol.us/2026/04/solus-and-age-verification/> |
+| Garuda Linux | it "will not implement any age verification measures", because no law where it is based asks for them | <https://forum.garudalinux.org/t/a-statement-on-age-verification-the-state-of-the-community-discourse/47652> |
+| MidnightBSD | it "is not offered in jurisdictions" that demand a check of identity. It has an optional program for stating an age | <https://www.midnightbsd.org/download/> |
 
 What is not shown:
 
