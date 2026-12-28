@@ -6557,6 +6557,13 @@ out systemd is not enough.
   limits either. The one that applies a limit has to, and Flatpak does so with
   the rights of the account
 
+Not met ([18.12-12]): no edition has a place where such a limit is set.
+
+Not met ([18.12-13]): Flatpak keeps a program from the limits only as long as
+the permissions of the program name neither the service that holds them nor the
+whole system bus. With the second one, Flatpak filters nothing. Nothing in the
+system refuses these two permissions yet.
+
 These rules are about the system. What a person writes into a calendar, or
 tells a website, is the person's own matter.
 
