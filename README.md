@@ -17,7 +17,7 @@ person's age or identity.** It never does either. Section 18.12 has the reasons.
 |---|---|
 | know what the system is | the first pages of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
 | know whether it is for you | sections 1, 11, and 14 |
-| see what does not work yet | the list that `python3 scripts/docform.py --unmet` prints |
+| see what is known not to work yet | the list that `python3 scripts/docform.py --unmet` prints |
 | build the system from its source | not possible yet, see [below](#the-source) |
 | write a part of it | section 0, which holds everywhere, then the section about your part |
 | check a claim about security | sections 18 and 23.8 |

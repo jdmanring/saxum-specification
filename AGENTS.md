@@ -17,7 +17,8 @@ This is the specification of Saxum Linux: text, and two small programs that chec
 | which section has a subject | `SECTIONS.md` |
 | what a rule asks, such as [9.1-2] | search `saxum_system_reference_v*.md` for `[9.1-2]`, and read the section around it |
 | whether it is met | the same number in `rule_register.tsv`, with the check and its result |
-| everything that does not work yet | `python3 scripts/docform.py --unmet` |
+| what is known not to work yet | `python3 scripts/docform.py --unmet` |
+| what nobody has checked yet | "not checked" in the third column of `rule_register.tsv`. Do not call it working |
 | why something was turned down | "Not chosen" in the section, and `reviews/` |
 | where a claim comes from | `reference/sources.md` |
 | how it differs from other systems | `reference/specification-comparison.md` |

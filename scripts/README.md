@@ -1,6 +1,6 @@
 # Programs of this repository
 
-Both are written in Python and need no packages. `--selftest` checks the program itself.
+Both are written in Python and need no Python packages. `--selftest` checks the program itself.
 
 | program | what it does |
 |---|---|

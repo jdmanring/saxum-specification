@@ -233,7 +233,7 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 | §18.6 | 13, 14 | removing an account, and accounts from a directory |
 | §18.8 | 7, 8 | the kernel loads a module on request only when it is declared |
 | §18.10 | 40 | a smart card as the second factor |
-| §18.12 | 1 to 6, 8 to 14 | an account that somebody else looks after, and no check of age or identity |
+| §18.12 | 1 to 6, 8 to 15 | an account that somebody else looks after, and no check of age or identity |
 | §19.3 | 1 to 8 | the one command that updates an installed machine, and the one that goes back |
 | §20.4 | 7 to 10 | firmware for radio and sound, a list of what is missing, and a kernel that finds it |
 | §20.5 | 6, 7 | a computer with two graphics cards |
@@ -6453,8 +6453,9 @@ not been searched for this, and the list does not exist.
 STATUS: DEFERRED
 
 A child, a pupil, or somebody who is not at home with computers can have an
-account for which another person sets limits: which programs, at which hours,
-until which day. These limits permit or refuse. They do not watch.
+account for which another person sets limits: which programs, which kinds of
+content, at which hours, until which day. These limits permit or refuse. They
+do not watch.
 
 **Rules:**
 
@@ -6489,10 +6490,10 @@ What is collected can be demanded, leaked, or used for something else, and what
 was never collected cannot. This has happened: the Federal Trade Commission of
 the United States charged Facebook and Twitter with using telephone numbers for
 advertising that people had given to protect their accounts. Facebook settled
-in 2019, and Twitter agreed to a settlement in 2022. Limits for a child are
-wanted, and need no such data. A parent sets what the child may use, and nobody
-else learns of it. An age that the system hands out does not protect the child.
-It tells every program that asks that a child is there.
+in 2019, and Twitter agreed to a proposed settlement in 2022. Limits for a
+child are wanted, and need no such data. A parent sets what the child may use,
+and nobody else learns of it. An age that the system hands out does not protect
+the child. It tells every program that asks that a child is there.
 
 Companies that live from advertising have supported such laws. Meta said of the
 first one in California, AB 1043, that it "would centralize age verification
@@ -6536,28 +6537,30 @@ work. That is one more reason for §0.9, but leaving out systemd is not enough.
   it describes the program, and MAY be shown and compared with a limit
 - [18.12-13] a program in a sandbox, a store, and a website MUST NOT be able to
   read the limits of an account, because these tell nearly as much as an age.
-  They learn only that something was refused. A program outside a sandbox
-  SHOULD NOT be able to read them either. The one that applies a limit has to,
-  and Flatpak does so with the rights of the account
+  They learn only that something was refused.
 - [18.12-14] the page that offers the system MUST say, before anything can be
   downloaded, that it is not offered in any place whose law requires a system
   like this one to ask for or check a person's age or identity. It MUST NOT
   find out where a visitor is
+- [18.12-15] a program outside a sandbox SHOULD NOT be able to read these
+  limits either. The one that applies a limit has to, and Flatpak does so with
+  the rights of the account
 
 These rules are about the system. What a person writes into a calendar, or
 tells a website, is the person's own matter.
 
-They hold in every place. A law of Brazil, in force since March 2026, makes
-operating systems find out the age of their users and offer it to programs, and
-no exception for open systems was found in it. Laws of at least three states of
-the USA ask for such a question. California (from 2027, since AB 1856 of 2026)
-and Colorado (from 2028) leave out systems that everybody may copy, change, and
-pass on. In Colorado this holds only where the provider does not hinder the
-installation of changed versions, and [18.12-11] keeps to that. Illinois (from
-2028) leaves nobody out: its law names every "commercial or non-profit entity"
-that controls an operating system. Two bills in the Congress of the United
-States, S. 5090 and H.R. 8250, ask for it too, and neither text has an
-exception for open systems. Neither is law. This reading is not a lawyer's, and
+These rules hold for the system in every place, whatever the law there says. A
+law of Brazil, in force since March 2026, makes operating systems find out the
+age of their users and offer it to programs, and no exception for open systems
+was found in it. Laws of at least three states of the USA ask for such a
+question. California (from 2027, since AB 1856 of 2026) and Colorado (from
+2028) leave out systems that everybody may copy, change, and pass on. In
+Colorado this holds only where the provider does not hinder the installation of
+changed versions, and [18.12-11] keeps to that. Illinois (from 2028) leaves
+nobody out: its law names every "commercial or non-profit entity" that controls
+an operating system. Two bills in the Congress of the United States, S. 5090
+and H.R. 8250, ask for it too, and neither text has an exception for open
+systems. Neither is law. This reading is not a lawyer's, and
 `reference/sources.md` leads to the texts.
 
 **Where a law demands such a check and leaves no exception, the project stops
