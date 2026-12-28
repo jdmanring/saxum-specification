@@ -15,7 +15,8 @@ by one person, James Manring, with the help of AI systems. The first release wil
 | know what the system is | the first pages of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
 | know whether it is for you | sections 1, 11, and 14 |
 | see what does not work yet | the list that `python3 scripts/docform.py --unmet` prints |
-| build a part of it | section 0, which holds everywhere, then the section about your part |
+| build the system from its source | not possible yet, see [below](#the-source) |
+| write a part of it | section 0, which holds everywhere, then the section about your part |
 | check a claim about security | sections 18 and 23.8 |
 | compare it with other systems | [`reference/specification-comparison.md`](reference/specification-comparison.md) |
 | report an error or propose something | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
@@ -39,6 +40,15 @@ A rule without one of these is not a promise that somebody tested it. [`rule_reg
 has every rule with the way it was checked, and the result. The commits, scripts, and paths in it are those of the
 repository in which the system is built. That one is private. A public copy of it is being prepared, with most of the
 scripts and without the old commits, so the commit numbers are only for the maintainer.
+
+## The source
+
+This repository has the text and not the system. The source of the system is in the repository `saxum`, which is private
+while its public copy is being prepared. That copy will have the instructions for building, and this page will lead to them.
+
+A build is not worth starting before version 0.4.0 of [nix-ninja](https://github.com/jdmanring/nix-ninja), the program
+that compiles the packages file by file, so that a build that was stopped can go on. No public cache has the
+finished packages either, so a build compiles nearly everything and takes many hours.
 
 ## What is here
 

@@ -224,7 +224,7 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 | §8.2 | 9 | the installer and the store share their lists |
 | §9.2 | 18 to 21 | a check that sees a change in memory, and one list of everything that starts by itself |
 | §9.3 | 17 | help from somebody who is elsewhere |
-| §14 | 33 to 36 | delay for musicians, honest comparisons, and nothing here is an emergency stop |
+| §14 | 33 to 39 | delay for musicians, honest comparisons, nothing here is an emergency stop, and a build that a stranger can repeat |
 | §17.2 | 2 to 4 | an installed system leaves the partition table alone, and starts without a further disk that is missing |
 | §18.2 | 23 to 25 | a dock that was there when the system was installed, a program that keeps its windows out of recordings, and a login delay that nobody can turn against somebody else |
 | §18.3 | 52 to 56 | a public record of every release, in which a stolen key shows, and the license of a program that comes ready-made |
@@ -4545,14 +4545,28 @@ It has these parts, in this order, without those that do not apply:
   Each statement about another system MUST have its source and the date on
   which it was read. The page MUST say how many people maintain Saxum Linux,
   and what remains if they stop
+- [14-37] the public source MUST come with instructions by which a person who
+  has only them, and what they name, can build an image of each edition on
+  another Linux distribution. They MUST say what has to be installed and set
+  beforehand, how much memory and disk space it takes, and how long it took on
+  which machine
+- [14-38] before each release, these instructions MUST have been followed word
+  for word with an empty Nix store, and without any file, key, or cache of the
+  project that they do not name. Whatever had to be guessed MUST be added to
+  them
+- [14-39] the build MUST NOT need a source that only the project can reach.
+  Where a build cannot succeed or is not worth starting, the page where people
+  find the source MUST say so, and what it waits for
 
-Not met ([14-2] to [14-5], [14-11] to [14-28], [14-30] to [14-36]): no figure
+Not met ([14-2] to [14-5], [14-11] to [14-28], [14-30] to [14-39]): no figure
 is measured, and there is no list of checks and no signed record. A test cannot
 ask the desktop yet (§9.3). Gaming and streaming cannot be tested yet, because
 no edition has the NVIDIA driver. The other classes of §1 have no criterion of
 their own. The user guide is on every edition, and lacks three chapters:
 sharing the machine, keeping it safe, and the one for administrators. The
-commands of this project have no manual pages.
+commands of this project have no manual pages. The instructions for building
+are written, nobody has followed them with an empty store, and the source is
+not public.
 
 Not met ([14-6]): three programs of binutils are installed without their pages.
 
