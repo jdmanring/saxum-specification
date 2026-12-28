@@ -123,7 +123,7 @@ The reasons for each are in Appendix B.6. The addresses are those that nixpkgs o
 | part | address |
 |---|---|
 | s6, s6-rc, s6-linux-init, execline, skalibs, mdevd, utmps, s6-portable-utils | <https://skarnet.org/software/> |
-| SixOS | <https://codeberg.org/amjoseph/sixos> |
+| SixOS | <https://codeberg.org/amjoseph/sixos>, and the copy that Saxum Linux is built from, <https://github.com/jdmanring/sixos>. Its `README.md` says what differs |
 | nixpkgs | <https://github.com/NixOS/nixpkgs> |
 | Limine | <https://limine-bootloader.org/> |
 | libudev-zero | <https://github.com/illiliti/libudev-zero> |
