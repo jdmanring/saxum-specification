@@ -11,9 +11,9 @@ has what you need about one subject. The original documents behind it are not pu
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This file calls
-whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong. Every rebuttal gets a written
-answer, and the next edition of this file has it. James decides in the end.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -301,7 +301,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
 
 ### 21-streaming-services.md
 
