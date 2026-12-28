@@ -5298,6 +5298,12 @@ The package of today no longer has it. Debian's
 [package](https://packages.debian.org/sid/steam-installer) contains nothing of
 Steam and fetches it from Valve.
 
+Two firmware packages come without a permission: one file for the microphone of
+a Chromebook, and [files for TV receivers](https://github.com/LibreELEC/dvb-firmware),
+of which only a few have a license. Drivers of the kernel ask for 92 of these
+files that the common firmware collection does not have. That collection may be
+passed on, but its package leaves out the license texts.
+
 Brave Origin has such terms too. It is no longer in the image: the person who
 chooses it fetches it from its makers.
 
