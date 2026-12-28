@@ -6452,12 +6452,22 @@ Not met ([18.12-1] to [18.12-6]): no edition has such limits.
 STATUS: REQUIRED
 
 The system never asks how old somebody is, and never asks for an identity
-document. Such a check goes around the privacy and the security of a person,
-and others profit from what it collects. That is against what free software is
-for. A project that adds it because a law asks takes part in that, and this one
-does not. What is collected can be demanded, leaked, or sold to advertisers,
-and what was never collected cannot. The limits above need none of it: a person
-sets them for an account.
+document. A website that asks is one thing, and a person can leave it. A
+computer at home that collects such data about the people who use it, and hands
+it to programs, is another. It goes around their privacy and their security,
+and that is against what free software is for. A project that adds it because a
+law asks takes part in that, and this one does not.
+
+What is collected can be demanded, leaked, or used for something else, and what
+was never collected cannot. This has happened: the Federal Trade Commission of
+the United States charged Facebook and Twitter with using telephone numbers for
+advertising that people had given to protect their accounts, and both settled.
+The limits above need no such data: a person sets them for an account.
+
+Companies that live from advertising support such laws. Meta said of the one
+in California that it "would centralize age verification within app stores and
+operating systems, which Meta supports". `reference/sources.md` has the sources
+for this, and says what is not shown.
 
 Parts that come from others can bring such a check. Since March 2026, systemd
 has a field for the day of birth in its records of users. The change names laws
@@ -6484,8 +6494,10 @@ They hold in every place. Laws of at least three states of the USA ask for such
 a question. California (from 2027) and Colorado (from 2028) leave out systems
 that everybody may copy, change, and pass on. Illinois (from 2028) leaves
 nobody out: its law names every "commercial or non-profit entity" that controls
-an operating system. This reading is not a lawyer's, and `reference/sources.md`
-leads to the texts.
+an operating system. Two bills in the Congress of the United States, S. 5090
+and H.R. 8250, ask for it too, and neither text has an exception for open
+systems. Neither is law. This reading is not a lawyer's, and
+`reference/sources.md` leads to the texts.
 
 **Where a law demands such a check and leaves no exception, the project stops
 offering the system there. It does not add the check.** Whoever wants one can

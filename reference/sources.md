@@ -18,6 +18,29 @@ Most of what the specification says about its own parts was read in their source
 | §18.12 | Colorado asks for it from July 2028 | SB26-051. The state's summary. The exception was read in the tracker of Ageless Linux, <https://agelesslinux.org/map.html>: <https://leg.colorado.gov/bills/sb26-051> |
 | §18.12 | Illinois asks for it from 2028 and has no exception for open systems | Public Act 104-0664, sections 5, 10, and 25, read whole: <https://www.ilga.gov/Legislation/PublicActs/View/104-0664> |
 
+## Who supports laws on age, and what happened to such data before
+
+| where | what is said | source |
+|---|---|---|
+| §18.12 | Meta: the bill "would centralize age verification within app stores and operating systems, which Meta supports". Google calls it "one of the most thoughtful approaches" | the author of the bill, 2025-09-09: <https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks> |
+| §18.12 | "Google, Meta and OpenAI supported the bill" | Politico, 2025-10-13: <https://www.politico.com/news/2025/10/13/california-law-online-age-checks-00606115> |
+| §18.12 | Meta "is also helping to fund the Digital Childhood Alliance", which works for checks of age in app stores, "according to three people familiar with the funding". Neither answered directly | Bloomberg, 2025-07-25, reprinted by the Tech Oversight Project: <https://techoversight.org/2025/07/29/bloomberg-meta-google-lobbyists-fight-to-pass-the-buck-on-kids-online-safety/> |
+| §18.12 | Meta reported lobbying Congress on S. 5090 and H.R. 8250 | its report for the third quarter of 2026: <https://lda.gov/filings/public/filing/de1c1bae-7ae1-4902-8168-8c6c78696409/print/> |
+| §18.12 | Meta reported 26.29 million dollars for lobbying in Washington in 2025, for all subjects together | its four quarters added up, the second as amended: <https://lda.gov/api/v1/filings/?client_name=Meta+Platforms&filing_year=2025&registrant_name=Meta+Platforms> |
+| §18.12 | Meta makes "substantially all of our revenue from selling advertising placements" | its annual report for 2023: <https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/meta-20231231.htm> |
+| §18.12 | the charge against Facebook, which settled: it collected telephone numbers "to enable a security feature, but did not disclose that it also used those numbers for advertising purposes" | Federal Trade Commission, 2019: <https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook> |
+| §18.12 | Twitter was charged with "deceptively using account security data for targeted advertising", and settled for 150 million dollars | the same, 2022: <https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads> |
+| §18.12 | S. 5090 and H.R. 8250 make an operating system ask for the day of birth, with no exception for open systems. Both are in committee | <https://www.govinfo.gov/content/pkg/BILLS-119s5090is/xhtml/BILLS-119s5090is.html> and <https://www.govinfo.gov/content/pkg/BILLS-119hr8250ih/xhtml/BILLS-119hr8250ih.html> |
+
+What is not shown:
+
+- That a company will use the age from an operating system for advertising. The laws of Colorado and Illinois, and S. 5090,
+  forbid passing it on for other purposes. The two cases above are the reason not to rely on that.
+- How much of the 26.29 million dollars went to laws on age. The reports do not divide it.
+- That two billion dollars were spent on such laws, as some reports say. The investigation that they name looked through
+  two billion dollars of grants, and found that none of it went to groups for the safety of children:
+  <https://github.com/upper-up/meta-lobbying-and-other-findings>.
+
 ## Checks of age in other software
 
 | where | what is said | source |
