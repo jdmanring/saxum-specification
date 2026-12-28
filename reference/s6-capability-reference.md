@@ -15,7 +15,7 @@ binds nothing.
 
 The last column of each table says one of these:
 
-- **used**: the implementation of Saxum calls it, at its commit `a0e09c80` of 2026-12-26. The programs of s6-rc are
+- **used**: the implementation of Saxum calls it, at its commit `567e2fbb` of 2026-12-26. The programs of s6-rc are
   called by SixOS, at the revision that this commit names in `flake.lock`
 - **asked for**: a rule or a section of the specification needs it, and the implementation does not call it yet
 - **not used**: nothing here needs it, or the specification decided against it
