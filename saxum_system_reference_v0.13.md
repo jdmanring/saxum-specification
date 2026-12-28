@@ -6478,10 +6478,12 @@ the United States charged Facebook and Twitter with using telephone numbers for
 advertising that people had given to protect their accounts, and both settled.
 The limits above need no such data: a person sets them for an account.
 
-Companies that live from advertising support such laws. Meta said of the one
-in California that it "would centralize age verification within app stores and
-operating systems, which Meta supports". `reference/sources.md` has the sources
-for this, and says what is not shown.
+Companies that live from advertising support such laws. Meta said of the one in
+California that it "would centralize age verification within app stores and
+operating systems, which Meta supports". This project expects that an age which
+every computer hands out will end up in advertising too, whatever a law says
+about its use. That is a judgment and not a finding. `reference/sources.md` has
+the sources, and says what is not shown.
 
 Parts that come from others can bring such a check. Since March 2026, systemd
 has a field for the day of birth in its records of users. The change names laws
