@@ -5292,7 +5292,11 @@ that Valve ships with it are the
 [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/).
 As read on 2026-12-28 it allows personal use, and its part 2.G says "you may
 not, in whole or in part, copy, [...] distribute" the software "without the
-prior consent, in writing, of Valve".
+prior consent, in writing, of Valve". From 2013 on the package carried a
+[license that let every distribution pass it on](https://github.com/ValveSoftware/steam-for-linux/issues/66).
+The package of today no longer has it. Debian's
+[package](https://packages.debian.org/sid/steam-installer) contains nothing of
+Steam and fetches it from Valve.
 
 Brave Origin has such terms too. It is no longer in the image: the person who
 chooses it fetches it from its makers.
