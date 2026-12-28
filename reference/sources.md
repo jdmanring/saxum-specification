@@ -13,6 +13,8 @@ Most of what the specification says about its own parts was read in their source
 
 | where | what is said | source |
 |---|---|---|
+| §18.12 | Brazil: providers of operating systems of terminals have to find out the age of users, or their age group, and to offer a signal of it. The words for free software and open source do not occur in the text | Lei 15.211 of 2025, articles 12 and 13. Article 41-A: in force since 2026-03-17. Read in Portuguese: <https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/Lei/L15211.htm> |
+| §18.12 | the first law of California, without an exception for open systems | AB 1043, chapter 675, approved 2025-10-13: <https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043> |
 | §18.12 | California asks an operating system for the age from 2027, and leaves out what everybody may copy, change, and pass on | AB 1856, chapter 184, approved 2026-09-10: <https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1856> |
 | §18.12 | the words of the exception: "license terms that permit a recipient to copy, redistribute, and modify the software" | quoted from the bill by Phoronix. The state's page did not show this paragraph to the program that read it: <https://www.phoronix.com/news/California-AB-1856-Passes> |
 | §18.12 | Colorado asks for it from July 2028 | SB26-051, the state's summary: <https://leg.colorado.gov/bills/sb26-051> |
@@ -24,33 +26,34 @@ Most of what the specification says about its own parts was read in their source
 
 | where | what is said | source |
 |---|---|---|
-| §18.12 | Meta: the bill "would centralize age verification within app stores and operating systems, which Meta supports". Google calls it "one of the most thoughtful approaches" | the author of the bill, 2025-09-09: <https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks> |
-| §18.12 | "Google, Meta and OpenAI supported the bill" | Politico, 2025-10-13: <https://www.politico.com/news/2025/10/13/california-law-online-age-checks-00606115> |
-| §18.12 | Meta "is also helping to fund the Digital Childhood Alliance", which works for checks of age in app stores, "according to three people familiar with the funding". Neither answered directly | Bloomberg, 2025-07-25, reprinted by the Tech Oversight Project: <https://techoversight.org/2025/07/29/bloomberg-meta-google-lobbyists-fight-to-pass-the-buck-on-kids-online-safety/> |
+| §18.12 | on AB 1043, before it was passed, Meta: it "would centralize age verification within app stores and operating systems, which Meta supports". Google calls it "one of the most thoughtful approaches" | the author of the bill, 2025-09-09: <https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks> |
+| §18.12 | on AB 1043: "Google, Meta and OpenAI supported the bill" | Politico, 2025-10-13: <https://www.politico.com/news/2025/10/13/california-law-online-age-checks-00606115> |
+| §18.12 | Meta "is also helping to fund the Digital Childhood Alliance", which works for checks of age in app stores, "according to three people familiar with the funding". Neither answered directly. Meta "said it has collaborated with" the group | Bloomberg, 2025-07-25, reprinted by the Tech Oversight Project: <https://techoversight.org/2025/07/29/bloomberg-meta-google-lobbyists-fight-to-pass-the-buck-on-kids-online-safety/> |
 | §18.12 | Meta reported lobbying Congress on S. 5090 and H.R. 8250 | its report for the third quarter of 2026: <https://lda.gov/filings/public/filing/de1c1bae-7ae1-4902-8168-8c6c78696409/print/> |
 | §18.12 | Meta reported 26.29 million dollars for lobbying in Washington in 2025, for all subjects together | its four quarters added up, the second as amended: <https://lda.gov/api/v1/filings/?client_name=Meta+Platforms&filing_year=2025&registrant_name=Meta+Platforms> |
 | §18.12 | Meta makes "substantially all of our revenue from selling advertising placements" | its annual report for 2023: <https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/meta-20231231.htm> |
 | §18.12 | the charge against Facebook, which settled: it collected telephone numbers "to enable a security feature, but did not disclose that it also used those numbers for advertising purposes" | Federal Trade Commission, 2019: <https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook> |
-| §18.12 | Twitter was charged with "deceptively using account security data for targeted advertising", and settled for 150 million dollars | the same, 2022: <https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads> |
-| §18.12 | S. 5090 and H.R. 8250 make an operating system ask for the day of birth, with no exception for open systems. Both are in committee | <https://www.govinfo.gov/content/pkg/BILLS-119s5090is/xhtml/BILLS-119s5090is.html> and <https://www.govinfo.gov/content/pkg/BILLS-119hr8250ih/xhtml/BILLS-119hr8250ih.html> |
+| §18.12 | Twitter was charged with "deceptively using account security data for targeted advertising", and has to pay 150 million dollars under the settlement that was proposed to the court. It was about telephone numbers and e-mail addresses | the same, 2022: <https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads> |
+| §18.12 | S. 5090 and H.R. 8250 make an operating system ask for the day of birth, with no exception for open systems. Both have been introduced, and neither is law | <https://www.govinfo.gov/content/pkg/BILLS-119s5090is/xhtml/BILLS-119s5090is.html> and <https://www.govinfo.gov/content/pkg/BILLS-119hr8250ih/xhtml/BILLS-119hr8250ih.html> |
 
 Other projects that took a position:
 
 | project | what it says | source |
 |---|---|---|
 | Artix Linux | "We'll NEVER require any verification or identification from the user." | a developer in the project's forum, 2026-03-07: <https://forum.artixlinux.org/index.php/topic,9304.msg55607.html> |
-| GrapheneOS | it "will remain usable by anyone around the world without requiring personal information, identification or an account" | the project, quoted by Privacy Guides, 2026-03-23: <https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/> |
+| GrapheneOS | it will "remain usable by anyone around the world without requiring personal information, identification or an account" | the project, quoted by Privacy Guides, 2026-03-23: <https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/> |
 | System76, Pop!_OS and COSMIC | they "will not include Age Verification or Age Attestation". Its head tells how the exceptions in Colorado and California came about | <https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/> |
 | Solus | "We have no plans to implement age verification" | <https://getsol.us/2026/04/solus-and-age-verification/> |
 | Garuda Linux | it "will not implement any age verification measures", because no law where it is based asks for them | <https://forum.garudalinux.org/t/a-statement-on-age-verification-the-state-of-the-community-discourse/47652> |
-| MidnightBSD | it "is not offered in jurisdictions" that demand a check of identity. It has an optional program for stating an age | <https://www.midnightbsd.org/download/> |
+| MidnightBSD | it "is not offered in jurisdictions" that demand a check of age, such as by an identity document. It "may provide optional tools" for stating an age | <https://www.midnightbsd.org/download/> |
 
 What is not shown:
 
-- That a company will use the age from an operating system for advertising. The laws of Colorado and Illinois, and S. 5090,
-  forbid passing it on for other purposes. The two cases above are the reason not to rely on that.
+- That a company will use the age from an operating system for advertising. The laws of Brazil, California, Colorado,
+  and Illinois, and S. 5090, forbid passing it on or using it for other purposes. The two cases above are the reason
+  not to rely on that.
 - How much of the 26.29 million dollars went to laws on age. The reports do not divide it.
-- That two billion dollars were spent on such laws, as some reports say. The investigation that they name looked through
+- That about two billion dollars were spent on such laws, as some reports say. The investigation that they name looked through
   two billion dollars of grants, and found that none of it went to groups for the safety of children:
   <https://github.com/upper-up/meta-lobbying-and-other-findings>.
 

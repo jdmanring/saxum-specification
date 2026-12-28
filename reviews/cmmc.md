@@ -260,9 +260,9 @@ None.
 - **[18.10.1-18]** (not met) a deployment MUST be able to send its trail to another machine of its owner while the events happen. It is off unless the owner turns it on ([18.11-1]). The way MUST be encrypted, and each side MUST prove who it is
 - **[18.10.1-19]** (not met) what was sent MUST NOT be changeable from the machine that sent it. Whoever is root there can delete the trail that stayed
 - **[18.10.1-20]** (not met) while the other machine cannot be reached, records MUST be kept and sent later, and the status report MUST say so
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
 - **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (not checked) a component that brings such a question, field, or interface MUST be built without it, or be left out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
+- **[18.12-10]** (not checked) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5

@@ -233,7 +233,7 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 | §18.6 | 13, 14 | removing an account, and accounts from a directory |
 | §18.8 | 7, 8 | the kernel loads a module on request only when it is declared |
 | §18.10 | 40 | a smart card as the second factor |
-| §18.12 | 1 to 6, 8 to 11 | an account that somebody else looks after, and no check of age or identity |
+| §18.12 | 1 to 6, 8 to 14 | an account that somebody else looks after, and no check of age or identity |
 | §19.3 | 1 to 8 | the one command that updates an installed machine, and the one that goes back |
 | §20.4 | 7 to 10 | firmware for radio and sound, a list of what is missing, and a kernel that finds it |
 | §20.5 | 6, 7 | a computer with two graphics cards |
@@ -5272,17 +5272,24 @@ built under the same rules. Where its source comes from MUST be recorded.
 - [18.3-4] an image MUST NOT be published with a package whose license does not
   permit redistribution. The installed system MAY fetch such a package from its
   maker
+- [18.3-58] the page that offers an image MUST lead to the source of every
+  program in it whose license asks for that: the source as its makers published
+  it, each patch, and what builds it. This source MUST be there from the day on
+  which the image is offered, and for as long as the license asks. That the
+  makers have it on a server of their own is not enough
+- [18.3-59] a source MUST be fetched from an address that answers a program.
+  One that asks for a browser first counts as an address that does not answer
 - [18.3-56] for a program that comes ready-made, the license MUST be read where
   its makers offer the file, and the record MUST say where and when. What
   nixpkgs says about it is not enough. The source can be free while the
   finished file and its name are not
 
-Not met ([18.3-1], [18.3-3], [18.3-4], [18.3-56]): no edition has been built
-twice and compared, and nothing collects the licenses. The XFCE edition
-contains the ready-made Brave Origin. nixpkgs calls it free (MPL-2.0). The
-terms that its makers publish for the finished program give "a personal,
-non-exclusive license to install and use" it and no right to its name (read on
-2026-12-26).
+Not met ([18.3-1], [18.3-3], [18.3-4], [18.3-56], [18.3-58]): no edition has
+been built twice and compared, and nothing collects the licenses or the
+sources. No image has been published. The XFCE edition contains the ready-made
+Brave Origin. nixpkgs calls it free (MPL-2.0). The terms that its makers
+publish for the finished program give "a personal, non-exclusive license to
+install and use" it and no right to its name (read on 2026-12-26).
 
 #### A patch that this project carries
 
@@ -5303,6 +5310,12 @@ non-exclusive license to install and use" it and no right to its name (read on
 - [18.3-38] when a program is updated, the record of each of its patches MUST
   say whether the patch still applies, and whether the program's authors have
   made the same change by now
+- [18.3-57] a change to a program with which the project builds a release, such
+  as the Nix that carries out the build, MUST be published with the source of
+  the system, in the same way as a change to a program that is part of it
+
+Not met ([18.3-57]): the changes to the Nix of the build machine are not
+published.
 
 Not met ([18.3-22], [18.3-23]): not every entry in the list of patches says
 what has to happen before the patch can be dropped, and most patches that
@@ -6475,19 +6488,22 @@ law asks takes part in that, and this one does not.
 What is collected can be demanded, leaked, or used for something else, and what
 was never collected cannot. This has happened: the Federal Trade Commission of
 the United States charged Facebook and Twitter with using telephone numbers for
-advertising that people had given to protect their accounts, and both settled.
-The limits above need no such data: a person sets them for an account.
+advertising that people had given to protect their accounts. Facebook settled
+in 2019, and Twitter agreed to a settlement in 2022. Limits for a child are
+wanted, and need no such data. A parent sets what the child may use, and nobody
+else learns of it. An age that the system hands out does not protect the child.
+It tells every program that asks that a child is there.
 
-Companies that live from advertising support such laws. Meta said of the one in
-California that it "would centralize age verification within app stores and
-operating systems, which Meta supports". This project expects that an age which
-every computer hands out will end up in advertising too, whatever a law says
-about its use. That is a judgment and not a finding. `reference/sources.md` has
-the sources, and says what is not shown.
+Companies that live from advertising have supported such laws. Meta said of the
+first one in California, AB 1043, that it "would centralize age verification
+within app stores and operating systems, which Meta supports". This project
+expects that an age which every computer hands out will end up in advertising
+too, whatever a law says about its use. That is a judgment and not a finding.
+`reference/sources.md` has the sources, and says what is not shown.
 
 Other projects refuse too, and this one follows them. A developer of Artix
 Linux wrote: "We'll NEVER require any verification or identification from the
-user." GrapheneOS says that it "will remain usable by anyone around the world
+user." GrapheneOS says that it will "remain usable by anyone around the world
 without requiring personal information, identification or an account".
 System76, which makes Pop!_OS, leaves such checks out, and helped to write the
 exceptions for open systems in the laws of Colorado and California. That is the
@@ -6501,31 +6517,48 @@ work. That is one more reason for §0.9, but leaving out systemd is not enough.
 **Rules:**
 
 - [18.12-8] the system MUST NOT ask a person for an age, a day of birth, or an
-  identity document: not when it is installed, not when an account is made, and
-  not later. No edition, profile, or setting MAY add the question
+  identity document: not when it is installed, not when an account is made, not
+  when a limit is set for a child, and not later. No edition, profile, or
+  setting MAY add the question
 - [18.12-9] the system MUST NOT keep any of these about a person, and MUST NOT
   tell a program, a store, or a website how old a person is or to which age
   group the person belongs
 - [18.12-10] a component that brings such a question, field, or interface MUST
-  be built without it, or be left out. A new release of a component that
-  handles accounts, sessions, or portals MUST be looked at for this before it
-  is taken
+  be built without that part. Only where this is not possible is the component
+  left out. That it can set limits for an account is no reason to leave it out.
+  A new release of a component that handles accounts, sessions, or portals MUST
+  be looked at for this before it is taken
 - [18.12-11] the project MUST NOT keep anybody from installing or starting a
   changed version of the system on a machine of their own, neither by technical
   means, Secure Boot included, nor by contract
+- [18.12-12] a limit for a child MUST be set by what it permits: programs,
+  kinds of content, and hours. The age for which the makers of a program rate
+  it describes the program, and MAY be shown and compared with a limit
+- [18.12-13] a program in a sandbox, a store, and a website MUST NOT be able to
+  read the limits of an account, because these tell nearly as much as an age.
+  They learn only that something was refused. A program outside a sandbox
+  SHOULD NOT be able to read them either. The one that applies a limit has to,
+  and Flatpak does so with the rights of the account
+- [18.12-14] the page that offers the system MUST say, before anything can be
+  downloaded, that it is not offered in any place whose law requires a system
+  like this one to ask for or check a person's age or identity. It MUST NOT
+  find out where a visitor is
 
 These rules are about the system. What a person writes into a calendar, or
 tells a website, is the person's own matter.
 
-They hold in every place. Laws of at least three states of the USA ask for such
-a question. California (from 2027) and Colorado (from 2028) leave out systems
-that everybody may copy, change, and pass on. In Colorado this holds only where
-the provider does not hinder the installation of changed versions, and
-[18.12-11] keeps to that. Illinois (from 2028) leaves nobody out: its law names
-every "commercial or non-profit entity" that controls an operating system. Two
-bills in the Congress of the United States, S. 5090 and H.R. 8250, ask for it
-too, and neither text has an exception for open systems. Neither is law. This
-reading is not a lawyer's, and `reference/sources.md` leads to the texts.
+They hold in every place. A law of Brazil, in force since March 2026, makes
+operating systems find out the age of their users and offer it to programs, and
+no exception for open systems was found in it. Laws of at least three states of
+the USA ask for such a question. California (from 2027, since AB 1856 of 2026)
+and Colorado (from 2028) leave out systems that everybody may copy, change, and
+pass on. In Colorado this holds only where the provider does not hinder the
+installation of changed versions, and [18.12-11] keeps to that. Illinois (from
+2028) leaves nobody out: its law names every "commercial or non-profit entity"
+that controls an operating system. Two bills in the Congress of the United
+States, S. 5090 and H.R. 8250, ask for it too, and neither text has an
+exception for open systems. Neither is law. This reading is not a lawyer's, and
+`reference/sources.md` leads to the texts.
 
 **Where a law demands such a check and leaves no exception, the project stops
 offering the system there. It does not add the check.** Whoever wants one can
