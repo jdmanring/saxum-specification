@@ -5784,7 +5784,9 @@ the promise is to be considered again.
   each. For one that reads data from strangers, the list MUST say what would
   replace it, or who repairs it here
 
-Not met ([18.5-1] to [18.5-4], [18.5-11], [18.5-12]): none of this exists.
+Not met ([18.5-1] to [18.5-4], [18.5-11], [18.5-12]): none of this exists. The
+packages were compared with the public list once, by hand. The list goes by
+names and does not recognize every package, so somebody has to read each entry.
 
 #### What a release calls itself
 
