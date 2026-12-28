@@ -2629,11 +2629,9 @@ immutable generation.
   Whoever has just written it to a stick knows neither, and there is nothing on
   it to protect
 
-Not met ([5-8], [5-12], [5-15]): the medium starts any image that has the right
-file name, and compares nothing. The steps of [5-12] are in the user guide.
-When they were tried, the disk opened, but files with some names were lost on
-the way to an ordinary USB stick. The medium is defined to open its desktop by
-itself, and none has been built since.
+Not met ([5-8], [5-15]): the medium starts any image that has the right file
+name, and compares nothing. It is defined to open its desktop by itself, and
+none has been built since.
 
 **A live medium is also the tool for repair**. A person whose machine does not
 start has no other:
