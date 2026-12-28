@@ -2340,7 +2340,7 @@ the binary files thereof are not modified in any way". The package of nixpkgs
 writes other paths into these files, so it may be in no image and no cache.
 The files work unchanged when a small library in front of them holds the paths.
 That was tried on 2026-12-28 with one card and driver 620.85.02, for OpenGL and
-Vulkan, and not yet with a whole desktop or with 32-bit programs.
+Vulkan in 64-bit and 32-bit programs, and not yet with a whole desktop.
 
 #### Models that run on this machine
 
