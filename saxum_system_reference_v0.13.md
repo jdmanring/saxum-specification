@@ -922,10 +922,6 @@ can be right nearly every time, and nobody can say beforehand when it is not.
 - [0.9-9] a component that requires systemd code MUST be remedied by the order
   below. There is no exception for a prebuilt third-party binary
 
-Not met ([0.9-19]): the installation images contain os-prober, which looks for
-other systems on the disks and starts systemd's `udevadm` for it. The three
-editions do not contain it.
-
 Not met ([0.9-8]): three further package sets do not get the substitution that
 keeps systemd out. They supply the kernel, the programs of s6, and zlib. No
 systemd code is known to have entered that way.
@@ -5297,10 +5293,14 @@ built under the same rules. Where its source comes from MUST be recorded.
   nixpkgs says about it is not enough. The source can be free while the
   finished file and its name are not
 
-Not met ([18.3-1], [18.3-3], [18.3-4], [18.3-56], [18.3-58]): no edition has
-been built twice and compared, and nothing collects the licenses or the
-sources. No image has been published. Both desktop editions contain the
-start program of Steam. nixpkgs says that it may be passed on. The only terms
+Not met ([18.3-1], [18.3-3], [18.3-56], [18.3-58]): no edition has been built
+twice and compared. No image has been published, and nothing collects its
+sources. A program lists every package with its license, and a release stops at
+one that may not be passed on. The license texts of the firmware lie beside it,
+and those of the other packages are not collected. For programs that come
+ready-made, nothing records where their license was read.
+
+Steam is not in an image. The first start fetches it from Valve. The only terms
 that Valve ships with it are the
 [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/).
 As read on 2026-12-28 it allows personal use, and its part 2.G says "you may
@@ -5311,11 +5311,11 @@ The package of today no longer has it. Debian's
 [package](https://packages.debian.org/sid/steam-installer) contains nothing of
 Steam and fetches it from Valve.
 
-Two firmware packages come without a permission: one file for the microphone of
-a Chromebook, and [files for TV receivers](https://github.com/LibreELEC/dvb-firmware),
-of which only a few have a license. Drivers of the kernel ask for 92 of these
-files that the common firmware collection does not have. That collection may be
-passed on, but its package leaves out the license texts.
+Two firmware packages come without a permission and are not in an image either:
+one file for the microphone of a Chromebook, and
+[files for TV receivers](https://github.com/LibreELEC/dvb-firmware), of which
+only a few have a license. Some TV receivers do not work until a person can
+have these files fetched.
 
 Brave Origin has such terms too. It is no longer in the image: the person who
 chooses it fetches it from its makers.
@@ -5753,8 +5753,8 @@ boot filesystem. A rollback recovers from a generation that does not work.
 - [18.5-7] what came without source, such as firmware and the NVIDIA driver,
   MUST be in the list and marked
 
-Not met ([18.5-5] to [18.5-7]): no image comes with such a list. A program that
-makes one from a built system is ready to be used.
+Not met ([18.5-5] to [18.5-7]): no image comes with such a list yet. Every
+release makes one for each edition and for its image.
 
 #### Security fixes
 
