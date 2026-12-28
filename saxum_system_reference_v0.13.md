@@ -922,6 +922,10 @@ can be right nearly every time, and nobody can say beforehand when it is not.
 - [0.9-9] a component that requires systemd code MUST be remedied by the order
   below. There is no exception for a prebuilt third-party binary
 
+Not met ([0.9-19]): the installation images contain os-prober, which looks for
+other systems on the disks and starts systemd's `udevadm` for it. The three
+editions do not contain it.
+
 Not met ([0.9-8]): three further package sets do not get the substitution that
 keeps systemd out. They supply the kernel, the programs of s6, and zlib. No
 systemd code is known to have entered that way.
