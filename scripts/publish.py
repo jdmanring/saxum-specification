@@ -61,8 +61,11 @@ class Page:
 
     def inline(self, s, note=True):
         """Text to HTML: code, references, rule numbers and key words."""
-        parts = re.split(r"(`[^`]*`|<https://[^>\s]+>)", s)
+        parts = re.split(r"(`[^`]*`|<https://[^>\s]+>|\[[^\]\[]+\]\(https://[^)\s]+\))", s)
         for k, p in enumerate(parts):
+            if m := re.fullmatch(r"\[([^\]]+)\]\((https://[^)\s]+)\)", p):
+                parts[k] = f'<a href="{html.escape(m[2])}">{html.escape(m[1], quote=False)}</a>'
+                continue
             if p.startswith("<https://"):
                 parts[k] = f'<a href="{html.escape(p[1:-1])}">{html.escape(p[1:-1])}</a>'
                 continue
@@ -383,6 +386,9 @@ def faults(text, out, p):
                                                          - set(re.findall(r"(?m)^## Appendix ([A-Z])\b", text)))]
     main = out.partition('<main id="text">')[2].partition('<h2 id="unmet">')[0]
     shown = collections.Counter(re.findall(r"\w+", html.unescape(re.sub(r"<[^>]+>", " ", main)).lower()))
+    # The address behind words is not shown. It has to be there as a link.
+    text, links = re.sub(r"\]\(https://[^)\s]+\)", "]", text), re.findall(r"\]\((https://[^)\s]+)\)", text)
+    bad += [f"no link to {x}" for x in links if f'<a href="{html.escape(x)}">' not in main]
     # A browser counts the items of a numbered list itself, and the language of an example is not shown.
     want = re.sub(r"(?m)^ *\d+\. |^```\w+$", "", text.partition("\n")[2])
     want = collections.Counter(re.findall(r"\w+", want.lower()))
@@ -407,6 +413,11 @@ def selftest():
         assert faults(wrong, *page(wrong)) == [f"{lost} is not there"], faults(wrong, *page(wrong))
     assert "<th scope=col>a</th>" in out and "<td>d</td>" in out
     assert p.inline("at <https://a.b/C.1-2>, <x>") == 'at <a href="https://a.b/C.1-2">https://a.b/C.1-2</a>, &lt;x&gt;'
+    assert p.inline("see [the law, 1](https://a.b/C?d=1&e=2) and [0-1]") == (
+        'see <a href="https://a.b/C?d=1&amp;e=2">the law, 1</a> and <a class="id" href="#0-1">0-1</a>')
+    linked = doc.replace("What it covers.", "What [it covers](https://a.b/lost).")
+    assert not faults(linked, *page(linked))
+    assert faults(linked, page(linked)[0].replace("https://a.b/lost", "https://a.b/"), page(linked)[1]) == ["no link to https://a.b/lost"]
     assert out.count("it is not.") == 2                       # in its place, and in the list
     assert faults(doc, out.replace("What it covers.", "What it."), p)
     assert "<pre>| no | &lt;table&gt;</pre>" in out and "<strong>last</strong>" in out

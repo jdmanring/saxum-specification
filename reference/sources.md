@@ -15,8 +15,8 @@ Most of what the specification says about its own parts was read in their source
 |---|---|---|
 | §18.12 | Brazil: providers of operating systems of terminals have to find out the age of users, or their age group, and to offer a signal of it. The words for free software and open source do not occur in the text. Article 39 fits some duties to the size of the provider, and article 12 is not among them | Lei 15.211 of 2025, articles 12, 13, and 39. Article 41-A: in force since 2026-03-17. Read in Portuguese: <https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/Lei/L15211.htm> |
 | §18.12 | the first law of California, without an exception for open systems | AB 1043, chapter 675, approved 2025-10-13: <https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043> |
-| §18.12 | California asks an operating system for the age from 2027, and leaves out what everybody may copy, change, and pass on | AB 1856, chapter 184, approved 2026-09-10: <https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1856> |
-| §18.12 | the words of the exception: "license terms that permit a recipient to copy, redistribute, and modify the software" | quoted from the bill by Phoronix. The state's page did not show this paragraph to the program that read it: <https://www.phoronix.com/news/California-AB-1856-Passes> |
+| §18.12 | California asks an operating system for the age from 2027 | AB 1856, chapter 184, approved 2026-09-10, section 1798.501 (a) of the Civil Code: <https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856> |
+| §18.12 | the exception of California: "'Operating system provider' does not mean a person or entity that distributes an operating system or application under license terms that permit a recipient to copy, redistribute, and modify the software." | the same law, section 1798.500 (g)(2). Some programs that turn a page into text leave this paragraph out, so look at the page itself: <https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856> |
 | §18.12 | Colorado asks for it from July 2028 | SB26-051, the state's summary: <https://leg.colorado.gov/bills/sb26-051> |
 | §18.12 | the exception of Colorado: terms "that permit a recipient to copy, redistribute, and modify the software without any platform-imposed technical or contractual restrictions imposed by the provider or developer on installing all modified versions" | section 6-30-105 (3) (e) of the act, <https://leg.colorado.gov/bill_files/115998/download>. That file is a scan. The words were compared in two copies made from it, one of them here: <https://sekin.in/colorados-age-attestation-law-what-the-open-source-exemption-covers/> |
 | §18.12 | "You may not impose any further restrictions on the recipients' exercise of the rights granted herein." | GNU General Public License, version 2, section 6: <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html> |
@@ -49,9 +49,10 @@ Other projects that took a position:
 
 What is not shown:
 
-- That a company will use the age from an operating system for advertising. The laws of Brazil, California, Colorado,
-  and Illinois, and S. 5090, forbid passing it on or using it for other purposes. For California this is section
-  1798.501, (b) and (d)(4)(B), in the text of AB 1856. The two cases above are the reason not to rely on that.
+- That a company will use the age from an operating system for advertising. The laws of Brazil, Colorado, and
+  Illinois, and S. 5090, forbid passing it on or using it for other purposes. California forbids passing it on for
+  another purpose (section 1798.501, (b) and (d)(4)(B)), and does not name a company's own advertising. The two cases
+  above are the reason not to rely on that.
 - How much of the 26.29 million dollars went to laws on age. The reports do not divide it.
 - That about two billion dollars were spent on such laws, as some reports say. The investigation that they name looked through
   two billion dollars of grants, and found that none of it went to groups for the safety of children:

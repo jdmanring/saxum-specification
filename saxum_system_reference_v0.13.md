@@ -6489,31 +6489,42 @@ law asks takes part in that, and this one does not.
 What is collected can be demanded, leaked, or used for something else, and what
 was never collected cannot. This has happened: the Federal Trade Commission of
 the United States charged Facebook and Twitter with using telephone numbers for
-advertising that people had given to protect their accounts. Facebook settled
-in 2019, and Twitter agreed to a proposed settlement in 2022. Limits for a
-child are wanted, and need no such data. A parent sets what the child may use,
-and nobody else learns of it. An age that the system hands out does not protect
-the child. It tells every program that asks that a child is there.
+advertising that people had given to protect their accounts. [Facebook settled
+in
+2019](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook),
+and [Twitter agreed to a proposed settlement in
+2022](https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads).
+Limits for a child are wanted, and need no such data. A parent sets what the
+child may use, and nobody else learns of it. An age that the system hands out
+does not protect the child. It tells every program that asks that a child is
+there.
 
 Companies that live from advertising have supported such laws. Meta said of the
-first one in California, AB 1043, that it "would centralize age verification
-within app stores and operating systems, which Meta supports". This project
-expects that an age which every computer hands out will end up in advertising
-too, whatever a law says about its use. That is a judgment and not a finding.
-`reference/sources.md` has the sources, and says what is not shown.
+first one in California, AB 1043, that it ["would centralize age verification
+within app stores and operating systems, which Meta
+supports"](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks).
+This project expects that an age which every computer hands out will end up in
+advertising too, whatever a law says about its use. That is a judgment and not
+a finding. `reference/sources.md` has the sources, and says what is not shown.
 
 Other projects refuse too, and this one follows them. A developer of Artix
-Linux wrote: "We'll NEVER require any verification or identification from the
-user." GrapheneOS says that it will "remain usable by anyone around the world
-without requiring personal information, identification or an account".
-System76, which makes Pop!_OS, leaves such checks out, and helped to write the
-exceptions for open systems in the laws of Colorado and California. That is the
-example to follow where a new law is being written.
+Linux wrote: ["We'll NEVER require any verification or identification from the
+user."](https://forum.artixlinux.org/index.php/topic,9304.msg55607.html)
+GrapheneOS says that it will ["remain usable by anyone around the world without
+requiring personal information, identification or an
+account"](https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implement-age-verification/).
+[System76, which makes
+Pop!_OS](https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/),
+leaves such checks out, and helped to write the exceptions for open systems in
+the laws of Colorado and California. That is the example to follow where a new
+law is being written.
 
 Parts that come from others can bring such a check. Since March 2026, systemd
-has a field for the day of birth in its records of users. The change names laws
-about age as its reason, and AccountsService and the desktop portal as related
-work. That is one more reason for §0.9, but leaving out systemd is not enough.
+has [a field for the day of
+birth](https://github.com/systemd/systemd/pull/40954) in its records of users.
+The change names laws about age as its reason, and AccountsService and the
+desktop portal as related work. That is one more reason for §0.9, but leaving
+out systemd is not enough.
 
 **Rules:**
 
@@ -6549,26 +6560,36 @@ work. That is one more reason for §0.9, but leaving out systemd is not enough.
 These rules are about the system. What a person writes into a calendar, or
 tells a website, is the person's own matter.
 
-These rules hold for the system in every place, whatever the law there says. A
-law of Brazil, in force since March 2026, makes operating systems find out the
-age of their users and offer it to programs, and no exception for open systems
-was found in it. Laws of at least three states of the USA ask for such a
-question. California (from 2027, since AB 1856 of 2026) and Colorado (from
-2028) leave out systems that everybody may copy, change, and pass on. In
-Colorado this holds only where the provider does not hinder the installation of
-changed versions, and [18.12-11] keeps to that. Illinois (from 2028) leaves
-nobody out: its law names every "commercial or non-profit entity" that controls
-an operating system. Two bills in the Congress of the United States, S. 5090
-and H.R. 8250, ask for it too, and neither text has an exception for open
-systems. Neither is law. This reading is not a lawyer's, and
-`reference/sources.md` leads to the texts.
+These rules hold for the system in every place, whatever the law there says. [A
+law of
+Brazil](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/Lei/L15211.htm),
+in force since March 2026, makes operating systems find out the age of their
+users and offer it to programs, and no exception for open systems was found in
+it. Laws of at least three states of the USA ask for such a question.
+[California](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)
+(from 2027, since AB 1856 of 2026) and
+[Colorado](https://leg.colorado.gov/bills/sb26-051) (from 2028) leave out
+systems that everybody may copy, change, and pass on. In Colorado this holds
+only where the provider does not hinder the installation of changed versions,
+and [18.12-11] keeps to that.
+[Illinois](https://www.ilga.gov/Legislation/PublicActs/View/104-0664) (from
+2028) leaves nobody out: its law names every "commercial or non-profit entity"
+that controls an operating system. Two bills in the Congress of the United
+States, [S.
+5090](https://www.govinfo.gov/content/pkg/BILLS-119s5090is/xhtml/BILLS-119s5090is.html)
+and [H.R.
+8250](https://www.govinfo.gov/content/pkg/BILLS-119hr8250ih/xhtml/BILLS-119hr8250ih.html),
+ask for it too, and neither text has an exception for open systems. Neither is
+law. This reading is not a lawyer's, and `reference/sources.md` leads to the
+texts.
 
 **Where a law demands such a check and leaves no exception, the project stops
 offering the system there. It does not add the check.** Whoever wants one can
 build it into a copy of their own, which the license allows. The license itself
 shuts nobody out by place. The license of the kernel, for one, says to those
-who pass it on: "You may not impose any further restrictions on the recipients'
-exercise of the rights granted herein."
+who pass it on: ["You may not impose any further restrictions on the
+recipients' exercise of the rights granted
+herein."](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
 Not decided: whether the law of Illinois reaches a project of one person.
 
