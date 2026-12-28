@@ -64,6 +64,7 @@ finished packages either, so a build compiles nearly everything and takes many h
 | [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | how people work together here |
 | [`reviews/`](reviews/) | proposals, what the editor thinks of each, and how to improve or rebut that |
 | [`reference/`](reference/) | measurements, and a comparison with the specifications of other systems |
 | [`scripts/`](scripts/) | two programs: one checks the text, and one makes the web page and the book |
