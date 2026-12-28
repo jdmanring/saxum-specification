@@ -6454,8 +6454,9 @@ STATUS: REQUIRED
 The system never asks how old somebody is, and never asks for an identity
 document. Such a check goes around the privacy and the security of a person,
 and others profit from what it collects. That is against what free software is
-for. What is collected can be demanded, leaked, or sold to advertisers, and
-what was never collected cannot. The limits above need none of it: a person
+for. A project that adds it because a law asks takes part in that, and this one
+does not. What is collected can be demanded, leaked, or sold to advertisers,
+and what was never collected cannot. The limits above need none of it: a person
 sets them for an account.
 
 Parts that come from others can bring such a check. Since March 2026, systemd
