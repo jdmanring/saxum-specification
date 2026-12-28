@@ -54,10 +54,12 @@ python3 scripts/publish.py               # checks every reference
 A rule keeps its number when only its words change. When it asks for something else, the old number is retired
 in Appendix D, and the new rule gets a new one.
 
-## Text from an AI system
+## The assistance of AI tools
 
-Much of this project is written with AI systems. The same holds for a contribution as for any other: a source
-for each claim, nothing from memory that could be looked up, and somebody who has read it and stands behind it.
+This project is made with the assistance of AI tools, and a contribution may be too. Say so when the form of a
+pull request asks. A commit message is about the change, and names no tools. The same holds for such a
+contribution as for any other: a source for each claim, nothing from memory that could be looked up, and
+somebody who has read it and stands behind it.
 
 ## License
 

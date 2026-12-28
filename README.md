@@ -23,6 +23,7 @@ person's age or identity.** It never does either. Section 18.12 has the reasons.
 | check a claim about security | sections 18 and 23.8 |
 | compare it with other systems | [`reference/specification-comparison.md`](reference/specification-comparison.md) |
 | report an error or propose something | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| have an AI agent help you with it | [`AGENTS.md`](AGENTS.md) |
 | argue with a judgment about a proposal | [`reviews/`](reviews/README.md) |
 
 The text is long, and GitHub shows it without links between the rules. A web page with a table of contents, a link on

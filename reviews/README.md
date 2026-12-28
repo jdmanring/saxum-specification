@@ -1,6 +1,6 @@
 # Proposals under review
 
-Designs for Saxum Linux, most of them written by AI systems at the request of James Manring, and what the editor of the
+Designs for Saxum Linux, made for James Manring with the assistance of AI tools, and what the editor of the
 specification thinks of each idea. **Nothing here is a requirement.** Only the specification is.
 
 This is a conversation. Whoever can improve an idea, or show that a judgment or a decision is wrong, is asked to do so.
