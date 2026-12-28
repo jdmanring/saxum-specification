@@ -1,6 +1,6 @@
 # C libraries and old computers
 
-`c-libraries-and-old-computers.md`, made on 2026-12-27 from draft 0.13 of the specification.
+`c-libraries-and-old-computers.md`, made on 2026-12-28 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -67,7 +67,7 @@ the project's list of decisions names James. For the others that list has nothin
 | programs | First a build made for the processor, then the ordinary Nix package. Where a Flatpak exists too, the person can choose it (§22.4) | James, on record | None |
 | browsers | A person chooses from Brave Origin Nightly, LibreWolf, and Ladybird (§2.1) | James, on record | Only LibreWolf is finished by its makers' own word. No finished browser with Chromium's engine is offered |
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
-| license | MPL-2.0 for the code that this project writes, CC BY-SA 4.0 for the text of this specification | James, on record | None |
+| license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | the studio, for James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
 Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
 nobody has looked.
@@ -301,7 +301,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[14-29]** (not checked) an exception MUST NOT cover a failure that loses a person's data, that keeps a supported machine from starting or from going back, or that makes a protection weaker than in the release before. That a machine is old is no reason for one
 - **[17.4-4]** (not met) the live medium MUST offer the same aids as the installed desktop: a screen reader, magnification, and high contrast (§2.1)
 - **[17.6-1]** (not met) The installer MUST determine, about the machine it installs on: the graphics processor (NVIDIA, AMD, or Intel); the audio hardware; the network interfaces; the storage devices; the processor and the memory
-- **[18.3-16]** (not met) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a Zen 4 can run this system
+- **[18.3-16]** (met) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a Zen 4 can run this system
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
 - **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done

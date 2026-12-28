@@ -5293,12 +5293,11 @@ built under the same rules. Where its source comes from MUST be recorded.
   nixpkgs says about it is not enough. The source can be free while the
   finished file and its name are not
 
-Not met ([18.3-1], [18.3-3], [18.3-56], [18.3-58]): no edition has been built
+Not met ([18.3-1], [18.3-3], [18.3-58]): no edition has been built
 twice and compared. No image has been published, and nothing collects its
 sources. A program lists every package with its license, and a release stops at
 one that may not be passed on. The license texts of the firmware lie beside it,
-and those of the other packages are not collected. For programs that come
-ready-made, nothing records where their license was read.
+and those of the other packages are not collected.
 
 Steam is not in an image. The first start fetches it from Valve. The only terms
 that Valve ships with it are the

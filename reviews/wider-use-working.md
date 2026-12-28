@@ -1,6 +1,6 @@
 # The wider use of Saxum: companies, developers, devices, and the project itself
 
-`wider-use-working.md`, made on 2026-12-27 from draft 0.13 of the specification.
+`wider-use-working.md`, made on 2026-12-28 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -67,7 +67,7 @@ the project's list of decisions names James. For the others that list has nothin
 | programs | First a build made for the processor, then the ordinary Nix package. Where a Flatpak exists too, the person can choose it (§22.4) | James, on record | None |
 | browsers | A person chooses from Brave Origin Nightly, LibreWolf, and Ladybird (§2.1) | James, on record | Only LibreWolf is finished by its makers' own word. No finished browser with Chromium's engine is offered |
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
-| license | MPL-2.0 for the code that this project writes, CC BY-SA 4.0 for the text of this specification | James, on record | None |
+| license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | the studio, for James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
 Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
 nobody has looked.
@@ -350,7 +350,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
 - **[18.3-2]** (not checked) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
 - **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the image where the license asks for that
-- **[18.3-4]** (not met) an image MUST NOT be published with a package whose license does not permit redistribution. The installed system MAY fetch such a package from its maker
+- **[18.3-4]** (not checked) an image or a package cache MUST NOT be published with a package whose license does not permit redistribution, or does not permit it in the form that the build gives the package. The installed system MAY fetch such a package from its maker
 - **[18.3-13]** (not met) the system MUST remain buildable with no such source configured. Fetching saves time and MUST NOT become a requirement for making a generation
 - **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped

@@ -1,6 +1,6 @@
 # Secure Boot
 
-`secure-boot.md`, made on 2026-12-27 from draft 0.13 of the specification.
+`secure-boot.md`, made on 2026-12-28 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -67,7 +67,7 @@ the project's list of decisions names James. For the others that list has nothin
 | programs | First a build made for the processor, then the ordinary Nix package. Where a Flatpak exists too, the person can choose it (§22.4) | James, on record | None |
 | browsers | A person chooses from Brave Origin Nightly, LibreWolf, and Ladybird (§2.1) | James, on record | Only LibreWolf is finished by its makers' own word. No finished browser with Chromium's engine is offered |
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
-| license | MPL-2.0 for the code that this project writes, CC BY-SA 4.0 for the text of this specification | James, on record | None |
+| license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | the studio, for James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
 Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
 nobody has looked.
