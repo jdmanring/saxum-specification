@@ -2334,6 +2334,14 @@ Not met ([3.5-1]): there is no such list.
 Not met ([3.6-1], [3.6-2]): the NVIDIA driver is behind a setting that no
 edition turns on, so no generation contains it, and it has never been loaded.
 
+[NVIDIA's license](https://www.nvidia.com/en-us/drivers/nvidia-license/linux/)
+allows passing the driver on with a free operating system, "provided that (i)
+the binary files thereof are not modified in any way". The package of nixpkgs
+writes other paths into these files, so it may be in no image and no cache.
+The files work unchanged when a small library in front of them holds the paths.
+That was tried on 2026-12-28 with one card and driver 620.85.02, for OpenGL and
+Vulkan, and not yet with a whole desktop or with 32-bit programs.
+
 #### Models that run on this machine
 
 A program can use a trained model without sending anything away, on the
@@ -5269,9 +5277,10 @@ built under the same rules. Where its source comes from MUST be recorded.
 
 - [18.3-3] the license of every package in a published image MUST be recorded,
   and its text MUST be in the image where the license asks for that
-- [18.3-4] an image MUST NOT be published with a package whose license does not
-  permit redistribution. The installed system MAY fetch such a package from its
-  maker
+- [18.3-4] an image or a package cache MUST NOT be published with a package
+  whose license does not permit redistribution, or does not permit it in the
+  form that the build gives the package. The installed system MAY fetch such a
+  package from its maker
 - [18.3-58] the page that offers an image MUST lead to the source of every
   program in it whose license asks for that: the source as its makers published
   it, each patch, and what builds it. This source MUST be there from the day on
@@ -7326,7 +7335,7 @@ is connected to the other.
 - [20.5-7] a program MUST find a card by where it is in the machine, or by
   asking which one has a screen. It MUST NOT use the kernel's number for it
 
-Not met ([20.5-6], [20.5-7]): never tried. The virtual machines have one card.
+Not met ([20.5-6]): never tried. The virtual machines have one card.
 
 ### 20.6 Audio hardware model
 
