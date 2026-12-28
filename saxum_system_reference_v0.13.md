@@ -5771,7 +5771,7 @@ the promise is to be considered again.
 - [18.5-18] an image MUST NOT be published with a browser that is older than
   the newest security fix of its makers, and [18.5-2] MUST name the browser as
   soon as an installed release falls behind. It reads what strangers wrote all
-  day, and on this system it cannot update itself
+  day, and one that is part of the image cannot update itself
 - [18.5-3] for any supported generation the project MUST be able to list the
   published flaws that affect its packages. The build knows every package, so
   what is missing is the comparison with a public list
