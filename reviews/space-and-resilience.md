@@ -15,10 +15,8 @@ that is named here. Look into the specification for what stands around a rule.
 file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals. Nobody recorded which one wrote which, so the
-ideas stand together here. Judge an idea by its reasons and its sources, not by who had it. If you think that an idea is
-your own, look for its mistakes first. A review by a system of another maker helps more than a second one by the same.
-From now on each answer names its author, and a rebuttal in this file says whose it is.
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -99,7 +97,7 @@ One Markdown file in English that begins like this:
 # Title
 
 - **improves**: the name of this file, and the day it was made
-- **written by**: name of the person, or of the model and its version
+- **written by**: a person or an AI system. A person who wants to be named gives a name
 - **date**: 2027-01-15
 ```
 
