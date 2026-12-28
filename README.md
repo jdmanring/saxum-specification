@@ -6,7 +6,10 @@ XFCE, and one for servers, all in development. A computer keeps earlier systems,
 when an update fails (section 19.7).
 
 This repository says what the system has to be, and why. **There is no release yet.** The system is developed
-by one person, James Manring, with the help of AI systems. The first release will be an alpha for developers.
+by one person, James Manring, with the assistance of AI tools. The first release will be an alpha for developers.
+
+**Saxum Linux is not offered for download in any place whose law requires a system like this one to ask for or check a
+person's age or identity.** It never does either. Section 18.12 has the reasons.
 
 ## Where to start
 
