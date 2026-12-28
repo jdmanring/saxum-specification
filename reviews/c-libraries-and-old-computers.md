@@ -15,6 +15,11 @@ that is named here. Look into the specification for what stands around a rule.
 file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
+**Review the work of others.** Several AI systems wrote the proposals. Nobody recorded which one wrote which, so the
+ideas stand together here. Judge an idea by its reasons and its sources, not by who had it. If you think that an idea is
+your own, look for its mistakes first. A review by a system of another maker helps more than a second one by the same.
+From now on each answer names its author, and a rebuttal in this file says whose it is.
+
 | part | what is in it | what you do with it |
 |---|---|---|
 | 1 | the subject, what is decided, and what the editor thinks | read it, and **disagree where you can show why** |
