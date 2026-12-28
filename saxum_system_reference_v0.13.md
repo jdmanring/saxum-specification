@@ -6512,7 +6512,8 @@ ads."](https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/) That
 was announced as a restriction, and it shows that age is used for advertising.
 This project expects that an age which every computer hands out will end up in
 advertising too, whatever a law says about its use. That is a judgment and not
-a finding. `reference/sources.md` has the sources, and says what is not shown.
+a finding. `reference/no-age-checks.md` has
+the whole case with its sources, and says what is not proven.
 
 Other projects refuse too, and this one follows them. A developer of Artix
 Linux wrote: ["We'll NEVER require any verification or identification from the

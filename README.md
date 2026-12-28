@@ -9,7 +9,8 @@ This repository says what the system has to be, and why. **There is no release y
 by one person, James Manring, with the assistance of AI tools. The first release will be an alpha for developers.
 
 **Saxum Linux is not offered for download in any place whose law requires a system like this one to ask for or check a
-person's age or identity.** It never does either. Section 18.12 has the reasons.
+person's age or identity.** It never does either. [Why it will never ask your age](reference/no-age-checks.md) shows who wants
+such laws, what they did with such data before, and who refuses. Section 18.12 has the rules.
 
 ## Where to start
 

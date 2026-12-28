@@ -6,6 +6,7 @@ describes that day: before you rely on one, look whether the program has moved.
 | page | what is in it |
 |---|---|
 | [`sources.md`](sources.md) | where the statements about others in the specification were read |
+| [`no-age-checks.md`](no-age-checks.md) | why Saxum Linux never asks for an age, with a source for every statement about others |
 | [`specification-comparison.md`](specification-comparison.md) | this specification beside those of other systems and standards |
 | [`xfce-and-plasma-measured.md`](xfce-and-plasma-measured.md) | what the two desktops cost in memory and time |
 | [`local-decision-models.md`](local-decision-models.md) | small AI models that choose between answers, on one computer |
