@@ -233,7 +233,7 @@ Saxum, and a pack about games and their preservation. Each idea was judged by it
 | §18.6 | 13, 14 | removing an account, and accounts from a directory |
 | §18.8 | 7, 8 | the kernel loads a module on request only when it is declared |
 | §18.10 | 40 | a smart card as the second factor |
-| §18.12 | 1 to 7 | an account that somebody else looks after, and no question about age |
+| §18.12 | 1 to 6, 8 to 10 | an account that somebody else looks after, and no check of age or identity |
 | §19.3 | 1 to 8 | the one command that updates an installed machine, and the one that goes back |
 | §20.4 | 7 to 10 | firmware for radio and sound, a list of what is missing, and a kernel that finds it |
 | §20.5 | 6, 7 | a computer with two graphics cards |
@@ -6447,25 +6447,51 @@ until which day. These limits permit or refuse. They do not watch.
 
 Not met ([18.12-1] to [18.12-6]): no edition has such limits.
 
-**Age**: what is right for a child differs by family and by country. Laws of
-three states make the maker of an operating system ask for the age when an
-account is made. California (from 2027) and Colorado (from 2028) leave out
-systems that everybody may copy, change, and pass on. Colorado adds that the
-maker must not hinder anybody from installing a changed one. **Illinois (from
-2028) leaves nobody out**: its law names every "commercial or non-profit
-entity" that controls an operating system, "including the design, programming,
-or supply". This reading of them is not a lawyer's. `reference/sources.md`
+#### No check of age or identity
+
+STATUS: REQUIRED
+
+The system never asks how old somebody is, and never asks for an identity
+document. Such a check goes around the privacy and the security of a person,
+and others profit from what it collects. That is against what free software is
+for. What is collected can be demanded, leaked, or sold to advertisers, and
+what was never collected cannot. The limits above need none of it: a person
+sets them for an account.
+
+Parts that come from others can bring such a check. Since March 2026, systemd
+has a field for the day of birth in its records of users. The change names laws
+about age as its reason, and AccountsService and the desktop portal as related
+work. That is one more reason for §0.9, but leaving out systemd is not enough.
+
+**Rules:**
+
+- [18.12-8] the system MUST NOT ask a person for an age, a day of birth, or an
+  identity document: not when it is installed, not when an account is made, and
+  not later. No edition, profile, or setting MAY add the question
+- [18.12-9] the system MUST NOT keep any of these about a person, and MUST NOT
+  tell a program, a store, or a website how old a person is or to which age
+  group the person belongs
+- [18.12-10] a component that brings such a question, field, or interface MUST
+  be built without it, or be left out. A new release of a component that
+  handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+
+These rules are about the system. What a person writes into a calendar, or
+tells a website, is the person's own matter.
+
+They hold in every place. Laws of at least three states of the USA ask for such
+a question. California (from 2027) and Colorado (from 2028) leave out systems
+that everybody may copy, change, and pass on. Illinois (from 2028) leaves
+nobody out: its law names every "commercial or non-profit entity" that controls
+an operating system. This reading is not a lawyer's, and `reference/sources.md`
 leads to the texts.
 
-**Rule:**
+**Where a law demands such a check and leaves no exception, the project stops
+offering the system there. It does not add the check.** Whoever wants one can
+build it into a copy of their own, which the license allows. The license itself
+shuts nobody out by place, because the licenses of many parts forbid that.
 
-- [18.12-7] making an account MUST NOT ask for an age or a day of birth, and
-  nothing in the system MAY depend on one. A deployment MAY add the question
-  where a law demands it of that deployment
-
-Not decided: whether the store of §22.7 counts as an application store under
-these laws, whether the law of Illinois reaches a project of one person, and
-what an edition does there from 2028 if it does.
+Not decided: whether the law of Illinois reaches a project of one person.
 
 ## 19. Update lifecycle engine
 
@@ -10939,6 +10965,7 @@ A number in this table is never used again.
 | 18.4-1 | 0.10 | [18.4-3]. It let what a terminal shows change the clipboard |
 | 18.10-4 | 0.10 | [18.10-22]. It allowed a desktop to give every program of a person the rights of root |
 | 18.10-5 | 0.13 | [18.10-42]. It allowed only the way that needs the owner's key on the machine |
+| 18.12-7 | 0.13 | [18.12-8] to [18.12-10]. It let a deployment add the question where a law demands it |
 | 18.8-6 | 0.13 | [18.8-7]. It named only network protocols, and the kernel loads other modules on request too |
 | 19.7-9 | 0.13 | [19.7-36] and [19.7-37]. It left the return on a BIOS machine to a person |
 | 22.4-4 | none | only a draft of 0.9 had it. See [18.3-1] |

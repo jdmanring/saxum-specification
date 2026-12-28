@@ -18,6 +18,13 @@ Most of what the specification says about its own parts was read in their source
 | §18.12 | Colorado asks for it from July 2028 | SB26-051. The state's summary. The exception was read in the tracker of Ageless Linux, <https://agelesslinux.org/map.html>: <https://leg.colorado.gov/bills/sb26-051> |
 | §18.12 | Illinois asks for it from 2028 and has no exception for open systems | Public Act 104-0664, sections 5, 10, and 25, read whole: <https://www.ilga.gov/Legislation/PublicActs/View/104-0664> |
 
+## Checks of age in other software
+
+| where | what is said | source |
+|---|---|---|
+| §18.12 | systemd has a field for the day of birth, and names laws about age as its reason | change 40954, merged 2026-03-18: <https://github.com/systemd/systemd/pull/40954> |
+| §18.12 | a draft to give the age to programs through the desktop portal was closed without being taken | xdg-desktop-portal, change 1922: <https://github.com/flatpak/xdg-desktop-portal/pull/1922> |
+
 ## Security
 
 | where | what is said | source |
