@@ -6503,6 +6503,13 @@ Companies that live from advertising have supported such laws. Meta said of the
 first one in California, AB 1043, that it ["would centralize age verification
 within app stores and operating systems, which Meta
 supports"](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks).
+In 2026 it asked for laws that make stores check the age, and argued for the
+check ["at the App Store/OS
+level"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/). It is also
+the company that said in 2023: ["Age and location will be the only information
+about a teen that we'll use to show them
+ads."](https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/) That
+was announced as a restriction, and it shows that age is used for advertising.
 This project expects that an age which every computer hands out will end up in
 advertising too, whatever a law says about its use. That is a judgment and not
 a finding. `reference/sources.md` has the sources, and says what is not shown.
@@ -6517,7 +6524,10 @@ account"](https://www.privacyguides.org/news/2026/03/23/grapheneos-wont-implemen
 Pop!_OS](https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/),
 leaves such checks out, and helped to write the exceptions for open systems in
 the laws of Colorado and California. That is the example to follow where a new
-law is being written.
+law is being written. [438 scientists who work on security and
+privacy](https://csa-scientist-open-letter.org/ageverif-Feb2026) ask that such
+checks not be introduced for now, and warn that with a check in the operating
+system its makers "would gain even more control".
 
 Parts that come from others can bring such a check. Since March 2026, systemd
 has [a field for the day of
