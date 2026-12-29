@@ -3813,11 +3813,6 @@ definition. Whether it needs privilege is a separate question.
 
 Not met ([9-7]): no surface offers reload.
 
-Not met ([9-21]): both views say what it costs to stop or restart the login
-screen and the network, and ask for a second press. They stop the system log,
-the build service, and remote login at once, and say nothing. The log keeps who
-asked for what.
-
 Not met ([9-6]): both views show "down" for each service that does not run.
 They neither show LATENT nor say that they cannot.
 
@@ -4053,10 +4048,9 @@ with what the person can do.
   terminal, its size, its number of colors, and whether it shows letters
   outside ASCII
 
-Not met ([9.2-14] to [9.2-16]): the command `saxum-report` exists. When it is
-started as root, which it needs for most logs, the file belongs to root and the
-person cannot open it. It does not name the number of colors, or say whether
-the terminal shows letters outside ASCII. No edition has been built with it.
+Not met ([9.2-14] to [9.2-16]): the command `saxum-report` exists, and a report
+made with `doas` belongs to the person. It names the terminal, its colors, and
+whether it shows letters outside ASCII. No edition has been built with it.
 
 #### Combining the two
 
@@ -4572,15 +4566,13 @@ Not met ([14-2] to [14-5], [14-11] to [14-28], [14-30] to [14-39]): no figure
 is measured, and there is no list of checks and no signed record. A test cannot
 ask the desktop yet (§9.3). Gaming and streaming cannot be tested yet, because
 no edition has the NVIDIA driver. The other classes of §1 have no criterion of
-their own. The user guide is on every edition, and lacks three chapters:
-sharing the machine, keeping it safe, and the one for administrators. The
-commands of this project have manual pages, and the build checks them. The
-services have none. The instructions for building are written, nobody has
-followed them with an empty store, and the source is not public.
+their own. The user guide has all its chapters, and nobody has followed it on an
+installed system. The commands of this project have manual pages, and the build
+checks them. The services have none. The instructions for building are written,
+nobody has followed them with an empty store, and the source is not public.
 
 Not met ([14-6]): the programs of CUPS and three programs of binutils are
-installed without their pages. No edition has an index of the pages, so a
-search with `apropos` finds nothing.
+installed without their pages.
 
 Not met ([14-8]): the chapters about the password and about adding software do
 not say what a person sees when it worked, or what to do when it did not.
@@ -5896,9 +5888,10 @@ that asks for a password is refused, and the password is never the reason.
   account too. Somebody who has logged in on this machine before MUST still be
   able to when the service does not answer
 
-Not met ([18.6-10], [18.6-13], [18.6-14]): nothing offers either. Services have
-no declared range. For people, the machine's file and the login screen use
-different ones.
+Not met ([18.6-10], [18.6-13], [18.6-14]): services have no declared range. The
+command `saxum-people` removes an account and keeps its files. It offers no
+archive of them, and does not say which checkpoints and backups have them.
+Nothing takes accounts from a directory service.
 
 #### Refusing new privileges
 
@@ -6480,8 +6473,10 @@ STATUS: REQUIRED
   by itself, such as the time server and the package cache, with what each one
   learns from it
 
-Not met ([18.11-1], [18.11-2], [18.11-5]): the programs of the editions have
-not been searched for this, and the list does not exist.
+Not met ([18.11-1], [18.11-2], [18.11-5]): the list is in the user guide, and
+has not been compared with what a running system contacts. Of the programs,
+Plasma's own have been searched for reports, and those of the XFCE edition and
+most applications have not.
 
 ### 18.12 An account that somebody else looks after
 
@@ -9443,10 +9438,10 @@ are still found.
   what happens to the network while this machine restarts
 
 Not met ([25.8-1] to [25.8-4], [25.8-6], [25.8-7]): nothing notices that a
-network wants a sign-in, and nothing opens its page. No setting changes which
-servers are asked for the time (§25.7), and the user guide does not name them.
-A real VPN, IPv6, and WPA3 have not been tested. Answers are not verified
-(DNSSEC), and questions are not encrypted.
+network network wants a sign-in, and nothing opens its page. The user guide names who
+is asked for names and for the time, and how to change both. Nobody has tried
+that on a built system. A real VPN, IPv6, and WPA3 have not been tested.
+Answers are not verified (DNSSEC), and questions are not encrypted.
 
 Accounts from a directory service are a separate matter ([18.6-14]).
 
@@ -10373,7 +10368,7 @@ records. Changing a pointer without a record is not a rollback.
 
 Not met ([27.5-1] to [27.5-10]): nothing works out how much space a change of
 generation needs, or keeps a reserve. The status report shows nothing about
-space.
+space. The desktops warn once below 5 GB and once below 1 GB.
 
 ### 27.6 Integration points
 
