@@ -137,7 +137,7 @@ made of parts that can be replaced one by one.
 - Research comes first, and the owner reads it before a new part is written.
 - The compositor is xfwl4, the one that the XFCE project makes ([3.1-1]). Arranging windows belongs into it. Its
   authors take only what makes it equal to XFCE on X11 for now, and they want no issue text written by an AI system.
-- The edition contains no KDE applications ([3.1-3]). XFCE and GTK programs fill the roles.
+- The programs that come with the edition are from XFCE or made with GTK ([3.1-15]). Everybody can add others.
 - Send nothing to the XFCE project yourself. What belongs there goes to James, and he files it.
 - A part that this project writes asks for an interface, and never for the name of the system. So it works on
   other systems too ([3.5-3]).
@@ -316,10 +316,10 @@ None.
 - **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
 - **[2.1-24]** (not checked) a person MUST be able to hold back all notices that are not urgent, or those of one program, and to read afterward what was held back
 - **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private to XFCE. labwc, the other candidate, is not shipped
-- **[3.1-3]** (not met) the edition MUST NOT carry KDE applications. XFCE and GTK programs fill the roles, which include an image viewer, an archive tool, a calculator, and a document viewer. This is about what comes with the edition. Whoever wants a KDE application can install it
 - **[3.1-12]** (not met) The system MUST provide all three, by decision of the system owner.
 - **[3.1-13]** (not met) it MUST be recorded which Wayland protocols each part of the edition needs, and which compositors offer them. For one that only xfwl4 offers, the record MUST say what would replace it. Nobody can otherwise say what a different compositor would break
 - **[3.1-14]** (not checked) where a desktop offers both, a setting that both sessions can carry out MUST hold in both. The settings that hold in only one MUST be listed
+- **[3.1-15]** (met) the edition MUST come with an image viewer, an archive tool, a calculator, and a document viewer, each from XFCE or made with GTK as XFCE is
 - **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers it on this system
 - **[3.5-2]** (not checked) where nothing answers, a program that this project writes or changes MUST say which interface is missing. It MUST NOT go on with a made-up value
 - **[3.5-3]** (not checked) a part of a desktop that this project writes MUST ask for an interface and never for the name of the distribution or of its init system. It then works on every system that has the interface

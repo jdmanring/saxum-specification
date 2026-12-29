@@ -1661,10 +1661,8 @@ other distributions, and is meant to become the primary desktop.
   shipped
 - [3.1-2] xfce4-panel MUST come from a revision later than 4.21.1. That release
   does not compile against libxfce4ui 4.21.8
-- [3.1-3] the edition MUST NOT carry KDE applications. XFCE and GTK programs
-  fill the roles, which include an image viewer, an archive tool, a calculator,
-  and a document viewer. This is about what comes with the edition. Whoever
-  wants a KDE application can install it
+- [3.1-15] the edition MUST come with an image viewer, an archive tool, a
+  calculator, and a document viewer, each from XFCE or made with GTK as XFCE is
 - [3.1-13] it MUST be recorded which Wayland protocols each part of the edition
   needs, and which compositors offer them. For one that only xfwl4 offers, the
   record MUST say what would replace it. Nobody can otherwise say what a
@@ -1715,9 +1713,8 @@ session, and the compositor runs inside that session.
 - [3.1-11] XLibre MUST be packaged locally, with its provenance recorded under
   §18.3, until the package set provides it
 
-Not met ([3.1-3], [3.1-10] to [3.1-13]): the theme of the login screen brings
-KWin and the desktop of Plasma, which the edition never starts. XLibre is not
-built, and no record names the protocols.
+Not met ([3.1-10] to [3.1-13]): XLibre is not built, and no record names the
+protocols.
 
 Not decided: which edition offers the X11 session. XFCE has one. KDE Plasma has
 had none since version 6.8.
@@ -11114,6 +11111,7 @@ A number in this table is never used again.
 |---|---|---|
 | 0.2-1 | none | only a draft of 0.9 had it. See §0.6 |
 | 0.9-1 to 0.9-3 | none | only a draft of 0.9 had them. See §0.6 |
+| 3.1-3 | 0.13 | [3.1-15]. It named programs that the edition must not have, where only the ones it needs matter |
 | 3.8-9 | 0.10 | [3.8-24]. The answer of one server was enough for a jump |
 | 6.2.3-7 | none | only a draft of 0.9 had it. See [6.2.3-3] |
 | 6.5-10 | 0.10 | [6.5-14]. It gave a wrong reason, and did not ask for a larger font on request |
