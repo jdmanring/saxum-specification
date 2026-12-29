@@ -118,6 +118,26 @@ of the new law, 25 May
 and decided at the end of 2022. The decision about Google is from 2026, and looks at [the time up to February
 2020](https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location)[^ie-google].
 
+A person can now say no to all of it at once. California requires a business to treat a browser signal as that
+refusal, and webXray, a privacy company, put the signal to the test in March 2026: [7,634 sites popular in
+California](https://globalprivacyaudit.org/2026/california)[^webxray], each loaded twice, once with the signal and once
+without. [55 percent of them](https://globalprivacyaudit.org/2026/california)[^webxray] still set an advertising cookie
+with the refusal sent. Google did so on 86 in a hundred of the occasions that it would have without the signal,
+Microsoft on 50, and [Meta's pixel carries no check for the signal at
+all](https://globalprivacyaudit.org/2026/california)[^webxray]: it loads, counts the visit, and sets its cookie whatever
+the browser was told. The companies answered that the work misunderstands them. Meta called it ["a marketing
+ploy"](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit], Google a
+["fundamental
+misunderstanding"](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit] of
+its products, and Microsoft that some of its cookies are needed to operate. The audit's author is the company's own
+former head of cookie policy, and the audit says plainly that [nothing in it "represents a legal
+conclusion"](https://globalprivacyaudit.org/2026/california)[^webxray]. What it is, is a measurement: the refusal
+exists, the law requires it be honored, and the largest advertising businesses set the cookie anyway.
+
+That is the ground on which these laws are built. A person's age would be collected by the computer, held in a
+form that programs can read, and passed to whoever asks. We have watched what happens to data collected for safety
+when advertising wants it, and the answer has never once been no.
+
 ## Who asks for these laws
 
 This is a business now. In 2021 [not one](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2021&page_size=1)[^lda-2021]
@@ -155,6 +175,16 @@ later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-exp
 - The Family Online Safety Institute wrote in 2025 that Meta ["has mounted a large-scale media and lobbying
   campaign"](https://fosi.org/online-assurance-comes-of-age/)[^fosi] to put the check into app stores. [Its
   members](https://fosi.org/membership/)[^fosi-members] include Apple, Google, and Microsoft, which compete with Meta.
+- The same companies pay for the lessons that children are given. Reuters [read the documents](https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk)[^reuters-kids] and reported in 2026 that
+  Google sponsored Sesame Street, Highlights, and the Girl Scouts, and that Meta sponsored the Girl Scouts, whose
+  digital-safety badge is sponsored by Instagram. Google said in 2024 that it would spend [at least 20 million
+  dollars](https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk)[^reuters-kids] on groups that promote "digital well-being", and it paid Highlights at least five
+  million for a special edition. The companies would not say what they paid. A child of six is taught to put a
+  smartphone to bed at night by a magazine that the company selling the phone paid for.
+- That article also says that the Family Online Safety Institute, which we cite above, ["receives the majority of
+  its revenue from tech companies, including
+  Google"](https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk)[^reuters-kids].
+  We give it because it cuts against our own citation.
 - Meta spent [26.29 million dollars on lobbying in
   Washington](https://lda.gov/api/v1/filings/?client_name=Meta+Platforms&filing_year=2025&registrant_name=Meta+Platforms)[^lda-meta-2025]
   in 2025, on all subjects together. That is our sum of its reports for the four quarters: 7.99, 5.96 (as corrected),
@@ -531,7 +561,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
-is gone. For 16 of the 91 the Archive had none, and eight of those sixteen are live database queries that no archive
+is gone. For 16 of the 94 the Archive had none, and eight of those sixteen are live database queries that no archive
 can hold. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
@@ -625,3 +655,6 @@ can hold. The project keeps its own copy of every one of them.
 [^midnightbsd]: MidnightBSD, *MidnightBSD 4.1*, release notes, 12 December 2026, section "Age verification": <https://www.midnightbsd.org/notes/4.1/>. No stored copy was found.
 [^ageless]: Ageless Linux, home page, read 28 December 2026: <https://agelesslinux.org/>. No stored copy was found.
 [^ageless-fork]: Fria Reyes, *systemd Offers Optional Age Verification*, Privacy Guides, 30 March 2026, which reports the fork: <https://www.privacyguides.org/news/2026/03/30/systemd-offers-optional-age-verification/>. No stored copy was found.
+[^reuters-kids]: Reuters, *Meta and Google fund US kids groups as critics warn of social media risk*, carried by KSL, 2026, which reports the sponsorships and that the Family Online Safety Institute "receives the majority of its revenue from tech companies, including Google": <https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk>. The project keeps its own copy of the page as it was read on 28 December 2026.
+[^webxray]: webXray, *California Privacy Audit*, data collected March 2026, published 14 April 2026, parts I, II, and III, the methodology, and the note that the company "are not lawyers ourselves, thus nothing in this report represents a legal conclusion": <https://globalprivacyaudit.org/2026/california>. The project keeps its own copy of the page as it was read on 28 December 2026.
+[^ppc-audit]: PPC Land, *Audit finds Google, Meta and Microsoft set ad cookies after users opt out*, 14 April 2026, which carries the responses of the three companies to the audit: <https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/>. The project keeps its own copy of the page as it was read on 28 December 2026.
