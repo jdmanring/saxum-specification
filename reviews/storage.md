@@ -399,7 +399,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-21]** (not met) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[11.4-1]** (not met) A program MUST NOT learn a fact by reading output meant for people (§9). An interface for people and an interface for programs are two interfaces. Appendix B records the case against this.
 - **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
 - **[14-16]** (not met) every criterion MUST also be tested on a machine with the least memory and storage that the edition states ([17.7-2]). Where one fails there and passes with more memory or storage, the stated number is wrong

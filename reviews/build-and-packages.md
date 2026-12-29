@@ -274,7 +274,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[3.4.2-8]** (not met) before it removes a program, the command MUST say what goes with it and what needs it, and that the person's own files stay
 - **[5.1-3]** (met) an entry MUST be a complete system: a kernel, an initramfs, and a command line. The command line MUST name the generation by the path of its init program
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-21]** (not met) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[17.7-9]** (met) an installer MUST lay down a closure that is already present in the environment it is running from, and MUST NOT build or fetch during an install
 - **[17.9-4]** (not checked) A medium MUST carry every closure it can install, because §17.7 forbids acquiring one during an install.
 - **[18.3-2]** (not checked) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.

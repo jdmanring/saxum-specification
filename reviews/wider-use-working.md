@@ -333,7 +333,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[8.2-6]** (met) a tag that nobody sets MUST be false. A service that exists only under a tag is therefore missing wherever the tag was forgotten
 - **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
 - **[9-8]** (met) every surface MUST use the names and the model of the command-line tools
-- **[9-21]** (not met) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[9.2-8]** (met) the status report MUST list what is wrong, each fault with a fixed code, and its command MUST return failure when there is one
 - **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where the person can take each one back
 - **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it (§3.6) then have no network, and MUST reach other programs only through this interface

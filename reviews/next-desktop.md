@@ -335,7 +335,7 @@ None.
 - **[7.1-3]** (not met) notices that are not urgent MUST wait until it no longer fills the screen, and MUST be shown then
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[9-17]** (met) the two MUST NOT be mixed, and neither is read from output meant for people
-- **[9-21]** (not met) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[9.2-13]** (not met) A fault that is shown to a person MUST say what does not work, the cause as far as it is known, and what the person can do. It MUST NOT be only a code.
 - **[9.2-14]** (not met) one command MUST write a report that a person can attach to a request for help: the generation, the hardware, the session, the graphics driver, the text console with its font and keyboard layout, the faults, and the last lines of the logs that belong to them. What it cannot find out it MUST show as unknown
 - **[9.2-15]** (not met) it MUST NOT contain a password, a key, or the contents of a person's files. The person MUST be able to read it before it goes anywhere
