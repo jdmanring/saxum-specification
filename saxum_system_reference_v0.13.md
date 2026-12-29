@@ -5312,7 +5312,7 @@ Steam and fetches it from Valve.
 Two firmware packages come without a permission and are not in an image either:
 one file for the microphone of a Chromebook, and
 [files for TV receivers](https://github.com/LibreELEC/dvb-firmware), of which
-only a few have a license. Some TV receivers do not work until a person can
+only a few have a license (read on 2026-12-28). Some TV receivers do not work until a person can
 have these files fetched.
 
 Brave Origin has such terms too. It is no longer in the image: the person who

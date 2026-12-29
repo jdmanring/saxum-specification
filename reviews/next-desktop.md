@@ -391,7 +391,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### addendum.md, chapter 1: Purpose
 
-About XA-1.
+About XA-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 1. Purpose
@@ -433,7 +433,7 @@ The central engineering challenge is:
 
 ### addendum.md, chapter 2: Gold-Standard Product Definition
 
-About XA-1.
+About XA-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 2. Gold-Standard Product Definition
@@ -493,7 +493,7 @@ Do not implement a subsystem merely because XFCE historically lacks it.
 
 ### addendum.md, chapter 4: Core Product Philosophy
 
-About XA-1.
+About XA-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 4. Core Product Philosophy
@@ -561,7 +561,7 @@ neXtFCE must satisfy all of the following simultaneously:
 
 ### addendum.md, chapter 8: Widget Architecture
 
-About XA-4.
+About XA-4. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 8. Widget Architecture
@@ -616,7 +616,7 @@ A widget must not require a permanent background daemon merely to display inform
 
 ### addendum.md, chapter 9: Widget Fault Isolation
 
-About XA-4.
+About XA-4. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 9. Widget Fault Isolation
@@ -657,7 +657,7 @@ Backward compatibility with existing XFCE panel plugins must be preserved where 
 
 ### addendum.md, chapter 10: Universal Desktop Search
 
-About XA-5.
+About XA-5. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 10. Universal Desktop Search
@@ -714,7 +714,7 @@ Indexing should be incremental and capability-driven.
 
 ### addendum.md, chapter 11: Universal Command Interface
 
-About XA-5.
+About XA-5. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 11. Universal Command Interface
@@ -743,7 +743,7 @@ The GUI must not be the canonical source of desktop state.
 
 ### addendum.md, chapter 12: Contexts
 
-About XA-6.
+About XA-6. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 12. Contexts
@@ -789,7 +789,7 @@ Users who do not want contextual workflows should never have to interact with th
 
 ### addendum.md, chapter 13: Contexts vs Workspaces
 
-About XA-6.
+About XA-6. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 13. Contexts vs Workspaces
@@ -835,7 +835,7 @@ Switching contexts may therefore change the entire working environment without r
 
 ### addendum.md, chapter 22: Display Topology
 
-About XA-14.
+About XA-14. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 22. Display Topology
@@ -889,7 +889,7 @@ Profiles must be transactional and reversible.
 
 ### addendum.md, chapter 23: Per-Output Desktop Configuration
 
-About XA-14.
+About XA-14. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 23. Per-Output Desktop Configuration
@@ -914,7 +914,7 @@ The user should not be forced into a single workspace topology.
 
 ### addendum.md, chapter 24: File Manager Requirements
 
-About XA-31.
+About XA-31. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 24. File Manager Requirements
@@ -956,7 +956,7 @@ Determine whether:
 
 ### addendum.md, chapter 25: Desktop Integration Layer
 
-About XA-16.
+About XA-16. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 25. Desktop Integration Layer
@@ -987,7 +987,7 @@ The objective is to provide a coherent desktop interface to them.
 
 ### addendum.md, chapter 28: Hardware Capability Layer
 
-About XA-15. Turned down, whole or in part: XA-15.
+About XA-15. Turned down, whole or in part: XA-15. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 28. Hardware Capability Layer
@@ -1017,7 +1017,7 @@ Applications should query capabilities instead of independently reverse-engineer
 
 ### addendum.md, chapter 29: System Center Expansion
 
-About XA-16.
+About XA-16. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 29. System Center Expansion
@@ -1063,7 +1063,7 @@ from:
 
 ### addendum.md, chapter 35: Professional Workstation Profile
 
-About XA-6.
+About XA-6. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 35. Professional Workstation Profile
@@ -1099,7 +1099,7 @@ These are configuration profiles, not separate desktop editions.
 
 ### addendum.md, chapter 51: Adaptive Effects
 
-About XA-22.
+About XA-22. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 51. Adaptive Effects
@@ -1130,7 +1130,7 @@ Do not silently change user-visible behavior without appropriate explanation.
 
 ### addendum.md, chapter 55: Best Implementation Matrix
 
-About XA-30.
+About XA-30. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 55. Best Implementation Matrix
@@ -1176,7 +1176,7 @@ This matrix is a decision-making instrument, not merely documentation.
 
 ### addendum.md, chapter 56: Research Requirements
 
-About XA-30.
+About XA-30. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 56. Research Requirements
@@ -1253,7 +1253,7 @@ Do not assume the answer exists inside a desktop environment.
 
 ### addendum.md, chapter 59: Toolkit Strategy
 
-About XA-40.
+About XA-40. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 59. Toolkit Strategy
@@ -1282,7 +1282,7 @@ Do not rewrite mature code merely for language/toolkit uniformity.
 
 ### addendum.md, chapter 70: Gold-Standard Success Criterion
 
-About XA-1.
+About XA-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 70. Gold-Standard Success Criterion
@@ -1327,7 +1327,7 @@ It must feel like:
 
 ### addendum.md, chapter 71: Ultimate Design Principle
 
-About XA-1.
+About XA-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 71. Ultimate Design Principle
@@ -1364,7 +1364,7 @@ A large subsystem should be accepted when its value genuinely justifies its cost
 
 ### addendum.md, chapter 73: Expanded Phase 0
 
-About XA-30.
+About XA-30. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 73. Expanded Phase 0
@@ -1441,7 +1441,7 @@ Find the strongest open-source implementations for:
 
 ### next-desktop.md, chapter 1: Mission
 
-About XN-1.
+About XN-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 1. Mission
@@ -1480,7 +1480,7 @@ Do not assume this name is final.
 
 ### next-desktop.md, chapter 3: Architectural Principle
 
-About XN-1.
+About XN-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 3. Architectural Principle
@@ -1520,7 +1520,7 @@ Every fork must have a written justification.
 
 ### next-desktop.md, chapter 11: Zorin-derived UX
 
-About XN-32.
+About XN-32. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 11. Zorin-derived UX
@@ -1562,7 +1562,7 @@ than installing a pile of unrelated extensions.
 
 ### next-desktop.md, chapter 12: MX Linux-derived system administration
 
-About XN-7.
+About XN-7. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 12. MX Linux-derived system administration
@@ -1607,7 +1607,7 @@ collection of separately branded utilities.
 
 ### next-desktop.md, chapter 13: Linux Lite-derived usability
 
-About XN-34.
+About XN-34. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 13. Linux Lite-derived usability
@@ -1628,7 +1628,7 @@ Do not duplicate its entire application set.
 
 ### next-desktop.md, chapter 16: Manjaro XFCE-derived ideas
 
-About XN-7.
+About XN-7. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 16. Manjaro XFCE-derived ideas
@@ -1645,7 +1645,7 @@ Do not inherit Manjaro-specific package-management assumptions.
 
 ### next-desktop.md, chapter 19: XFCE Next Control Center
 
-About XN-7.
+About XN-7. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 19. XFCE Next Control Center
@@ -1681,7 +1681,7 @@ The goal is discovery and organization, not needless rewriting.
 
 ### next-desktop.md, chapter 22: Panel Architecture
 
-About XN-33.
+About XN-33. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 22. Panel Architecture
@@ -1714,7 +1714,7 @@ Where practical, move toward a safer plugin model.
 
 ### next-desktop.md, chapter 23: Plugin Isolation
 
-About XN-33.
+About XN-33. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 23. Plugin Isolation
@@ -1735,7 +1735,7 @@ Do not compromise existing plugin compatibility prematurely.
 
 ### next-desktop.md, chapter 34: Storage Management
 
-About XN-17.
+About XN-17. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 34. Storage Management
@@ -1760,7 +1760,7 @@ Destructive operations require explicit confirmation.
 
 ### next-desktop.md, chapter 42: Search and Launcher
 
-About XA-5.
+About XA-5. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 42. Search and Launcher
@@ -1784,7 +1784,7 @@ launching.
 
 ### next-desktop.md, chapter 54: Code Language Policy
 
-About XA-40.
+About XA-40. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 54. Code Language Policy
@@ -1835,7 +1835,7 @@ Track upstream components independently.
 
 ### next-desktop.md, chapter 73: Success Criterion
 
-About XN-1.
+About XN-1. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 73. Success Criterion

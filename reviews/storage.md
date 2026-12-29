@@ -132,7 +132,7 @@ become one step that either happens or does not. HAMMER2, the filesystem of Drag
 **Decided for this subject:**
 
 - §27 has the model. It is smaller than the proposed one: a checkpoint says what it is for, and has one
-  of four grades for how consistent it is. The nine kinds of snapshot that you proposed are not told apart.
+  of four grades for how consistent it is. The nine kinds of snapshot in the proposal are not told apart.
 - OpenZFS is the root filesystem until HAMMER2 has passed the list in §27.9. Btrfs is the second one. The
   installer still selects Btrfs, which is an open point ([27.9-3]).
 - The port to Linux is a public project of its own: <https://github.com/jdmanring/linux_hammer2>. It may
@@ -200,11 +200,11 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 | 01-19 | The smallest set of commands that is enough | implementation. For step S1 of the storage program, which has no list of commands yet. The list is in a working paper |
 | 02-2 | Where each file of HAMMER2 comes from, and its license | HAMMER2 port. Done, in its doc/provenance.csv |
 | 02-3 | The BSD versions show that it can be moved to another kernel | HAMMER2 port. Done |
-| 02-4 | Write to its authors | HAMMER2 port. Staging/hammer2-ideas.md, section 4 |
+| 02-4 | Write to its authors | HAMMER2 port. |
 | 02-5 | Separate what is HAMMER2 from what belongs to a kernel | HAMMER2 port. Done |
 | 02-6 | Six stages from reading to everyday use | HAMMER2 port. Done up to writing and snapshots. Copies and several disks are its steps P10, P12, and P16 |
 | 02-7 | A table of which part of Linux takes over which job | HAMMER2 port. Done |
-| 02-8 | Fifteen questions about HAMMER2 | HAMMER2 port. Staging/hammer2-ideas.md, section 4 |
+| 02-8 | Fifteen questions about HAMMER2 | HAMMER2 port. |
 | 02-13 | The files that prove the origin of the code | HAMMER2 port. Done, in its doc/provenance.csv |
 | 03-8 | Tests for one filesystem only | HAMMER2 port. Those for HAMMER2, done |
 | 03-8 | Tests for one filesystem only | implementation. For OpenZFS: too little memory for its cache, a nearly full pool, and a pool from another machine |
@@ -218,12 +218,12 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 | 07-2 | Five classes for how well code can be moved | HAMMER2 port. Done |
 | 07-3 | A table of the interfaces of Linux | HAMMER2 port. Done |
 | 07-4 | Eight stages of the port | HAMMER2 port. With 02-6 |
-| 07-5 | How to work with the authors of HAMMER2 and of Linux | HAMMER2 port. Staging/hammer2-ideas.md, section 4 |
+| 07-5 | How to work with the authors of HAMMER2 and of Linux | HAMMER2 port. |
 | 09-1 | The order of fourteen pieces of work | implementation. Done |
 | 09-2 | What each of them has to show | implementation. Done |
 | 09-3 | Which of them can run at the same time | implementation. Done |
-| 09-4 | When an agent has to stop | implementation. Staging/ideas-for-other-projects.md |
-| 10-2 | The questions that have to be answered | HAMMER2 port. Staging/hammer2-ideas.md, section 4 |
+| 09-4 | When an agent has to stop | implementation. |
+| 10-2 | The questions that have to be answered | HAMMER2 port. |
 | 12-1 | The order of the work on snapshots | implementation. Done |
 | 12-8 | Twelve steps for the agent | implementation. With 04-14 |
 | H-1 | HAMMER2 for Linux as a second goal of its own | HAMMER2 port. After everyday use, by its own decision |
@@ -237,7 +237,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 | H-10 | Many programs at once, without errors in the locking | HAMMER2 port. Done |
 | H-13 | Sending snapshots to another machine | HAMMER2 port. Its step P16. A backup does not wait for it (§27.13) |
 | H-14 | A list of kinds of disks to test | HAMMER2 port. Step P27 of its draft. The encrypted disk is our request: a working paper, section 4 |
-| H-15 | Rights, access lists, and encryption, one after the other | HAMMER2 port. Staging/hammer2-ideas.md, sections 1 and 2 |
+| H-15 | Rights, access lists, and encryption, one after the other | HAMMER2 port. |
 | H-19 | A comparison of speed with OpenZFS and Btrfs | HAMMER2 port. Step P30 of its draft. [27.9-12] needs the result |
 | H-20 | The filesystem reports its state to people and programs | HAMMER2 port. Its step P17 |
 | H-22 | Fourteen subjects for the manual | HAMMER2 port. Step P31 of its draft |
@@ -245,7 +245,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 | H-24 | Five grades from experimental to finished | HAMMER2 port. Its page about the status says for each ability what works, which is more than five words |
 | H-25 | What may come after that: copies, encryption, several disks | HAMMER2 port. Its steps P10, P12, and P14 |
 | H-27 | The order of the work | HAMMER2 port. Done |
-| H-28 | Fifteen questions for a hostile review of how blocks are read and written | HAMMER2 port. Staging/hammer2-ideas.md, section 12 |
+| H-28 | Fifteen questions for a hostile review of how blocks are read and written | HAMMER2 port. |
 | H-29 | Each change to the original code says whether DragonFly needs it too | HAMMER2 port. It keeps such changes for DragonFly BSD in doc/upstream/ |
 
 ## Part 7: what the specification has already
@@ -497,7 +497,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### 00-executive-architecture.md, chapter 5: Non-Goals
 
-About 00-10.
+About 00-10. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 5. Non-Goals
@@ -551,7 +551,7 @@ Distributed and clustered storage MUST remain representable in the model for fut
 
 ### 02-filesystem-strategy.md, chapter 12: bcachefs Research
 
-About 02-11.
+About 02-11. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 12. bcachefs Research Requirements
@@ -579,7 +579,7 @@ Use those as design research, not contractual API requirements.
 
 ### 03-tests-security-resources.md, chapter 19: Test Infrastructure
 
-About 03-15. Turned down, whole or in part: 03-15.
+About 03-15. Turned down, whole or in part: 03-15. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 19. Test Infrastructure
@@ -616,7 +616,7 @@ The bcachefs project describes a test harness that builds kernels, launches QEMU
 
 ### 04-coding-handoff.md, chapter 4: Required Documentation Artifacts
 
-About 04-3. Turned down, whole or in part: 04-3.
+About 04-3. Turned down, whole or in part: 04-3. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 4. Required Documentation Artifacts
@@ -647,7 +647,7 @@ Do not remove these simply because implementation has started. The documentation
 
 ### 06-backend-contract.md, chapter 6: Reservations
 
-About 06-5. Turned down, whole or in part: 06-5.
+About 06-5. Turned down, whole or in part: 06-5. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 6. Reservations
@@ -673,7 +673,7 @@ Saxum MUST NOT impose a universal percentage such as 10%.
 
 ### 06-backend-contract.md, chapter 12: Replication
 
-About 06-11.
+About 06-11. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 12. Replication
@@ -692,7 +692,7 @@ The universal model MUST remain future-proof for distributed storage without pre
 
 ### 11-snapshots-and-checkpoints.md, chapter 3: Snapshot Vocabulary
 
-About 11-2. Turned down, whole or in part: 11-2.
+About 11-2. Turned down, whole or in part: 11-2. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 3. Snapshot Vocabulary
@@ -750,7 +750,7 @@ A temporary snapshot used for testing, staging, installation, repair, or other o
 
 ### 11-snapshots-and-checkpoints.md, chapter 5: Snapshot Lifecycle State Machine
 
-About 11-4. Turned down, whole or in part: 11-4.
+About 11-4. Turned down, whole or in part: 11-4. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 5. Snapshot Lifecycle State Machine
@@ -794,7 +794,7 @@ A backend deletion MAY be asynchronous, but Saxum MUST track the semantic state 
 
 ### 11-snapshots-and-checkpoints.md, chapter 8: Snapshot Lineage
 
-About 11-7. Turned down, whole or in part: 11-7.
+About 11-7. Turned down, whole or in part: 11-7. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 8. Snapshot Lineage
@@ -815,7 +815,7 @@ A snapshot MUST NOT be declared deletable merely because it is older than a rete
 
 ### 11-snapshots-and-checkpoints.md, chapter 17: Branching and Clone Operations
 
-About 11-14.
+About 11-14. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 17. Branching and Clone Operations
@@ -838,7 +838,7 @@ HAMMER2 writable/snapshot/PFS behavior MUST be validated during source archaeolo
 
 ### 11-snapshots-and-checkpoints.md, chapter 21: Cross-Backend Snapshot Sets
 
-About 11-17.
+About 11-17. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 21. Cross-Backend Snapshot Sets
@@ -865,7 +865,7 @@ If one component cannot complete:
 
 ### 12-snapshots-handoff.md, chapter 13: Cross-Backend Commit
 
-About 12-6.
+About 12-6. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ## 13. Cross-Backend Commit

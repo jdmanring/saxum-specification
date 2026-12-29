@@ -274,7 +274,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### cmmc.md, chapter CMMC-aware system profiles
 
-About CM-2. Turned down, whole or in part: CM-2.
+About CM-2. Turned down, whole or in part: CM-2. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # One particularly interesting possibility: CMMC-aware system profiles

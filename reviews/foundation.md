@@ -286,7 +286,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### sixos-lineage.md, chapter 7: modular services
 
-About SIX-8.
+About SIX-8. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 7. Current Nix ecosystem development: Modular Services is directly relevant
@@ -336,7 +336,7 @@ The current Nix work strongly validates the SixOS insight that service definitio
 
 ### sixos-lineage.md, chapter 8: Finix
 
-About SIX-9.
+About SIX-9. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 8. Finix: study it for desktop practicality and comparative architecture
@@ -385,7 +385,7 @@ Do not copy Finix's architecture blindly; use it as a source of design evidence.
 
 ### sixos-lineage.md, chapter 9: NixNG
 
-About SIX-9.
+About SIX-9. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 9. NixNG: study its minimal/portable system model
@@ -428,7 +428,7 @@ This is much cleaner than allowing the desktop stack to leak into the base opera
 
 ### sixos-lineage.md, chapter 10: init freedom
 
-About SIX-9.
+About SIX-9. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 10. NixOS Init Freedom: useful historical evidence, not the architectural base
@@ -452,7 +452,7 @@ Its architecture is precisely the kind of coupling Saxum should avoid: retaining
 
 ### sixos-lineage.md, chapter 11: Liminix
 
-About SIX-9.
+About SIX-9. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 11. Liminix: relevant for embedded/router architecture
@@ -504,9 +504,9 @@ Saxum's opportunity is not merely “another no-systemd distro.” The different
 ---
 ~~~~
 
-### sixos-lineage.md, chapter second 20: final recommendation
+### sixos-lineage.md, chapter 20: final recommendation
 
-About SIX-12. Turned down, whole or in part: SIX-12.
+About SIX-12. Turned down, whole or in part: SIX-12. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 20. Final strategic recommendation
@@ -541,7 +541,7 @@ This allows Saxum to take advantage of SixOS's genuinely novel work while preven
 
 ### engineering-standard.md, chapter 2: standards before invention
 
-About ES-9.
+About ES-9. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 ### 2. Standards Before Invention

@@ -270,14 +270,14 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### screen-model.md, chapter 9: Audio-JEPA
 
-About JP-12.
+About JP-12. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 9. Audio-JEPA
 
 Acquire Audio-JEPA only after the visual stack works.
 
-Audio-JEPA is a JEPA-based self-supervised audio representation architecture that predicts latent representations of masked spectrogram patches. ([GitHub][6])
+Audio-JEPA is a JEPA-based self-supervised audio representation architecture that predicts latent representations of masked spectrogram patches. ([GitHub](https://github.com/LudovicTuncay/Audio-JEPA))
 
 Potential future tools:
 
@@ -305,7 +305,7 @@ Do not make this a dependency for the initial implementation.
 
 ### screen-model.md, chapter 27: Required benchmarks
 
-About JP-8.
+About JP-8. Quoted as it was written, and not checked by this project.
 
 ~~~~markdown
 # 27. Required benchmarks
@@ -431,7 +431,7 @@ agent
 
 and verify the JEPA tools are visible.
 
-The maker of that agent documents MCP specifically as the mechanism for giving the coding agent access to external tools and data, including custom local servers. ([its documentation][11])
+The maker of that agent documents MCP specifically as the mechanism for giving the coding agent access to external tools and data, including custom local servers.
 
 ### Phase 5
 
@@ -459,7 +459,7 @@ Keep the MCP interface standard.
 
 Do not make the service specific to one agent.
 
-OpenCode supports local and remote MCP servers and exposes MCP tools alongside its built-in agent tools. ([OpenCode][12])
+OpenCode supports local and remote MCP servers and exposes MCP tools alongside its built-in agent tools. ([OpenCode](https://opencode.ai/v2/docs/mcp-servers))
 
 The same:
 
