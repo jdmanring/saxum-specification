@@ -18,10 +18,10 @@ such laws, what they did with such data before, and who refuses. Section 18.12 h
 |---|---|
 | know what the system is | the opening of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
 | know whether it is for you | sections 1, 11, and 14 |
-| see what is known not to work yet | the list that `python3 scripts/docform.py --unmet` prints |
+| see where the checks stand | stage 5 in [`ROADMAP.md`](ROADMAP.md), then [`rule_register.tsv`](rule_register.tsv) |
 | get the source of the system | not yet, see [below](#the-source) |
 | write a part of it | section 0, which holds everywhere, then the section about your part |
-| check a claim about security | sections 18 and 23.8 |
+| check a claim about security | section 18, then [`SECURITY.md`](SECURITY.md) |
 | compare it with other systems | [`reference/specification-comparison.md`](reference/specification-comparison.md) |
 | report an error or propose something | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | have an AI agent help you with it | [`AGENTS.md`](AGENTS.md) |
@@ -38,8 +38,9 @@ Every requirement is a rule with a number that never changes, such as [9.1-2]. A
 leaves no choice. One marked SHOULD can be set aside for a stated reason, and one marked MAY permits.
 
 - **Not met**: required, and not true of the system today
-- **Not decided**: an open question
-- **Not chosen**: considered and turned down, with the reason
+- **Not checked**: required, and nobody has yet shown whether the system does it
+- **Not decided**, in the text, marks an open question
+- **Not chosen**, in the text, marks an idea that was considered and turned down, with the reason given
 
 A state is what the text says about a rule. It is not evidence that anybody tested the system. For that, see
 [`rule_register.tsv`](rule_register.tsv), which gives every rule with the way it was checked and the result. The
