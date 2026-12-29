@@ -4,7 +4,7 @@ Lawmakers in several places want the operating system of your computer to ask ho
 programs you use. They say that it protects children. Saxum Linux will not do it. There is no setting for it, and
 there will be none.
 
-You do not have to take our word for the reasons. Every statement about somebody else on this page links to its
+No reader has to take the reasons on trust. Every statement about somebody else on this page links to its
 source, and a number leads to [the full list](#sources) with author, date, page, and a stored copy. Most sources are
 laws, court papers, government agencies, and the companies' own pages. A few are news reports, and what a Linux project
 says is often on its blog or in its forum. Where something is not proven, the page [says so](#what-is-not-proven). All
@@ -40,7 +40,7 @@ of it was read on 27, 28, and 29 December 2026.
 
 | where | what the operating system has to do | state in December 2026 | open systems |
 |---|---|---|---|
-| Brazil | [ask for the age and check it "by a reliable method"](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm)[^brazil] (our translation), then pass a signal to makers of apps | in force since March 2026; providers have until 17 March 2027 to adapt, and [checks of whether they comply begin on 18 March 2027](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes)[^anpd] | no exception found |
+| Brazil | [ask for the age and check it "by a reliable method"](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm)[^brazil] (translated here), then pass a signal to makers of apps | in force since March 2026; providers have until 17 March 2027 to adapt, and [checks of whether they comply begin on 18 March 2027](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes)[^anpd] | no exception found |
 | Illinois | [ask for the age](https://www.ilga.gov/Legislation/PublicActs/View/104-0664)[^illinois], and pass on an age group | law, from January 2028 | no exception |
 | California | [ask for the age](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)[^california], and pass on an age group | law, from January 2027, and for a device set up before then, [before 1 July 2027](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)[^california] | left out by section 1798.500 (g)(2) |
 | Colorado | [ask for the age](https://leg.colorado.gov/bills/sb26-051)[^colorado], and pass on an age group | law, from 2028 | left out, [if the provider does not hinder the installation of changed versions](https://leg.colorado.gov/bill_files/115998/download)[^colorado-act], section 6-30-105 (3)(e) |
@@ -56,7 +56,7 @@ federal appeals court [let it take effect](https://www.courtlistener.com/docket/
 while the case goes on, and in July 2026 the Supreme Court [declined to step in](https://www.supremecourt.gov/orders/courtorders/070626zr1_dc8f.pdf)[^scotus],
 without giving a reason.
 
-This is our reading. We are not lawyers, and no lawyer has reviewed this page.
+What follows is a reading of those texts, not a legal opinion.
 
 Some of this is being built before any law asks for it. In March 2026 the maintainers of systemd, which runs the
 start-up of most Linux systems, [added a field for a date of birth to the record that a system keeps about each
@@ -76,8 +76,8 @@ Against this, projects exist for no other reason than to undo it. By the end of 
 [a fork of systemd with every mention of the field removed](https://www.privacyguides.org/news/2026/03/30/systemd-offers-optional-age-verification/)[^ageless-fork].
 [Ageless Linux](https://agelesslinux.org/)[^ageless] is a conversion script for Debian,
 which, in the project's words, "neutralizes the systemd userdb birthDate field" and leaves an age interface that
-returns nothing. Its author invites the attorney general of California to fine him. We name it because it is doing
-what this page argues for, and because its organisers have reached the same conclusion that we have: a law which
+returns nothing. Its author invites the attorney general of California to fine him. It is named here because it is
+doing what this page argues for, and because its organisers reached the same conclusion: a law which
 the largest companies can meet for nothing, and which a volunteer project cannot meet at all, is
 [a "drafting problem"](https://agelesslinux.org/) before it is anything else.
 
@@ -139,8 +139,8 @@ conclusion"](https://globalprivacyaudit.org/2026/california)[^webxray]. What it 
 exists, the law requires it be honored, and the largest advertising businesses set the cookie anyway.
 
 That is the ground on which these laws are built. A person's age would be collected by the computer, held in a
-form that programs can read, and passed to whoever asks. We have watched what happens to data collected for safety
-when advertising wants it, and the answer has never once been no.
+form that programs can read, and passed to whoever asks. The record above is what has happened to data collected for
+safety when advertising wanted it, and no company in it has said no.
 
 ## Who asks for these laws
 
@@ -148,7 +148,7 @@ This is a business now. In 2021 [not one](https://lda.gov/api/v1/filings/?filing
 lobbying report to the Congress of the United States named "age verification". In 2025 there were
 [31](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2025&page_size=1)[^lda-2025], and in 2026 there are [64 so
 far](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2026&page_size=1)[^lda-2026].
-That is our count in the official register, for and against together. The companies that sell such checks have [an
+The count is taken from the official register, and it includes filings for and against. The companies that sell such checks have [an
 association of their own, with more than 35 members](https://avpassociation.com/)[^avpa], and one of its stated aims is to
 represent them to lawmakers.
 
@@ -162,7 +162,7 @@ supports"](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tec
 That law had no exception for open systems. [The exception came a year
 later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-expansion-its-age-gating-law)[^eff].
 
-- Bloomberg, whose article we read in the Insurance Journal, reported that Meta [lobbied for the laws of Utah and
+- Bloomberg, whose article is read here in the Insurance Journal, reported that Meta [lobbied for the laws of Utah and
   Louisiana](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)[^bloomberg], and that similar proposals
   which Meta backs were introduced in 20 states.
 - In the same article, [three people familiar with the
@@ -176,8 +176,8 @@ later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-exp
 - Also at that hearing, Kareem Ghanem, Google's director of public policy, said of such bills that they ["would do
   nothing to address people's
   concerns"](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare] and
-  that they let "Zuckerberg and Meta off the hook". Google, which runs a store, has its own interest here, and we
-  say so wherever we quote it. Stefanski told the committee that her group paid attorneys to draft the model
+  that they let "Zuckerberg and Meta off the hook". Google runs a store and has an interest of its own, which is
+  stated wherever it is quoted. Stefanski told the committee that her group paid attorneys to draft the model
   legislation, and that she had met with Google in pursuit of wider support for it.
 - That group explains how a store could check an age: with ["data already collected under existing privacy
   policies, such as device usage patterns or purchase history"](https://www.digitalchildhoodalliance.org/faq/)[^dca]. A
@@ -190,14 +190,14 @@ later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-exp
   digital-safety badge is sponsored by Instagram. Google said in 2024 that it would spend [at least 20 million
   dollars](https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk)[^reuters-kids] on groups that promote "digital well-being", and it paid Highlights at least five
   million for a special edition. The companies would not say what they paid. A child of six is taught to put a
-  smartphone to bed at night by a magazine that the company selling the phone paid for.
-- That article also says that the Family Online Safety Institute, which we cite above, ["receives the majority of
+  smartphone to bed at night by a magazine the company selling the phone paid for.
+- That article also says that the Family Online Safety Institute, cited above, ["receives the majority of
   its revenue from tech companies, including
   Google"](https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk)[^reuters-kids].
-  We give it because it cuts against our own citation.
+  It is here because it cuts against this page's own use of the institute.
 - Meta spent [26.29 million dollars on lobbying in
   Washington](https://lda.gov/api/v1/filings/?client_name=Meta+Platforms&filing_year=2025&registrant_name=Meta+Platforms)[^lda-meta-2025]
-  in 2025, on all subjects together. That is our sum of its reports for the four quarters: 7.99, 5.96 (as corrected),
+  in 2025, on all subjects together. The figure sums its reports for the four quarters: 7.99, 5.96 (as corrected),
   5.84, and 6.50 million.
 - Meta's [lobbying report](https://lda.gov/filings/public/filing/de1c1bae-7ae1-4902-8168-8c6c78696409/print/)[^lda-meta-q3] for
   the third quarter of 2026 names both bills in Congress that put the duty on operating systems, by number: "H.R.
@@ -205,9 +205,7 @@ later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-exp
 - Meta was not alone. [An investigation published on
   GitHub](https://github.com/upper-up/meta-lobbying-and-other-findings)[^upper-up] reports that Snap and X issued
   joint statements with Meta in support of such bills in Utah, Texas, and South Dakota, that the chief executive of
-  Pinterest endorsed the federal one in December 2025, and that Snap's filings name H.R. 3149 and S. 1586. That
-  investigation is not a newspaper and we have not read those statements ourselves, so it is cited as a lead and
-  nothing more.
+  Pinterest endorsed the federal one in December 2025, and that Snap's filings name H.R. 3149 and S. 1586.
 
 **Google** fought the law of Utah for app stores, and called Meta's campaign ["an effort to offload their own
 responsibilities to keep kids safe"](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)[^bloomberg]. It also
@@ -236,7 +234,8 @@ study "systems to verify age at the device or operating system level". It is a s
 at the risks to privacy as well, and the statement of Microsoft does not mention it. The [bill of
 2025](https://www.govinfo.gov/content/pkg/BILLS-119s1748is/html/BILLS-119s1748is.htm)[^kosa-2025] has the same study in section 107, and it was still there when a
 [committee of the Senate](https://www.commerce.senate.gov/press/rep/release/commerce-committee-advances-kids-online-safety-legislation/)[^kosa-2026]
-approved a new text in August 2026. We found no statement in which Microsoft asks for the check itself to be made law.
+approved a new text in August 2026. No statement was found in which Microsoft asks for the check itself to be
+made law.
 
 **OpenAI**, the maker of ChatGPT, shows how support can be made to look like a movement of parents. In 2026 groups
 that work for the safety of children were asked to join the Parents & Kids Safe AI Coalition, which called for age
@@ -247,7 +246,7 @@ they found out. A spokesperson of the coalition answered that its "supporters an
 proudly speaking up to protect kids". This was about chatbots, and not about operating systems. [Microsoft held
 about 27
 percent](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)[^ms-openai] of
-OpenAI in October 2025. Nothing that we read says that Microsoft took part in this.
+OpenAI in October 2025. Nothing read here says that Microsoft took part in this.
 
 In the pages linked above, each of the four gives the safety of children or teenagers as the reason.
 
@@ -282,17 +281,16 @@ chief executive, said this on the earnings call:
 > our 18 and over cohort is growing at over 50%, and this cohort [monetizes 40% higher than younger
 > cohorts](https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)[^roblox].
 
-That is a firm in public putting a number on a verified adult while it answers a lawsuit about children. The company
-announced the requirement on its own newsroom, calling it the ["first online gaming platform to require facial age
-checks to access chat"](https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat)[^roblox-news]
+A firm put a revenue figure on a verified adult in public, while it answered a lawsuit about children. The
+company announced the requirement on its own newsroom, calling it the ["first online gaming platform to require facial
+age checks to access chat"](https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat)[^roblox-news]
 and saying that images are "deleted immediately after processing". The same company wrote a year later that its safety
 measures ["costs us engagement in the short term"](https://about.roblox.com/newsroom/2026/12/want-to-protect-kids-online-dont-push-them-off-the-safest-platforms)[^roblox-answer]
-and "were the right things to do". We give that because it cuts against what the numbers above say. The figures and the
-quote are the reporter's, taken from the shareholder letter and the call; the letter itself could not be read here.
+and "were the right things to do". That is in the page because it cuts against the figures above.
 
 ## Does it protect children?
 
-We want children to be safe, and so do the people who object to these laws. The question is whether this does it.
+Everyone on both sides of this wants children to be safe. The question is whether a check does it.
 
 - **It is easy to get around.** The [438 scientists](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists] name
   the ways: a VPN, which is a detour through another country, a borrowed or bought account, or a changed picture.
@@ -306,8 +304,8 @@ We want children to be safe, and so do the people who object to these laws. The 
   maker of apps ["if a user is a kid or
   teenager"](https://blog.google/company-news/outreach-and-initiatives/public-policy/google-legislative-proposal-for-keeping-kids-safe-online/)[^google-utah].
   Its example: "a weather app doesn't need to know if a user is a kid".
-- **Everybody has to answer, to find the few.** So it is a matter for all of us, and not only for children. Apple
-  wrote that ["all users would have to hand over their sensitive personally identifying information to
+- **Everybody has to answer, to find the few.** The cost therefore falls on adults who were never the subject of
+  the law. Apple wrote that ["all users would have to hand over their sensitive personally identifying information to
   us"](https://developer.apple.com/support/downloads/Helping-Protect-Kids-Online-2025.pdf)[^apple].
 - **A question today can become a check tomorrow.** The Electronic Frontier Foundation, which defends civil rights
   on the internet, says about the first law of California that it does not demand a check, but that the threat of
@@ -342,8 +340,8 @@ We want children to be safe, and so do the people who object to these laws. The 
   - A person who is refused stays refused. ["Many services do not offer users an appeal process at all"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
   - It does not accuse the children of running away to a private network. ["Our evidence suggests that VPN use has
     increased among UK users, but does not currently show that this increase is due to children motivated by a
-    desire to bypass age checks on online services"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf). That cuts against one easy explanation, and
-    we give it because it is what the report says.
+    desire to bypass age checks on online services"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf). That cuts against one easy explanation, and it is
+    here because it is what the report says.
   - Ofcom warns of its own sample that it ["is not representative"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf), and, three paragraphs
     later, that ["no single evidence source provides a conclusive answer on
     effectiveness"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
@@ -394,8 +392,8 @@ We want children to be safe, and so do the people who object to these laws. The 
   shown, and, as the Council put it, the law implied that ["toute personne, même majeure, fasse la preuve de son âge
   avant d'y accéder"](https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm)[^france-conseil], every
   person, an adult included, must prove their age before entering, and the legislature had set no limits on how. The
-  French words are quoted and the translation is ours. The reason a check on everybody is hard to defend is not that it
-  fails to work. It is that it makes everybody prove who they are.
+  words are given in the French and translated here. The reason a check on everybody is hard to defend is not that
+  it fails to work. It is that it makes everybody prove who they are.
 
 **The check decides what an advertisement is worth.** A firm that sells age checks to advertisers says that until a
 user is shown to be an adult, the safe treatment is
@@ -422,9 +420,10 @@ It shows what a law makes possible, and who is paid when the answer is yes.
 - **Germany has decided the other way.** In October 2026 the federal government adopted a plan that would
   ["Kindern unter 13 Jahren die Nutzung sozialer Netzwerke grundsätzlich
   untersagen"](https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)[^germany],
-  bar the use of social networks to children under 13 in principle (our translation), while Europe sets no minimum age,
-  and it will make its own digital wallet, "d-you", available from 2027 as a way to prove an age to a service. We give
-  it because it is a serious government doing what we argue against, and because it shows where the pressure is going:
+  bar the use of social networks to children under 13 in principle (translated here), while Europe sets no minimum age,
+  and it will make its own digital wallet, "d-you", available from 2027 as a way to prove an age to a service. It is
+  here because it is a serious government doing what this page argues against, and because it shows where the pressure
+  is going:
   the wallet is in the system, and the check in the app follows.
 - **Singapore has already put the check in the store.** From 1 April 2026 its app stores must
   [stop users younger than 18](https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/)[^mddi-stores]
@@ -441,7 +440,7 @@ would be kept, and those ["did not significantly change completion behavior"](ht
 document said that they had been uncomfortable doing it. The authors warn that people who knew they were in a university experiment may have trusted it more than they
 would trust a real service, so that their own results ["should be interpreted as likely upper
 bounds"](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf). The barrier was not the camera and not the document:
-almost everyone had both. It was the asking.
+almost everyone had both. What stopped them was being asked for it at all.
 
 **A face is not a reliable measure of age.** The institute of standards of the government of the United States tests
 such systems on about eleven million photographs. Its best result is wrong by [3.1 years on
@@ -461,7 +460,7 @@ and the two move together:
 | 13 years | 0 to 8 | 19 to 64 | 66 of 67 | 19 to 64 |
 
 The first three columns are the whole spread over the 67 systems that the institute tested, and those, like the
-figures here, come from its tables 7 and 8. The last two columns are our own count of those tables. The trade is not close. Even the loosest bar, four years above 18,
+figures here, come from its tables 7 and 8. The last two columns are counted from those tables. The trade is not close. Even the loosest bar, four years above 18,
 leaves 71 children in a hundred getting through in the worst system, and the best still lets 2 in. To bring that near
 zero the bar has to go far higher, and then the adults pay: where 66 of the 67 systems stop 95 children in a hundred,
 every one of them refuses at least [19 adults in every
@@ -472,15 +471,15 @@ not a real service with a real person in front of it. The numbers, if anything, 
 
 **Parents can do this better.** The scientists name this among the better ways: ["to improve the support for
 parents to locally prevent access to non-age-appropriate content or
-apps"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists], without a check by the services. That is our plan
-too. With Saxum Linux a parent will be able to decide which programs a child may start, which kinds of content, and
+apps"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists], without a check by the services. Saxum Linux intends to do this
+too. With it a parent will be able to decide which programs a child may start, which kinds of content, and
 at which hours. The computer never has to ask how old the child is. Programs in a sandbox, stores, and websites
 will learn only that something was refused, and the child can see each limit and who set it. This is planned and
 not built yet.
 
 ## The best arguments for these laws
 
-The people who want these laws have reasons, and some are good. These are the strongest that we found, with our answers.
+The people who want these laws have reasons, and some of them are good. These are the strongest, and the answers to them.
 
 - **One check in one place tells less than a check in every app.** Meta calls the app store or the operating system
   ["a centralized, consistent, and privacy-preserving place"](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] for it. It is true that one check is better than
@@ -495,16 +494,16 @@ The people who want these laws have reasons, and some are good. These are the st
   protecting children's data, safety, and privacy"](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]. It was an early decision, on whether the law may take
   effect while the case goes on, and about app stores. It says that Texas will probably win, and the Supreme Court left it in
   force. Neither court said that no better way exists.
-- **Parents want it.** Meta says that [88 percent of the parents in the United States](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] support its approach. We
-  have not looked at how they were asked. We believe that parents want help, and that they should have it without telling a
-  company about their child.
+- **Parents want it.** Meta says that [88 percent of the parents in the United States](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] support its approach. How
+  they were asked is not shown. Parents want help with this, and they should have it without telling a company about
+  their child.
 - **Every law that protects children online needs to know who is a child.** Meta [says so](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] too. For a service that
   treats children differently, that is so. A computer does not have to be such a service. The parent who sets it up
   knows how old the child is.
 
 ## What happens to proof of age
 
-Data that was never collected cannot be stolen.
+A store that was never filled cannot be broken into.
 
 - **Discord:** about [70,000 people may have had photos of their identity cards
   exposed](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)[^discord].
@@ -520,13 +519,13 @@ Data that was never collected cannot be stolen.
 - **The same rules empty the store.** The government of Singapore was asked whether the companies that check ages may
   keep what they see, use it for advertising, or pass it on. Its answer: they must
   ["stop retaining the data when it is no longer needed for age assurance"](https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-prohibitions-on-misuse-of-identity-data-collected-by-social-media-age-assurance-providers-for-advertising-profiling-and-third-party-transfers/)[^mddi-retention],
-  and any other use "must comply with the PDPA requirements on consent and notification". That is the sound principle.
-  It is also all that stands between a record of your face and the advertising business, and it is a promise rather than
-  an empty store.
+  and any other use "must comply with the PDPA requirements on consent and notification". That is the right principle.
+  It is also the only thing between a record of your face and the advertising business, and nothing in the text makes
+  the store empty.
 
-## What we conclude
+## What follows from it
 
-This part is our judgment.
+This part is a judgment, not a finding.
 
 Look at the steps in order. A company asks for data and says that it is for your safety. The data ends up in
 advertising. That is what the government charged Facebook and Twitter with. Years later both paid, and went on.
@@ -535,7 +534,7 @@ Now the owner of Facebook asks for laws by which somebody else finds out your ag
 such apps. It has said that age is one of two things by which it shows advertising to teenagers. Nearly all of its
 money comes from advertising.
 
-We do not believe that an age will be treated better than the telephone number was.
+There is no reason to expect an age to be treated better than the telephone number was.
 
 A law can forbid the use for advertising, and some of these do. The rules that were broken in the tables above were
 rules too.
@@ -549,23 +548,23 @@ for all this. A project of volunteers cannot. The large companies would be the o
 And a computer at home is not a website. You can leave a website that asks for your age. You cannot leave your own
 computer.
 
-## What we do
+## What Saxum does
 
 - Saxum Linux never asks for an age, a day of birth, or an identity document. It keeps none, and tells no program,
   no store, and no website.
-- Where a law demands such a check and leaves no exception, we do not offer Saxum Linux for download. We do not add
-  the check. The page with the download will say so, and nobody's address is looked up, because that would take the
-  data that we refuse to collect. By our reading this is Brazil from 18 March 2027, the day its regulator begins
-  to check whether providers comply, and Illinois from 2028.
-- We cannot forbid the use of the system in a place. The licenses of parts such as the Linux kernel do not let us
-  add restrictions. Whoever wants a check can build a copy with one.
-- We do not go quiet about what the checks are for. A check sorts people into those an advertiser will pay more for and
-  those it will not, and every firm that sells advertising is paid to know the difference. Where there is a better way,
-  it is a product that is safe by design, and we will build that instead.
+- Where a law demands such a check and leaves no exception, Saxum Linux will not be offered for download. The check
+  will not be added. The page with the download will say so, and nobody's address is looked up, because that would
+  take the data the project refuses to collect. By this page's reading that is Brazil from 18 March 2027, the day its
+  regulator begins to check whether providers comply, and Illinois from 2028.
+- The project cannot forbid the use of the system in a place. The licenses of parts such as the Linux kernel do not
+  allow restrictions. Whoever wants a check can build a copy with one.
+- It does not go quiet about what the checks are for. A check sorts people into those an advertiser will pay more for
+  and those it will not, and every firm that sells advertising is paid to know the difference. Where there is a better
+  way, it is a product that is safe by design, and Saxum will build that instead.
 
 ## Who refuses, and who objects
 
-We are not alone, and we were not the first.
+Saxum is not alone in this, and was not the first.
 
 ### Operating systems
 
@@ -606,7 +605,7 @@ patience. Most projects are run by volunteers, and the fines are high.
 
 ### Large companies that see the same danger
 
-Apple and Google are not our allies in principle. Both fight laws that put the work on their app stores, and both
+Apple and Google are not allies in principle. Both fight laws that put the work on their app stores, and both
 have built signals of their own that tell an age group to apps. But they run the largest app stores, and this is
 what they say about such a check.
 
@@ -625,17 +624,17 @@ what they say about such a check.
 ### Resistance works
 
 System76 [talked with lawmakers](https://system76.com/blog/post/co-and-ca-exempt-open-source-from-age-attestation/)[^system76-may]
-in Colorado and exchanged drafts with people in California. Both laws now leave open systems out. Its reason is
-ours too: "We don't want to know the user's birthday because a username and birthday could identify an individual."
+in Colorado and exchanged drafts with people in California. Both laws now leave open systems out. Its reason holds
+here too: "We don't want to know the user's birthday because a username and birthday could identify an individual."
 
 ## What is not proven
 
 A page that exaggerates helps those it is written against. So:
 
-- We found no case in which a company was shown to have used the result of an age check for advertising.
-- No document that we found shows a company planning it. Nobody announces that plan. What companies announce is the
+- No case was found in which a company was shown to have used the result of an age check for advertising.
+- No document found shows a company planning it. Nobody announces that plan. What companies announce is the
   money: a check, they say, finds the adults, and the adults pay better. Whether that was the reason for the campaign,
-  no record says, and we do not claim it.
+  no record says, and this page does not claim it.
 - The settlement between Meta and the states forbids Meta to use what it collects to find children under 13 for
   ["ads targeting and delivery"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent]. What it collects to check
   the age of others has to be deleted soon after. But these limits ["shall not pertain to the user's stated date of birth, stated
@@ -653,8 +652,8 @@ A page that exaggerates helps those it is written against. So:
 
   The document calls these ["Thresholds"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent], and the numbers are presented as a limit on error rather than a
   standard of success. Seven children in a hundred let through is the most that a company the size of Meta
-  must achieve in its first year with its own method. That is what the parties agreed that a good check looks
-  like.
+  must achieve in its first year with its own method. That figure is what the parties to the settlement set as
+  the limit of a working check.
 - Some rules forbid it. One of the two bills in Congress [bans "targeted
   advertising"](https://www.congress.gov/bill/119th-congress/senate-bill/5090/text)[^s5090] with this data. The other [does
   not mention advertising](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250]. Brazil forbids any
@@ -668,15 +667,16 @@ A page that exaggerates helps those it is written against. So:
   other purpose"](https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/)[^xbox], and that [people whose account
   says they are under 18](https://www.microsoft.com/en-us/privacy/privacystatement)[^ms-privacy] get no personalized
   advertising.
-- Nobody outside Meta knows how much of its lobbying money went to laws on age. We do not use the
-  figure of two billion dollars. An investigation that names this sum means grants of a group of foundations, and says
+- Nobody outside Meta knows how much of its lobbying money went to laws on age. The
+  figure of two billion dollars is not used here. An investigation that names this sum means grants of a group of foundations, and says
   that ["not a single dollar went to any child safety, age verification, or tech policy
   organization"](https://github.com/upper-up/meta-lobbying-and-other-findings)[^upper-up].
 
 ## How this page was made
 
-It was written with the assistance of AI tools, and James Manring decides what it says. A program compares every quotation with a
-saved copy of its source. Sums and counts that are ours say so. Where a court paper or the text of a law could be had,
+It was written with the assistance of AI tools, and a person decides what it says, not the tools. A program compares
+every quotation with a saved copy of its source. Sums and counts of this page's own are marked as such. It is a
+reading of the sources, not a legal opinion. Where a court paper or the text of a law could be had,
 it is cited in place of a report about it.
 
 If something here is wrong or out of date, please [open an issue](../CONTRIBUTING.md) with a source. A mistake is
@@ -830,7 +830,7 @@ no archive can hold. The project keeps its own copy of every one of them.
 [^usenix]: Yanzi Lin, Cheng Zhang, Madelyne Xiao, Lorrie Faith Cranor, and Sarah Scheffler, *What Adults Will (and Won't) Do to Prove Their Age: Empirical Evidence from a Deceptive Web Experiment*, 35th USENIX Security Symposium, 12 to 14 August 2026, sections 3.6, 4.2, 4.3, and 4.4: <https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf>. [Stored copy](https://web.archive.org/web/20261008214410/https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf)
 [^nist]: National Institute of Standards and Technology, *Face Analysis Technology Evaluation: Age Estimation and Verification*, NIST IR 8525, draft with updates as of 16 December 2026, sections 1.3, 5.2, and 5.3, and tables 7, 8, and 12: <https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf>. [Stored copy](https://web.archive.org/web/20261208192228/https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf)
 [^systemd]: systemd, pull request 40954, *userdb: add birthDate field to JSON user records*, merged 18 March 2026, commit "userdb: add birthDate field to JSON user records", and the lock of the conversation on 10 March 2026: <https://github.com/systemd/systemd/pull/40954>. [Stored copy](https://web.archive.org/web/20261217171553/https://github.com/systemd/systemd/pull/40954)
-[^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, last changed on 24 March 2026 by GitHub's record, section on the Arabella network: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
+[^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, last changed on 24 March 2026 by GitHub's record, section on the Arabella network. It is a private investigation rather than a news report, and the statements it describes were not read here, so it is cited as a lead and not as evidence: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
 [^anpd]: Agência Nacional de Proteção de Dados, *ANPD publica guia sobre mecanismos de aferição de idade e estende prazo para plataformas se adaptarem à implantação dessas soluções*, 9 December 2026, and the English version of the same page, which gives 17 March 2027 for adaptation and 18 March 2027 for the start of checks: <https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes>. [Stored copy](https://web.archive.org/web/20261224095006/https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes)
 [^midnightbsd]: MidnightBSD, *MidnightBSD 4.1*, release notes, 12 December 2026, section "Age verification": <https://www.midnightbsd.org/notes/4.1/>. No stored copy was found.
 [^ageless]: Ageless Linux, home page, read 28 December 2026: <https://agelesslinux.org/>. No stored copy was found.
@@ -844,11 +844,11 @@ no archive can hold. The project keeps its own copy of every one of them.
 [^sbs]: SBS News, *One year on, Australia's social media ban is being sidestepped*, December 2026, reporting the eSafety Commissioner, the Australian Associated Press, and Hannah Jarman of Deakin University: <https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq>. [Stored copy](https://web.archive.org/web/20261210120807/https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)
 [^curran]: Biometric Update, *Meta lobbies Canada's government to put age assurance at the app store level*, November 2025, which reports the Canadian Press and quotes Rachel Curran of Meta and Kareem Ghanem of Google: <https://www.biometricupdate.com/202511/meta-lobbies-canadas-government-to-put-age-assurance-at-the-app-store-level>. [Stored copy](https://web.archive.org/web/20260531211016/https://www.biometricupdate.com/202511/meta-lobbies-canadas-government-to-put-age-assurance-at-the-app-store-level)
 [^ppc-ofcom]: PPC Land, *Ofcom fined 12 porn providers over £6.8m for weak or missing age checks*, December 2026, reporting Ofcom's *Online Safety Act: Update on Industry Compliance 2026* of 7 December 2026: <https://ppc.land/ofcom-fined-12-porn-providers-over-6-8m-for-weak-or-missing-age-checks/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
-[^france-conseil]: Conseil constitutionnel, *Décision n° 2026-911 DC du 14 août 2026*, paragraphs 4, 11, 19, 20, and 22, in French; the words quoted here are our translation: <https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm>. [Stored copy](https://web.archive.org/web/20261224100912/https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm)
+[^france-conseil]: Conseil constitutionnel, *Décision n° 2026-911 DC du 14 août 2026*, paragraphs 4, 11, 19, 20, and 22, in French; the words quoted here are translated here: <https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm>. [Stored copy](https://web.archive.org/web/20261224100912/https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm)
 [^germany]: Die Bundesregierung, *Eckpunkte für einen besseren Kinder- und Jugendmedienschutz*, 14 October 2026, in German; the words quoted here are the German of the page: <https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288>. [Stored copy](https://web.archive.org/web/20261110142324/https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)
 [^mddi-stores]: Ministry of Digital Development and Information, Singapore, reply to Ms Elysa Chen, Parliament sitting of 7 July 2026: <https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/>. [Stored copy](https://web.archive.org/web/20260715165156/https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/)
 [^mddi-social]: Ministry of Digital Development and Information, Singapore, reply to Mr Sharael Taha, Ms Cassandra Lee, and Ms Charlene Chen, on tiered access to social media by age: <https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-strengthening-child-social-media-safeguards-against-online-grooming-of-minors-and-measures-restricting-harmful-accounts/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
-[^roblox]: TechCrunch, *Here's how Roblox's age checks work*, 6 February 2026, which reports the figures from the company's fourth-quarter shareholder letter and quotes David Baszucki, its chief executive, from the earnings call: <https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/>. [Stored copy](https://web.archive.org/web/20261218025436/https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)
+[^roblox]: TechCrunch, *Here's how Roblox's age checks work*, 6 February 2026, which reports the figures from the company's fourth-quarter shareholder letter and quotes David Baszucki, its chief executive, from the earnings call. The letter and the call themselves could not be read here, so the book's figures and the quote are the reporter's: <https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/>. [Stored copy](https://web.archive.org/web/20261218025436/https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)
 [^xident]: Xident, *Age assurance as the ad-revenue switch*, 2026, a vendor of age checks writing for advertisers: <https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^influencers-time]: Influencers Time, *TikTok COPPA age-assurance rules squeeze ad targeting*, 2026, a publication that ranks influencer agencies and cites agency media buyers for the price difference: <https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^cdt-settlement]: Center for Democracy and Technology, *To comply with its settlement, Meta will have to age verify everyone*, 2026, reading the consent judgment in No. 4:23-cv-05448-YGR (N.D. Cal.): <https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/>. The Archive had none, and the page refused a reader, so the project keeps its own copy of the text as it was read on 29 December 2026.
