@@ -37,9 +37,9 @@ of it was read on 27 and 28 December 2026.
 
 | where | what the operating system has to do | state in December 2026 | open systems |
 |---|---|---|---|
-| Brazil | [ask for the age and check it "by a reliable method"](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm)[^brazil] (our translation), then pass a signal to makers of apps | in force since March 2026 | no exception found |
+| Brazil | [ask for the age and check it "by a reliable method"](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm)[^brazil] (our translation), then pass a signal to makers of apps | in force since March 2026; providers have until 17 March 2027 to adapt, and [checks of whether they comply begin on 18 March 2027](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes)[^anpd] | no exception found |
 | Illinois | [ask for the age](https://www.ilga.gov/Legislation/PublicActs/View/104-0664)[^illinois], and pass on an age group | law, from January 2028 | no exception |
-| California | [ask for the age](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)[^california], and pass on an age group | law, from January 2027 | left out by section 1798.500 (g)(2) |
+| California | [ask for the age](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)[^california], and pass on an age group | law, from January 2027, and for a device set up before then, [before 1 July 2027](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856)[^california] | left out by section 1798.500 (g)(2) |
 | Colorado | [ask for the age](https://leg.colorado.gov/bills/sb26-051)[^colorado], and pass on an age group | law, from 2028 | left out, [if the provider does not hinder the installation of changed versions](https://leg.colorado.gov/bill_files/115998/download)[^colorado-act], section 6-30-105 (3)(e) |
 | United States | [require "the date of birth"](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250] to set up an account and to use the system | a bill, not voted on | no exception |
 
@@ -62,6 +62,12 @@ set it; the person cannot change it, and any program running as that person may 
 nothing and checks nothing. The conversation on the change was [locked as
 "too heated"](https://github.com/systemd/systemd/pull/40954). The field is there to be filled in. Saxum Linux is
 not built on systemd, and would not add the field even if a program asked for it.
+
+MidnightBSD went further on 12 December 2026. Its release notes say that version 4.1 has "age verification
+support", with [two programs, aged and agectl, that "provide age verification for CA/CO/IL requirements"](https://www.midnightbsd.org/notes/4.1/)[^midnightbsd],
+the three American states on this page. It is wired into the program that adds a person, so the age is asked for
+while the account is made, and into the package manager, where ["package annotations including age restrictions now
+work"](https://www.midnightbsd.org/notes/4.1/). The release notes give no reason beyond the states' names.
 
 ## The pattern: first safety, then advertising
 
@@ -251,7 +257,19 @@ We want children to be safe, and so do the people who object to these laws. The 
   - The number that matters did not move. ["The proportion of children encountering any harmful content online
     remains unchanged"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf). For older teenagers it found the reverse of what was hoped: ["the presence of age checks
     seems to have had little impact on older teens' use of these sites/apps"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
+  - The visits were not visits. ["Almost two-thirds (65%) of all pornography service visits lasted less than 10
+    seconds, and a further 22% lasted between 10 and 30 seconds"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf), so nearly nine in ten were under half a minute.
+    Ofcom reads that as people moving quickly between sites, ["potentially in search of a site they could access
+    without an age check"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
+  - The checks are on half of the field. Of the 257 pornography services that its panel visited, [118, or 46
+    percent, had a check](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf). It found that ["7% of 8 to 14-year-olds visited
+    at least one pornography service with age assurance"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf), and of those, 4 in a hundred
+    reached only services that had one.
   - A person who is refused stays refused. ["Many services do not offer users an appeal process at all"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
+  - It does not accuse the children of running away to a private network. ["Our evidence suggests that VPN use has
+    increased among UK users, but does not currently show that this increase is due to children motivated by a
+    desire to bypass age checks on online services"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf). That cuts against one easy explanation, and
+    we give it because it is what the report says.
   - Ofcom warns of its own sample that it ["is not representative"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf), and, three paragraphs
     later, that ["no single evidence source provides a conclusive answer on
     effectiveness"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
@@ -372,7 +390,8 @@ computer.
   no store, and no website.
 - Where a law demands such a check and leaves no exception, we do not offer Saxum Linux for download. We do not add
   the check. The page with the download will say so, and nobody's address is looked up, because that would take the
-  data that we refuse to collect. By our reading this is Brazil today, and Illinois from 2028.
+  data that we refuse to collect. By our reading this is Brazil from March 2027, when its regulator begins
+  to check whether providers comply, and Illinois from 2028.
 - We cannot forbid the use of the system in a place. The licenses of parts such as the Linux kernel do not let us
   add restrictions. Whoever wants a check can build a copy with one.
 
@@ -489,7 +508,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
-is gone. For 13 of the 87 it had none. The project keeps copies of all of them.
+is gone. For 13 of the 89 it had none. The project keeps copies of all of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
 [^eu-kids]: European Commission, *Proposal for a Regulation (EU KIDS Act)*, COM(2026) 681 final, 17 September 2026, Articles 2(1)(e), 16(4), and 29(6): <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681>. [Stored copy](https://web.archive.org/web/20261001043208/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681)
@@ -578,3 +597,5 @@ is gone. For 13 of the 87 it had none. The project keeps copies of all of them.
 [^nist]: National Institute of Standards and Technology, *Face Analysis Technology Evaluation: Age Estimation and Verification*, NIST IR 8525, draft with updates as of 16 December 2026, sections 1.3, 5.2, and 5.3, and tables 7, 8, and 12: <https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf>. [Stored copy](https://web.archive.org/web/20261208192228/https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf)
 [^systemd]: systemd, pull request 40954, *userdb: add birthDate field to JSON user records*, merged 18 March 2026, commit "userdb: add birthDate field to JSON user records", and the lock of the conversation on 10 March 2026: <https://github.com/systemd/systemd/pull/40954>. [Stored copy](https://web.archive.org/web/20261217171553/https://github.com/systemd/systemd/pull/40954)
 [^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, last changed on 24 March 2026 by GitHub's record, section on the Arabella network: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
+[^anpd]: Agência Nacional de Proteção de Dados, *ANPD publica guia sobre mecanismos de aferição de idade e estende prazo para plataformas se adaptarem à implantação dessas soluções*, 9 December 2026, and the English version of the same page, which gives 17 March 2027 for adaptation and 18 March 2027 for the start of checks: <https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes>. [Stored copy](https://web.archive.org/web/20261224095006/https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes)
+[^midnightbsd]: MidnightBSD, *MidnightBSD 4.1*, release notes, 12 December 2026, section "Age verification": <https://www.midnightbsd.org/notes/4.1/>. No stored copy was found.
