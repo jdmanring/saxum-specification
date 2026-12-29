@@ -202,8 +202,8 @@ accepted without an error and does nothing.
 
 | tool | what it does | Saxum |
 |---|---|---|
-| `s6-usertree-maker` | writes a service that runs a supervision tree as a given user, with a logger. It can write the input of s6-rc | asked for ([6.3-6]) |
-| `s6-instance-maker`, `s6-instance-create`, `-delete`, `-list`, `-control`, `-status` | `s6-instance-maker` makes the template beforehand. The others make, remove, and control copies of it while the system runs. The service is then a supervision tree of its own | not used. The accounts are numbered in advance, so nothing has to be made at runtime (§6.3) |
+| `s6-usertree-maker` | writes a service that runs a supervision tree as a given user, with a logger. It can write the input of s6-rc | not used. It makes the tree of one named account, and the accounts are not known at build time (§6.3) |
+| `s6-instance-maker`, `s6-instance-create`, `-delete`, `-list`, `-control`, `-status` | `s6-instance-maker` makes the template beforehand. The others make, remove, and control copies of it while the system runs. The service is then a supervision tree of its own | asked for ([6.3-7]). The trees of the people are its copies |
 | `s6-svlink`, `s6-svunlink` | add a service directory to a running tree, and wait for its supervisor | not used. s6-rc does this itself |
 | `s6-svscanboot` | runs a tree with its own log where it is not process 1. New in 2.15.1.0 | not used |
 

@@ -3149,9 +3149,10 @@ Every login then waits, the repair waits with it, and only a reboot helps.
 
 #### Satisfying design
 
-- one node per user in the system service graph, whose only job is to start
-  that user's `s6-svscan` on the directory the rooting rule gives that user
-- that node depends on boot services and not on a login
+- one node in the system service graph, which holds an entry for each person.
+  The only job of an entry is to start that person's `s6-svscan` on the
+  directory the rooting rule gives that person
+- the node depends on boot services and not on a login
 - the user's services are defined inside the nested tree only
 
 The authentication path never reaches the supervisor, so a supervisor that
@@ -3170,28 +3171,48 @@ started at boot cannot root in it.
 
 **Rule:**
 
-[6.3-6] Per-user trees MUST be generated at build time, with the supervisor's
-own generator. Who the people are is not known then, because the machine's file
-names them (§17.9). Their account numbers come from a declared range (§18.6),
-so a tree is built for each of the first numbers of that range, and an edition
-declares how many. A tree whose number belongs to no account MUST stay down.
+[6.3-7] The definition of the per-user tree MUST be made once, at build time,
+and MUST be the same for every person. The number of the account is its only
+argument. A running system MAY add and remove the entry of an account and
+nothing else. There MUST be an entry for each person's account and none for a
+number without one. An entry MUST run with the rights of its person and not of
+root.
 
-`s6-usertree-maker` (s6 2.10.0.0 or later) produces a service that runs a tree
-as a given user on that user's scan directory, with a logger for the tree's
-output. It can write source definitions for s6-rc, so its output enters the
-graph like any other service.
+Who the people are is not known at build time, because the machine's file names
+them (§17.9). An entry is therefore state, like the account it belongs to. The
+service graph and the definition stay as they were built, so [0.8-3] holds.
 
-Not chosen: the supervisor's dynamic instances, which create a service from a
-template while the system runs. §0.8 wants no such step, and numbers that are
-known in advance make it unnecessary.
+s6 has this as an *instanced service* (2.11.2.0 or later).
+`s6-instance-maker` writes the node at build time, also as a source definition
+for s6-rc. `s6-instance-create` and `s6-instance-delete` add and remove an
+entry, and `s6-instance-status` shows one. Where the template has a logger, each
+person's tree has a log of its own. The number of entries has a limit, 500
+unless the build sets another.
 
-Not met ([6.3-1], [6.3-6]): one tree is written by hand, for the first person.
+Entries are made anew at each start, and after an activation that replaced the
+node. The service manager sees one service, which is up also when the tree of
+one person is not. A report about the system therefore has to ask for each
+entry ([0.8-14]).
+
+The supervisor that holds the entries is not a common point of failure in the
+way it looks. Tried with s6 2.15.1.1: when it is killed, the trees of all people
+go on, and a new one starts. It cannot take them over, says so every second, and
+the removal of an entry then waits without end. Ending the old supervisor of an
+entry with `s6-svc -xd` hands that entry over, at the price of one restart for
+that person. A removal therefore needs a time limit.
+
+Not chosen: a node for each of the first numbers of the range, made with
+`s6-usertree-maker`. The number of a new person lies above that of every home
+folder that was left behind, so no count of first numbers is sure to reach it.
+Each number without an account would also be a service that is down on purpose.
+
+Not met ([6.3-1], [6.3-7]): one tree is written by hand, for the first person.
 A second one can log in and has no audio.
 
 Many sound cards can be opened by one program at a time. Where two people have a
 tree, both start at boot and try the card. When they do so at the same moment,
 one of them can be left without sound, and while one person plays, the other
-cannot open the card. [25.3-19] decides whose it is, so a tree for a second
+cannot open the card. [25.3-19] decides whose it is, so the tree of a second
 person needs that rule first.
 
 Not met ([6.3-4]): there is one directory, for account 1000. A second person,
@@ -8748,14 +8769,17 @@ It takes no device or subsystem as an argument, so it does not replace a
   machine and for a simulated one MUST show all the time which of the two it
   is. The simulated one MUST NOT need the group of the real one
 
-Not met ([25.3-13] to [25.3-16], [25.3-19]): the rules for devices have none of these
+Not met ([25.3-13] to [25.3-16]): the rules for devices have none of these
 groups. The device-label step reads the serial number and the port of a device
 already. It runs after the device got its group, so a device that is named has
-to get no group until that step has seen it. Nothing gives access by session.
+to get no group until that step has seen it.
 
-Not met ([25.3-18]): cameras and sound are granted by group on every machine.
-The installer and the command that adds a person put everybody into both
-groups.
+Not met ([25.3-18], [25.3-19]): on the desktops, sound cards and cameras go to
+the person at the screen as soon as there is a second account. A phone or a
+camera on USB still goes to group `video`, in which everybody is, and so do the
+control nodes of a camera (`media`, `v4l-subdev`). The server edition grants
+sound and cameras by group also with two accounts. The way through the session
+tracker was read in its source and not tried on a built edition.
 
 A changed permission counts when a device is opened, and not for a program that
 has it open. PipeWire lets go of a sound device by itself when it loses the
@@ -11122,6 +11146,7 @@ A number in this table is never used again.
 | 3.1-3 | 0.13 | [3.1-15]. It named programs that the edition must not have, where only the ones it needs matter |
 | 3.8-9 | 0.10 | [3.8-24]. The answer of one server was enough for a jump |
 | 6.2.3-7 | none | only a draft of 0.9 had it. See [6.2.3-3] |
+| 6.3-6 | 0.13 | [6.3-7]. It asked for a tree for each of the first account numbers, and the number of a new person can lie above any such count |
 | 6.5-10 | 0.10 | [6.5-14]. It gave a wrong reason, and did not ask for a larger font on request |
 | 17.7-14 | 0.13 | [17.7-19] to [17.7-25]. It did not support another system on the same disk |
 | 17.9-2 | 0.9 | [17.9-5] and [17.9-6]. It wrote a changed password to a file that a rebuild copies into the store |
@@ -11168,6 +11193,7 @@ this list from the marks in the text.
 | fault object | §26.1 |
 | generation | §0.2 |
 | installed disk | §5 |
+| instanced service | §6.3 |
 | LATENT | §0.7 |
 | live medium | §5 |
 | machine declaration | §17.9 |
