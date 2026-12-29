@@ -4578,9 +4578,9 @@ commands of this project have manual pages, and the build checks them. The
 services have none. The instructions for building are written, nobody has
 followed them with an empty store, and the source is not public.
 
-Not met ([14-6]): no edition that has been built can show a manual page. The
-program for it, mandoc, is part of every edition from the next build on. Three
-programs of binutils are installed without their pages.
+Not met ([14-6]): the programs of CUPS and three programs of binutils are
+installed without their pages. No edition has an index of the pages, so a
+search with `apropos` finds nothing.
 
 Not met ([14-8]): the chapters about the password and about adding software do
 not say what a person sees when it worked, or what to do when it did not.
