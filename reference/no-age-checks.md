@@ -503,7 +503,7 @@ The people who want these laws have reasons, and some of them are good. These ar
 
 ## What happens to proof of age
 
-A store that was never filled cannot be broken into.
+Nothing collected is nothing to lose.
 
 - **Discord:** about [70,000 people may have had photos of their identity cards
   exposed](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)[^discord].
@@ -516,16 +516,15 @@ A store that was never filled cannot be broken into.
   A researcher found them and told the company, which took the store offline. Nobody knows for how long it was open, or
   whether anyone else looked. ExpressVPN, which published his report, says that the site is one of about a dozen services
   whose names were on the folders.
-- **The same rules empty the store.** The government of Singapore was asked whether the companies that check ages may
+- **The same rules keep the store short.** The government of Singapore was asked whether the companies that check ages may
   keep what they see, use it for advertising, or pass it on. Its answer: they must
   ["stop retaining the data when it is no longer needed for age assurance"](https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-prohibitions-on-misuse-of-identity-data-collected-by-social-media-age-assurance-providers-for-advertising-profiling-and-third-party-transfers/)[^mddi-retention],
-  and any other use "must comply with the PDPA requirements on consent and notification". That is the right principle.
-  It is also the only thing between a record of your face and the advertising business, and nothing in the text makes
-  the store empty.
+  and any other use "must comply with the PDPA requirements on consent and notification". That is the right principle,
+  and it is the only thing standing between a record of your face and the advertising business.
 
-## What follows from it
+## What follows
 
-This part is a judgment, not a finding.
+This section is a judgment rather than a finding.
 
 Look at the steps in order. A company asks for data and says that it is for your safety. The data ends up in
 advertising. That is what the government charged Facebook and Twitter with. Years later both paid, and went on.
@@ -534,7 +533,7 @@ Now the owner of Facebook asks for laws by which somebody else finds out your ag
 such apps. It has said that age is one of two things by which it shows advertising to teenagers. Nearly all of its
 money comes from advertising.
 
-There is no reason to expect an age to be treated better than the telephone number was.
+Nothing in that record suggests an age will be treated better than the telephone number was.
 
 A law can forbid the use for advertising, and some of these do. The rules that were broken in the tables above were
 rules too.
@@ -675,9 +674,9 @@ A page that exaggerates helps those it is written against. So:
 ## How this page was made
 
 It was written with the assistance of AI tools, and a person decides what it says, not the tools. A program compares
-every quotation with a saved copy of its source. Sums and counts of this page's own are marked as such. It is a
-reading of the sources, not a legal opinion. Where a court paper or the text of a law could be had,
-it is cited in place of a report about it.
+every quotation with a saved copy of its source, and checks that the copy still contains it. Sums and counts of this
+page's own are marked as such. Where a court paper or the text of a law could be had, it is cited in place of a
+report about it. A statement that nothing was found is a claim about what was searched, and the search is described.
 
 If something here is wrong or out of date, please [open an issue](../CONTRIBUTING.md) with a source. A mistake is
 corrected here, and the history of this file shows the change.
