@@ -702,6 +702,11 @@ corrected here, and the history of this file shows the change.
   contexts"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla].
   It also says plainly that no design removes every risk: there is ["no age assurance system that mitigates all
   risks"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla].
+  The one place it names what a check is for, apart from safety, is advertising: a proof of age, it says, does ["not prevent abuse of age information, such as by using age data in
+  ad
+  targeting"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla],
+  and what it asks for is ["strict prohibitions on repurposing age
+  data"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla].
 - Ask for design instead of exclusion, which is what most of the advocacy groups propose. Public Knowledge, a United
   States group, would put the duty on the companies to build for a range of ages and scale the check to the risk of the
   feature rather than the service: high-risk features, such as stranger-to-stranger messaging or going live, get the
@@ -718,10 +723,11 @@ corrected here, and the history of this file shows the change.
 - Ask for a safety standard rather than a gate. The OECD brought together the national approaches that exist and
   named eight parts of safety by design for children, from [age assurance and complaint
   routes](https://www.oecd.org/en/publications/towards-digital-safety-by-design-for-children_c167b650-en.html)[^oecd]
-  to a culture of safety and the mitigation of harm. The United States government went further in 2024, when a task
-  force of its commerce and health departments named [ten practices for the companies that run a
-  service](https://www.ntia.gov/press-release/2024/kids-online-health-and-safety-task-force-announces-recommendations-and-best-practices-safe-internet)[^ntia],
-  and not one of them asks a person to prove an age. They are about the product: experiences designed for young users,
+  to a culture of safety and the mitigation of harm. The same approach came from a task force of the United States
+  departments of commerce and health in 2024, which named [ten practices for the companies that run a
+  service](https://www.ntia.gov/press-release/2024/kids-online-health-and-safety-task-force-announces-recommendations-and-best-practices-safe-internet)[^ntia].
+  Not one of them asks a person to prove an age, though the same task force treats a check as one of the tools a law
+  may require. They are about the product: experiences designed for young users,
   privacy by default, fewer features that invite excessive use, "likes" and social comparison limited for children
   unless someone changes the setting, parental controls that can be understood, and data open to independent
   researchers.
