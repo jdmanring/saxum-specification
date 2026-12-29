@@ -3189,8 +3189,10 @@ Not met ([6.3-1], [6.3-6]): one tree is written by hand, for the first person.
 A second one can log in and has no audio.
 
 Many sound cards can be opened by one program at a time. Where two people have a
-tree, both start at boot, and which one gets the card is chance. [25.3-19]
-decides it, so a tree for a second person needs that rule first.
+tree, both start at boot and try the card. When they do so at the same moment,
+one of them can be left without sound, and while one person plays, the other
+cannot open the card. [25.3-19] decides whose it is, so a tree for a second
+person needs that rule first.
 
 Not met ([6.3-4]): there is one directory, for account 1000. A second person,
 or a first one with another number, has none.
