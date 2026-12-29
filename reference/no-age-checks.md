@@ -702,11 +702,33 @@ corrected here, and the history of this file shows the change.
   contexts"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla].
   It also says plainly that no design removes every risk: there is ["no age assurance system that mitigates all
   risks"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla].
+- Ask for design instead of exclusion, which is what most of the advocacy groups propose. Public Knowledge, a United
+  States group, would put the duty on the companies to build for a range of ages and scale the check to the risk of the
+  feature rather than the service: high-risk features, such as stranger-to-stranger messaging or going live, get the
+  strict check, and ["low-risk activities"](https://publicknowledge.org/weighing-in-on-the-age-verification-debate-risk-based-approaches-to-minimizing-harm-for-child-users/)[^pk]
+  such as browsing stay unrestricted. It names the harms it wants addressed as ["design features that facilitate harmful
+  interactions or compulsive
+  use"](https://publicknowledge.org/weighing-in-on-the-age-verification-debate-risk-based-approaches-to-minimizing-harm-for-child-users/)[^pk],
+  not the content behind the gate, and warns that a badly built mandate risks ["entrenching dominant
+  platforms"](https://publicknowledge.org/weighing-in-on-the-age-verification-debate-risk-based-approaches-to-minimizing-harm-for-child-users/)[^pk].
+  5Rights, a British group, puts age assurance last among eleven principles and calls it a means ["not as a tool for
+  exclusion"](https://5rightsfoundation.com/resource/age-assurance-as-a-spectrum-a-risk-based-approach-from-a-european-perspective/)[^rights5],
+  and its checklist asks the maker of a product ["to reduce compulsive and exploitative product
+  features"](https://childrightsbydesign.5rightsfoundation.com/page/checklist/)[^crbd].
+- Ask for a safety standard rather than a gate. The OECD brought together the national approaches that exist and
+  named eight parts of safety by design for children, from [age assurance and complaint
+  routes](https://www.oecd.org/en/publications/towards-digital-safety-by-design-for-children_c167b650-en.html)[^oecd]
+  to a culture of safety and the mitigation of harm. The United States government went further in 2024, when a task
+  force of its commerce and health departments named [ten practices for the companies that run a
+  service](https://www.ntia.gov/press-release/2024/kids-online-health-and-safety-task-force-announces-recommendations-and-best-practices-safe-internet)[^ntia],
+  and not one of them asks a person to prove an age. They are about the product: an experience suited to a young user,
+  privacy by default, fewer features that invite endless use, no "likes" for children unless someone turns them on,
+  parental controls that can be understood, and data open to independent researchers.
 
 ## Sources
 
 Each was read on 27, 28, or 29 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page
-changes or is gone. For 29 of the 114 the Archive had none, and eight of those twenty-nine are live database queries that
+changes or is gone. For 34 of the 119 the Archive had none, and eight of those thirty-four are live database queries that
 no archive can hold. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
@@ -818,6 +840,11 @@ no archive can hold. The project keeps its own copy of every one of them.
 [^influencers-time]: Influencers Time, *TikTok COPPA age-assurance rules squeeze ad targeting*, 2026, a publication that ranks influencer agencies and cites agency media buyers for the price difference: <https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^cdt-settlement]: Center for Democracy and Technology, *To comply with its settlement, Meta will have to age verify everyone*, 2026, reading the consent judgment in No. 4:23-cv-05448-YGR (N.D. Cal.): <https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/>. The Archive had none, and the page refused a reader, so the project keeps its own copy of the text as it was read on 29 December 2026.
 [^mozilla]: Mozilla, *Pragmatic principles for more rights-respecting age assurance architectures*, 17 September 2026: <https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/>. [Stored copy](https://web.archive.org/web/20261207040737/https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)
+[^pk]: Public Knowledge, *Weighing in on the age verification debate: risk-based approaches to minimizing harm for child users*, 2026: <https://publicknowledge.org/weighing-in-on-the-age-verification-debate-risk-based-approaches-to-minimizing-harm-for-child-users/>. [Stored copy](https://web.archive.org/web/20260915201006/https://publicknowledge.org/weighing-in-on-the-age-verification-debate-risk-based-approaches-to-minimizing-harm-for-child-users/)
+[^rights5]: 5Rights Foundation, *Age assurance as a spectrum: a risk-based approach from a European perspective*, report of 10 February 2026, as its landing page describes it: <https://5rightsfoundation.com/resource/age-assurance-as-a-spectrum-a-risk-based-approach-from-a-european-perspective/>. The Archive had none when it was read on 29 December 2026, and the project keeps its own copy of the page; the report's PDF could not be read from here.
+[^crbd]: 5Rights Foundation, *Child Rights by Design: 11-point checklist*: <https://childrightsbydesign.5rightsfoundation.com/page/checklist/>. The Archive had none when it was read on 29 December 2026, and the project keeps its own copy of the page.
+[^oecd]: OECD, *Towards digital safety by design for children*, 2024, from the abstract of the publication: <https://www.oecd.org/en/publications/towards-digital-safety-by-design-for-children_c167b650-en.html>. The Archive had none when it was read on 29 December 2026, and the project keeps its own copy of the abstract; the report's PDF could not be read from here.
+[^ntia]: United States, Kids Online Health and Safety Task Force, *Kids Online Health and Safety Task Force Announces Recommendations and Best Practices for Safe Internet Use*, 22 July 2024, which lists the ten recommended practices, held by the Department of Commerce's National Telecommunications and Information Administration: <https://www.ntia.gov/press-release/2024/kids-online-health-and-safety-task-force-announces-recommendations-and-best-practices-safe-internet>. The Archive had none when it was read on 29 December 2026, and the project keeps its own copy of the ten.
 [^esafety]: eSafety Commissioner, Australia, *Six Months On: snapshot of the evaluation of the social media age restrictions*, updated 10 December 2026: <https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot>. [Stored copy](https://web.archive.org/web/20261220182125/https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)
 [^roblox-news]: Roblox, *Roblox requires age checks, limits minor and adult chat*, 4 November 2025, its own announcement: <https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^roblox-answer]: Roblox, *Want to protect kids online? Don't push them off the safest platforms*, December 2026: <https://about.roblox.com/newsroom/2026/12/want-to-protect-kids-online-dont-push-them-off-the-safest-platforms>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
