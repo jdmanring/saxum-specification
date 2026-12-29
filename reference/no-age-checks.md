@@ -69,6 +69,15 @@ the three American states on this page. It is wired into the program that adds a
 while the account is made, and into the package manager, where ["package annotations including age restrictions now
 work"](https://www.midnightbsd.org/notes/4.1/). The release notes give no reason beyond the states' names.
 
+Against this, projects exist for no other reason than to undo it. By the end of March 2026 there was
+[a fork of systemd with every mention of the field removed](https://www.privacyguides.org/news/2026/03/30/systemd-offers-optional-age-verification/)[^ageless-fork].
+[Ageless Linux](https://agelesslinux.org/)[^ageless] is a conversion script for Debian,
+which, in the project's words, "neutralizes the systemd userdb birthDate field" and leaves an age interface that
+returns nothing. Its author invites the attorney general of California to fine him. We name it because it is doing
+what this page argues for, and because its organisers have reached the same conclusion that we have: a law which
+the largest companies can meet for nothing, and which a volunteer project cannot meet at all, is
+[a "drafting problem"](https://agelesslinux.org/) before it is anything else.
+
 ## The pattern: first safety, then advertising
 
 In 2022 the head of the Federal Trade Commission said this about Twitter: it ["obtained data from users on the
@@ -471,6 +480,20 @@ A page that exaggerates helps those it is written against. So:
   the age of others has to be deleted soon after. But these limits ["shall not pertain to the user's stated date of birth, stated
   age, nor the outcome"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf) of the check. That does not prove that Meta will use
   the age for advertising. It shows that this section does not forbid it.
+- The same settlement shows what an error is worth. It makes Meta meet a
+  ["False Positive Rate"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent], its term for the share of children whom a
+  check calls an adult, and it tolerates more from Meta's own method than from one it buys:
+
+  | whose method | 13 to 15-year-olds wrongly taken for adults | 16 and 17-year-olds | when |
+  |---|---|---|---|
+  | one Meta buys | [3 in a hundred](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf) | 10 in a hundred | within a year |
+  | Meta's own | [7 in a hundred](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf) | 14 in a hundred | within a year |
+  | Meta's own | [5 in a hundred](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf) | 10 in a hundred | within two years |
+
+  The document calls these ["Thresholds"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent], and the numbers are presented as a limit on error rather than a
+  standard of success. Seven children in a hundred let through is the most that a company the size of Meta
+  must achieve in its first year with its own method. That is what the parties agreed that a good check looks
+  like.
 - Some rules forbid it. One of the two bills in Congress [bans "targeted
   advertising"](https://www.congress.gov/bill/119th-congress/senate-bill/5090/text)[^s5090] with this data. The other [does
   not mention advertising](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250]. Brazil forbids any
@@ -508,7 +531,8 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
-is gone. For 13 of the 89 it had none. The project keeps copies of all of them.
+is gone. For 16 of the 91 the Archive had none, and eight of those sixteen are live database queries that no archive
+can hold. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
 [^eu-kids]: European Commission, *Proposal for a Regulation (EU KIDS Act)*, COM(2026) 681 final, 17 September 2026, Articles 2(1)(e), 16(4), and 29(6): <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681>. [Stored copy](https://web.archive.org/web/20261001043208/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681)
@@ -599,3 +623,5 @@ is gone. For 13 of the 89 it had none. The project keeps copies of all of them.
 [^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, last changed on 24 March 2026 by GitHub's record, section on the Arabella network: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
 [^anpd]: Agência Nacional de Proteção de Dados, *ANPD publica guia sobre mecanismos de aferição de idade e estende prazo para plataformas se adaptarem à implantação dessas soluções*, 9 December 2026, and the English version of the same page, which gives 17 March 2027 for adaptation and 18 March 2027 for the start of checks: <https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes>. [Stored copy](https://web.archive.org/web/20261224095006/https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes)
 [^midnightbsd]: MidnightBSD, *MidnightBSD 4.1*, release notes, 12 December 2026, section "Age verification": <https://www.midnightbsd.org/notes/4.1/>. No stored copy was found.
+[^ageless]: Ageless Linux, home page, read 28 December 2026: <https://agelesslinux.org/>. No stored copy was found.
+[^ageless-fork]: Fria Reyes, *systemd Offers Optional Age Verification*, Privacy Guides, 30 March 2026, which reports the fork: <https://www.privacyguides.org/news/2026/03/30/systemd-offers-optional-age-verification/>. No stored copy was found.
