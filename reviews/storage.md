@@ -137,6 +137,9 @@ become one step that either happens or does not. HAMMER2, the filesystem of Drag
   installer still selects Btrfs, which is an open point ([27.9-3]).
 - The port to Linux is a public project of its own: <https://github.com/jdmanring/linux_hammer2>. It may
   extend HAMMER2 as long as DragonFly BSD can still use the volume.
+  It has checked the ideas that were given to it. Its [roadmap](https://github.com/jdmanring/linux_hammer2/blob/main/doc/README.roadmap.md) has them as steps, for example a
+  snapshot that can be proved genuine (P14). [IO_MODEL.md](https://github.com/jdmanring/linux_hammer2/blob/main/doc/IO_MODEL.md) answers the fifteen questions
+  about reading and writing, and says which one is still open.
 - The program that joins an update with its checkpoint has not been started.
 
 **What the editor thinks:**
