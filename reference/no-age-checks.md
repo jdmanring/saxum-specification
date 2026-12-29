@@ -26,9 +26,12 @@ of it was read on 27 and 28 December 2026.
   the government of the United States charged. [Twitter did the
   same](https://www.ftc.gov/system/files/ftc_gov/pdf/2023062TwitterComplaint.pdf)[^tw-complaint],
   it charged. Facebook settled for 5 billion dollars, and Twitter for 150 million.
-- **Those who pay for the campaign stay in the dark.** The director of a group that works for such laws confirmed
-  to lawmakers that technology companies pay for it, and [would not name
-  them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare].
+- **Those who pay for the campaign stay in the dark.** Casey Stefanski, who directs a group that works for such
+  laws, confirmed to lawmakers that technology companies pay for it, and [would not name
+  them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare]. The group is
+  [a "501(c)(4)"](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare], a
+  kind of organization that may campaign and need not name its donors. Google's own director of public policy was at
+  the same hearing, saying that the bills let Meta off the hook.
 - **Experts doubt that it protects children.** 438 scientists who work on security and privacy call such checks
   ["easy to bypass"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists], and fear that the rules "might cause
   more harm than good".
@@ -165,10 +168,16 @@ later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-exp
   funding](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)[^bloomberg] said that Meta helps to pay for the Digital Childhood
   Alliance, a group that campaigns for such laws. Neither answered the question directly. Meta said that it has
   worked with the group.
-- A senator of the state of Louisiana asked the director of that group who pays for it. She confirmed that
-  technology companies do, and [would not name
+- A senator of the state of Louisiana asked Casey Stefanski, who directs that group, who pays for it. She
+  confirmed that technology companies do, and [would not name
   them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare]. She said that
   the group had worked on the law before Meta cared about it.
+- Also at that hearing, Kareem Ghanem, Google's director of public policy, said of such bills that they ["would do
+  nothing to address people's
+  concerns"](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare] and
+  that they let "Zuckerberg and Meta off the hook". Google, which runs a store, has its own interest here, and we
+  say so wherever we quote it. Stefanski told the committee that her group paid attorneys to draft the model
+  legislation, and that she had met with Google in pursuit of wider support for it.
 - That group explains how a store could check an age: with ["data already collected under existing privacy
   policies, such as device usage patterns or purchase history"](https://www.digitalchildhoodalliance.org/faq/)[^dca]. A
   check like that reads what you do and what you buy.
