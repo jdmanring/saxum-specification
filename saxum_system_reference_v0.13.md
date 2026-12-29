@@ -8774,12 +8774,12 @@ groups. The device-label step reads the serial number and the port of a device
 already. It runs after the device got its group, so a device that is named has
 to get no group until that step has seen it.
 
-Not met ([25.3-18], [25.3-19]): on the desktops, sound cards and cameras go to
-the person at the screen as soon as there is a second account. A phone or a
-camera on USB still goes to group `video`, in which everybody is, and so do the
-control nodes of a camera (`media`, `v4l-subdev`). The server edition grants
-sound and cameras by group also with two accounts. The way through the session
-tracker was read in its source and not tried on a built edition.
+While a machine has one account, the groups have these devices. With a second
+one they belong to one person or to root, and a program of the implementation
+hands them on when another session comes to the front. A phone keeps mode 0644:
+everybody may read what kind of device it is, and only its owner can use it. A
+server has no session at a screen, so there they are root's. No built edition
+has been tried yet.
 
 A changed permission counts when a device is opened, and not for a program that
 has it open. PipeWire lets go of a sound device by itself when it loses the
@@ -8869,6 +8869,10 @@ no service fails, and the fault looks like a missing driver.
 `/bin/sh` MUST name what creates it. mdevd and libudev-zero do not.
 
 The `bin-compat` oneshot creates both links before `mdevd` starts.
+
+`mdevd` clears its umask, and every command that it starts inherits that. A
+script that creates a file or a directory without setting a umask first leaves
+it writable for everybody.
 
 ### 25.4 Session and seat management
 

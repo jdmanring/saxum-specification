@@ -310,7 +310,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[22.7-37]** (not met) an entry MUST NOT say that a program teaches something without saying what that rests on: a study that can be read, or the words of its makers
 - **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is not thinking of the documents written since
 - **[25.3-2]** (met) game controllers and security keys MUST therefore have a group of their own
-- **[25.3-18]** (not met) a group does not end at logout and does not know who sits at the screen. A machine with accounts for more than one person MUST NOT grant cameras and microphones by group. The group `audio` opens the microphone together with the loudspeakers, and `video` a phone together with the cameras, so this holds for all four
+- **[25.3-18]** (not checked) a group does not end at logout and does not know who sits at the screen. A machine with accounts for more than one person MUST NOT grant cameras and microphones by group. The group `audio` opens the microphone together with the loudspeakers, and `video` a phone together with the cameras, so this holds for all four
 
 ### Ideas of other files that are named here
 
