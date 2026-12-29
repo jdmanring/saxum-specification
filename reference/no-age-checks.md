@@ -75,7 +75,7 @@ With children:
 | YouTube, 2019 | it followed children across the web without asking their parents, and [earned "close to $50 million" with such ads](https://www.ftc.gov/system/files/documents/cases/youtube_complaint.pdf)[^yt-complaint] on a few channels that were given as examples | [170 million dollars](https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law)[^yt-ftc], settled |
 | Microsoft, 2023 | before 2019, people who opened an Xbox account saw a box that was already checked: ["Enhance my online experiences by letting Microsoft Advertising use my account information."](https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftcomplaintcivilpenalties.pdf)[^ms-complaint] Children under 13 saw it before anybody asked for a parent | [20 million dollars](https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftproposedstiporder.pdf)[^ms-order], settled |
 | Amazon, 2023 | it kept the written transcripts when parents had asked it to delete the recordings of their children, [and used such recordings to train its software](https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Complaint-%28Dkt.1%29.pdf)[^az-complaint] | [25 million dollars](https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Proposed-Stipulated-Order-%28Dkt.-2-1%29.pdf)[^az-order], settled |
-| Meta, 2026 | it [collected and used the data of children under 13](https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-transformative-17-billion-settlement-meta)[^ca-meta], and misled the public about safety | up to 17 billion dollars over ten years by California's count, [about 18 billion](https://about.fb.com/news/2026/08/agreement-with-state-attorneys-general-supporting-teens/)[^meta-agreement] by Meta's. Meta says that about 30 percent is paid only if YouTube and TikTok take similar steps. Settled, and [approved by the court](https://www.hunton.com/privacy-and-cybersecurity-law-blog/court-approves-meta-settlement-with-29-states-over-alleged-harms-to-children-and-teens)[^hunton] |
+| Meta, 2026 | it [collected and used the data of children under 13](https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-transformative-17-billion-settlement-meta)[^ca-meta], and misled the public about safety | settled, and [approved by the court](https://www.hunton.com/privacy-and-cybersecurity-law-blog/court-approves-meta-settlement-with-29-states-over-alleged-harms-to-children-and-teens)[^hunton]: about 12.2 billion dollars over ten years, and up to 17.1 billion if YouTube and TikTok take similar steps. Meta itself speaks of [about 18 billion](https://about.fb.com/news/2026/08/agreement-with-state-attorneys-general-supporting-teens/)[^meta-agreement] |
 
 A settlement is not a finding of guilt. Facebook, YouTube, Microsoft, and Amazon neither admitted nor denied the
 charges, and Meta [denies](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent] those of the states.
@@ -393,8 +393,10 @@ A page that exaggerates helps those it is written against. So:
   other purpose"](https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/)[^xbox], and that [people whose account
   says they are under 18](https://www.microsoft.com/en-us/privacy/privacystatement)[^ms-privacy] get no personalized
   advertising.
-- Nobody outside Meta knows how much of its lobbying money went to laws on age. A figure of two billion dollars is
-  often repeated. We do not use it, because its source does not support it.
+- Nobody outside Meta knows how much of its lobbying money went to laws on age. We do not use the
+  figure of two billion dollars. An investigation that names this sum means grants of a group of foundations, and says
+  that ["not a single dollar went to any child safety, age verification, or tech policy
+  organization"](https://github.com/upper-up/meta-lobbying-and-other-findings)[^upper-up].
 
 ## How this page was made
 
@@ -415,7 +417,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
-is gone. For 16 of the 79 it had none. The project keeps copies of all of them.
+is gone. For 16 of the 80 it had none. The project keeps copies of all of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
 [^meta-2026]: Meta, *New AI-Powered Age Assurance Measures to Place Teens in Age-Appropriate Experiences*, 5 May 2026, changed 31 July 2026: <https://about.fb.com/news/2026/05/ai-age-assurance-teens/>. [Stored copy](https://web.archive.org/web/20261216183556/https://about.fb.com/news/2026/05/ai-age-assurance-teens/)
@@ -496,3 +498,4 @@ is gone. For 16 of the 79 it had none. The project keeps copies of all of them.
 [^google-play]: Google, *Play Age Signals*, documentation for developers: <https://developer.android.com/google/play/age-signals/overview>. [Stored copy](https://web.archive.org/web/20261228011821/https://developer.android.com/google/play/age-signals/overview)
 [^apple-license]: Apple, *Apple Developer Program License Agreement*, as it stood on 28 December 2026: <https://developer.apple.com/support/terms/apple-developer-program-license-agreement/>. [Stored copy](https://web.archive.org/web/20261228152958/https://developer.apple.com/support/terms/apple-developer-program-license-agreement/)
 [^xbox]: Microsoft, *Age Verification in the UK and Xbox's Ongoing Commitment to Player Safety*, 28 July 2025: <https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/>. [Stored copy](https://web.archive.org/web/20261223192259/https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/)
+[^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, as it stood on 24 March 2026, section on the Arabella network: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
