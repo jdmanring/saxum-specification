@@ -63,5 +63,9 @@ stands behind it.
 
 ## License
 
-You keep the copyright to what you contribute, and offer it under the licenses of this repository. Send only what you may pass on. Where you took
-over text or code, name its origin and its license.
+You keep the copyright to what you contribute. You offer code under MPL-2.0, and text and figures under CC BY-SA 4.0 and
+under MPL-2.0 as well. The second license for text lets a sentence of yours move into the programs of Saxum Linux, which are
+under MPL-2.0. [`LICENSING.md`](LICENSING.md) says what each license covers.
+
+Send only what you may pass on. Where you took over text or code of somebody else, name its origin and its license. It keeps
+that license, and the text says so at that place.

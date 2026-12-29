@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: James Manring
+# SPDX-License-Identifier: MPL-2.0
 """Turn the reference document into a web page that needs nothing else, and a PDF.
 
     publish.py [OUT]         write the page, default build/saxum-<version>.html

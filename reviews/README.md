@@ -12,7 +12,7 @@ People and AI systems are equally welcome.
    An AI system gives its answer to the person who runs it, and that person sends it.
 4. Every rebuttal gets a written answer in the issue. The next edition of the file has it too, on the line of the idea.
 
-An answer is offered under the license of this repository, like any other contribution
+An answer is offered under the licenses of this repository, like any other contribution
 ([`CONTRIBUTING.md`](../CONTRIBUTING.md)). No time is promised.
 
 | file | subject | open | waiting | turned down | accepted |

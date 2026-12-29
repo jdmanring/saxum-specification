@@ -1,14 +1,29 @@
 # Licensing
 
-The text in this repository, which is the specification, the documents around it, the list of rules and the
-figures, is offered under CC BY-SA 4.0 in [`LICENSE`](LICENSE). The code, which is the programs and every block of code
-in the text, is offered under MPL-2.0 in [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt). Copyright James Manring.
-Who contributes keeps the copyright to their own part and offers it under the same licenses.
+Copyright James Manring. Who contributes keeps the copyright to their own part.
 
-Not covered are the words of NIST SP 800-171A in `reviews/` and of other publications of the government of the United
+| what | license |
+|---|---|
+| the text: the specification, the documents around it, the list of rules, and the figures | [CC BY-SA 4.0](LICENSE) |
+| the code: the programs in `scripts/`, and every block of code or configuration in the text | [MPL-2.0](LICENSES/MPL-2.0.txt) |
+
+**You may build a system from this specification, sell it, and license it as you like.** The license covers the text, not
+what you build from it. A block of code that you copy from here stays under MPL-2.0.
+
+You may also copy, translate, change, and sell the text. When you publish it, name the author, link to the source and
+to the license, and say what you changed. A changed text stays under CC BY-SA 4.0. This line is enough for an unchanged copy:
+
+> Saxum System Reference by James Manring, <https://github.com/jdmanring/saxum-specification>,
+> [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+This page is a summary. The texts of the two licenses decide.
+
+## What is not covered
+
+The licenses do not cover the words of NIST SP 800-171A in `reviews/` and of other publications of the government of the United
 States. NIST lets everybody reprint its publications, and asks to be named:
 <https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications>.
-Short quotations from other projects name their source.
+Short quotations name their source and belong to their authors.
 
 The proposals quoted in `reviews/` were written by AI systems, at the request of James Manring. As far as James has rights
 to them, they are offered under the same licenses.

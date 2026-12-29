@@ -69,6 +69,6 @@ finished packages either, so a build compiles nearly everything and takes many h
 | [`reference/`](reference/) | measurements, and a comparison with the specifications of other systems |
 | [`scripts/`](scripts/) | two programs: one checks the text, and one makes the web page and the book |
 | [`figures/`](figures/) | the drawings, as text |
-| [`LICENSE`](LICENSE), [`LICENSING.md`](LICENSING.md) | the licenses, CC BY-SA 4.0 for text and MPL-2.0 for code |
+| [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
 
 The names of other products are the trademarks of their owners. None of them has reviewed this text.

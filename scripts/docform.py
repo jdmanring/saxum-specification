@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: James Manring
+# SPDX-License-Identifier: MPL-2.0
 """The form of the reference document: rule numbers, examples, and the systemd list.
 
     docform.py               check the document
