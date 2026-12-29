@@ -43,10 +43,10 @@ of it was read on 27 and 28 December 2026.
 | Colorado | [ask for the age](https://leg.colorado.gov/bills/sb26-051)[^colorado], and pass on an age group | law, from 2028 | left out, [if the provider does not hinder the installation of changed versions](https://leg.colorado.gov/bill_files/115998/download)[^colorado-act], section 6-30-105 (3)(e) |
 | United States | [require "the date of birth"](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250] to set up an account and to use the system | a bill, not voted on | no exception |
 
-Other laws put the duty on app stores. The one in Texas makes them check ages, and a federal appeals court has [let
-it take
-effect](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]
-while the case goes on.
+Other laws put the duty on app stores. The one in Texas makes them check ages. A federal judge had stopped it, a
+federal appeals court [let it take effect](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]
+while the case goes on, and in July 2026 the Supreme Court [declined to step in](https://www.supremecourt.gov/orders/courtorders/070626zr1_dc8f.pdf)[^scotus],
+without giving a reason.
 
 This is our reading. We are not lawyers, and no lawyer has reviewed this page.
 
@@ -249,8 +249,8 @@ The people who want these laws have reasons, and some are good. These are the st
 - **A court found that it serves its purpose.** The federal appeals court wrote about the law of Texas that the check of
   age, the consent of parents, and the ratings for apps ["likely directly and materially advances Texas's substantial interest in
   protecting children's data, safety, and privacy"](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]. It was an early decision, on whether the law may take
-  effect while the case goes on, and about app stores. It says that Texas will probably win. It does not say that no
-  better way exists.
+  effect while the case goes on, and about app stores. It says that Texas will probably win, and the Supreme Court left it in
+  force. Neither court said that no better way exists.
 - **Parents want it.** Meta says that [88 percent of the parents in the United States](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] support its approach. We
   have not looked at how they were asked. We believe that parents want help, and that they should have it without telling a
   company about their child.
@@ -417,7 +417,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
-is gone. For 16 of the 80 it had none. The project keeps copies of all of them.
+is gone. For 16 of the 81 it had none. The project keeps copies of all of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
 [^meta-2026]: Meta, *New AI-Powered Age Assurance Measures to Place Teens in Age-Appropriate Experiences*, 5 May 2026, changed 31 July 2026: <https://about.fb.com/news/2026/05/ai-age-assurance-teens/>. [Stored copy](https://web.archive.org/web/20261216183556/https://about.fb.com/news/2026/05/ai-age-assurance-teens/)
@@ -433,6 +433,7 @@ is gone. For 16 of the 80 it had none. The project keeps copies of all of them.
 [^colorado]: Colorado General Assembly, *SB26-051 Age Attestation on Computing Devices*, summary: <https://leg.colorado.gov/bills/sb26-051>. [Stored copy](https://web.archive.org/web/20261217144009/https://leg.colorado.gov/bills/sb26-051)
 [^colorado-act]: Colorado, Senate Bill 26-051, signed act, section 6-30-105 (3)(e): <https://leg.colorado.gov/bill_files/115998/download>. [Stored copy](https://web.archive.org/web/20261115032534/https://leg.colorado.gov/bill_files/115998/download)
 [^ccia]: *Computer & Communications Industry Association v. Paxton*, Nos. 25-51073 and 26-50001 (5th Cir.), order that lets the law take effect, 4 June 2026, pages 4 and 5: <https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/>. No stored copy was found.
+[^scotus]: *Computer & Communications Industry Association v. Paxton*, No. 25A1390 (U.S.), order of 6 July 2026 that denies the application to vacate the stay: <https://www.supremecourt.gov/orders/courtorders/070626zr1_dc8f.pdf>. [Stored copy](https://web.archive.org/web/20261030051210/https://www.supremecourt.gov/orders/courtorders/070626zr1_dc8f.pdf)
 [^tw-ftc]: Federal Trade Commission, *FTC Charges Twitter with Deceptively Using Account Security Data to Sell Targeted Ads*, May 2022: <https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads>. [Stored copy](https://web.archive.org/web/20261223043550/https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads)
 [^fb-order]: *United States v. Facebook, Inc.*, No. 19-cv-2184 (D.D.C.), stipulated order as filed 24 July 2019, pages 2 and 3: <https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_order_filed_7-24-19.pdf>. [Stored copy](https://web.archive.org/web/20261124025016/https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_order_filed_7-24-19.pdf)
 [^nm-verdict]: *State of New Mexico ex rel. Torrez v. Meta Platforms, Inc.*, No. D-101-CV-2021-00132 (First Judicial District Court, Santa Fe County), special verdict form, 2026, question 3: <https://nmdoj.gov/wp-content/uploads/meta_facebook-verdict_Redacted.pdf>. [Stored copy](https://web.archive.org/web/20261208191428/https://nmdoj.gov/wp-content/uploads/meta_facebook-verdict_Redacted.pdf)
