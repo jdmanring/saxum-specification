@@ -3188,6 +3188,10 @@ known in advance make it unnecessary.
 Not met ([6.3-1], [6.3-6]): one tree is written by hand, for the first person.
 A second one can log in and has no audio.
 
+Many sound cards can be opened by one program at a time. Where two people have a
+tree, both start at boot, and which one gets the card is chance. [25.3-19]
+decides it, so a tree for a second person needs that rule first.
+
 Not met ([6.3-4]): there is one directory, for account 1000. A second person,
 or a first one with another number, has none.
 
@@ -8696,9 +8700,9 @@ It takes no device or subsystem as an argument, so it does not replace a
 |---|---|
 | keyboards, mice, and other input devices | the desktop compositor, which asks the session tracker (§25.4) |
 | game controllers and security keys | group `controllers` |
-| cameras, sound | groups `video` and `audio`, but see [25.3-3] |
+| cameras, sound | groups `video` and `audio`, but see [25.3-18] |
 | optical drives, serial ports | groups `cdrom` and `dialout` |
-| a phone or a camera on USB | group `video`, but see [25.3-3] |
+| a phone or a camera on USB | group `video`, but see [25.3-18] |
 | the brightness of a monitor on a cable (the i2c buses of a graphics card) | group `video` |
 | the i2c buses of the mainboard, which lead to memory and voltage | root |
 | receivers for television and radio | group `radio` |
@@ -8714,13 +8718,16 @@ It takes no device or subsystem as an argument, so it does not replace a
   machine, also by somebody else
 - [25.3-2] game controllers and security keys MUST therefore have a group of
   their own
-- [25.3-3] a group does not end at logout and does not know who sits at the
-  screen. A machine that several people use at once MUST NOT grant cameras and
-  microphones by group. The group `audio` opens the microphone together with
-  the loudspeakers, and `video` a phone together with the cameras, so this
-  holds for all four
-- [25.3-17] on such a machine, access to these devices MUST belong to the
-  person who sits at the screen, and MUST end with that person's session
+- [25.3-18] a group does not end at logout and does not know who sits at the
+  screen. A machine with accounts for more than one person MUST NOT grant
+  cameras and microphones by group. The group `audio` opens the microphone
+  together with the loudspeakers, and `video` a phone together with the
+  cameras, so this holds for all four
+- [25.3-19] on such a machine, access to these devices MUST belong to the
+  person whose session is in front on the screen. It MUST end when that session
+  ends or another person's comes to the front, also for a program that has the
+  device open already. The services that a person has from boot on (§6.3) are no
+  exception
 - [25.3-4] a rule that denies a device MUST be findable. The program that fails
   says only "Permission denied"
 - [25.3-12] an account that may not become root MUST NOT be able to make a
@@ -8739,14 +8746,18 @@ It takes no device or subsystem as an argument, so it does not replace a
   machine and for a simulated one MUST show all the time which of the two it
   is. The simulated one MUST NOT need the group of the real one
 
-Not met ([25.3-13] to [25.3-17]): the rules for devices have none of these
+Not met ([25.3-13] to [25.3-16], [25.3-19]): the rules for devices have none of these
 groups. The device-label step reads the serial number and the port of a device
 already. It runs after the device got its group, so a device that is named has
-to get no group until that step has seen it. No edition is made for several
-people at once yet, and nothing gives access by session.
+to get no group until that step has seen it. Nothing gives access by session.
 
-Not met ([25.3-3]): cameras and sound are granted by group on every machine,
-and the installer puts each person into both groups.
+Not met ([25.3-18]): cameras and sound are granted by group on every machine.
+The installer and the command that adds a person put everybody into both
+groups.
+
+A changed permission counts when a device is opened, and not for a program that
+has it open. PipeWire lets go of a sound device by itself when it loses the
+right to it. A program that records without PipeWire does not have to.
 
 #### Device rules and properties
 
@@ -11120,6 +11131,8 @@ A number in this table is never used again.
 | 18.8-6 | 0.13 | [18.8-7]. It named only network protocols, and the kernel loads other modules on request too |
 | 19.7-9 | 0.13 | [19.7-36] and [19.7-37]. It left the return on a BIOS machine to a person |
 | 22.4-4 | none | only a draft of 0.9 had it. See [18.3-1] |
+| 25.3-3 | 0.13 | [25.3-18]. It named a machine that several people use at once, and a second account is enough |
+| 25.3-17 | 0.13 | [25.3-19]. It did not name a program that has the device open already |
 | 25.4-17 | none | only a draft of 0.9 had it |
 | 25.9-6 | 0.10 | [25.9-10]. It named only an update, and other actions change what the chip measures too |
 

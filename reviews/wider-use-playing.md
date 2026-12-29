@@ -180,7 +180,7 @@ Good, and work on them helps now:
 | B18-9 | A detective game about countries, as nobody has made one freely | When somebody wants to write it. First step: one case with ten countries, with every clue and its source in a table |
 | B28-4 | Guests see nothing of the host | Such an account beside the host's running session, without a password. First step: §6.3 for a second person |
 | B28-5 | Controllers of several makers | A page with their charge and order. First step: a test with three controllers, two of them of one model, and one that says it is a keyboard |
-| B28-6 | A controller belongs to whoever sits there | A group does not know who sits at the screen ([25.3-3]). First step: see what the session program can hand over at login |
+| B28-6 | A controller belongs to whoever sits there | A group does not know who sits at the screen ([25.3-18]). First step: see what the session program can hand over at login |
 
 ## Part 4: waiting
 
@@ -310,7 +310,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 - **[22.7-37]** (not met) an entry MUST NOT say that a program teaches something without saying what that rests on: a study that can be read, or the words of its makers
 - **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is not thinking of the documents written since
 - **[25.3-2]** (met) game controllers and security keys MUST therefore have a group of their own
-- **[25.3-3]** (not met) a group does not end at logout and does not know who sits at the screen. A machine that several people use at once MUST NOT grant cameras and microphones by group. The group `audio` opens the microphone together with the loudspeakers, and `video` a phone together with the cameras, so this holds for all four
+- **[25.3-18]** (not met) a group does not end at logout and does not know who sits at the screen. A machine with accounts for more than one person MUST NOT grant cameras and microphones by group. The group `audio` opens the microphone together with the loudspeakers, and `video` a phone together with the cameras, so this holds for all four
 
 ### Ideas of other files that are named here
 
