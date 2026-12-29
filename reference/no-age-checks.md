@@ -199,8 +199,14 @@ later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-exp
   in 2025, on all subjects together. That is our sum of its reports for the four quarters: 7.99, 5.96 (as corrected),
   5.84, and 6.50 million.
 - Meta's [lobbying report](https://lda.gov/filings/public/filing/de1c1bae-7ae1-4902-8168-8c6c78696409/print/)[^lda-meta-q3] for
-  the third quarter of 2026 names both bills in Congress that put the duty on operating systems. It does not say
-  for or against.
+  the third quarter of 2026 names both bills in Congress that put the duty on operating systems, by number: "H.R.
+  3149/S. 1586, App Store Accountability Act" and "H.R. 8250, Parents Decide Act". It does not say for or against.
+- Meta was not alone. [An investigation published on
+  GitHub](https://github.com/upper-up/meta-lobbying-and-other-findings)[^upper-up] reports that Snap and X issued
+  joint statements with Meta in support of such bills in Utah, Texas, and South Dakota, that the chief executive of
+  Pinterest endorsed the federal one in December 2025, and that Snap's filings name H.R. 3149 and S. 1586. That
+  investigation is not a newspaper and we have not read those statements ourselves, so it is cited as a lead and
+  nothing more.
 
 **Google** fought the law of Utah for app stores, and called Meta's campaign ["an effort to offload their own
 responsibilities to keep kids safe"](https://www.insurancejournal.com/news/national/2025/07/25/833246.htm)[^bloomberg]. It also
