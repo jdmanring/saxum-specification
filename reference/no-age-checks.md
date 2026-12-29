@@ -55,6 +55,14 @@ without giving a reason.
 
 This is our reading. We are not lawyers, and no lawyer has reviewed this page.
 
+Some of this is being built before any law asks for it. In March 2026 the maintainers of systemd, which runs the
+start-up of most Linux systems, [added a field for a date of birth to the record that a system keeps about each
+person](https://github.com/systemd/systemd/pull/40954)[^systemd], as a day, month, and year. Only an administrator can
+set it; the person cannot change it, and any program running as that person may read it. systemd itself asks
+nothing and checks nothing. The conversation on the change was [locked as
+"too heated"](https://github.com/systemd/systemd/pull/40954). The field is there to be filled in. Saxum Linux is
+not built on systemd, and would not add the field even if a program asked for it.
+
 ## The pattern: first safety, then advertising
 
 In 2022 the head of the Federal Trade Commission said this about Twitter: it ["obtained data from users on the
@@ -231,6 +239,64 @@ We want children to be safe, and so do the people who object to these laws. The 
   Google has an interest of its own here, because it runs a store. But the scientists say much the same. They would
   rather have rules about ["algorithmic practices"](https://csa-scientist-open-letter.org/ageverif-Feb2026)[^scientists] of
   social networks.
+- **The regulator of the country that tried it hardest is not sure that it works.** Ofcom reported to the Parliament
+  of the United Kingdom in July 2026, six months after the checks began there, on the 32 services that it studied. It
+  counts [more than 69 million completed checks](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf)[^ofcom] in that half year, 23 times as many as before, and calls
+  its own work "early findings across the pornography, social media, and online dating sectors, rather than final
+  conclusions about the effectiveness of age assurance". What it found:
+  - The children moved rather than stopped. ["Almost half of the pornography services visited by children have no
+    age checks in place"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf), and a child reaches them through a search engine. Its conclusion: the checks work for
+    a service that deploys them properly, ["but not yet at an overall system level, due to user migration to non-age
+    assured sites"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
+  - The number that matters did not move. ["The proportion of children encountering any harmful content online
+    remains unchanged"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf). For older teenagers it found the reverse of what was hoped: ["the presence of age checks
+    seems to have had little impact on older teens' use of these sites/apps"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
+  - A person who is refused stays refused. ["Many services do not offer users an appeal process at all"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
+  - Ofcom warns of its own sample that it ["is not representative"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf), and, three paragraphs
+    later, that ["no single evidence source provides a conclusive answer on
+    effectiveness"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf).
+  - Then it says where the check should go next: ["there are questions about the role that other actors in the
+    ecosystem can, and should, play, including search engines, operating systems, and app store providers"](https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf). It
+    will consider a check in the app store in a report due by January 2027, and the government has said that it will
+    keep those under 16 off social media, with rules expected before the end of 2026. Each step brings the check
+    nearer to the computer in your home.
+
+**Even a good check is a poor instrument.** A study presented at a security conference in 2026 put 1,635 people
+through an imaginary check, and recorded what they did. A box to tick was completed by [99 percent](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf)[^usenix].
+A [government identity document](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf) was completed by 18 to 27 percent, a code sent by e-mail by 86 percent, and a
+photograph of the face by 51 percent. The authors offered reassurances about privacy and about how long the data
+would be kept, and those ["did not significantly change completion behavior"](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf). Most of those who did hand over a
+document said that they had been uncomfortable doing it. The authors warn that people who knew they were in a university experiment may have trusted it more than they
+would trust a real service, so that their own results ["should be interpreted as likely upper
+bounds"](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf). The barrier was not the camera and not the document:
+almost everyone had both. It was the asking.
+
+**A face is not a reliable measure of age.** The institute of standards of the government of the United States tests
+such systems on about eleven million photographs. Its best result is wrong by [3.1 years on
+average](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf)[^nist], against 4.3 years in 2014, and those photographs were taken for other purposes. On one man's
+daily self-portraits, taken at the same angle with the same camera for years, the estimate wanders by
+["above 2 years in the best case"](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf). The error is [higher in women than in men, for every system
+and every set of photographs](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf), and ["there is no uniformly superior
+algorithm"](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf). An error near the boundary cuts both ways. To keep children out, a service must
+set its bar above 18, and then every adult near that bar is turned away with them. The institute measures both sides,
+and the two move together:
+
+| how far the bar is set above 18 | children who get through, in a hundred | adults turned away, in a hundred | systems that stop 95 of 100 children | adults that they turn away |
+|---|---|---|---|---|
+| 4 years | 2 to 71 | 1 to 29 | 3 of 67 | 22 to [29](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf) |
+| 7 years, which the institute calls [conventional](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf) | 1 to 48 | 4 to 31 | 31 of 67 | 10 to 31 |
+| 10 years | 0 to 33 | 10 to 35 | 61 of 67 | 13 to 33 |
+| 13 years | 0 to 8 | 19 to 64 | 66 of 67 | 19 to 64 |
+
+The first three columns are the whole spread over the 67 systems that the institute tested, and those, like the
+figures here, come from its tables 7 and 8. The last two columns are our own count of those tables. The trade is not close. Even the loosest bar, four years above 18,
+leaves 71 children in a hundred getting through in the worst system, and the best still lets 2 in. To bring that near
+zero the bar has to go far higher, and then the adults pay: where 66 of the 67 systems stop 95 children in a hundred,
+every one of them refuses at least [19 adults in every
+hundred](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf), and one refuses 64. The institute says of its
+work that it ["is not a certification program nor an evaluation of a full age verification
+process"](https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf): these are photographs from its own sets, and
+not a real service with a real person in front of it. The numbers, if anything, flatter the systems.
 
 **Parents can do this better.** The scientists name this among the better ways: ["to improve the support for
 parents to locally prevent access to non-age-appropriate content or
@@ -423,7 +489,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
-is gone. For 13 of the 83 it had none. The project keeps copies of all of them.
+is gone. For 13 of the 87 it had none. The project keeps copies of all of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
 [^eu-kids]: European Commission, *Proposal for a Regulation (EU KIDS Act)*, COM(2026) 681 final, 17 September 2026, Articles 2(1)(e), 16(4), and 29(6): <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681>. [Stored copy](https://web.archive.org/web/20261001043208/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681)
@@ -507,4 +573,8 @@ is gone. For 13 of the 83 it had none. The project keeps copies of all of them.
 [^google-play]: Google, *Play Age Signals*, documentation for developers: <https://developer.android.com/google/play/age-signals/overview>. [Stored copy](https://web.archive.org/web/20261228011821/https://developer.android.com/google/play/age-signals/overview)
 [^apple-license]: Apple, *Apple Developer Program License Agreement*, as it stood on 28 December 2026: <https://developer.apple.com/support/terms/apple-developer-program-license-agreement/>. [Stored copy](https://web.archive.org/web/20261228152958/https://developer.apple.com/support/terms/apple-developer-program-license-agreement/)
 [^xbox]: Microsoft, *Age Verification in the UK and Xbox's Ongoing Commitment to Player Safety*, 28 July 2025: <https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/>. [Stored copy](https://web.archive.org/web/20261223192259/https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/)
+[^ofcom]: Office of Communications, *Report on the use of age assurance*, prepared under section 157 of the Online Safety Act 2023, laid before Parliament, published 16 July 2026, paragraphs 1, 2.19, 2.29, 3.2, 3.17, 3.19, 3.21, and the note on next steps: <https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf>. [Stored copy](https://web.archive.org/web/20261203221756/https://assets.publishing.service.gov.uk/media/6a56377e2f6185941a9a6493/Report_on_the_use_of_age_assurance.pdf)
+[^usenix]: Yanzi Lin, Cheng Zhang, Madelyne Xiao, Lorrie Faith Cranor, and Sarah Scheffler, *What Adults Will (and Won't) Do to Prove Their Age: Empirical Evidence from a Deceptive Web Experiment*, 35th USENIX Security Symposium, 12 to 14 August 2026, sections 3.6, 4.2, 4.3, and 4.4: <https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf>. [Stored copy](https://web.archive.org/web/20261008214410/https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf)
+[^nist]: National Institute of Standards and Technology, *Face Analysis Technology Evaluation: Age Estimation and Verification*, NIST IR 8525, draft with updates as of 16 December 2026, sections 1.3, 5.2, and 5.3, and tables 7, 8, and 12: <https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf>. [Stored copy](https://web.archive.org/web/20261208192228/https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf)
+[^systemd]: systemd, pull request 40954, *userdb: add birthDate field to JSON user records*, merged 18 March 2026, commit "userdb: add birthDate field to JSON user records", and the lock of the conversation on 10 March 2026: <https://github.com/systemd/systemd/pull/40954>. [Stored copy](https://web.archive.org/web/20261217171553/https://github.com/systemd/systemd/pull/40954)
 [^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, last changed on 24 March 2026 by GitHub's record, section on the Arabella network: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
