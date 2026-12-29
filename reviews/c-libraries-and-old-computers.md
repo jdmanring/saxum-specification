@@ -345,7 +345,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### 32-bit-and-qt-desktop.md, chapter 0: Executive Summary
 
-About 32bit-2, 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-2, 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 0. Executive Summary
@@ -406,7 +406,7 @@ A useful mental test for every proposed dependency is:
 
 ### 32-bit-and-qt-desktop.md, chapter 3: 32-bit kernel strategy
 
-About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. Quoted as it was written, and not checked by this project.
+About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 3. 32-Bit Linux Kernel Strategy
@@ -549,7 +549,7 @@ An architecture enters a supported tier only when Saxum has:
 
 ### 32-bit-and-qt-desktop.md, chapter 4: Userspace continuity
 
-About 32bit-3. Turned down, whole or in part: 32bit-3. Quoted as it was written, and not checked by this project.
+About 32bit-3. Turned down, whole or in part: 32bit-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 4. 32-Bit Userspace Continuity
@@ -593,7 +593,7 @@ Application ecosystem
 
 ### 32-bit-and-qt-desktop.md, chapter 5: Native libc strategy
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 5. Native libc Strategy
@@ -649,7 +649,7 @@ Evaluate libc on:
 
 ### 32-bit-and-qt-desktop.md, chapter 6: LLVM libc
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 6. LLVM libc: First-Class Candidate
@@ -787,7 +787,7 @@ Test:
 
 ### 32-bit-and-qt-desktop.md, chapter 7: Decision rule
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 7. LLVM libc vs musl Decision Rule
@@ -830,7 +830,7 @@ The architecture should avoid irreversible coupling so this decision can evolve.
 
 ### 32-bit-and-qt-desktop.md, chapter 8: glibc boundary
 
-About 32bit-3. Turned down, whole or in part: 32bit-3. Quoted as it was written, and not checked by this project.
+About 32bit-3. Turned down, whole or in part: 32bit-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 8. glibc Compatibility Boundary
@@ -863,7 +863,7 @@ Legacy/foreign application -> compatibility libc/runtime
 
 ### 32-bit-and-qt-desktop.md, chapter 9: Qt strategy
 
-About 32bit-30. Turned down, whole or in part: 32bit-30. Quoted as it was written, and not checked by this project.
+About 32bit-30. Turned down, whole or in part: 32bit-30. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 9. Qt 6 Strategy
@@ -881,7 +881,7 @@ Therefore Saxum should not pretend 32-bit Linux desktop is an upstream-supported
 
 ### 32-bit-and-qt-desktop.md, chapter 11: Qt Quick vs Widgets
 
-About 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 11. Qt Quick vs Qt Widgets: Correct Architecture
@@ -915,7 +915,7 @@ Qt's 2D graphics documentation describes the traditional QPainter path as softwa
 
 ### 32-bit-and-qt-desktop.md, chapter 12: Rendering policy
 
-About 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 12. Rendering Policy: Use the Cheapest Correct Model
@@ -965,7 +965,7 @@ This is intentionally a **hybrid architecture**.
 
 ### 32-bit-and-qt-desktop.md, chapter 13: Rendering profiles
 
-About 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 13. Rendering Profiles
@@ -1040,7 +1040,7 @@ This should not be considered an embarrassment or an architectural failure. It i
 
 ### 32-bit-and-qt-desktop.md, chapter 17: Qt/Widgets integration
 
-About 32bit-30. Turned down, whole or in part: 32bit-30. Quoted as it was written, and not checked by this project.
+About 32bit-30. Turned down, whole or in part: 32bit-30. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 17. Qt Quick and Widgets Integration
@@ -1112,7 +1112,7 @@ The same specification should guide:
 
 ### 32-bit-and-qt-desktop.md, chapter 19: Desktop architecture
 
-About 32bit-8. Turned down, whole or in part: 32bit-8. Quoted as it was written, and not checked by this project.
+About 32bit-8. Turned down, whole or in part: 32bit-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 19. Saxum Desktop Architecture
@@ -1146,7 +1146,7 @@ The user-visible desktop can be highly polished without requiring every machine 
 
 ### 32-bit-and-qt-desktop.md, chapter 20: Desktop components
 
-About 32bit-8. Turned down, whole or in part: 32bit-8. Quoted as it was written, and not checked by this project.
+About 32bit-8. Turned down, whole or in part: 32bit-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 20. Desktop Components
@@ -1224,7 +1224,7 @@ Only replace mature software when testing demonstrates a clear Saxum-specific re
 
 ### 32-bit-and-qt-desktop.md, chapter 24: Desktop profiles
 
-About 32bit-8. Turned down, whole or in part: 32bit-8. Quoted as it was written, and not checked by this project.
+About 32bit-8. Turned down, whole or in part: 32bit-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 24. Modern Desktop Profiles
@@ -1275,7 +1275,7 @@ Purpose: devices and specialized systems.
 
 ### 32-bit-and-qt-desktop.md, chapter 28: Text/font/asset
 
-About 32bit-13. Quoted as it was written, and not checked by this project.
+About 32bit-13. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 28. Text, Font, and Asset Optimization
@@ -1312,7 +1312,7 @@ Asset policy:
 
 ### 32-bit-and-qt-desktop.md, chapter 30: Graphics stack
 
-About 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 30. Graphics Stack
@@ -1346,7 +1346,7 @@ Exact legacy paths must be determined by actual hardware tests rather than assum
 
 ### 32-bit-and-qt-desktop.md, chapter 39: LLVM libc matrix
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 39. LLVM libc Test Matrix
@@ -1386,7 +1386,7 @@ It must demonstrate:
 
 ### 32-bit-and-qt-desktop.md, chapter 41: libc+Qt cross-matrix
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 41. libc + Qt Cross-Matrix
@@ -1410,7 +1410,7 @@ Example matrix:
 
 ### 32-bit-and-qt-desktop.md, chapter 46: Static linking
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 46. Static Linking
@@ -1439,7 +1439,7 @@ Do not make every desktop application static without evidence; process-shared dy
 
 ### 32-bit-and-qt-desktop.md, chapter 49: Failure/recovery
 
-About 32bit-26. Quoted as it was written, and not checked by this project.
+About 32bit-26. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 49. Desktop Failure and Recovery
@@ -1475,7 +1475,7 @@ Recovery should be observable and diagnosable.
 
 ### 32-bit-and-qt-desktop.md, chapter 51: Rollback integration
 
-About 32bit-26. Quoted as it was written, and not checked by this project.
+About 32bit-26. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 51. Rollback Integration
@@ -1520,7 +1520,7 @@ A graphical candidate should not be considered healthy merely because boot succe
 
 ### 32-bit-and-qt-desktop.md, chapter 52: Nix integration
 
-About 32bit-3. Turned down, whole or in part: 32bit-3. Quoted as it was written, and not checked by this project.
+About 32bit-3. Turned down, whole or in part: 32bit-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 52. Nix Integration
@@ -1543,7 +1543,7 @@ nix-ninja remains an optional development/incremental compilation accelerator, n
 
 ### 32-bit-and-qt-desktop.md, chapter 57: LLVM libc acceptance
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 57. LLVM libc Acceptance Criteria
@@ -1569,7 +1569,7 @@ A buildable libc is not a release-ready libc.
 
 ### 32-bit-and-qt-desktop.md, chapter 59: Desktop acceptance
 
-About 32bit-8. Turned down, whole or in part: 32bit-8. Quoted as it was written, and not checked by this project.
+About 32bit-8. Turned down, whole or in part: 32bit-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 59. Saxum Desktop Acceptance Criteria
@@ -1596,7 +1596,7 @@ The benchmark is **quality at lower cost**, not superficial similarity to KDE.
 
 ### 32-bit-and-qt-desktop.md, chapter 68: Target architecture
 
-About 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 68. Target Architecture
@@ -1653,7 +1653,7 @@ The combined architecture is:
 
 ### 32-bit-and-qt-desktop.md, chapter 69: Preferred positions
 
-About 32bit-2, 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-2, 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 69. Preferred Technology Position Today
@@ -1839,7 +1839,7 @@ This addendum upgrades the earlier architecture proposal into a more operational
 
 ### 32-bit-and-qt-desktop.md, chapter R4: upstream control
 
-About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. Quoted as it was written, and not checked by this project.
+About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R4. KERNEL UPSTREAM-INTEGRATION CONTROL
@@ -1908,7 +1908,7 @@ This creates an auditable reason for the downstream divergence.
 
 ### 32-bit-and-qt-desktop.md, chapter R5: libc contract
 
-About 32bit-2, 32bit-3. Turned down, whole or in part: 32bit-3. Quoted as it was written, and not checked by this project.
+About 32bit-2, 32bit-3. Turned down, whole or in part: 32bit-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R5. LIBC ARCHITECTURE CONTRACT
@@ -1981,7 +1981,7 @@ The overlay result MUST NOT be interpreted as proof that LLVM libc can replace t
 
 ### 32-bit-and-qt-desktop.md, chapter R6: musl tracking
 
-About 32bit-2. Quoted as it was written, and not checked by this project.
+About 32bit-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R6. MUSL COMPATIBILITY AND SECURITY TRACKING
@@ -2000,7 +2000,7 @@ https://musl.libc.org/
 
 ### 32-bit-and-qt-desktop.md, chapter R8: rendering contract
 
-About 32bit-5. Quoted as it was written, and not checked by this project.
+About 32bit-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R8. QT QUICK RENDERING CONTRACT
@@ -2057,7 +2057,7 @@ Examples:
 
 ### 32-bit-and-qt-desktop.md, chapter R12: shell interfaces
 
-About 32bit-8. Turned down, whole or in part: 32bit-8. Quoted as it was written, and not checked by this project.
+About 32bit-8. Turned down, whole or in part: 32bit-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R12. SAXUM SHELL INTERFACES
@@ -2089,7 +2089,7 @@ Hardware/display-specific mechanisms remain below the model boundary.
 
 ### 32-bit-and-qt-desktop.md, chapter R13: presentation contract
 
-About 32bit-30. Turned down, whole or in part: 32bit-30. Quoted as it was written, and not checked by this project.
+About 32bit-30. Turned down, whole or in part: 32bit-30. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R13. QUICK/WIDGETS PRESENTATION CONTRACT
@@ -2129,7 +2129,7 @@ Quick and Widgets should derive from the same token source where practical.
 
 ### 32-bit-and-qt-desktop.md, chapter R20: graphics memory
 
-About 32bit-33. Quoted as it was written, and not checked by this project.
+About 32bit-33. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R20. GRAPHICS MEMORY MANAGEMENT
@@ -2152,7 +2152,7 @@ On constrained systems avoid retaining assets indefinitely.
 
 ### 32-bit-and-qt-desktop.md, chapter R21: asset lifetime
 
-About 32bit-34. Quoted as it was written, and not checked by this project.
+About 32bit-34. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R21. ASSET LIFETIME POLICY
@@ -2176,7 +2176,7 @@ This reduces old-machine memory pressure without making interactions sluggish.
 
 ### 32-bit-and-qt-desktop.md, chapter R26: rollback/health
 
-About 32bit-26. Quoted as it was written, and not checked by this project.
+About 32bit-26. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R26. ROLLBACK HEALTH MODEL
@@ -2202,7 +2202,7 @@ Repeated graphical failure must trigger rollback according to the existing Saxum
 
 ### 32-bit-and-qt-desktop.md, chapter R29: dependency review, R30 third-party adoption, R31 owners
 
-About 32bit-43. Turned down, whole or in part: 32bit-43. Quoted as it was written, and not checked by this project.
+About 32bit-43. Turned down, whole or in part: 32bit-43. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R29. DEPENDENCY REVIEW GATE
@@ -2268,7 +2268,7 @@ Ownership can be one person initially but must be explicit.
 
 ### 32-bit-and-qt-desktop.md, chapter R33: grades of failure
 
-About 32bit-42. Turned down, whole or in part: 32bit-42. Quoted as it was written, and not checked by this project.
+About 32bit-42. Turned down, whole or in part: 32bit-42. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R33. CI FAILURE SEVERITY
@@ -2290,7 +2290,7 @@ Do not allow “old architecture” to downgrade a CRITICAL ABI/security failure
 
 ### 32-bit-and-qt-desktop.md, chapter R37: to R52 rules for coding agents
 
-About 32bit-43. Turned down, whole or in part: 32bit-43. Quoted as it was written, and not checked by this project.
+About 32bit-43. Turned down, whole or in part: 32bit-43. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # R37. AI CODING-AGENT CHANGE CONTROL
@@ -2693,7 +2693,7 @@ The target is:
 
 ### two-c-libraries.md, chapter 1: Executive decision
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 1. Executive decision
@@ -2749,7 +2749,7 @@ The libc boundary is an intentional architectural boundary.
 
 ### two-c-libraries.md, chapter 2: Core principle
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 2. Core design principle
@@ -2783,7 +2783,7 @@ This should be treated as a feature, not worked around.
 
 ### two-c-libraries.md, chapter 3: Three domains
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 3. The three domains
@@ -2837,7 +2837,7 @@ The static bootstrap exists specifically so that the system can function before 
 
 ### two-c-libraries.md, chapter 4: Dynamic-musl system
 
-About duallibc-1, duallibc-7. Turned down, whole or in part: duallibc-1, duallibc-7. Quoted as it was written, and not checked by this project.
+About duallibc-1, duallibc-7. Turned down, whole or in part: duallibc-1, duallibc-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 4. Dynamic-musl system domain
@@ -2886,7 +2886,7 @@ If a component primarily exists to operate the machine rather than to provide th
 
 ### two-c-libraries.md, chapter 8: Nix boundary
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 8. Nix is the boundary mechanism
@@ -2924,7 +2924,7 @@ Nixpkgs already patches dynamically linked binaries so their interpreter points 
 
 ### two-c-libraries.md, chapter 17: Package classification
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 17. Package classification
@@ -2991,7 +2991,7 @@ This is expected.
 
 ### two-c-libraries.md, chapter 29: System profile
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 29. System profile
@@ -3021,7 +3021,7 @@ Internally, the store retains the ABI separation.
 
 ### two-c-libraries.md, chapter 42: Rebuild policy
 
-About duallibc-7. Turned down, whole or in part: duallibc-7. Quoted as it was written, and not checked by this project.
+About duallibc-7. Turned down, whole or in part: duallibc-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 42. Rebuild policy
@@ -3053,7 +3053,7 @@ The agent should not implement a simplistic "rebuild everything" policy.
 
 ### two-c-libraries.md, chapter 45: Dependency direction
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 45. Dependency direction
@@ -3097,7 +3097,7 @@ The base should be able to exist without KDE.
 
 ### two-c-libraries.md, chapter 46: SixOS relationship
 
-About duallibc-7. Turned down, whole or in part: duallibc-7. Quoted as it was written, and not checked by this project.
+About duallibc-7. Turned down, whole or in part: duallibc-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 46. SixOS relationship
@@ -3169,7 +3169,7 @@ The ABI should be visible to developers and build tooling, not users performing 
 
 ### two-c-libraries.md, chapter 48: Source tree
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 48. Recommended source tree
@@ -3219,7 +3219,7 @@ The exact structure may differ from the existing Saxum repository. Preserve exis
 
 ### two-c-libraries.md, chapter 49: Policy module
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 49. Suggested libc policy module
@@ -3247,7 +3247,7 @@ Packages can then be classified centrally.
 
 ### two-c-libraries.md, chapter 59: gcompat not primary
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 59. Do not use `gcompat` as the primary architecture
@@ -3275,7 +3275,7 @@ Compatibility layers remain useful for isolated cases but should not become the 
 
 ### two-c-libraries.md, chapter 60: Don't duplicate OS
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 60. Do not duplicate the entire operating system
@@ -3307,7 +3307,7 @@ The Nix store makes this natural.
 
 ### two-c-libraries.md, chapter 64: Hardware scalability
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 64. Hardware scalability
@@ -3355,7 +3355,7 @@ This allows the same underlying architecture to target substantially different h
 
 ### two-c-libraries.md, chapter 70: Migration
 
-About duallibc-7. Turned down, whole or in part: duallibc-7. Quoted as it was written, and not checked by this project.
+About duallibc-7. Turned down, whole or in part: duallibc-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 70. Migration from current SixOS
@@ -3431,7 +3431,7 @@ Introduce the glibc application closure.
 
 ### two-c-libraries.md, chapter 71: Migration not blind rebuild
 
-About duallibc-7. Turned down, whole or in part: duallibc-7. Quoted as it was written, and not checked by this project.
+About duallibc-7. Turned down, whole or in part: duallibc-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 71. Migration should not be a blind rebuild
@@ -3469,7 +3469,7 @@ Nixpkgs' standard environment performs substantial build/fixup work automaticall
 
 ### two-c-libraries.md, chapter 72: Package graph target
 
-About duallibc-1. Turned down, whole or in part: duallibc-1. Quoted as it was written, and not checked by this project.
+About duallibc-1. Turned down, whole or in part: duallibc-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 72. Package graph target

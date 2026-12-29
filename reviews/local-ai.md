@@ -270,7 +270,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### screen-model.md, chapter 9: Audio-JEPA
 
-About JP-12. Quoted as it was written, and not checked by this project.
+About JP-12. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 9. Audio-JEPA
@@ -305,7 +305,7 @@ Do not make this a dependency for the initial implementation.
 
 ### screen-model.md, chapter 27: Required benchmarks
 
-About JP-8. Quoted as it was written, and not checked by this project.
+About JP-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 27. Required benchmarks

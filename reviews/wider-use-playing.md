@@ -328,7 +328,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### 15-strategy-flight-space.md
 
-About B15-3, B15-4, B15-5.
+About B15-3, B15-4, B15-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -360,7 +360,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 16-roguelikes-and-classics.md
 
-About B16-1, B16-2, B16-3, B16-5. Turned down, whole or in part: B16-3.
+About B16-1, B16-2, B16-3, B16-5. Turned down, whole or in part: B16-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -392,7 +392,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 17-playing-together.md
 
-About B17-10, B17-5, B17-9.
+About B17-10, B17-5, B17-9. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -425,7 +425,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 18-childrens-games.md
 
-About B18-7, B18-9.
+About B18-7, B18-9. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -458,7 +458,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 28-game-night.md
 
-About B28-4, B28-5, B28-6.
+About B28-4, B28-5, B28-6. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate

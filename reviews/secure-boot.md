@@ -319,7 +319,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### secure-boot.md, chapter 3: Secure Boot Modes
 
-About SB-2. Quoted as it was written, and not checked by this project.
+About SB-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 3. Secure Boot Modes
@@ -412,7 +412,7 @@ This is particularly valuable for controlled fleets.
 
 ### secure-boot.md, chapter 29: Anti-Cheat Compatibility
 
-About SB-20. Quoted as it was written, and not checked by this project.
+About SB-20. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 29. Anti-Cheat Compatibility

@@ -348,7 +348,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### 03-universities.md
 
-About B03-5.
+About B03-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -381,7 +381,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 05-schools.md
 
-About B05-3, B05-6.
+About B05-3, B05-6. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -414,7 +414,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 06-learning-sources.md
 
-About B06-5, B06-7. Turned down, whole or in part: B06-5.
+About B06-5, B06-7. Turned down, whole or in part: B06-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -447,7 +447,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 08-languages-and-access.md
 
-About B08-4, B08-9.
+About B08-4, B08-9. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -480,7 +480,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 09-trades-and-cars.md
 
-About B09-5.
+About B09-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -513,7 +513,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 11-certificates-and-standards.md
 
-About B11-1. Turned down, whole or in part: B11-1.
+About B11-1. Turned down, whole or in part: B11-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate

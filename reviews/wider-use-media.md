@@ -308,7 +308,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### 21-streaming-services.md
 
-About B21-3, B21-4, B21-5, B21-6. Turned down, whole or in part: B21-4.
+About B21-3, B21-4, B21-5, B21-6. Turned down, whole or in part: B21-4. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -341,7 +341,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 22-television-reception.md
 
-About B22-5.
+About B22-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -373,7 +373,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 25-broadcast-archives.md
 
-About B25-6, B25-7, B25-8. Turned down, whole or in part: B25-8.
+About B25-6, B25-7, B25-8. Turned down, whole or in part: B25-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -406,7 +406,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 26-music.md
 
-About B26-4.
+About B26-4. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -439,7 +439,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 27-video.md
 
-About B27-5, B27-7. Turned down, whole or in part: B27-7.
+About B27-5, B27-7. Turned down, whole or in part: B27-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate

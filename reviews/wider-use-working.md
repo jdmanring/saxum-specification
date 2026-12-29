@@ -415,7 +415,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### 01-core-platform.md
 
-About B01-8. Turned down, whole or in part: B01-8.
+About B01-8. Turned down, whole or in part: B01-8. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -452,7 +452,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 02-partnerships.md
 
-About B02-1, B02-2.
+About B02-1, B02-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -486,7 +486,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 29-developers.md
 
-About B29-5.
+About B29-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -519,7 +519,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 31-networks-and-routers.md
 
-About B31-2, B31-6. Turned down, whole or in part: B31-2.
+About B31-2, B31-6. Turned down, whole or in part: B31-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -552,7 +552,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 33-embedded-and-space.md
 
-About B33-3.
+About B33-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -585,7 +585,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 34-companies.md
 
-About B34-1, B34-3, B34-5, B34-6. Turned down, whole or in part: B34-6.
+About B34-1, B34-3, B34-5, B34-6. Turned down, whole or in part: B34-6. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -618,7 +618,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 35-licenses.md
 
-About B35-3.
+About B35-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -652,7 +652,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 37-system-setup.md
 
-About B37-5.
+About B37-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -685,7 +685,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 39-comparison.md
 
-About B39-3. Turned down, whole or in part: B39-3.
+About B39-3. Turned down, whole or in part: B39-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate
@@ -718,7 +718,7 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 40-roadmap.md
 
-About B40-2. Turned down, whole or in part: B40-2.
+About B40-2. Turned down, whole or in part: B40-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Mandate

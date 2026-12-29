@@ -497,7 +497,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### 00-executive-architecture.md, chapter 5: Non-Goals
 
-About 00-10. Quoted as it was written, and not checked by this project.
+About 00-10. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 5. Non-Goals
@@ -551,7 +551,7 @@ Distributed and clustered storage MUST remain representable in the model for fut
 
 ### 02-filesystem-strategy.md, chapter 12: bcachefs Research
 
-About 02-11. Quoted as it was written, and not checked by this project.
+About 02-11. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 12. bcachefs Research Requirements
@@ -579,7 +579,7 @@ Use those as design research, not contractual API requirements.
 
 ### 03-tests-security-resources.md, chapter 19: Test Infrastructure
 
-About 03-15. Turned down, whole or in part: 03-15. Quoted as it was written, and not checked by this project.
+About 03-15. Turned down, whole or in part: 03-15. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 19. Test Infrastructure
@@ -616,7 +616,7 @@ The bcachefs project describes a test harness that builds kernels, launches QEMU
 
 ### 04-coding-handoff.md, chapter 4: Required Documentation Artifacts
 
-About 04-3. Turned down, whole or in part: 04-3. Quoted as it was written, and not checked by this project.
+About 04-3. Turned down, whole or in part: 04-3. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 4. Required Documentation Artifacts
@@ -647,7 +647,7 @@ Do not remove these simply because implementation has started. The documentation
 
 ### 06-backend-contract.md, chapter 6: Reservations
 
-About 06-5. Turned down, whole or in part: 06-5. Quoted as it was written, and not checked by this project.
+About 06-5. Turned down, whole or in part: 06-5. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 6. Reservations
@@ -673,7 +673,7 @@ Saxum MUST NOT impose a universal percentage such as 10%.
 
 ### 06-backend-contract.md, chapter 12: Replication
 
-About 06-11. Quoted as it was written, and not checked by this project.
+About 06-11. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 12. Replication
@@ -692,7 +692,7 @@ The universal model MUST remain future-proof for distributed storage without pre
 
 ### 11-snapshots-and-checkpoints.md, chapter 3: Snapshot Vocabulary
 
-About 11-2. Turned down, whole or in part: 11-2. Quoted as it was written, and not checked by this project.
+About 11-2. Turned down, whole or in part: 11-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 3. Snapshot Vocabulary
@@ -750,7 +750,7 @@ A temporary snapshot used for testing, staging, installation, repair, or other o
 
 ### 11-snapshots-and-checkpoints.md, chapter 5: Snapshot Lifecycle State Machine
 
-About 11-4. Turned down, whole or in part: 11-4. Quoted as it was written, and not checked by this project.
+About 11-4. Turned down, whole or in part: 11-4. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 5. Snapshot Lifecycle State Machine
@@ -794,7 +794,7 @@ A backend deletion MAY be asynchronous, but Saxum MUST track the semantic state 
 
 ### 11-snapshots-and-checkpoints.md, chapter 8: Snapshot Lineage
 
-About 11-7. Turned down, whole or in part: 11-7. Quoted as it was written, and not checked by this project.
+About 11-7. Turned down, whole or in part: 11-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 8. Snapshot Lineage
@@ -815,7 +815,7 @@ A snapshot MUST NOT be declared deletable merely because it is older than a rete
 
 ### 11-snapshots-and-checkpoints.md, chapter 17: Branching and Clone Operations
 
-About 11-14. Quoted as it was written, and not checked by this project.
+About 11-14. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 17. Branching and Clone Operations
@@ -838,7 +838,7 @@ HAMMER2 writable/snapshot/PFS behavior MUST be validated during source archaeolo
 
 ### 11-snapshots-and-checkpoints.md, chapter 21: Cross-Backend Snapshot Sets
 
-About 11-17. Quoted as it was written, and not checked by this project.
+About 11-17. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 21. Cross-Backend Snapshot Sets
@@ -865,7 +865,7 @@ If one component cannot complete:
 
 ### 12-snapshots-handoff.md, chapter 13: Cross-Backend Commit
 
-About 12-6. Quoted as it was written, and not checked by this project.
+About 12-6. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 13. Cross-Backend Commit

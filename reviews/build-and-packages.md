@@ -338,7 +338,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### integrated-build-and-packages.md, chapter 4: XBPS strategy
 
-About IBP-2. Turned down, whole or in part: IBP-2. Quoted as it was written, and not checked by this project.
+About IBP-2. Turned down, whole or in part: IBP-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 4. XBPS INTEGRATION STRATEGY
@@ -486,7 +486,7 @@ DESIRED END STATE:
 
 ### integrated-build-and-packages.md, chapter 5: artifact policy
 
-About IBP-2. Turned down, whole or in part: IBP-2. Quoted as it was written, and not checked by this project.
+About IBP-2. Turned down, whole or in part: IBP-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 5. NATIVE PACKAGE ARTIFACT POLICY
@@ -570,7 +570,7 @@ REJECTION CONDITION:
 
 ### integrated-build-and-packages.md, chapter 29: external worker requirements
 
-About RBF-1. Quoted as it was written, and not checked by this project.
+About RBF-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 29. EXTERNAL WORKER REQUIREMENTS
@@ -608,7 +608,7 @@ The worker should be replaceable without redesigning the build system.
 
 ### integrated-build-and-packages.md, chapter 50: void/xbps role
 
-About IBP-2. Turned down, whole or in part: IBP-2. Quoted as it was written, and not checked by this project.
+About IBP-2. Turned down, whole or in part: IBP-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 50. VOID / XBPS ROLE
@@ -645,7 +645,7 @@ This is directly relevant to Saxum.
 
 ### remote-build-farm.md, chapter 1: provider inventory
 
-About RBF-1. Quoted as it was written, and not checked by this project.
+About RBF-1. From a proposal, and not checked by this project.
 
 ~~~~markdown
 ## 1. Free Provider Inventory

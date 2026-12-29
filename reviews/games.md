@@ -275,7 +275,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### founding-specification.md, chapter 3: Distribution classes and admission gates
 
-About G-12. Turned down, whole or in part: G-12. Quoted as it was written, and not checked by this project.
+About G-12. Turned down, whole or in part: G-12. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 3. Distribution classes and admission gates
@@ -334,7 +334,7 @@ None of the following is sufficient by itself:
 
 ### founding-specification.md, chapter 12: Preservation architecture
 
-About G-14. Turned down, whole or in part: G-14. Quoted as it was written, and not checked by this project.
+About G-14. Turned down, whole or in part: G-14. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 12. Preservation architecture
@@ -393,7 +393,7 @@ Document save compatibility for updates, platform changes and engine forks. Befo
 
 ### founding-specification.md, chapter 13: Quality scoring and curation
 
-About G-13. Turned down, whole or in part: G-13. Quoted as it was written, and not checked by this project.
+About G-13. Turned down, whole or in part: G-13. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 13. Quality scoring and curation
@@ -446,7 +446,7 @@ Preservation priority is not a quality rating or permission to distribute. A P5 
 
 ### founding-specification.md, chapter 15: Security and software supply chain
 
-About G-7. Quoted as it was written, and not checked by this project.
+About G-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 15. Security and software supply chain
@@ -476,7 +476,7 @@ For emulators, no copyrighted firmware/ROM images may be included without an exp
 
 ### founding-specification.md, chapter 25: Legal and package-promotion state machine
 
-About G-12. Turned down, whole or in part: G-12. Quoted as it was written, and not checked by this project.
+About G-12. Turned down, whole or in part: G-12. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 25. Legal and package-promotion state machine
@@ -516,7 +516,7 @@ For each package, record whether the exact license permits Saxum's intended mode
 
 ### founding-specification.md, chapter 26: Digital preservation and archival engineering
 
-About G-14. Turned down, whole or in part: G-14. Quoted as it was written, and not checked by this project.
+About G-14. Turned down, whole or in part: G-14. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 26. Digital preservation and archival engineering
@@ -548,7 +548,7 @@ Map metadata to PREMIS where useful; use OCFL as a candidate storage layout for 
 
 ### founding-specification.md, chapter 27: Runtime security and multiplayer operations
 
-About G-7. Quoted as it was written, and not checked by this project.
+About G-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 27. Runtime security and multiplayer operations
@@ -589,7 +589,7 @@ Record actual tested mode. A multiplayer-first flagship must pass an isolated-LA
 
 ### founding-specification.md, chapter 29: Catalog schema and data-governance rules
 
-About G-17. Turned down, whole or in part: G-17. Quoted as it was written, and not checked by this project.
+About G-17. Turned down, whole or in part: G-17. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 29. Catalog schema and data-governance rules
@@ -612,7 +612,7 @@ Required governance:
 
 ### founding-specification.md, chapter 30: Senior-level acceptance criteria and release gate
 
-About G-12. Turned down, whole or in part: G-12. Quoted as it was written, and not checked by this project.
+About G-12. Turned down, whole or in part: G-12. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 30. Senior-level acceptance criteria and release gate
@@ -653,7 +653,7 @@ The companion signoff form records these as `NOT PERFORMED` until real people co
 
 ### founding-specification.md, chapter 33: Package architecture contract for Nix
 
-About G-15. Turned down, whole or in part: G-15. Quoted as it was written, and not checked by this project.
+About G-15. Turned down, whole or in part: G-15. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 33. Package architecture contract for Nix
@@ -731,7 +731,7 @@ Do not put all profiles in the default install. The software center should allow
 
 ### founding-specification.md, chapter 35: Runtime, graphics, audio and controller QA
 
-About G-22. Quoted as it was written, and not checked by this project.
+About G-22. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 35. Runtime, graphics, audio and controller QA
@@ -772,7 +772,7 @@ Record minimum and recommended CPU, RAM, GPU/API, VRAM, disk and display require
 
 ### founding-specification.md, chapter 37: Preservation engineering and archival lifecycle
 
-About G-14. Turned down, whole or in part: G-14. Quoted as it was written, and not checked by this project.
+About G-14. Turned down, whole or in part: G-14. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 37. Preservation engineering and archival lifecycle
@@ -808,7 +808,7 @@ A change in source version, assets, license, packaging or distribution model can
 
 ### founding-specification.md, chapter 38: Security, supply chain and untrusted content
 
-About G-7. Quoted as it was written, and not checked by this project.
+About G-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 38. Security, supply chain and untrusted content
@@ -830,7 +830,7 @@ Games and mods are code-execution surfaces. A preservation repository must not b
 
 ### founding-specification.md, chapter 40: Catalog and governance rules
 
-About G-17. Turned down, whole or in part: G-17. Quoted as it was written, and not checked by this project.
+About G-17. Turned down, whole or in part: G-17. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 40. Catalog and governance rules
@@ -851,7 +851,7 @@ About G-17. Turned down, whole or in part: G-17. Quoted as it was written, and n
 
 ### founding-specification.md, chapter 41: Multidisciplinary review and human sign-off required
 
-About G-12. Turned down, whole or in part: G-12. Quoted as it was written, and not checked by this project.
+About G-12. Turned down, whole or in part: G-12. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 41. Multidisciplinary review and human sign-off required

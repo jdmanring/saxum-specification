@@ -511,7 +511,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### strategy.md, chapter 6: Ground First, Flight Second
 
-About space-51. Turned down, whole or in part: space-51. Quoted as it was written, and not checked by this project.
+About space-51. Turned down, whole or in part: space-51. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 6. Strategic Product Direction: Ground First, Flight Second
@@ -609,7 +609,7 @@ The migration story should be:
 
 ### strategy.md, chapter 11: Ground-System Security
 
-About space-7. Quoted as it was written, and not checked by this project.
+About space-7. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 11. Ground-System Security Architecture
@@ -652,7 +652,7 @@ Use strongly authenticated, separately authorized command workflows.
 
 ### strategy.md, chapter 14: Testing Strategy
 
-About space-11. Quoted as it was written, and not checked by this project.
+About space-11. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 14. Testing Strategy Against Strong Adversaries
@@ -720,7 +720,7 @@ Examples:
 
 ### strategy.md, chapter 16: RTOS Displacement
 
-About space-39, space-52. Turned down, whole or in part: space-39, space-52. Quoted as it was written, and not checked by this project.
+About space-39, space-52. Turned down, whole or in part: space-39, space-52. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 16. RTOS Displacement Strategy
@@ -767,7 +767,7 @@ If yes, an RTOS becomes optional.
 
 ### strategy.md, chapter 25: Reference Architectures
 
-About space-53. Turned down, whole or in part: space-53. Quoted as it was written, and not checked by this project.
+About space-53. Turned down, whole or in part: space-53. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 25. Reference Saxum Space Architectures
@@ -877,7 +877,7 @@ This profile should initially be a **research/evidence target**, not a marketing
 
 ### strategy.md, chapter 29: Customer Qualification/Compliance Lanes
 
-About space-57. Turned down, whole or in part: space-57. Quoted as it was written, and not checked by this project.
+About space-57. Turned down, whole or in part: space-57. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 29. Customer Qualification and Compliance Lanes
@@ -957,7 +957,7 @@ NASA's software-release policy demonstrates why this must be explicit: software 
 
 ### strategy.md, chapter 34: RTOS Displacement Criteria
 
-About space-39. Turned down, whole or in part: space-39. Quoted as it was written, and not checked by this project.
+About space-39. Turned down, whole or in part: space-39. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 34. Objective Criteria for RTOS Displacement
@@ -990,7 +990,7 @@ The strategic success condition is **shrinking the set of workloads for which a 
 
 ### strategy.md, chapter 8: Security Architecture
 
-About space-2. Quoted as it was written, and not checked by this project.
+About space-2. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 8. Saxum Security Architecture
@@ -1098,7 +1098,7 @@ The team must measure rather than assume determinism.
 
 ### strategy.md, chapter 22: Requirements/Traceability/Assurance
 
-About space-42. Quoted as it was written, and not checked by this project.
+About space-42. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 22. Requirements, Traceability, and Assurance-Case Architecture
@@ -1302,7 +1302,7 @@ The bundle should be exportable as human-readable Markdown plus machine-readable
 
 ### strategy.md, chapter 26: Command Authority/Comms/Identity/Crypto
 
-About space-54. Turned down, whole or in part: space-54. Quoted as it was written, and not checked by this project.
+About space-54. Turned down, whole or in part: space-54. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 26. Command Authority, Communications, Identity, and Cryptographic Lifecycle

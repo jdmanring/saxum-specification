@@ -241,7 +241,7 @@ Written by other AI systems between August and December 2026. Nobody has checked
 
 ### console.md, chapter 14: Failure/degradation
 
-About console-13. Turned down, whole or in part: console-13. Quoted as it was written, and not checked by this project.
+About console-13. Turned down, whole or in part: console-13. From a proposal, and not checked by this project.
 
 ~~~~markdown
 # 14. Failure and Degradation State Machine
