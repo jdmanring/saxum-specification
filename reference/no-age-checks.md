@@ -8,7 +8,7 @@ You do not have to take our word for the reasons. Every statement about somebody
 source, and a number leads to [the full list](#sources) with author, date, page, and a stored copy. Most sources are
 laws, court papers, government agencies, and the companies' own pages. A few are news reports, and what a Linux project
 says is often on its blog or in its forum. Where something is not proven, the page [says so](#what-is-not-proven). All
-of it was read on 27 and 28 December 2026.
+of it was read on 27, 28, and 29 December 2026.
 
 ## The case in short
 
@@ -106,10 +106,11 @@ With children:
 | YouTube, 2019 | it followed children across the web without asking their parents, and [earned "close to $50 million" with such ads](https://www.ftc.gov/system/files/documents/cases/youtube_complaint.pdf)[^yt-complaint] on a few channels that were given as examples | [170 million dollars](https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law)[^yt-ftc], settled |
 | Microsoft, 2023 | before 2019, people who opened an Xbox account saw a box that was already checked: ["Enhance my online experiences by letting Microsoft Advertising use my account information."](https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftcomplaintcivilpenalties.pdf)[^ms-complaint] Children under 13 saw it before anybody asked for a parent | [20 million dollars](https://www.ftc.gov/system/files/ftc_gov/pdf/microsoftproposedstiporder.pdf)[^ms-order], settled |
 | Amazon, 2023 | it kept the written transcripts when parents had asked it to delete the recordings of their children, [and used such recordings to train its software](https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Complaint-%28Dkt.1%29.pdf)[^az-complaint] | [25 million dollars](https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Proposed-Stipulated-Order-%28Dkt.-2-1%29.pdf)[^az-order], settled |
+| Google, 2026 | parents were promised that they could control what their children used | it [turned its Gemini chatbot "on by default for children under the age of 13"](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law)[^ftc-google] without their consent, and put a chatbot into the search that a child used, one that parents and schools could not switch off | [1 billion dollars](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law)[^ftc-google], settled, and the [largest amount ever obtained](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law) for breaking the rule that protects children's privacy |
 | Meta, 2026 | it [collected and used the data of children under 13](https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-transformative-17-billion-settlement-meta)[^ca-meta], and misled the public about safety | settled, and [approved by the court](https://www.hunton.com/privacy-and-cybersecurity-law-blog/court-approves-meta-settlement-with-29-states-over-alleged-harms-to-children-and-teens)[^hunton]: about 12.2 billion dollars over ten years, and up to 17.1 billion if YouTube and TikTok take similar steps. Meta itself speaks of [about 18 billion](https://about.fb.com/news/2026/08/agreement-with-state-attorneys-general-supporting-teens/)[^meta-agreement] |
 
-A settlement is not a finding of guilt. Facebook, YouTube, Microsoft, and Amazon neither admitted nor denied the
-charges, and Meta [denies](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent] those of the states.
+A settlement is not a finding of guilt. Facebook, YouTube, Microsoft, Amazon, and Google neither admitted nor denied
+the charges, and Meta [denies](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent] those of the states.
 
 New Mexico is different, because there a jury and a judge decided. The judge wrote that what Facebook had said about
 the control of people over their data was ["a systematic pattern of deception at the core of Facebook's business
@@ -333,6 +334,48 @@ We want children to be safe, and so do the people who object to these laws. The 
     keep those under 16 off social media, with rules expected before the end of 2026. Each step brings the check
     nearer to the computer in your home.
 
+- **The first full ban is a year old.** Australia barred children under 16 from social media in December 2025. A year
+  later the commissioner of eSafety reported that [more than four in five 10 to
+  15-year-olds](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs] were still using the
+  services. A researcher at Deakin University, Hannah Jarman, asked the children herself: ["A majority of them weren't
+  actually asked to verify their age"](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs],
+  and more than nine in ten of the 12 to 17-year-olds she surveyed said that nothing had changed. TikTok was fined
+  A$364,000 over documents it is accused of holding back. Meta says that it has removed access to 1.5 million profiles
+  that broke the rule. The Parliament passed a wider law the same month, a duty of care that takes effect in November
+  2027, and the researcher named that, not the ban, as the better instrument.
+- **So the countries move on to a check at the level of the system.** In Canada, Meta's own director of public policy
+  told the federal government that a check in the app store is ["by far the most effective, privacy-protective,
+  efficient way"](https://www.biometricupdate.com/202511/meta-lobbies-canadas-government-to-put-age-assurance-at-the-app-store-level)[^curran].
+  Google answered that the proposals show ["more interest in shifting responsibility than in taking
+  responsibility"](https://www.biometricupdate.com/202511/meta-lobbies-canadas-government-to-put-age-assurance-at-the-app-store-level)[^curran].
+  Google runs a store; Meta does not, and its proposal would hand the duty to those that do. Both have an interest in
+  where the duty lands.
+- **A regulator that enforces it.** Ofcom fined 12 adult services [over £6.8
+  million](https://ppc.land/ofcom-fined-12-porn-providers-over-6-8m-for-weak-or-missing-age-checks/)[^ppc-ofcom] in 2026
+  for letting children reach pornography. Of the hundred most popular such services in the United Kingdom,
+  ["61 have deployed age checks, and another 12 have blocked access to UK users"](https://ppc.land/ofcom-fined-12-porn-providers-over-6-8m-for-weak-or-missing-age-checks/)[^ppc-ofcom].
+  A dozen chose to block the country instead.
+- **The courts in France asked the question that this page asks.** In August 2026 the Constitutional Council struck down
+  a law that kept under-15s off social networks, and gave two reasons. The ban reached services whose danger was not
+  shown, and, as the Council put it, the law implied that ["toute personne, même majeure, fasse la preuve de son âge
+  avant d'y accéder"](https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm)[^france-conseil], every
+  person, an adult included, must prove their age before entering, and the legislature had set no limits on how. The
+  French words are quoted and the translation is ours. The reason a check on everybody is hard to defend is not that it
+  fails to work. It is that it makes everybody prove who they are.
+- **Germany has decided the other way.** In October 2026 the federal government adopted a plan that would
+  ["Kindern unter 13 Jahren die Nutzung sozialer Netzwerke grundsätzlich
+  untersagen"](https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)[^germany],
+  bar the use of social networks to children under 13 in principle (our translation), while Europe sets no minimum age,
+  and it will make its own digital wallet, "d-you", available from 2027 as a way to prove an age to a service. We give
+  it because it is a serious government doing what we argue against, and because it shows where the pressure is going:
+  the wallet is in the system, and the check in the app follows.
+- **Singapore has already put the check in the store.** From 1 April 2026 its app stores must
+  [stop users younger than 18](https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/)[^mddi-stores]
+  from downloading apps that are for adults, and all five of the designated stores did it. The same ministry is now
+  extending the duty to the social services, and has told Parliament that a service which will not introduce the
+  safeguards [may have its minimum age raised to
+  18](https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-strengthening-child-social-media-safeguards-against-online-grooming-of-minors-and-measures-restricting-harmful-accounts/)[^mddi-social].
+
 **Even a good check is a poor instrument.** A study presented at a security conference in 2026 put 1,635 people
 through an imaginary check, and recorded what they did. A box to tick was completed by [99 percent](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf)[^usenix].
 A [government identity document](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf) was completed by 18 to 27 percent, a code sent by e-mail by 86 percent, and a
@@ -412,6 +455,17 @@ Data that was never collected cannot be stolen.
 - **IDScan.net:** strangers had access to a part of its systems [for five
   months](https://idscan.net/notification-data-security-incident/)[^idscan]. The company scans identity documents for other
   businesses. Names, days of birth, and numbers of passports may be among the data.
+- **SugarBabies.co, a dating site:** 2.2 million files sat in a store that anybody could open, and among them were
+  [photographs of people holding their identity documents](https://www.expressvpn.com/research/sugarbabies-data-exposed)[^sugarbabies].
+  A researcher found them and told the company, which took the store offline. Nobody knows for how long it was open, or
+  whether anyone else looked. ExpressVPN, which published his report, says that the site is one of about a dozen services
+  whose names were on the folders.
+- **The same rules empty the store.** The government of Singapore was asked whether the companies that check ages may
+  keep what they see, use it for advertising, or pass it on. Its answer: they must
+  ["stop retaining the data when it is no longer needed for age assurance"](https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-prohibitions-on-misuse-of-identity-data-collected-by-social-media-age-assurance-providers-for-advertising-profiling-and-third-party-transfers/)[^mddi-retention],
+  and any other use "must comply with the PDPA requirements on consent and notification". That is the sound principle.
+  It is also all that stands between a record of your face and the advertising business, and it is a promise rather than
+  an empty store.
 
 ## What we conclude
 
@@ -575,9 +629,9 @@ corrected here, and the history of this file shows the change.
 
 ## Sources
 
-Each was read on 27 or 28 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page changes or
-is gone. For 16 of the 94 the Archive had none, and eight of those sixteen are live database queries that no archive
-can hold. The project keeps its own copy of every one of them.
+Each was read on 27, 28, or 29 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page
+changes or is gone. For 20 of the 104 the Archive had none, and eight of those twenty are live database queries that
+no archive can hold. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
 [^eu-kids]: European Commission, *Proposal for a Regulation (EU KIDS Act)*, COM(2026) 681 final, 17 September 2026, Articles 2(1)(e), 16(4), and 29(6): <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681>. [Stored copy](https://web.archive.org/web/20261001043208/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681)
@@ -673,3 +727,13 @@ can hold. The project keeps its own copy of every one of them.
 [^reuters-kids]: Reuters, *Meta and Google fund US kids groups as critics warn of social media risk*, carried by KSL, 2026, which reports the sponsorships and that the Family Online Safety Institute "receives the majority of its revenue from tech companies, including Google": <https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk>. The project keeps its own copy of the page as it was read on 28 December 2026.
 [^webxray]: webXray, *California Privacy Audit*, data collected March 2026, published 14 April 2026, parts I, II, and III, the methodology, and the note that the company "are not lawyers ourselves, thus nothing in this report represents a legal conclusion": <https://globalprivacyaudit.org/2026/california>. The project keeps its own copy of the page as it was read on 28 December 2026.
 [^ppc-audit]: PPC Land, *Audit finds Google, Meta and Microsoft set ad cookies after users opt out*, 14 April 2026, which carries the responses of the three companies to the audit: <https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/>. The project keeps its own copy of the page as it was read on 28 December 2026.
+[^ftc-google]: Federal Trade Commission, *FTC Will Require Google to Pay Record $1 Billion to Settle Charges It Violated Children's Privacy Law*, 2026: <https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law>. [Stored copy](https://web.archive.org/web/20261229020740/https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law)
+[^sugarbabies]: Jeremiah Fowler, *Over 2.2 Million Files Exposed in Database Associated with Multiple Dating and Companionship Platforms*, ExpressVPN research, December 2026: <https://www.expressvpn.com/research/sugarbabies-data-exposed>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
+[^mddi-retention]: Ministry of Digital Development and Information, Singapore, reply to Mr Gabriel Lam, Parliament sitting of 6 October 2026: <https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-prohibitions-on-misuse-of-identity-data-collected-by-social-media-age-assurance-providers-for-advertising-profiling-and-third-party-transfers/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
+[^sbs]: SBS News, *One year on, Australia's social media ban is being sidestepped*, December 2026, reporting the eSafety Commissioner, the Australian Associated Press, and Hannah Jarman of Deakin University: <https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq>. [Stored copy](https://web.archive.org/web/20261210120807/https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)
+[^curran]: Biometric Update, *Meta lobbies Canada's government to put age assurance at the app store level*, November 2025, which reports the Canadian Press and quotes Rachel Curran of Meta and Kareem Ghanem of Google: <https://www.biometricupdate.com/202511/meta-lobbies-canadas-government-to-put-age-assurance-at-the-app-store-level>. [Stored copy](https://web.archive.org/web/20260531211016/https://www.biometricupdate.com/202511/meta-lobbies-canadas-government-to-put-age-assurance-at-the-app-store-level)
+[^ppc-ofcom]: PPC Land, *Ofcom fined 12 porn providers over £6.8m for weak or missing age checks*, December 2026, reporting Ofcom's *Online Safety Act: Update on Industry Compliance 2026* of 7 December 2026: <https://ppc.land/ofcom-fined-12-porn-providers-over-6-8m-for-weak-or-missing-age-checks/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
+[^france-conseil]: Conseil constitutionnel, *Décision n° 2026-911 DC du 14 août 2026*, paragraphs 4, 11, 19, 20, and 22, in French; the words quoted here are our translation: <https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm>. [Stored copy](https://web.archive.org/web/20261224100912/https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm)
+[^germany]: Die Bundesregierung, *Eckpunkte für einen besseren Kinder- und Jugendmedienschutz*, 14 October 2026, in German; the words quoted here are the German of the page: <https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288>. [Stored copy](https://web.archive.org/web/20261110142324/https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)
+[^mddi-stores]: Ministry of Digital Development and Information, Singapore, reply to Ms Elysa Chen, Parliament sitting of 7 July 2026: <https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/>. [Stored copy](https://web.archive.org/web/20260715165156/https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/)
+[^mddi-social]: Ministry of Digital Development and Information, Singapore, reply to Mr Sharael Taha, Ms Cassandra Lee, and Ms Charlene Chen, on tiered access to social media by age: <https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-strengthening-child-social-media-safeguards-against-online-grooming-of-minors-and-measures-restricting-harmful-accounts/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
