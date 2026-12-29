@@ -1710,8 +1710,9 @@ session, and the compositor runs inside that session.
 - [3.1-11] XLibre MUST be packaged locally, with its provenance recorded under
   §18.3, until the package set provides it
 
-Not met ([3.1-10] to [3.1-13]): XLibre is not built, and no record names the
-protocols.
+Not met ([3.1-3], [3.1-10] to [3.1-13]): the theme of the login screen brings
+KWin and the desktop of Plasma, which the edition never starts. XLibre is not
+built, and no record names the protocols.
 
 Not decided: which edition offers the X11 session. XFCE has one. KDE Plasma has
 had none since version 6.8.
