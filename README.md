@@ -16,10 +16,10 @@ such laws, what they did with such data before, and who refuses. Section 18.12 h
 
 | you want to | read |
 |---|---|
-| know what the system is | the first pages of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
+| know what the system is | the opening of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
 | know whether it is for you | sections 1, 11, and 14 |
 | see what is known not to work yet | the list that `python3 scripts/docform.py --unmet` prints |
-| build the system from its source | not possible yet, see [below](#the-source) |
+| get the source of the system | not yet, see [below](#the-source) |
 | write a part of it | section 0, which holds everywhere, then the section about your part |
 | check a claim about security | sections 18 and 23.8 |
 | compare it with other systems | [`reference/specification-comparison.md`](reference/specification-comparison.md) |
@@ -34,26 +34,27 @@ every reference, and an index is on the
 
 ## How to read it
 
-Every requirement is a rule with a number that never changes, such as [9.1-2]. MUST and MUST NOT leave no
-choice, SHOULD can be set aside for a reason, and MAY permits.
+Every requirement is a rule with a number that never changes, such as [9.1-2]. A rule marked MUST or MUST NOT
+leaves no choice. One marked SHOULD can be set aside for a stated reason, and one marked MAY permits.
 
 - **Not met**: required, and not true of the system today
 - **Not decided**: an open question
 - **Not chosen**: considered and turned down, with the reason
 
-A rule without one of these is not a promise that somebody tested it. [`rule_register.tsv`](rule_register.tsv)
-has every rule with the way it was checked, and the result. The commits, scripts, and paths in it are those of the
-repository in which the system is built. That one is private. A public copy of it is being prepared, with most of the
-scripts and without the old commits, so the commit numbers are only for the maintainer.
+A state is what the text says about a rule. It is not evidence that anybody tested the system. For that, see
+[`rule_register.tsv`](rule_register.tsv), which gives every rule with the way it was checked and the result. The
+commits, scripts, and paths in it belong to the repository where the system is built, which is private. A public
+copy of that repository is being prepared, with most of the scripts and without the old commits, so the commit
+numbers in the register are of use to the maintainer alone.
 
 ## The source
 
 This repository has the text and not the system. The source of the system is in the repository `saxum`, which is private
 while its public copy is being prepared. That copy will have the instructions for building, and this page will lead to them.
 
-A build is not worth starting before version 0.4.0 of [nix-ninja](https://github.com/jdmanring/nix-ninja), the program
-that compiles the packages file by file, so that a build that was stopped can go on. No public cache has the
-finished packages either, so a build compiles nearly everything and takes many hours.
+A build waits on version 0.4.0 of [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the
+packages file by file, so that a build that was stopped can go on. That release does not exist yet. No public cache
+has the finished packages either, so a build compiles nearly everything and takes many hours.
 
 ## What is here
 
@@ -65,8 +66,8 @@ finished packages either, so a build compiles nearly everything and takes many h
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | how people work together here |
-| [`reviews/`](reviews/) | proposals, what the editor thinks of each, and how to improve or rebut that |
-| [`reference/`](reference/) | measurements, and a comparison with the specifications of other systems |
+| [`reviews/`](reviews/) | proposals, what the editor thinks of each, and how to improve or rebut that judgment |
+| [`reference/`](reference/) | measurements, readings, and a comparison with the specifications of other systems |
 | [`scripts/`](scripts/) | two programs: one checks the text, and one makes the web page and the book |
 | [`figures/`](figures/) | the drawings, as text |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
