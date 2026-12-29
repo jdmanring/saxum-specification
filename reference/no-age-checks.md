@@ -555,7 +555,7 @@ computer.
   no store, and no website.
 - Where a law demands such a check and leaves no exception, we do not offer Saxum Linux for download. We do not add
   the check. The page with the download will say so, and nobody's address is looked up, because that would take the
-  data that we refuse to collect. By our reading this is Brazil from March 2027, when its regulator begins
+  data that we refuse to collect. By our reading this is Brazil from 18 March 2027, the day its regulator begins
   to check whether providers comply, and Illinois from 2028.
 - We cannot forbid the use of the system in a place. The licenses of parts such as the Linux kernel do not let us
   add restrictions. Whoever wants a check can build a copy with one.
@@ -720,8 +720,8 @@ corrected here, and the history of this file shows the change.
   ["remove harmful features and functionalities"](https://5rightsfoundation.com/wp-content/uploads/2026/02/5rights_AgeAssurance_FINAL.pdf)[^rights5],
   and a check ["can play a key complementary role within a broader safe-by-design approach"](https://5rightsfoundation.com/wp-content/uploads/2026/02/5rights_AgeAssurance_FINAL.pdf)[^rights5].
   It calls excluding children instead of designing for them ["a cynical choice"](https://5rightsfoundation.com/wp-content/uploads/2026/02/5rights_AgeAssurance_FINAL.pdf)[^rights5],
-  and it tells policymakers that a check must ["not replace other design changes"](https://5rightsfoundation.com/wp-content/uploads/2026/02/5rights_AgeAssurance_FINAL.pdf)[^rights5],
-  and its checklist asks the maker of a product ["to reduce compulsive and exploitative product
+  and it tells policymakers that a check must ["not replace other design changes"](https://5rightsfoundation.com/wp-content/uploads/2026/02/5rights_AgeAssurance_FINAL.pdf)[^rights5].
+  Its checklist for makers asks them ["to reduce compulsive and exploitative product
   features"](https://childrightsbydesign.5rightsfoundation.com/page/checklist/)[^crbd].
 - Ask for a safety standard rather than a gate. The OECD compared the national approaches that exist and set out
   eight components of safety by design for children: age assurance, design around the child, finding and preventing
