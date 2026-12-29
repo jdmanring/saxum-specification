@@ -503,7 +503,7 @@ The people who want these laws have reasons, and some of them are good. These ar
 
 ## What happens to proof of age
 
-Nothing collected is nothing to lose.
+Data that was never collected cannot be stolen.
 
 - **Discord:** about [70,000 people may have had photos of their identity cards
   exposed](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)[^discord].
@@ -516,11 +516,11 @@ Nothing collected is nothing to lose.
   A researcher found them and told the company, which took the store offline. Nobody knows for how long it was open, or
   whether anyone else looked. ExpressVPN, which published his report, says that the site is one of about a dozen services
   whose names were on the folders.
-- **The same rules keep the store short.** The government of Singapore was asked whether the companies that check ages may
-  keep what they see, use it for advertising, or pass it on. Its answer: they must
+- **A retention rule limits the store; it does not close it.** The government of Singapore was asked whether the companies
+  that check ages may keep what they see, use it for advertising, or pass it on. Its answer: they must
   ["stop retaining the data when it is no longer needed for age assurance"](https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-prohibitions-on-misuse-of-identity-data-collected-by-social-media-age-assurance-providers-for-advertising-profiling-and-third-party-transfers/)[^mddi-retention],
   and any other use "must comply with the PDPA requirements on consent and notification". That is the right principle,
-  and it is the only thing standing between a record of your face and the advertising business.
+  but it is a rule about how long the store stays open, not a reason the store cannot leak.
 
 ## What follows
 
