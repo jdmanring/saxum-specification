@@ -52,9 +52,9 @@ numbers in the register are of use to the maintainer alone.
 This repository has the text and not the system. The source of the system is in the repository `saxum`, which is private
 while its public copy is being prepared. That copy will have the instructions for building, and this page will lead to them.
 
-A build waits on version 0.4.0 of [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the
-packages file by file, so that a build that was stopped can go on. That release does not exist yet. No public cache
-has the finished packages either, so a build compiles nearly everything and takes many hours.
+A build waits on [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the packages file by
+file, so that a build that was stopped can go on. No public cache has the finished packages either, so a build
+compiles nearly everything and takes many hours.
 
 ## What is here
 
