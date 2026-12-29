@@ -282,8 +282,13 @@ chief executive, said this on the earnings call:
 > our 18 and over cohort is growing at over 50%, and this cohort [monetizes 40% higher than younger
 > cohorts](https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)[^roblox].
 
-That is a firm in public putting a number on a verified adult while it answers a lawsuit about children. The quote is
-the reporter's transcription of the call; the shareholder letter itself could not be read here.
+That is a firm in public putting a number on a verified adult while it answers a lawsuit about children. The company
+announced the requirement on its own newsroom, calling it the ["first online gaming platform to require facial age
+checks to access chat"](https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat)[^roblox-news]
+and saying that images are "deleted immediately after processing". The same company wrote a year later that its safety
+measures ["costs us engagement in the short term"](https://about.roblox.com/newsroom/2026/12/want-to-protect-kids-online-dont-push-them-off-the-safest-platforms)[^roblox-answer]
+and "were the right things to do". We give that because it cuts against what the numbers above say. The figures and the
+quote are the reporter's, taken from the shareholder letter and the call; the letter itself could not be read here.
 
 ## Does it protect children?
 
@@ -353,7 +358,11 @@ We want children to be safe, and so do the people who object to these laws. The 
   15-year-olds](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs] were still using the
   services. A researcher at Deakin University, Hannah Jarman, asked the children herself: ["A majority of them weren't
   actually asked to verify their age"](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs],
-  and more than nine in ten of the 12 to 17-year-olds she surveyed said that nothing had changed. TikTok was fined
+  and more than nine in ten of the 12 to 17-year-olds she surveyed said that nothing had changed. The commissioner's
+  own six-month report says the same in its words: ["patterns of social media account ownership and use have remained
+  relatively stable"](https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)[^esafety],
+  and the conditions for real change ["are not yet in place"](https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)[^esafety].
+  TikTok was fined
   A$364,000 over documents it is accused of holding back. Meta says that it has removed access to 1.5 million profiles
   that broke the rule. The Parliament passed a wider law the same month, a duty of care that takes effect in November
   2027, and the researcher named that, not the ban, as the better instrument.
@@ -686,7 +695,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27, 28, or 29 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page
-changes or is gone. For 23 of the 109 the Archive had none, and eight of those twenty-three are live database queries that
+changes or is gone. For 28 of the 112 the Archive had none, and eight of those twenty-eight are live database queries that
 no archive can hold. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
@@ -798,3 +807,6 @@ no archive can hold. The project keeps its own copy of every one of them.
 [^influencers-time]: Influencers Time, *TikTok COPPA age-assurance rules squeeze ad targeting*, 2026, a publication that ranks influencer agencies and cites agency media buyers for the price difference: <https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^cdt-settlement]: Center for Democracy and Technology, *To comply with its settlement, Meta will have to age verify everyone*, 2026, reading the consent judgment in No. 4:23-cv-05448-YGR (N.D. Cal.): <https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/>. The Archive had none, and the page refused a reader, so the project keeps its own copy of the text as it was read on 29 December 2026.
 [^mozilla]: Mozilla, *Pragmatic principles for more rights-respecting age assurance architectures*, 17 September 2026: <https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/>. [Stored copy](https://web.archive.org/web/20261207040737/https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)
+[^esafety]: eSafety Commissioner, Australia, *Six Months On: snapshot of the evaluation of the social media age restrictions*, updated 10 December 2026: <https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot>. [Stored copy](https://web.archive.org/web/20261220182125/https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)
+[^roblox-news]: Roblox, *Roblox requires age checks, limits minor and adult chat*, 4 November 2025, its own announcement: <https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
+[^roblox-answer]: Roblox, *Want to protect kids online? Don't push them off the safest platforms*, December 2026: <https://about.roblox.com/newsroom/2026/12/want-to-protect-kids-online-dont-push-them-off-the-safest-platforms>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
