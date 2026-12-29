@@ -271,6 +271,20 @@ app store monetization
 ecosystem."](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]
 The court wrote that in favor of the law of Texas, as a reason why the state may regulate app stores.
 
+**Roblox**, a platform of games that children play, put a face check in front of every user and then told its
+investors what the check had found. By 31 January 2026, [45 percent of its daily users had
+completed one](https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)[^roblox], and of those 45 percent,
+[27 percent were over 18](https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)[^roblox]. The check came after the
+attorneys general of Texas, Kentucky, and Louisiana sued the company over the safety of children. David Baszucki, its
+chief executive, said this on the earnings call:
+
+> We have been able to find a bigger growth opportunity in the 18-plus demographic than previously assumed. We estimate
+> our 18 and over cohort is growing at over 50%, and this cohort [monetizes 40% higher than younger
+> cohorts](https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)[^roblox].
+
+That is a firm in public putting a number on a verified adult while it answers a lawsuit about children. The quote is
+the reporter's transcription of the call; the shareholder letter itself could not be read here.
+
 ## Does it protect children?
 
 We want children to be safe, and so do the people who object to these laws. The question is whether this does it.
@@ -362,6 +376,29 @@ We want children to be safe, and so do the people who object to these laws. The 
   person, an adult included, must prove their age before entering, and the legislature had set no limits on how. The
   French words are quoted and the translation is ours. The reason a check on everybody is hard to defend is not that it
   fails to work. It is that it makes everybody prove who they are.
+
+**The check decides what an advertisement is worth.** A firm that sells age checks to advertisers says that until a
+user is shown to be an adult, the safe treatment is
+["a contextual, non-personalized ad"](https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/)[^xident],
+and that ["the absence of a reliable adult signal is now a monetization
+event"](https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/)[^xident]. That firm is
+selling a service, and says so in its own words. A publication that ranks influencer agencies reports from agency
+media buyers that delivery to a restricted segment runs ["15-30% higher
+CPMs"](https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/)[^influencers-time] than
+the same audience does when it can be targeted, and that the price rises because advertisers compete for ["a narrower
+pool of verifiably-adult, interest-matchable
+users"](https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/)[^influencers-time]. So
+the user worth most to an advertiser is the one a platform can place as an adult. The Center for Democracy and
+Technology, reading the settlement that Meta signed, finds that it
+[creates a strong incentive for users to submit to whatever age assurance methods Meta
+imposes](https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/)[^cdt-settlement],
+because a user who is not assessed within 14 days is treated as a teenager. It sets [no comparable ceiling on the
+mistakes that hit
+adults](https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/)[^cdt-settlement],
+who wait, under the restrictions for teenagers, for an appeal to be heard. And the duty to delete covers data collected
+["for the sole purpose"](https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/)[^cdt-settlement]
+of the check, so whatever a company already held for advertising stays. None of this proves why a company wants a law.
+It shows what a law makes possible, and who is paid when the answer is yes.
 - **Germany has decided the other way.** In October 2026 the federal government adopted a plan that would
   ["Kindern unter 13 Jahren die Nutzung sozialer Netzwerke grundsätzlich
   untersagen"](https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)[^germany],
@@ -502,6 +539,9 @@ computer.
   to check whether providers comply, and Illinois from 2028.
 - We cannot forbid the use of the system in a place. The licenses of parts such as the Linux kernel do not let us
   add restrictions. Whoever wants a check can build a copy with one.
+- We do not go quiet about what the checks are for. A check sorts people into those an advertiser will pay more for and
+  those it will not, and every firm that sells advertising is paid to know the difference. Where there is a better way,
+  it is a product that is safe by design, and we will build that instead.
 
 ## Who refuses, and who objects
 
@@ -573,7 +613,9 @@ ours too: "We don't want to know the user's birthday because a username and birt
 A page that exaggerates helps those it is written against. So:
 
 - We found no case in which a company was shown to have used the result of an age check for advertising.
-- No document that we found shows a company planning it.
+- No document that we found shows a company planning it. Nobody announces that plan. What companies announce is the
+  money: a check, they say, finds the adults, and the adults pay better. Whether that was the reason for the campaign,
+  no record says, and we do not claim it.
 - The settlement between Meta and the states forbids Meta to use what it collects to find children under 13 for
   ["ads targeting and delivery"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent]. What it collects to check
   the age of others has to be deleted soon after. But these limits ["shall not pertain to the user's stated date of birth, stated
@@ -630,7 +672,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27, 28, or 29 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page
-changes or is gone. For 20 of the 104 the Archive had none, and eight of those twenty are live database queries that
+changes or is gone. For 23 of the 108 the Archive had none, and eight of those twenty-three are live database queries that
 no archive can hold. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
@@ -737,3 +779,7 @@ no archive can hold. The project keeps its own copy of every one of them.
 [^germany]: Die Bundesregierung, *Eckpunkte für einen besseren Kinder- und Jugendmedienschutz*, 14 October 2026, in German; the words quoted here are the German of the page: <https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288>. [Stored copy](https://web.archive.org/web/20261110142324/https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)
 [^mddi-stores]: Ministry of Digital Development and Information, Singapore, reply to Ms Elysa Chen, Parliament sitting of 7 July 2026: <https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/>. [Stored copy](https://web.archive.org/web/20260715165156/https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/)
 [^mddi-social]: Ministry of Digital Development and Information, Singapore, reply to Mr Sharael Taha, Ms Cassandra Lee, and Ms Charlene Chen, on tiered access to social media by age: <https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-strengthening-child-social-media-safeguards-against-online-grooming-of-minors-and-measures-restricting-harmful-accounts/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
+[^roblox]: TechCrunch, *Here's how Roblox's age checks work*, 6 February 2026, which reports the figures from the company's fourth-quarter shareholder letter and quotes David Baszucki, its chief executive, from the earnings call: <https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/>. [Stored copy](https://web.archive.org/web/20261218025436/https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/)
+[^xident]: Xident, *Age assurance as the ad-revenue switch*, 2026, a vendor of age checks writing for advertisers: <https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
+[^influencers-time]: Influencers Time, *TikTok COPPA age-assurance rules squeeze ad targeting*, 2026, a publication that ranks influencer agencies and cites agency media buyers for the price difference: <https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
+[^cdt-settlement]: Center for Democracy and Technology, *To comply with its settlement, Meta will have to age verify everyone*, 2026, reading the consent judgment in No. 4:23-cv-05448-YGR (N.D. Cal.): <https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/>. The Archive had none, and the page refused a reader, so the project keeps its own copy of the text as it was read on 29 December 2026.
