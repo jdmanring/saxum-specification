@@ -668,11 +668,25 @@ corrected here, and the history of this file shows the change.
   Colorado and California.
 - Ask them one question: where in the text is it forbidden to use the age for advertising, and who checks that?
 - Set limits for your children yourself. No company has to know how old they are.
+- Ask for the better tool where a check is coming anyway. Mozilla, which makes Firefox, told policymakers in 2026 what
+  such a design would require: the sites and apps that know what they hold should decide what a child may see, the
+  check should happen locally on the device rather than at a broker for every service, and the person should decide
+  whether an answer is shared at all, because ["enforcing restrictions at the device level on what people can or cannot
+  do
+  online"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla]
+  breaks the trust a person has in their own computer. It also says that a law can push a system toward
+  ["the dominance of Apple and Google"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla]
+  and ["disadvantage open source competitors"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla],
+  which is the same worry this page has. The one thing Mozilla calls better than any of that is a parent who attests to
+  a child's age when setting the device up, since it ["can be a lower-risk approach suitable in many
+  contexts"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla].
+  It also says plainly that no design removes every risk: there is ["no age assurance system that mitigates all
+  risks"](https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)[^mozilla].
 
 ## Sources
 
 Each was read on 27, 28, or 29 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page
-changes or is gone. For 23 of the 108 the Archive had none, and eight of those twenty-three are live database queries that
+changes or is gone. For 23 of the 109 the Archive had none, and eight of those twenty-three are live database queries that
 no archive can hold. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
@@ -783,3 +797,4 @@ no archive can hold. The project keeps its own copy of every one of them.
 [^xident]: Xident, *Age assurance as the ad-revenue switch*, 2026, a vendor of age checks writing for advertisers: <https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^influencers-time]: Influencers Time, *TikTok COPPA age-assurance rules squeeze ad targeting*, 2026, a publication that ranks influencer agencies and cites agency media buyers for the price difference: <https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^cdt-settlement]: Center for Democracy and Technology, *To comply with its settlement, Meta will have to age verify everyone*, 2026, reading the consent judgment in No. 4:23-cv-05448-YGR (N.D. Cal.): <https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/>. The Archive had none, and the page refused a reader, so the project keeps its own copy of the text as it was read on 29 December 2026.
+[^mozilla]: Mozilla, *Pragmatic principles for more rights-respecting age assurance architectures*, 17 September 2026: <https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/>. [Stored copy](https://web.archive.org/web/20261207040737/https://blog.mozilla.org/netpolicy/2026/09/17/pragmatic-principles-for-more-rights-respecting-age-assurance-architectures/)
