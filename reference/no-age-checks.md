@@ -362,16 +362,18 @@ We want children to be safe, and so do the people who object to these laws. The 
   measured it herself. The share of under-16s holding an account [fell from 52.4 percent to 42.1
   percent](https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project)[^esafety-media]
   in the first three months, and the share using such a service at all fell from 85.9 percent to 81.5 percent. Most who had an
-  account kept it, and the reason given most often was that [platforms had not yet checked their
-  age](https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/early-days-early-insights-three-months-report)[^esafety-three]:
-  about half of them said so, and reliance on workarounds was small. The commissioner's conclusion is blunt: ["platform
-  implementation remains
-  ineffective"](https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/early-days-early-insights-three-months-report)[^esafety-three].
+  account kept it, and the reason given most often was that [the platform "hadn't yet asked them to confirm their
+  age"](https://www.esafety.gov.au/sites/default/files/2026-11/SMMA_Evaluation_Understanding_experiences_of_social_media_age_restrictions_update.pdf)[^esafety-three]:
+  half of them said so, and other ways around the rule, such as a parent's help or a VPN, were rarer than that. The
+  report's own conclusion is that [early outcomes "are being shaped by ineffective implementation of age assurance
+  measures by
+  platforms"](https://www.esafety.gov.au/sites/default/files/2026-11/SMMA_Evaluation_Understanding_experiences_of_social_media_age_restrictions_update.pdf)[^esafety-three].
   At six months account ownership and use had [stayed where they
   were](https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)[^esafety],
   and the conditions for real change ["are not yet in place"](https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)[^esafety].
-  One unintended effect: among children who used social media, the parents who did not know went from one in four to
-  one in three. TikTok was fined
+  One unintended effect, in the report's words: the parents who did not know their child had used social media in the
+  past four weeks [rose from 23.3 percent to 33.3
+  percent](https://www.esafety.gov.au/sites/default/files/2026-11/SMMA_Evaluation_Understanding_experiences_of_social_media_age_restrictions_update.pdf)[^esafety-three]. TikTok was fined
   A$364,000 over documents it is accused of holding back. Meta says that it has removed access to 1.5 million profiles
   that broke the rule. The Parliament passed a wider law the same month, a duty of care that takes effect in November
   2027, and the researcher named that, not the ban, as the better instrument.
@@ -819,5 +821,5 @@ no archive can hold. The project keeps its own copy of every one of them.
 [^esafety]: eSafety Commissioner, Australia, *Six Months On: snapshot of the evaluation of the social media age restrictions*, updated 10 December 2026: <https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot>. [Stored copy](https://web.archive.org/web/20261220182125/https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)
 [^roblox-news]: Roblox, *Roblox requires age checks, limits minor and adult chat*, 4 November 2025, its own announcement: <https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
 [^roblox-answer]: Roblox, *Want to protect kids online? Don't push them off the safest platforms*, December 2026: <https://about.roblox.com/newsroom/2026/12/want-to-protect-kids-online-dont-push-them-off-the-safest-platforms>. The Archive had none, and the project keeps its own copy of the page as it was read on 29 December 2026.
-[^esafety-three]: eSafety Commissioner, Australia, *Early days, early insights: Understanding experiences of social media age restrictions at the three-month follow-up*, last updated 6 November 2026; the words quoted here are from the recording of the findings that the page carries: <https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/early-days-early-insights-three-months-report>. The Archive had none when it was read on 29 December 2026, and the project keeps its own copy of the page.
-[^esafety-media]: eSafety Commissioner, Australia, media release *Early insights from eSafety's comprehensive evaluation project*, 31 July 2026, which gives the figures as 52.4 percent and 42.1 percent: <https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project>. [Stored copy](https://web.archive.org/web/20261202231939/https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project)
+[^esafety-three]: eSafety Commissioner, Australia, *Early days, early insights: Understanding experiences of social media age restrictions at the three-month follow-up*, reissued 6 November 2026, the report itself (PDF), which gives the reasons for retained accounts at 50.2, 37.1, and 18.2 percent and the parental-awareness figures at 23.3 and 33.3 percent: <https://www.esafety.gov.au/sites/default/files/2026-11/SMMA_Evaluation_Understanding_experiences_of_social_media_age_restrictions_update.pdf>. The project keeps the report's text, read from a copy of the PDF saved on 29 December 2026, with its line numbers noted.
+[^esafety-media]: eSafety Commissioner, Australia, media release *Early insights from eSafety's comprehensive evaluation project*, 31 July 2026, which gives the figures as 52.4 percent and 42.1 percent: <https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project>. The project keeps the page's text, read from a copy printed on 29 December 2026.
