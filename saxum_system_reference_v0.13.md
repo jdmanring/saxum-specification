@@ -4576,11 +4576,13 @@ ask the desktop yet (§9.3). Gaming and streaming cannot be tested yet, because
 no edition has the NVIDIA driver. The other classes of §1 have no criterion of
 their own. The user guide is on every edition, and lacks three chapters:
 sharing the machine, keeping it safe, and the one for administrators. The
-commands of this project have no manual pages. The instructions for building
-are written, nobody has followed them with an empty store, and the source is
-not public.
+commands of this project have manual pages, and the build checks them. The
+services have none. The instructions for building are written, nobody has
+followed them with an empty store, and the source is not public.
 
-Not met ([14-6]): three programs of binutils are installed without their pages.
+Not met ([14-6]): no edition that has been built can show a manual page. The
+program for it, mandoc, is part of every edition from the next build on. Three
+programs of binutils are installed without their pages.
 
 Not met ([14-8]): the chapters about the password and about adding software do
 not say what a person sees when it worked, or what to do when it did not.
@@ -5187,7 +5189,7 @@ address, so no installed machine reads it yet.
 Not met ([18.2-5], [18.2-12], [18.2-21]): a firewall is defined, and no edition
 has been built with it. The action that cuts every connection is a command,
 `saxum-network`, and the control center does not have it. The status report has
-no such list.
+the list, and it has not been read on a built system.
 
 The disk of a test machine has a mark. Remote login without a password needs
 that mark and a virtual machine, so such a disk is not open when real hardware
