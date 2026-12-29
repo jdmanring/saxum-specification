@@ -711,7 +711,7 @@ corrected here, and the history of this file shows the change.
   use"](https://publicknowledge.org/weighing-in-on-the-age-verification-debate-risk-based-approaches-to-minimizing-harm-for-child-users/)[^pk],
   not the content behind the gate, and warns that a badly built mandate risks ["entrenching dominant
   platforms"](https://publicknowledge.org/weighing-in-on-the-age-verification-debate-risk-based-approaches-to-minimizing-harm-for-child-users/)[^pk].
-  5Rights, a British group, puts age assurance last among eleven principles and calls it a means ["not as a tool for
+  5Rights, a British group, calls age assurance a means of enabling age-appropriate services ["not as a tool for
   exclusion"](https://5rightsfoundation.com/resource/age-assurance-as-a-spectrum-a-risk-based-approach-from-a-european-perspective/)[^rights5],
   and its checklist asks the maker of a product ["to reduce compulsive and exploitative product
   features"](https://childrightsbydesign.5rightsfoundation.com/page/checklist/)[^crbd].
@@ -721,9 +721,10 @@ corrected here, and the history of this file shows the change.
   to a culture of safety and the mitigation of harm. The United States government went further in 2024, when a task
   force of its commerce and health departments named [ten practices for the companies that run a
   service](https://www.ntia.gov/press-release/2024/kids-online-health-and-safety-task-force-announces-recommendations-and-best-practices-safe-internet)[^ntia],
-  and not one of them asks a person to prove an age. They are about the product: an experience suited to a young user,
-  privacy by default, fewer features that invite endless use, no "likes" for children unless someone turns them on,
-  parental controls that can be understood, and data open to independent researchers.
+  and not one of them asks a person to prove an age. They are about the product: experiences designed for young users,
+  privacy by default, fewer features that invite excessive use, "likes" and social comparison limited for children
+  unless someone changes the setting, parental controls that can be understood, and data open to independent
+  researchers.
 
 ## Sources
 
