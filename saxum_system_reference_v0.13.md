@@ -1663,7 +1663,8 @@ other distributions, and is meant to become the primary desktop.
   does not compile against libxfce4ui 4.21.8
 - [3.1-3] the edition MUST NOT carry KDE applications. XFCE and GTK programs
   fill the roles, which include an image viewer, an archive tool, a calculator,
-  and a document viewer
+  and a document viewer. This is about what comes with the edition. Whoever
+  wants a KDE application can install it
 - [3.1-13] it MUST be recorded which Wayland protocols each part of the edition
   needs, and which compositors offer them. For one that only xfwl4 offers, the
   record MUST say what would replace it. Nobody can otherwise say what a

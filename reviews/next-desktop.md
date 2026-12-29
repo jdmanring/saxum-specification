@@ -316,7 +316,7 @@ None.
 - **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
 - **[2.1-24]** (not checked) a person MUST be able to hold back all notices that are not urgent, or those of one program, and to read afterward what was held back
 - **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private to XFCE. labwc, the other candidate, is not shipped
-- **[3.1-3]** (not met) the edition MUST NOT carry KDE applications. XFCE and GTK programs fill the roles, which include an image viewer, an archive tool, a calculator, and a document viewer
+- **[3.1-3]** (not met) the edition MUST NOT carry KDE applications. XFCE and GTK programs fill the roles, which include an image viewer, an archive tool, a calculator, and a document viewer. This is about what comes with the edition. Whoever wants a KDE application can install it
 - **[3.1-12]** (not met) The system MUST provide all three, by decision of the system owner.
 - **[3.1-13]** (not met) it MUST be recorded which Wayland protocols each part of the edition needs, and which compositors offer them. For one that only xfwl4 offers, the record MUST say what would replace it. Nobody can otherwise say what a different compositor would break
 - **[3.1-14]** (not checked) where a desktop offers both, a setting that both sessions can carry out MUST hold in both. The settings that hold in only one MUST be listed
