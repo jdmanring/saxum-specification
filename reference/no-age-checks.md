@@ -151,7 +151,7 @@ expression"](https://blogs.microsoft.com/on-the-issues/2024/01/16/youth-online-s
 [privacy statement](https://www.microsoft.com/en-us/privacy/privacystatement)[^ms-privacy] says that it takes "age range signals
 received from app stores", and that it may share age groups with apps of others, as a protection. Its [lobbying
 report](https://lda.gov/filings/public/filing/ad3bb2ee-1374-49e2-b90c-be6f247cfad8/print/)[^lda-ms] names the federal bill
-on app stores, and does not say for or against.
+on app stores, H.R. 3149, and does not say for or against.
 
 Microsoft also backed a bill that prepares the ground. In January 2024 its president wrote about the Kids Online
 Safety Act: ["Microsoft supports this legislation, encourages its
@@ -498,4 +498,4 @@ is gone. For 16 of the 80 it had none. The project keeps copies of all of them.
 [^google-play]: Google, *Play Age Signals*, documentation for developers: <https://developer.android.com/google/play/age-signals/overview>. [Stored copy](https://web.archive.org/web/20261228011821/https://developer.android.com/google/play/age-signals/overview)
 [^apple-license]: Apple, *Apple Developer Program License Agreement*, as it stood on 28 December 2026: <https://developer.apple.com/support/terms/apple-developer-program-license-agreement/>. [Stored copy](https://web.archive.org/web/20261228152958/https://developer.apple.com/support/terms/apple-developer-program-license-agreement/)
 [^xbox]: Microsoft, *Age Verification in the UK and Xbox's Ongoing Commitment to Player Safety*, 28 July 2025: <https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/>. [Stored copy](https://web.archive.org/web/20261223192259/https://news.xbox.com/en-us/2025/07/28/xbox-age-verification-uk/)
-[^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, as it stood on 24 March 2026, section on the Arabella network: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
+[^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, last changed on 24 March 2026 by GitHub's record, section on the Arabella network: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
