@@ -303,8 +303,8 @@ A person can now say no to all of it at once. California requires a business to 
 refusal, and webXray, a privacy company, put the signal to the test in March 2026: [7,634 sites popular in
 California](https://globalprivacyaudit.org/2026/california)[^webxray], each loaded twice, once with the signal and once
 without. [55 percent of them](https://globalprivacyaudit.org/2026/california)[^webxray] still set an advertising cookie
-with the refusal sent. Google did so on 86 in a hundred of the occasions that it would have without the signal,
-Microsoft on 50, and [Meta's pixel carries no check for the signal at
+with the refusal sent. Google did so on [86 in a hundred](https://globalprivacyaudit.org/2026/california)[^webxray] of the occasions
+that it would have without the signal, Microsoft on [50](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit], and [Meta's pixel carries no check for the signal at
 all](https://globalprivacyaudit.org/2026/california)[^webxray]: it loads, counts the visit, and sets its cookie whatever
 the browser was told. The companies answered that the work misunderstands them. Meta called it ["a marketing
 ploy"](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit], Google a
