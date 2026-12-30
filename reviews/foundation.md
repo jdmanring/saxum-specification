@@ -185,9 +185,11 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (in part) is refused in part. The same number stands in part 7, accepted.
+
 | idea | what it is | why |
 |---|---|---|
-| SIX-12 | A fork of SixOS of our own | For it: we could change everything. Against it: a fork of the whole build layer is work without end for one person. A fixed revision and a list of patches do the same while the list is short. Rebutted in a rehearsal by an AI system, 2026-12-26: it is not short, because it grew from 10 to 15. That is right. The editor proposes a number: at 20 patches the question is opened again, and the count stands in this table. A fork is still turned down today, because the parts of SixOS that reach the system are to be written again anyway |
+| SIX-12 (in part) | A fork of SixOS of our own | For it: we could change everything. Against it: a fork of the whole build layer is work without end for one person. A fixed revision and a list of patches do the same while the list is short. Rebutted in a rehearsal by an AI system, 2026-12-26: it is not short, because it grew from 10 to 15. That is right. The editor proposes a number: at 20 patches the question is opened again, and the count stands in this table. A fork is still turned down today, because the parts of SixOS that reach the system are to be written again anyway |
 
 ## Part 6: given to another project
 

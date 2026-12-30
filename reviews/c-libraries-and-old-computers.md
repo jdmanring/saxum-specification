@@ -199,16 +199,18 @@ Not in this form. Only an answer to what stands behind **To remove** helps:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (in part) is refused in part. The same number stands in part 7, accepted.
+
 | idea | what it is | why |
 |---|---|---|
-| 32bit-3 | glibc only for programs that need it | Glibc only for single programs. For it: less memory, and fewer places for a flaw. Against it: the desktops, the graphics driver, and Steam need it, so it would be everywhere anyway |
+| 32bit-3 (in part) | glibc only for programs that need it | Glibc only for single programs. For it: less memory, and fewer places for a flaw. Against it: the desktops, the graphics driver, and Steam need it, so it would be everywhere anyway |
 | 32bit-8 | A small desktop of our own | For it: control over every megabyte. Against it: neXtFCE is that desktop. The order in which its parts start is kept as [21.7-5] |
 | 32bit-22 | A list of what changes in the kernel and what it means for old computers | For it: we do patch the kernel, and an old machine notices what arrives. Against it: [18.3-22] records each patch we carry, which is not the same as a ledger of what arrives from upstream. Kept: the per-patch record. The intake ledger would be a second list, and nobody has asked what decision it would change |
 | 32bit-23 | Proof that nobody needs a piece of code before it is removed | For it: old drivers would not be lost. Against it: we remove nothing from the kernel |
 | 32bit-30 | How programs with two kinds of Qt interface share their inner part | For it: less work done twice. Against it: we write no program with two interfaces |
-| 32bit-42 | A serious failure cannot be talked down, whatever machine it is on | Five words for the grades. For it: everybody sees at once how bad a failure is. Against it: only one line decides anything, the one between what can be excepted and what cannot |
+| 32bit-42 (in part) | A serious failure cannot be talked down, whatever machine it is on | Five words for the grades. For it: everybody sees at once how bad a failure is. Against it: only one line decides anything, the one between what can be excepted and what cannot |
 | 32bit-43 | Ways of working for whoever writes the code | For it: agents need rules. Against it: each repository has them in a file of its own |
-| duallibc-1 | Three groups of programs: a static one for starting and repair, system services on a shared musl, and applications on glibc | The second. For it: small services would share one small library in memory. Against it: that would save little, and the message bus, polkit, and the network services are written for glibc. Decided by James (§1). Kept: starting, stopping, and the emergency shell work without glibc ([1-12]) |
+| duallibc-1 (in part) | Three groups of programs: a static one for starting and repair, system services on a shared musl, and applications on glibc | The second. For it: small services would share one small library in memory. Against it: that would save little, and the message bus, polkit, and the network services are written for glibc. Decided by James (§1). Kept: starting, stopping, and the emergency shell work without glibc ([1-12]) |
 | duallibc-7 | The system services move to a shared musl in steps | For it: each step could be tested alone. Against it: these are the steps to the second group of duallibc-1. The first of them, the static programs for the start, is kept as [1-12] |
 
 ## Part 6: given to another project

@@ -1,6 +1,6 @@
 # The text console
 
-`text-console.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`text-console.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -164,9 +164,11 @@ None.
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (in part) is refused in part. The same number stands in part 7, accepted.
+
 | idea | what it is | why |
 |---|---|---|
-| console-13 | A console that is too small or has no font still works | A chain of four terminals that replace each other. For it: one always works. Against it: the text console is there without any of them |
+| console-13 (in part) | A console that is too small or has no font still works | A chain of four terminals that replace each other. For it: one always works. Against it: the text console is there without any of them |
 
 ## Part 6: given to another project
 

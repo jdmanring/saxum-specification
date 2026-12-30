@@ -1,6 +1,6 @@
 # CMMC and NIST SP 800-171
 
-`cmmc.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`cmmc.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -186,10 +186,12 @@ None.
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (in part) is refused in part. The same number stands in part 7, accepted.
+
 | idea | what it is | why |
 |---|---|---|
-| CM-2 | A strict configuration for such companies | [18.10-14]. A setting with the name CMMC. For it: a company looks for that word. Against it: a company is certified and never a system, and strict settings that only one switch brings are missing for everybody else. Kept: the report says for each requirement what this machine shows |
-| CM-2 | A strict configuration for such companies | §18.5. A promised time for fixes. For it: it is the first thing that a careful buyer reads. Against it: one person cannot keep it. Kept: afterward the notes say how long it took ([18.5-11]) |
+| CM-2 (in part) | A strict configuration for such companies | [18.10-14]. A setting with the name CMMC. For it: a company looks for that word. Against it: a company is certified and never a system, and strict settings that only one switch brings are missing for everybody else. Kept: the report says for each requirement what this machine shows |
+| CM-2 (in part) | A strict configuration for such companies | §18.5. A promised time for fixes. For it: it is the first thing that a careful buyer reads. Against it: one person cannot keep it. Kept: afterward the notes say how long it took ([18.5-11]) |
 
 ## Part 6: given to another project
 

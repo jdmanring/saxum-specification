@@ -1,6 +1,6 @@
 # The next desktop: neXtFCE
 
-`next-desktop.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`next-desktop.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -203,9 +203,11 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (in part) is refused in part. The same number stands in part 7, accepted.
+
 | idea | what it is | why |
 |---|---|---|
-| XA-15 | Programs can ask what the hardware can do | For the programs of others. For it: they would adapt by themselves. Against it: they would have to ask a service that only this system has. Kept: the standard interfaces, each listed with what answers it ([3.5-1]) |
+| XA-15 (in part) | Programs can ask what the hardware can do | For the programs of others. For it: they would adapt by themselves. Against it: they would have to ask a service that only this system has. Kept: the standard interfaces, each listed with what answers it ([3.5-1]) |
 
 ## Part 6: given to another project
 

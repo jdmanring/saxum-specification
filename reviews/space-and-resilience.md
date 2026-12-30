@@ -190,16 +190,18 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (in part) is refused in part. The same number stands in part 7, accepted.
+
 | idea | what it is | why |
 |---|---|---|
 | space-30 | Secret and export-controlled work | Work on secret projects. For it: such customers pay. Against it: it needs a company, cleared people, and separate rooms. A rule here would be a false claim |
-| space-39 | Whether Linux can replace a real-time system is measured | Flying with it. For it: the kernel can do it, and measuring is an evening. Against it: the systems it would replace are a hundred times smaller and proven |
+| space-39 (in part) | Whether Linux can replace a real-time system is measured | Flying with it. For it: the kernel can do it, and measuring is an evening. Against it: the systems it would replace are a hundred times smaller and proven |
 | space-51 | First the ground station, then the spacecraft | A spacecraft as the second step. For it: the order is sensible. Against it: there is no second step here (space-39, space-52). The first step, the closed server, is space-2 |
 | space-52 | Replacing VxWorks, RTEMS, and QNX | For it: one system instead of four. Against it: these systems are small enough to be proven, and Linux is not. The measuring that the document asks for first is space-39 |
 | space-53 | Five reference configurations | The other four. For it: a claim needs a configuration to be about. Against it: nobody here has such machines. The fifth, the closed server, is space-2 |
 | space-54 | Radio protocols and their protection | §22.7. For it: receiving satellites is a hobby with Linux programs. Against it: such programs need nothing from the system that other programs do not need, so there is nothing to require. Kept: the software catalog can offer the programs |
 | space-57 | What each customer wants to see | For it: a map of who asks for what saves time later. Against it: nobody asks now, and it ages. The document stays here |
-| space-68 | Everything else about spacecraft and space agencies | The rest. For it: the documents are thorough. Against it: nobody here has such a machine, and a rule without one would never be tested |
+| space-68 (in part) | Everything else about spacecraft and space agencies | The rest. For it: the documents are thorough. Against it: nobody here has such a machine, and a rule without one would never be tested |
 
 ## Part 6: given to another project
 
