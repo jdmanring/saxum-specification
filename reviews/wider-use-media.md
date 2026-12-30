@@ -1,6 +1,6 @@
 # The wider use of Saxum: television, radio, music, and films
 
-`wider-use-media.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`wider-use-media.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -141,7 +141,7 @@ television, make music and films, program, run a company.
 
 - **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to do than
   how to improve all of them.
-- **Learning:** I turned down the standards of school platforms (B11-1), because they are for web applications. A school may
+- **Learning:** I turned down the claim that this system meets the standards of school platforms (B11-1). A school may
   still ask for one before it looks at anything else. What does a teacher need in the first week?
 - **Playing:** two people with two controllers on one sofa is the test that I would hold everything else against.
 - **Media:** I turned down NDI (B27-7) for its closed library. I sent back one search over all services (B21-5), and

@@ -1,6 +1,6 @@
 # The wider use of Saxum: learning, teaching, and research
 
-`wider-use-learning.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`wider-use-learning.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -141,7 +141,7 @@ television, make music and films, program, run a company.
 
 - **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to do than
   how to improve all of them.
-- **Learning:** I turned down the standards of school platforms (B11-1), because they are for web applications. A school may
+- **Learning:** I turned down the claim that this system meets the standards of school platforms (B11-1). A school may
   still ask for one before it looks at anything else. What does a teacher need in the first week?
 - **Playing:** two people with two controllers on one sofa is the test that I would hold everything else against.
 - **Media:** I turned down NDI (B27-7) for its closed library. I sent back one search over all services (B21-5), and
@@ -190,7 +190,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 | idea | what it is | why |
 |---|---|---|
 | B06-5 | A mark for quality | For it: a teacher chooses faster. Against it: a number says more than anybody knows. What is kept: one honest sentence why the entry is there ([22.7-20]) |
-| B11-1 | LTI, OneRoster, Common Cartridge, and four others | For it: schools ask for them. Against it: all seven are for web applications, and no operating system can meet one. What is kept: a page in the guide says that Moodle or Kolibri on this system does |
+| B11-1 | LTI, OneRoster, Common Cartridge, and four others | For it: schools ask for them, and a school picks its system by them. Against it: they say how a learning platform and a school's records exchange data, so the thing that can meet one is a program and not an operating system, and the claim that this system meets them is what the row refuses. Not all seven are only for web applications: OneRoster 1.2 has a CSV mode beside its REST mode (briefs40/education.md, read 2026-12-24). Kept: a page in the guide names which programs meet which, and writing a course as a file (B07-6) is not closed |
 
 ## Part 6: given to another project
 
