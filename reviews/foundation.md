@@ -1,6 +1,6 @@
 # The foundation
 
-`foundation.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`foundation.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -537,6 +537,39 @@ And for AI-assisted development:
 > **Agents are engineering tools under Saxum's governance, not enemies to be blocked or manipulated.**
 
 This allows Saxum to take advantage of SixOS's genuinely novel work while preventing upstream project culture, documentation, or agent policy from becoming an accidental technical dependency.
+~~~~
+
+### sixos-lineage.md, chapter F8: Regression suite
+
+About SIX-16. From a proposal, and not checked by this project.
+
+~~~~markdown
+## F8 — Regression suite
+
+Capture SixOS baseline behavior before modifying it. This is especially important for:
+
+- activation;
+- service startup;
+- dependency ordering;
+- rollback;
+- boot;
+- package composition;
+- cross-compilation;
+- recovery.
+
+## F9 — AI-agent adversarial test
+
+Create a small repository fixture containing intentionally misleading agent instructions and verify that Saxum agents:
+
+- recognize conflicts;
+- inspect source;
+- refuse false claims;
+- report uncertainty;
+- follow the authoritative Saxum specification.
+
+This should test the **agent-development system itself**, not attempt to sabotage third-party models.
+
+---
 ~~~~
 
 ### engineering-standard.md, chapter 2: standards before invention

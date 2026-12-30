@@ -41,3 +41,8 @@ The numbers count judgments. An idea can have two, when one half of it was accep
 | `cmmc.md` | [`sp800-171r2-evidence-inventory.md`](sp800-171r2-evidence-inventory.md) | the 320 questions of an assessor, and who can answer each |
 
 A program makes every file in this directory, so a change to one of them is lost. Propose it in an issue.
+
+That program reads the proposals, which are not public. A stranger cannot run it, so an issue is the only way
+to change a line here. The counts above are smaller than what each file holds: they leave out the ideas that were
+given to another project, which part 6 of the file lists.
+A row counted as turned down can be half of an idea: the same number may also stand in part 7, accepted.

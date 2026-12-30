@@ -1,6 +1,6 @@
 # Space systems and resilience
 
-`space-and-resilience.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`space-and-resilience.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -1370,3 +1370,195 @@ This last case is critical: **cryptographic authenticity is not equivalent to mi
 
 ---
 ~~~~
+
+### findings.md, chapter 104: Ground operations
+
+About space-51. Turned down, whole or in part: space-51. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 104. Corpus Expansion: Ground Operations Interoperability
+
+### Research answer
+NOS3, Open MCT, AMMOS, Yamcs/OpenC3, and OpenSatKit demonstrate that mission operations can be composed from swappable ground components rather than a monolithic operating environment. [S129][S130][S131][S133]
+
+### Implementation consequence
+Saxum Ground should be an infrastructure/security layer that hosts and connects established mission applications. Stable interfaces and reproducible integration environments should be prioritized over a new proprietary mission-control stack.
+
+### Remaining proof / action
+Build a representative mission packet/command loop and measure interoperability and failure recovery across at least two ground ecosystems.
+
+### Evidence
+[S129][S130][S131][S133]
+~~~~
+
+### findings.md, chapter 106: Public data from satellites
+
+About space-68. Turned down, whole or in part: space-68. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 106. Corpus Expansion: Public Telemetry Datasets
+
+### Research answer
+OPSSAT-AD v2 contains real OPS-SAT telemetry and benchmark results across 30 anomaly-detection algorithms; its published MIT license permits reuse, subject to retaining the required notice. The ESA Anomaly Dataset adds curated anomaly data from three missions. [S145][S146]
+
+### Implementation consequence
+Use these datasets as fixed regression inputs for anomaly/FDIR research and compare Saxum implementations against the published benchmark methodology. Do not imply that telemetry anomaly detection is itself cybersecurity detection or that these datasets represent every spacecraft class.
+
+### Remaining proof / action
+Acquire and locally hash the datasets in the Saxum research environment where allowed; record the license files and exact versions.
+
+### Evidence
+[S145][S146]
+~~~~
+
+### findings.md, chapter 107: Radiation
+
+About space-68. Turned down, whole or in part: space-68. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 107. Corpus Expansion: Radiation Evidence and RadPC
+
+### Research answer
+NASA NEPP, ESA's radiation-test database, NASA radiation compendia, and RadPC provide public component/fault evidence and experimental architectures for radiation-induced faults. RadPC particularly demonstrates recovery through redundant FPGA cores, memory scrubbing, ECC, and software-implemented fault tolerance; related work now addresses cyber plus radiation resilience. [S147][S148][S149][S150][S151][S152][S153]
+
+### Implementation consequence
+Saxum's radiation strategy must use empirical fault models and data rather than assuming generic random bit flips. Software recovery mechanisms should be evaluated against fault distributions appropriate to the target hardware.
+
+### Remaining proof / action
+Select target processor/FPGA technologies and map published SEE/TID/DDD data into a Saxum fault-injection campaign.
+
+### Evidence
+[S147][S148][S149][S150][S151][S152][S153]
+~~~~
+
+### findings.md, chapter 108: HPSC, a processor for spacecraft
+
+About space-68. Turned down, whole or in part: space-68. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 108. Corpus Expansion: HPSC and the Flight Linux Target
+
+### Research answer
+NASA's HPSC work is an unusually direct precedent for open RISC-V-based spaceflight computing with hardware security/root-of-trust elements and an optimized Linux software stack. [S139][S140]
+
+### Implementation consequence
+HPSC should become a principal reference for Saxum's flight Linux profile when access permits. The comparison must include Linux versus RTOS configurations on the same platform rather than comparing unrelated hardware.
+
+### Remaining proof / action
+Obtain the public HPSC BSP/software artifacts, map them to Saxum interfaces, and define a repeatable benchmark suite.
+
+### Evidence
+[S139][S140][S141]
+~~~~
+
+### findings.md, chapter 110: Isolation with other kernels
+
+About space-68. Turned down, whole or in part: space-68. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 110. Corpus Expansion: High-Assurance Isolation Alternatives
+
+### Research answer
+seL4, RTEMS qualification, XtratuM/PikeOS, Bao, SELENE, and historical SIFT research demonstrate different approaches to isolation, partitioning, formal assurance, mixed-criticality execution, and fault-tolerant scheduling. [S154][S155][S156][S157][S158][S159][S160][S161]
+
+### Implementation consequence
+Saxum should keep a partitioned-Linux/high-assurance research profile instead of assuming the monolithic Linux kernel is the only architecture. The selection criteria are TCB size, evidence cost, determinism, hardware support, recoverability, maintainability, and mission workload fit.
+
+### Remaining proof / action
+Create a comparative matrix and run at least one common workload under Linux-only, Linux+partitioning, and a qualified/comparative RTOS configuration.
+
+### Evidence
+[S154][S155][S156][S157][S158][S159][S160][S161]
+
+# 111. Corpus Expansion: Machine-Readable Assurance
+
+### Research answer
+NIST OSCAL, in-toto, SLSA, and Sigstore provide complementary mechanisms for machine-readable controls/assessments, supply-chain integrity, provenance, signing, and transparency. [S164][S165][S166][S167]
+
+### Implementation consequence
+Saxum's assurance artifacts should be designed so that a future authorization/evaluation workflow can consume structured requirements and evidence rather than relying exclusively on prose documents.
+
+### Remaining proof / action
+Create an OSCAL component/profile and link it to one build's provenance, SBOM, test reports, and configuration identity.
+
+### Evidence
+[S164][S165][S166][S167]
+~~~~
+
+### findings.md, chapter 112: Space-link security
+
+About space-54. Turned down, whole or in part: space-54. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 112. Corpus Expansion: Space-Link Security
+
+### Research answer
+CCSDS SDLS and NASA's CryptoLib/AerLock/GSFC-STD-8012 provide concrete patterns for data-link authentication/confidentiality and mission integration. [S12][S135][S136][S137]
+
+### Implementation consequence
+Saxum should treat transport/data-link protection as distinct from command authority. The OS should provide protected primitives and interfaces; mission software must still define who is authorized to command what.
+
+### Remaining proof / action
+Prototype a CCSDS-compatible secure command/telemetry path with explicit key lifecycle, replay handling, failure behavior, and operator authorization boundaries.
+
+### Evidence
+[S12][S135][S136][S137]
+~~~~
+
+### findings.md, chapter 114: Updated communications-security baseline
+
+About space-54. Turned down, whole or in part: space-54. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 114. Corpus Expansion: Updated Communications-Security Baseline
+
+### Research answer
+GSFC-STD-8012 is a 2026 active GSFC bulk-security standard for spacecraft communications and should be tracked alongside CCSDS SDLS rather than treated as a replacement. [S137]
+
+### Implementation consequence
+The communications profile shall record which requirements derive from CCSDS and which are GSFC-specific implementation guidance. The architecture must remain adaptable to customer-specific national/security authority requirements.
+
+### Remaining proof / action
+Map GSFC-STD-8012 requirements to the Saxum secure communications profile and identify non-applicable or mission-specific items.
+
+### Evidence
+[S137]
+~~~~
+
+### findings.md, chapter 109: A package list that also names proofs and licenses
+
+About space-72. From a proposal, and not checked by this project.
+
+~~~~markdown
+# 109. Corpus Expansion: High-Assurance SBOM/Proof Integration
+
+### Research answer
+NASA EPSCoR's seL4/SBOM project explores multi-tier software bills of materials and signed function-level information while preserving formal proof and licensing relationships, targeting HPSC and related platforms. [S138]
+
+### Implementation consequence
+Saxum should research a provenance model that can bind high-assurance components to source revisions, proof artifacts, licenses, build inputs, and binary outputs without requiring every ordinary package to carry function-level proof metadata.
+
+### Remaining proof / action
+Prototype the data model on one formally analyzed component and one ordinary component to measure complexity and utility.
+
+### Evidence
+[S138]
+~~~~
+
+### space-30, no chapter of its own
+
+About space-30. Turned down, whole or in part: space-30. From a proposal, and not checked by this project.
+
+Given to the studio. What is kept of it is a note the project keeps for other projects, and no chapter of the documents carries it.
+
+### space-66, no chapter of its own
+
+About space-66. From a proposal, and not checked by this project.
+
+Spread over question 52 and questions 17 to 21 of findings.md, and no single chapter carries it.
+
+### space-74, no chapter of its own
+
+About space-74. From a proposal, and not checked by this project.
+
+Spread over questions 49 and 56 of findings.md, and no single chapter carries it.

@@ -1,6 +1,6 @@
 # A model that sees the screen
 
-`local-ai.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`local-ai.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -569,3 +569,9 @@ That is the intended architecture.
 
 ---
 ~~~~
+
+### JP-11, no chapter of its own
+
+About JP-11. From a proposal, and not checked by this project.
+
+A screen reader comes before the model, and may read marked windows. The proposal does not place it in a chapter: the one mention of accessibility is a bullet in chapter 10 about audio tools.
