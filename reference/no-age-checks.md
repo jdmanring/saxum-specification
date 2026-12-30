@@ -219,7 +219,7 @@ or ten percent of the provider's worldwide turnover, whichever is higher, and up
 years in prison for the executive who let it happen. It is a bill, and it had not passed when this page was written.
 
 The Philippines wrote the opposite rule into its Senate bill and the House wrote a different one, so the two chambers
-now have to agree. The Senate passed bill 2424 with sixteen as the floor, and it names the methods
+now have to agree. The Senate passed bill 2424 with eighteen as the floor, and it names the methods
 in a list: ["age verification, age estimation technologies, identity authentication, parental or guardian confirmation,
 behavioral or contextual age
 inference"](https://senate.gov.ph/legacy/lis_bills/5068346548!.pdf)[^philippines], which is to say a guess from how
@@ -228,7 +228,9 @@ personal data required for age assurance
 purposes"](https://senate.gov.ph/legacy/lis_bills/5068346548!.pdf)[^philippines], sets a fine of one to twenty million
 pesos for each violation and a hundred thousand a day while it continues, and fines a parent who helps a child past
 the check. The House passed a version of its own in October 2026, and news reports say it sets the floor lower; the
-project did not read that text, so the gap between the two chambers is described here only as reported.
+project did not read that text, so the gap between the two chambers is described here only as reported. The floor in
+the passed version is not what was proposed: it was 16 when the bill was filed, and the Senate raised it to 18 on
+[the day it passed](https://www.rappler.com/technology/senate-approves-bill-2424-social-media-ban-18-smart-kids/)[^philippines-passage].
 
 That is the counter-case, and it is not a small one. A law can order a check and fence off its results, and these
 bills say so in the text. What none of them does is put the check in the operating system: each puts the duty on
@@ -1153,7 +1155,7 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27, 28, or 29 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page
-changes or is gone. Of the 159 sources, 100 have one. For 33 the Archive had none, among them the live database queries
+changes or is gone. Of the 160 sources, 100 have one. For 34 the Archive had none, among them the live database queries
 and the court orders read through a newspaper's report. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
@@ -1279,7 +1281,8 @@ and the court orders read through a newspaper's report. The project keeps its ow
 [^chile-18300]: Chile, *Boletín N.° 18.300-04*, a motion of Senators Provoste, Órdenes, Pascual and Sanhueza, "Proyecto de ley, iniciado en Moción de los Honorables Senadores señoras Provoste, Órdenes y Pascual, y señor Sanhueza, que prohíbe el acceso y uso de redes sociales a menores de catorce años y establece las obligaciones que indica para los prestadores de dichos servicios", Articles 1, 3, 4, 5, and 7, in Spanish: <https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA>. A bill, not a law. The address refused the project's automated reads with a 403 and the Archive held no snapshot of it, so the text was read from the copy a reader saved on 29 December 2026 (sha1 5cacc24883ca79a96dcd28c4ab0be949593d3e6e); the same text is served at <https://microservicio-documentos.senado.cl/v1/archivos/5bd930e3-6df8-4c23-8ea1-462578d9ee32?includeContent=true>.
 [^kenya]: Kenya, *The Online Safety Bill, 2026*, National Assembly Bill No. 69, published as Kenya Gazette Supplement No. 549 of 29 October 2026, clauses 2, 12, 13, and 18, introduced by Mark Muriithi Mwenje: <https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf>. A bill, not a law. The copy is a scan, and the project read its text with tesseract and keeps that text; the quotation marks in the bill as printed are not reproduced.
 [^kenya-deadline]: Hapa Kenya, *Parliament invites public views on the Online Safety Bill & National Care Policy by Dec 1*, 19 November 2026, reporting the Clerk of the National Assembly's invitation to submit written memoranda and giving the submission deadline as 1 December 2026: <https://hapakenya.com/2026/11/19/parliament-invites-public-views-on-the-online-safety-bill-national-care-policy-by-dec-1/>. The bill itself carries no such deadline. The Archive had none when the page was read on 29 December 2026, and the project keeps its own copy of it.
-[^philippines]: Philippines, Senate, *Senate Bill No. 2424, the Child Online Safety and Protection Act*, second regular session of the twentieth Congress, passed by the Senate, sections 4, 6, and 13: <https://senate.gov.ph/legacy/lis_bills/5068346548!.pdf>. A bill, not a law, and the House has a version of its own. The copy is a scan, and the project read its text with tesseract and keeps that text; the scan's last page is cut inside the approval line, so the date of passage comes from the Senate's own record of the bill's history, not from the text kept here.
+[^philippines]: Philippines, Senate, *Senate Bill No. 2424, the Child Online Safety and Protection Act*, second regular session of the twentieth Congress, passed by the Senate, sections 4, 6, and 13: <https://senate.gov.ph/legacy/lis_bills/5068346548!.pdf>. A bill, not a law, and the House has a version of its own. The copy is a scan, and the project read its text with tesseract and keeps that text; the scan's last page is cut inside the approval line, so the date of passage is not in the text kept here; the date and the raised floor come from the report in the next footnote.
+[^philippines-passage]: Rappler, *Senate OKs bill banning those below 18 years old from social media*, 8 October 2026, reporting that the Senate passed Senate Bill No. 2424 on Thursday, 8 October, and that "the approved version of the bill increased the scope of the restrictions to cover those under 18 years old, up from the original version's proposed 16-year-old threshold": <https://www.rappler.com/technology/senate-approves-bill-2424-social-media-ban-18-smart-kids/>. A news report of the passage, not the Senate's own record. The project keeps its own copy of the page as it was read on 29 December 2026.
 [^peru]: Peru, *Proyecto de Ley N.° 00498/2026-CR*, put forward by Marino Lavado Valdivia and the parliamentary group Juntos por el Perú, Articles 4, 5, 7, and 13, in Spanish: <https://img.lpderecho.pe/wp-content/uploads/2026/10/PL-00498-2026-2031-CD-LP-Derecho.pdf>. A bill, not a law. The project downloaded the copy on 29 December 2026 and keeps its text.
 [^colombia]: Colombia, *Proyecto de Ley Estatutaria N.° 522 de 2026*, Articles 8, 9, and 12, in Spanish: <https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/documentos/proyecto-36591/PL-INDENTIDAD-DIGITAL.pdf>. A bill, not a law. The project downloaded the copy on 29 December 2026 and keeps its text.
 [^argentina]: Argentina, *Proyecto de Ley 1114-D-2026*, a regime of digital majority and protection of children, Articles 2 and 4, in Spanish: <https://economiasustentable.com/wp-content/uploads/2026/09/107610.pdf>. A bill, not a law, and the copy is a hosting site's upload of it. The project downloaded it on 29 December 2026 and keeps its text.
