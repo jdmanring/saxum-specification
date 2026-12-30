@@ -624,7 +624,7 @@ OpenAI in October 2025. Nothing read here says that Microsoft took part in this.
 
 In the pages linked above, each of the four gives the safety of children or teenagers as the reason.
 
-Brazil shows the same trade at work in a country that records it. The Chamber of Deputies passed the children's online
+Brazil shows the same trade at work where somebody was watching. The Chamber of Deputies passed the children's online
 safety bill, PL 2628/2022, on 20 August 2025, and a reporter for the Agencia Publica spent that day in the chamber and
 published what it looked like. Teams from ["Google e Meta"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
 were both there, and so was the Conselho Digital, which the report describes as
