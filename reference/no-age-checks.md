@@ -316,7 +316,7 @@ conclusion"](https://globalprivacyaudit.org/2026/california)[^webxray]. What it 
 exists, the law requires it be honored, and the largest advertising businesses set the cookie anyway.
 
 That is not only an American story. Türkiye's legislation puts the minimum age for a social media account at 15, and
-the rules made under it by the government's Cybersecurity Presidency begin on 1 November 2026. They
+the rules made under it by the government's Cybersecurity Presidency, which the report kept here dates by a single 'starting on November 1, 2026', apply from then. They
 [require platforms "to verify every new user's age through the state's e-government portal, e-Devlet"](https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts)[^tr-law], the state's own portal for
 government services, and accounts that already exist have until 31 March 2027 to be checked the same way. Between 15
 and 17 the account must have restrictive settings: no read receipts, and tailored advertising is banned. What passes to
@@ -755,7 +755,8 @@ Everyone on both sides of this wants children to be safe. The question is whethe
     keep those under 16 off social media, with rules expected before the end of 2026. Each step brings the check
     nearer to the computer in your home.
 
-- **The first full ban is a year old.** Australia barred children under 16 from social media in December 2025. Twelve
+- **The first full ban is a year old.** Australia barred children under 16 from social media, an obligation that took effect on [10 December
+  2025](https://www.esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project)[^esafety-media]. Twelve
   months later the commissioner of eSafety reported that [more than four in five 10 to
   15-year-olds](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs] were still using the
   services. A researcher at Deakin University, Hannah Jarman, asked the children herself: ["A majority of them weren't
@@ -1242,7 +1243,7 @@ and the court orders read through a newspaper's report. The project keeps its ow
 [^systemd]: systemd, pull request 40954, *userdb: add birthDate field to JSON user records*, merged 18 March 2026, commit "userdb: add birthDate field to JSON user records", and the lock of the conversation on 10 March 2026: <https://github.com/systemd/systemd/pull/40954>. [Stored copy](https://web.archive.org/web/20261217171553/https://github.com/systemd/systemd/pull/40954)
 [^upper-up]: "upper-up", *meta-lobbying-and-other-findings*, a private investigation on GitHub, last changed on 24 March 2026 by GitHub's record, section on the Arabella network. It is a private investigation rather than a news report, and the statements it describes were not read here, so it is cited as a lead and not as evidence: <https://github.com/upper-up/meta-lobbying-and-other-findings>. [Stored copy](https://web.archive.org/web/20261223225306/https://github.com/upper-up/meta-lobbying-and-other-findings)
 [^anpd]: Agência Nacional de Proteção de Dados, *ANPD publica guia sobre mecanismos de aferição de idade e estende prazo para plataformas se adaptarem à implantação dessas soluções*, 9 December 2026, and the English version of the same page, which gives 17 March 2027 for adaptation and 18 March 2027 for the start of checks: <https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes>. [Stored copy](https://web.archive.org/web/20261224095006/https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes)
-[^midnightbsd]: MidnightBSD, *MidnightBSD 4.1*, release notes, 12 December 2026, section "Age verification": <https://www.midnightbsd.org/notes/4.1/>. No stored copy was found.
+[^midnightbsd]: MidnightBSD, *MidnightBSD 4.1*, release notes, dated (12/12/2026) in the heading of the page itself, section "Age verification": <https://www.midnightbsd.org/notes/4.1/>. The Archive had no copy of the page, and the project keeps the text as it was read on 28 December 2026.
 [^ageless]: Ageless Linux, home page, read 28 December 2026: <https://agelesslinux.org/>. [Stored copy](https://web.archive.org/web/20261121170037/https://agelesslinux.org/)
 [^ageless-fork]: Fria Reyes, *systemd Offers Optional Age Verification*, Privacy Guides, 30 March 2026, which reports the fork: <https://www.privacyguides.org/news/2026/03/30/systemd-offers-optional-age-verification/>. [Stored copy](https://web.archive.org/web/20261201202420/https://www.privacyguides.org/news/2026/03/30/systemd-offers-optional-age-verification/)
 [^reuters-kids]: Reuters, *Meta and Google fund US kids groups as critics warn of social media risk*, carried by KSL, 2026, which reports the sponsorships and that the Family Online Safety Institute "receives the majority of its revenue from tech companies, including Google": <https://www.ksl.com/article/51497515/meta-and-google-fund-us-kids-groups-as-critics-warn-of-social-media-risk>. The project keeps its own copy of the page as it was read on 28 December 2026.
