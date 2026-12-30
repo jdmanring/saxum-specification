@@ -177,9 +177,15 @@ def unmet_findings(text):
     out, every = [], unmet(text)
     if not every:
         return ["UNMET     no \"Not met\" was found, so this check ASKED NOTHING"]
+    sections = {s for _, s, _, _ in rules(text)}
     for where, _, line in every:
         if not where or re.sub(RULE_ID.pattern + r"|§\d+(?:\.\d+)*|, | to ", "", where):
             out.append(f"UNMET     {line}: a \"Not met\" that names no rule and no section: "
+                       f"({where})")
+        elif not named(where) and not any(s in sections for s in re.findall(r"§(\d+(?:\.\d+)*)", where)):
+            # A section with rules can be named, and it sends the reader to all of them.
+            # A section without one leaves them with nothing they can look up.
+            out.append(f"UNMET     {line}: a \"Not met\" that names only a section with no rule: "
                        f"({where})")
     return out
 
@@ -500,6 +506,9 @@ def selftest():
     assert "names no rule" in unmet_findings(done)[0]
     shown = done.replace("Not met:", "Not met ([0-1], §1):")
     assert unmet_findings(shown) == [] and unmet(shown)[0][0] == "[0-1], §1"
+    # A section that has rules can stand for them. One that has none cannot be looked up.
+    assert unmet_findings(shown.replace("[0-1], §1", "§0")) == []
+    assert "only a section with no rule" in unmet_findings(shown.replace("[0-1], §1", "§9"))[0]
     assert unmet(shown.replace("it MUST have a third.", "\n- one\n- two"))[0][1] == "- one - two"
     assert named("[1.2-3] to [1.2-5], [2-1]") == ["1.2-3", "1.2-4", "1.2-5", "2-1"]
     reg = register(shown)

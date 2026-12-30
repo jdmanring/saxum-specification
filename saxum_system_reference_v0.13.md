@@ -1089,7 +1089,7 @@ are built.
 | gaming, AI workstation | one stable NVIDIA stack | §6, §20 |
 | content creation | recording and streaming with hardware encoding | §7 |
 
-Not met (§1):
+Not met ([1-9], [1-11], [1-12]):
 
 - Secure Boot and measured boot, identity from a directory service, and
   several people using one machine at once. §18.10 collects these. An
@@ -3480,7 +3480,8 @@ STATUS: REQUIRED
 - MangoHud
 - OBS Studio (NVENC enabled)
 
-Not met (§7.1): no edition enables the NVIDIA driver, which NVENC needs (§3.6).
+Not met ([7.1-2], [7.1-3]): no edition enables the NVIDIA driver, which
+NVENC needs (§3.6).
 
 #### Activation dependency
 
@@ -3488,8 +3489,8 @@ GameMode is started by the session bus and not by supervision. It runs as the
 person who is logged in, so §6.2.3 does not cover it. To change the processor
 governor it runs a helper as root through `pkexec`.
 
-Not met (§7.1): GameMode does not change the governor, because `pkexec` cannot
-become root on this system (§18.6).
+Not met ([7.1-2], [7.1-3]): GameMode does not change the governor, because
+`pkexec` cannot become root on this system (§18.6).
 
 **Rule:**
 
@@ -5127,11 +5128,12 @@ shown it.
 | user | home directories, application data, session state | file permissions |
 | application | running programs | REQUIRED: sandboxed execution and controlled access to the system's interfaces |
 
-Not met (§18.2): nothing confines an application. A program from the system
-definition has all of its user's authority: the files, the session bus, the
-graphics device, and the network. The authorization daemon decides who may gain
-privilege. It does not limit what a program does with the rights it has. A
-program may confine itself, and some do.
+Not met ([18.2-12], [18.2-13], [18.2-14], [18.2-17], [18.2-18], [18.2-19],
+[18.2-20], [18.2-22], [18.2-23], [18.2-24]): nothing confines an application.
+A program from the system definition has all of its user's authority: the
+files, the session bus, the graphics device, and the network. The
+authorization daemon decides who may gain privilege. It does not limit what a
+program does with the rights it has. A program may confine itself, and some do.
 
 **Conformance**: confinement is shown by reading the label of the running
 process after a cold boot. A profile that is loaded, enforced, and written for
@@ -5671,7 +5673,8 @@ What confines an application depends on how it was delivered (§3.4).
 A statement about "applications" without a route means the default one, which
 has no boundary.
 
-Not met (§18.4): Flatpak is not built, so no application is confined.
+Not met ([18.4-2], [18.4-3], [18.4-4], [18.4-5], [18.4-6]): Flatpak is not
+built, so no application is confined.
 
 #### Two protections that need no Flatpak
 
@@ -5935,16 +5938,19 @@ to connect the two.
 
 ### 18.7 Driver security model (NVIDIA critical path)
 
-- the driver version is pinned per generation, like every other input (§0.8)
-- a kernel module is built against one named kernel. A pair that does not
-  match does not build, so there is no generation to install
-- nothing checks the driver after the system has started. A fault that keeps
-  the login screen from appearing is caught by §19.7. Any other is for a
-  person to notice, and to answer with a rollback
+**Rules:**
 
-Not met (§18.7): no edition includes the NVIDIA driver, and it has not run on
-hardware. What the system does about a mismatch is decided on the first machine
-that has the card.
+- [18.7-1] the version of a driver MUST be pinned for a generation, like every
+  other input (§0.8)
+- [18.7-2] a kernel module MUST be built against one named kernel, and a pair
+  that does not match MUST NOT yield a generation that can be installed
+- [18.7-3] nothing checks the driver once the system has started. A fault that
+  keeps the login screen from appearing MUST be answered by §19.7. Any other
+  is for a person to notice, and to answer with a rollback
+
+Not met ([18.7-1], [18.7-2], [18.7-3]): no edition includes the NVIDIA driver,
+and it has not run on hardware. What the system does about a mismatch is
+decided on the first machine that has the card.
 
 ### 18.8 Attack surface reduction
 
