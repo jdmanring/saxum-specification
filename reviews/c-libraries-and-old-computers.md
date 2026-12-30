@@ -145,9 +145,10 @@ runs without a graphics driver.
   (`reference/c-library-trial.md`). What would it give us that musl does not?
 - **NVIDIA's driver decides the library of the desktops.** The part that programs load needs glibc. The new nvdriver, in
   Rust, keeps that part. Only an open one, such as NVK, could change this (`reference/nvidia-drivers-compared.md`).
-- **I turned down a shared musl for the system services** (duallibc-1, duallibc-7). About 96 KB for each of a dozen programs
-  was the measured saving, and D-Bus and polkit would have to move. The number was measured on programs that are small
-  already. A measurement on a whole server, with memory and start time, could change my mind.
+- **I turned down a shared musl for the system services** (duallibc-1, duallibc-7). The saving was put at about 96 KB for
+  each of a dozen programs in a decision note of 2026-08-17, and that is an estimate: no command and no output stand
+  behind it, and the programs it concerns are small already. D-Bus and polkit would have to move as well. A measurement
+  on a whole server, with memory and start time, could change my mind.
 - **The argument for glibc on the server is about people and not about technology:** they install the same packages as on a
   desktop. A server on which nobody installs anything does not have that reason. Attack it there.
 - **32-bit computers wait**, because each further processor doubles the building and the testing. I think that is right
