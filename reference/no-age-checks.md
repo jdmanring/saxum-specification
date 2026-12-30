@@ -634,13 +634,12 @@ relations, ["Roberta Jacarandá"](https://apublica.org/2025/08/criancas-nas-rede
 spoke in the general commission on the invitation of a party, and a Meta safety manager told the chamber that
 ["a segurança dos jovens nas nossas plataformas é uma prioridade"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
 the safety of young people on our platforms is a priority. The association produced at least two documents proposing other
-wording for the articles, and a source who followed the day's meetings told the reporters that the association's
-arguments were
+wording for the articles. According to the article's source, who followed the meetings of that day, some of the
+association's arguments were
 ["bem próximos"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
 (very close) to those of a party bloc that opposed the bill, on the same points: that the text
 ["delegados poderes normativos extensos e desproporcionais"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
-to the national authority, and that only some people should be able to notify a platform. The report's own verdict is
-that on both points the association and the bloc
+to the national authority, and that only some people should be able to notify a platform. The article then states that on both points the association and the bloc
 ["obtiveram sucesso"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
 succeeded, and that on the authority it was
 ["um sucesso parcial"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
