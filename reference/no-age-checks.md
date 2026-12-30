@@ -25,7 +25,7 @@ of it was read on 27, 28, and 29 December 2026.
   so](https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_complaint_filed_7-24-19.pdf)[^fb-complaint],
   the government of the United States charged. [Twitter did the
   same](https://www.ftc.gov/system/files/ftc_gov/pdf/2023062TwitterComplaint.pdf)[^tw-complaint],
-  it charged. Facebook settled for 5 billion dollars, and Twitter for 150 million.
+  it charged. Facebook settled [for 5 billion dollars](https://www.ftc.gov/system/files/documents/cases/182_3109_facebook_order_filed_7-24-19.pdf)[^fb-order], and Twitter [for 150 million](https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads)[^tw-ftc].
 - **Those who pay for the campaign stay in the dark.** Casey Stefanski, who directs a group that works for such
   laws, confirmed to lawmakers that technology companies pay for it, and [would not name
   them](https://www.thecentersquare.com/louisiana/article_e97200f8-13d0-4b1f-90a9-e9a7093d329f.html)[^centersquare]. The group is
@@ -773,9 +773,10 @@ Everyone on both sides of this wants children to be safe. The question is whethe
   and the conditions for real change ["are not yet in place"](https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot)[^esafety].
   One unintended effect, in the report's words: the parents who did not know their child had used social media in the
   past four weeks [rose from 23.3 percent to 33.3
-  percent](https://www.esafety.gov.au/sites/default/files/2026-11/SMMA_Evaluation_Understanding_experiences_of_social_media_age_restrictions_update.pdf)[^esafety-three]. TikTok was fined
-  A$364,000 over documents it is accused of holding back. Meta says that it has removed access to 1.5 million profiles
-  that broke the rule. The Parliament passed a wider law the same month, a duty of care that takes effect in November
+  percent](https://www.esafety.gov.au/sites/default/files/2026-11/SMMA_Evaluation_Understanding_experiences_of_social_media_age_restrictions_update.pdf)[^esafety-three]. TikTok was fined A$364,000 for [allegedly withholding documents](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs]
+  related to one of those investigations, the first penalty against a social media company under the age restrictions. Asked why so many
+  teenagers were still on the services, Meta said it had removed access to [1.5 million infringing Facebook and Instagram
+  profiles](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs] as of 30 November. The Parliament passed a wider law the same month, a duty of care that takes effect in November
   2027, and the researcher named that, not the ban, as the better instrument.
 - **So the countries move on to a check at the level of the system.** In Canada, Meta's own director of public policy
   told the federal government that a check in the app store is ["by far the most effective, privacy-protective,
@@ -1145,9 +1146,8 @@ corrected here, and the history of this file shows the change.
 ## Sources
 
 Each was read on 27, 28, or 29 December 2026. "Stored copy" leads to the Internet Archive, for the day when a page
-changes or is gone. Of the 137 sources, 99 have one. For 13 the Archive had none, and for 25 more, among them the live
-database queries, none was found; for five the project holds the text itself, read from a printed copy. The project keeps
-its own copy of every one of them.
+changes or is gone. Of the 156 sources, 100 have one. For 30 the Archive had none, among them the live database queries
+and the court orders read through a newspaper's report. The project keeps its own copy of every one of them.
 
 [^hr8250]: United States, House of Representatives, *Parents Decide Act*, H.R. 8250, 119th Congress, as introduced 13 April 2026, section (a)(1): <https://www.congress.gov/bill/119th-congress/house-bill/8250/text>. [Stored copy](https://web.archive.org/web/20260730032814/https://www.congress.gov/bill/119th-congress/house-bill/8250/text)
 [^eu-kids]: European Commission, *Proposal for a Regulation (EU KIDS Act)*, COM(2026) 681 final, 17 September 2026, Articles 2(1)(e), 16(4), and 29(6): <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681>. [Stored copy](https://web.archive.org/web/20261001043208/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681)
@@ -1283,7 +1283,7 @@ its own copy of every one of them.
 [^nigeria]: Biometric Update, *Nigeria wades into social media age assurance debate with public survey*, March 2026, reporting a survey issued by the Nigerian Data Protection Commission and publicised by the minister of communications, innovation and digital economy: <https://www.biometricupdate.com/202603/nigeria-wades-into-social-media-age-assurance-debate-with-public-survey>. The Archive had none when the page was read on 29 December 2026, and the project keeps its own copy of it.
 [^tr-law]: Biometric Update, *Türkiye's age assurance law sets minimum age of 15 for having social media accounts*, October 2026, which reports the rules issued by Türkiye's Cybersecurity Presidency and cites Türkiye Today for the dates: <https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts>. [Stored copy](https://web.archive.org/web/20261013144058/https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts)
 [^eu-lobby]: LobbyFacts, *Meta Platforms Ireland Limited and its various subsidiaries*, a card drawn from the European Union's transparency register, closed financial year January to December 2025, read on 29 December 2026: <https://www.lobbyfacts.eu/datacard/meta-platforms-ireland-limited-and-its-various-subsidiaries?rid=28666427835-74>. The project read the card, not the register's own record. The Irish return is <https://www.lobbying.ie/return/142490/meta-platforms-ireland-ltd/>.
-[^cl-senate]: Senado de Chile, *Registro de reuniones y audiencias*, a page captured by the Wayback Machine on 17 November 2025, which is the copy the project read, because the live page answers a browser check: <https://www.senado.cl/transparencia/lobby/registro-de-reuniones-y-audiencias>.
+[^cl-senate]: Senado de Chile, *Registro de reuniones y audiencias*, a page captured by the Wayback Machine on 17 November 2025, which is the copy the project read, because the live page answers a browser check: <https://www.senado.cl/transparencia/lobby/registro-de-reuniones-y-audiencias>. The project keeps the capture's text, read on 29 December 2026.
 [^cl-senate-code]: The script that renders the Senate's register, *2877-7ecb1dc7d431196b.js*, served by the same site and read from the same capture of 17 November 2025: <https://www.senado.cl/_next/static/chunks/2877-7ecb1dc7d431196b.js>. The fragment quoted runs over the page of records already loaded, and the only address the page builds as the records change is the one in the pager, which carries a page number.
 [^cl-senate-feed]: Senado de Chile, the register's own feed at *web-back.senado.cl/api/transparency/audiences*, read from the Wayback Machine's capture of 17 November 2025, which is the only capture of that address the Archive's index lists: <https://web-back.senado.cl/api/transparency/audiences>. The project read the captured response, not the live one, which answers a browser check.
 [^compliance-lags]: Biometric Update, *Governments want fast action on social media age checks, but compliance lags*, April 2026, on the European Commission's case against Meta and the largest fine the Union's rules allow: <https://www.biometricupdate.com/202604/governments-want-fast-action-on-social-media-age-checks-but-compliance-lags>. [Stored copy](https://web.archive.org/web/20260427000524/https://www.biometricupdate.com/202604/governments-want-fast-action-on-social-media-age-checks-but-compliance-lags)
