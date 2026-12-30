@@ -42,7 +42,9 @@ The numbers count judgments. An idea can have two, when one half of it was accep
 
 A program makes every file in this directory, so a change to one of them is lost. Propose it in an issue.
 
-That program reads the proposals, which are not public. A stranger cannot run it, so an issue is the only way
-to change a line here. The counts above are smaller than what each file holds: they leave out the ideas that were
-given to another project, which part 6 of the file lists.
+That program is not in this repository, and those who read these files
+cannot run it. It reads the documents that the ideas came from, which
+are not public. So an issue is the only way to change a line here.
+The counts above are smaller than what the files hold: they leave out
+the ideas given to another project, which part 6 of each file lists.
 A row counted as turned down can be half of an idea: the same number may also stand in part 7, accepted.
