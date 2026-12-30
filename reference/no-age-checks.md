@@ -67,8 +67,9 @@ federal appeals court [let it take effect](https://www.courtlistener.com/docket/
 while the case goes on, and in July 2026 the Supreme Court [declined to step in](https://www.supremecourt.gov/orders/courtorders/070626zr1_dc8f.pdf)[^scotus],
 without giving a reason.
 
-The table lists only where such a duty is law, or has been voted by a chamber. Reading the texts of the rest in
-December 2026 found none of them a law that reaches the computer, but three that put a related duty on a platform.
+The table lists only where such a duty is law, or has been voted by a chamber. Reading the texts of the other countries on this page in
+December 2026 found no law among them that reaches the computer, though three put a related duty on a platform: India's
+draft from the child rights commission, Chile's motion 18.277-04, and Kenya's bill.
 
 Japan is deciding how an age should be checked. A panel of the Children and Families Agency, with the
 working group that is rewriting the law, put out a draft report that month and asked for the law to be amended
@@ -394,11 +395,15 @@ follow as compliance allows.
 A filed meeting does record what is needed to follow a trail, where the parties bothered: a senator's own entry carries
 the place, the hour, the length, the subject, everyone who attended, and the interest each of them represented.
 
-What this page could not do is read the meetings themselves. The one archived response from the register's own feed holds
-ten of the 7,947 records, and the feed answers a page number and nothing else, so a name entered by a reader never travels
-to it. The Senate's register is therefore shown here as machinery that makes the trail expensive to follow, not as
-evidence that any senator named on this page met any of these companies. Nothing in this section says that happened, and
-if it did happen the record of it is behind a list that has to be walked one page at a time.
+What this page could not do is read the meetings themselves. The one captured response from the register's own feed that
+the Archive holds is a whole page of its list, and that page reports ["total":7947](https://web-back.senado.cl/api/transparency/audiences)[^cl-senate-feed]
+next to ["per_page":10](https://web-back.senado.cl/api/transparency/audiences)[^cl-senate-feed], so one capture of it is
+ten records and the other 7,937 were not read. What the stored script shows is that a reader's typing never leaves the
+browser, because the only request the page sends as records change is a page number. What it cannot show is that the
+server refuses a name, since the project never put one to it. The Senate's register is therefore described here as
+machinery that makes the trail expensive to follow, not as evidence that any senator named on this page met any of these
+companies. Nothing in this section says that happened, and if it did happen the record of it is behind a list that has to
+be walked one page at a time.
 
 That is the best case. Colombia, Peru, Kenya, the Philippines and Indonesia have no register this page could read, and the
 bills themselves name no funder, so the question the European entry answers in a line cannot be asked of them at all.
@@ -427,9 +432,9 @@ signature of María Camila Salas Salas, a representative for Bolívar. The ident
 bill 522, was filed by Daniel Briceño of Bogotá with Miguel Ángel Pinto Rueda of Santander and Mauricio Toro Orjuela
 among the authors, and by two more representatives as co-authors: Eimy Suárez González of Norte de Santander and
 Juan David Londoño Arango of Vichada. In Peru the bill is the work of Marino Lavado Valdivia of Juntos por el Perú, who brought
-it under article 107 of the constitution. Argentina's bill 1114-D-2026, the digital-majority regime, was presented
-by María Jimena López in the chamber of deputies, and the copy that carries the text is one uploaded to a law site,
-not the chamber's own record.
+it under article 107 of the constitution. Argentina's bill 1114-D-2026, the digital-majority regime, is in the chamber of deputies, and the copy that carries
+the text is one uploaded to a law site, not the chamber's own record, so the project read the bill and did not read
+the name of the deputy who filed it.
 
 None of those papers names a company. The next link is the register of who is paid to be heard on these bills. In Colombia that link is at least legible
 from the text: the identity bill of November 2026 writes the companies it binds into its own definitions, because a
@@ -569,8 +574,8 @@ later](https://www.eff.org/deeplinks/2026/07/california-steps-back-dangerous-exp
   Josh Gottheimer and Elise Stefanik, and the [
   Digital Age Assurance Act](https://www.congress.gov/bill/119th-congress/senate-bill/5090/text)[^s5090] by Andy Kim,
   Cynthia Lummis, Adam Schiff, and John Barrasso. Gottheimer and Schiff are Democrats; Stefanik, Lummis, and Barrasso
-  are Republicans; Kim is a Democrat. The request runs through both parties, which is what a campaign with money behind
-  it buys. Neither bill says which companies helped to write it.
+  are Republicans; Kim is a Democrat. The request runs through both parties. Neither bill says which companies helped
+  to write it.
 - Meta was not alone. [An investigation published on
   GitHub](https://github.com/upper-up/meta-lobbying-and-other-findings)[^upper-up] reports that Snap and X issued
   joint statements with Meta in support of such bills in Utah, Texas, and South Dakota, that the chief executive of
@@ -618,6 +623,33 @@ percent](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-mic
 OpenAI in October 2025. Nothing read here says that Microsoft took part in this.
 
 In the pages linked above, each of the four gives the safety of children or teenagers as the reason.
+
+Brazil shows the same trade at work in a country that records it. The Chamber of Deputies passed the children's online
+safety bill, PL 2628/2022, on 20 August 2025, and a reporter for the Agencia Publica spent that day in the chamber and
+published what it looked like. Teams from ["Google e Meta"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
+were both there, and so was the Conselho Digital, which the report describes as
+["uma associação de lobby das empresas de tecnologia que tem como membros Google, Meta, TikTok, Kwai e Discord"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+a technology lobby association whose members it names as Google, Meta, TikTok, Kwai and Discord. Its head of institutional
+relations, ["Roberta Jacarandá"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+spoke in the general commission on the invitation of a party, and a Meta safety manager told the chamber that
+["a segurança dos jovens nas nossas plataformas é uma prioridade"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+the safety of young people on our platforms is a priority. The association produced at least two documents proposing other
+wording for the articles, and the report says its arguments were
+["bem próximos"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
+(very close) to those of a party bloc that opposed the bill, on the same points: that the text
+["delegados poderes normativos extensos e desproporcionais"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
+to the new authority, and that only some people should be able to notify a platform. The report's own verdict is that on
+both points the association and the bloc
+["obtiveram sucesso"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+succeeded, and that on the authority it was
+["um sucesso parcial"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+a partial one, because the sanctions were split between the new authority and the courts. When the
+revised text came out, the association's executive director, in the chamber, said
+["Melhorou muito, muito"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+it improved a great deal. The fine the passed text allows can reach
+["R$50 milhões"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+fifty million reais. This is a reporter's account of who was in the room and what changed in the text. It does not say that
+any company paid for a vote, and the page does not either.
 
 ## What age is worth to them
 
@@ -1174,6 +1206,7 @@ its own copy of every one of them.
 [^kosa-2025]: United States, Senate, *Kids Online Safety Act*, S. 1748, 119th Congress, as introduced 14 May 2025, section 107: <https://www.govinfo.gov/content/pkg/BILLS-119s1748is/html/BILLS-119s1748is.htm>. [Stored copy](https://web.archive.org/web/20261016092625/https://www.govinfo.gov/content/pkg/BILLS-119s1748is/html/BILLS-119s1748is.htm)
 [^kosa-2026]: United States, Senate, Committee on Commerce, Science, and Transportation, *Commerce Committee Advances Kids Online Safety Legislation*, 5 August 2026, with the new text of S. 1748, section 107: <https://www.commerce.senate.gov/press/rep/release/commerce-committee-advances-kids-online-safety-legislation/>. [Stored copy](https://web.archive.org/web/20261206071800/https://www.commerce.senate.gov/press/rep/release/commerce-committee-advances-kids-online-safety-legislation/)
 [^sfstandard]: Emily Shugerman, *Kids groups say they didn't know OpenAI was behind their child safety coalition*, The San Francisco Standard, 1 April 2026: <https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/>. [Stored copy](https://web.archive.org/web/20261210072947/https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/)
+[^apublica]: *Crianças nas redes: bastidores e lobby na aprovação do PL 2628*, Agencia Publica, a news report by reporters in the chamber on the day of the vote, describing 20 August 2025, in Portuguese: <https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/>. The stored text carries no byline and no publication date, so neither is given here. The project read the article in full on 29 December 2026 and keeps its text. It is a news investigation, not a register, and the page cites it as that.
 [^ms-openai]: Microsoft, *The next chapter of the Microsoft-OpenAI partnership*, 28 October 2025: <https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/>. [Stored copy](https://web.archive.org/web/20261222091808/https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)
 [^snap]: Snap, *Snapchat Ads Transparency*: <https://values.snap.com/privacy/ads-privacy>. [Stored copy](https://web.archive.org/web/20261223183536/https://values.snap.com/privacy/ads-privacy)
 [^ms-ads]: Microsoft, *Show Ads to Your Target Audience*, documentation of Microsoft Advertising: <https://learn.microsoft.com/en-us/advertising/guides/show-ads-target-audience>. No stored copy was found.
@@ -1250,7 +1283,8 @@ its own copy of every one of them.
 [^tr-law]: Biometric Update, *Türkiye's age assurance law sets minimum age of 15 for having social media accounts*, October 2026, which reports the rules issued by Türkiye's Cybersecurity Presidency and cites Türkiye Today for the dates: <https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts>. [Stored copy](https://web.archive.org/web/20261013144058/https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts)
 [^eu-lobby]: LobbyFacts, *Meta Platforms Ireland Limited and its various subsidiaries*, a card drawn from the European Union's transparency register, closed financial year January to December 2025, read on 29 December 2026: <https://www.lobbyfacts.eu/datacard/meta-platforms-ireland-limited-and-its-various-subsidiaries?rid=28666427835-74>. The project read the card, not the register's own record. The Irish return is <https://www.lobbying.ie/return/142490/meta-platforms-ireland-ltd/>.
 [^cl-senate]: Senado de Chile, *Registro de reuniones y audiencias*, a page captured by the Wayback Machine on 17 November 2025, which is the copy the project read, because the live page answers a browser check: <https://www.senado.cl/transparencia/lobby/registro-de-reuniones-y-audiencias>.
-[^cl-senate-code]: The script that renders the Senate's register, *2877-7ecb1dc7d431196b.js*, served by the same site and read from the same capture of 17 November 2025: <https://www.senado.cl/_next/static/chunks/2877-7ecb1dc7d431196b.js>. The fragment quoted runs over the page of records already loaded, and no request to the register carries the name typed into the box.
+[^cl-senate-code]: The script that renders the Senate's register, *2877-7ecb1dc7d431196b.js*, served by the same site and read from the same capture of 17 November 2025: <https://www.senado.cl/_next/static/chunks/2877-7ecb1dc7d431196b.js>. The fragment quoted runs over the page of records already loaded, and the only address the page builds as the records change is the one in the pager, which carries a page number.
+[^cl-senate-feed]: Senado de Chile, the register's own feed at *web-back.senado.cl/api/transparency/audiences*, read from the Wayback Machine's capture of 17 November 2025, which is the only capture of that address the Archive's index lists: <https://web-back.senado.cl/api/transparency/audiences>. The project read the captured response, not the live one, which answers a browser check.
 [^compliance-lags]: Biometric Update, *Governments want fast action on social media age checks, but compliance lags*, April 2026, on the European Commission's case against Meta and the largest fine the Union's rules allow: <https://www.biometricupdate.com/202604/governments-want-fast-action-on-social-media-age-checks-but-compliance-lags>. [Stored copy](https://web.archive.org/web/20260427000524/https://www.biometricupdate.com/202604/governments-want-fast-action-on-social-media-age-checks-but-compliance-lags)
 [^tr-context]: Biometric Update, *Norway, Turkiye, Malaysia pursue social media age restriction*, April 2026, reporting the Turkish legislation and quoting the New York Times of 24 April 2026, Recep Tayyip Erdoğan, Index on Censorship, Noah Hawley in the Atlantic, and Fortune on the Australian age limit: <https://www.biometricupdate.com/202604/norway-turkiye-malaysia-pursue-social-media-age-restriction>. [Stored copy](https://web.archive.org/web/20260514202547/https://www.biometricupdate.com/202604/norway-turkiye-malaysia-pursue-social-media-age-restriction)
 [^meta-profiling]: Biometric Update, *Meta uses AI profiling to infer user age, enforce teen restrictions*, May 2026, reporting Meta's newsroom post of that month and quoting it: <https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions>. [Stored copy](https://web.archive.org/web/20260810112124/https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions)
