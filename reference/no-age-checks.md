@@ -448,9 +448,9 @@ older bill. The July 2026 "Niños Sin Redes" bill argues from a test of Meta's o
 funcionalidades de seguridad promocionadas por Meta"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos]
 for Instagram's teen accounts, which found that ["solo 17% de dichas funcionalidades operaban tal como Meta"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos],
 17 percent of the features worked as Meta said. On that finding the bill rests a case for mandatory independent oversight instead of
-leaving the job to the company, which is the opposite of the shortcut the Kenyan and Philippine bills take. The two
-Colombian bills are the clearest case on this page where the trail of who benefits does not run from the bill to the
-company, and the page should not pretend otherwise.
+leaving the job to the company, which is the opposite of the shortcut the Kenyan and Philippine bills take. Neither
+Colombian bill names a company among its authors, and nothing in the record here connects a sponsor to one. Where the
+trail runs elsewhere on this page, it runs through a register; here there is none to read.
 
 The Colombian identity bill carries a sentence that cuts against the reading of it as a privacy measure, and it is in
 the text. Article 12 forbids the advertising use and then exempts one: the ban ["no impide que las plataformas
