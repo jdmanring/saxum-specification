@@ -6782,6 +6782,10 @@ Not met ([19.3-1]): the command `saxum-update` exists and has been tested with
 two stores and real keys. No place for releases has been chosen, so it cannot
 fetch one yet.
 
+Not met ([19.3-2]): the command fetches a signed release and never evaluates or
+builds there, which the test of [19.3-7] runs. That a published system starts
+on a machine other than the one that made it has not been tried.
+
 ### 19.4 Failure handling
 
 | what fails | what happens |
