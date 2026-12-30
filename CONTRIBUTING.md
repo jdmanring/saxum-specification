@@ -42,15 +42,20 @@ An idea is not turned down for being unusual. When one is, the specification nam
 3. Do not type a number. `python3 scripts/docform.py --number` gives one to each new rule.
 4. If the system does not do it yet, add a paragraph: `Not met ([9.1-2]): what is missing.`
 5. Write what is true now, and not what it was before. Plain words, American spelling, 79 columns.
-6. Run these four. The first two write the lists again; the last two check,
+6. Run these six. The first two write the lists again; the last four check,
    and each has to end without a finding:
 
 ```sh
 python3 scripts/docform.py --terms       # writes the list of terms again
 python3 scripts/docform.py --register    # writes rule_register.tsv again
-python3 scripts/docform.py               # checks the form
-python3 scripts/publish.py               # checks every reference
+python3 scripts/docform.py               # the form, and cited commits
+python3 scripts/docform.py --selftest    # the checker still catches a fault
+python3 scripts/publish.py               # every reference
+python3 scripts/publish.py --selftest    # the publisher still catches a fault
 ```
+
+A result in the register begins with `passed` or with `part`, and cites a
+commit of at least eight characters, of the history that is published.
 
 A rule keeps its number when only its words change. When it asks for something else, the old number is retired
 in Appendix D, and the new rule gets a new one.

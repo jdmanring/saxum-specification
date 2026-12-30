@@ -21,7 +21,10 @@ parentheses, or its section where it is about something without a number.
 
 THE REGISTER has four columns that this script writes and two that people write,
 `check` and `result`. Those two are kept when it is written again. A rule is
-"met" only when its check is named and its result starts with "passed".
+"met" only when its check is named and its result starts with "passed". On a
+rule that is not marked "not met" a result is empty, starts with "passed", or
+starts with "part". A commit hash that a result cites must be an ancestor of
+the published history, unless the name of another project stands before it.
 
 WHAT THIS DOES NOT SEE. It cannot tell that a rule was changed so much that it
 is another rule and needs a new number. A key word in a table row has no number
@@ -32,6 +35,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 # The one place a new version is named. Every script takes it from here.
 VERSION = "0.13"
@@ -39,6 +43,7 @@ DEFAULT = f"saxum_system_reference_v{VERSION}.md"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTS = ROOT.parent / "saxum/docs/systemd-parts.json"       # in the implementation, beside this repository
+PUBLISHED = ROOT.parent / "saxum-data/public"    # its cleaned history, which the register's commits name
 MD_HEADER = re.compile(r"^#{2,6} (\d+(?:\.\d+)*)\.? \S")     # "### 0.3 System truth model"
 KEYWORD = re.compile(r"\b(?:MUST|SHALL|SHOULD|MAY|RECOMMENDED)\b")
 RULE_ID = re.compile(r"\[(\d+(?:\.\d+)*-\d+)\]")
@@ -239,12 +244,33 @@ def register(text, old=""):
     return "\n".join(out) + "\n"
 
 
-def register_findings(text, path):
+def marked(result):
+    """The word a result starts with: "passed" or "part", or a whole answer that is neither."""
+    return m.group() if (m := re.match(r"\w+", result)) else ""
+
+
+def register_findings(text, path, history=None):
     if not path.exists():
         return [f"REGISTER  {path.name} is not here, run docform.py --register"]
     old = path.read_text(encoding="utf-8")
-    return [] if register(text, old) == old else [
-        f"REGISTER  {path.name} is not the list that the text gives, run docform.py --register"]
+    if register(text, old) != old:
+        return [f"REGISTER  {path.name} is not the list that the text gives, run docform.py --register"]
+    out = []
+    rows = [x.split("\t") for x in old.split("\n")[1:] if len(x.split("\t")) == 6]
+    for num, _, state, _, result, _ in rows:
+        # A state that is not "not met" rests on its result, so a result that is not
+        # "passed" or "part" leaves a reader unable to tell what it says.
+        if state != "not met" and marked(result) not in ("", "passed", "part"):
+            out.append(f"REGISTER  [{num}] is {state} on a result that begins \"{marked(result)}\": "
+                       f"write it as passed, or as part of the reading")
+        for m in re.finditer(r"(?<![0-9a-f])([0-9a-f]{7,40})(?![0-9a-f])", result):
+            sha = m.group(1)
+            # A commit of another project is named with that project before it (SixOS 26c564b4b).
+            before = result[max(0, m.start() - 40):m.start()]
+            if history is not None and not history(sha) and not re.search(r"\b(?:SixOS|ConsoleKit2)\b", before):
+                out.append(f"REGISTER  [{num}] cites {sha}, which is no commit of the published history, "
+                           f"and no other project brings a commit of its own")
+    return out
 
 
 def number_findings(text, before=""):
@@ -423,6 +449,16 @@ def committed(root):
     return git("show", f"HEAD:{names[-1]}").stdout if names else ""
 
 
+def in_history(sha):
+    """Whether SHA is a commit of the published history. None where that history is not here."""
+    if not (PUBLISHED / ".git").exists():
+        return None
+    def git(*a):
+        return subprocess.run(["git", "-C", str(PUBLISHED), *a], capture_output=True, text=True)
+    full = git("rev-parse", "--verify", "--quiet", f"{sha}^{{commit}}").stdout.strip()
+    return bool(full) and git("merge-base", "--is-ancestor", full, "HEAD").returncode == 0
+
+
 def form(root):
     """Every finding about the document at ROOT."""
     doc = root / DEFAULT
@@ -430,7 +466,7 @@ def form(root):
         return [f"RULENUM   {DEFAULT} is not here, so this check ASKED NOTHING"]
     text = doc.read_text(encoding="utf-8")
     return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
-            + register_findings(text, root / REGISTER) + example_findings(text)
+            + register_findings(text, root / REGISTER, in_history) + example_findings(text)
             + component_findings(text))
 
 
@@ -472,6 +508,23 @@ def selftest():
     assert mine != reg and register(shown, mine) == mine
     seen = register(shown, reg.replace("not checked\t\t", "not checked\trun it\tpassed 2026-01-01"))
     assert "0-2\tMAY\tmet\trun it\tpassed" in seen and "not checked" not in seen.split("\n")[2]
+    # What a result cites, and the word it starts with, both have to hold up.
+    known = "1234567890abcdef1234567890abcdef12345678"
+    with tempfile.TemporaryDirectory() as tmp:
+        def findings(result):
+            want = register(shown, reg.replace("0-2\tMAY\tnot checked\t\t",
+                                               f"0-2\tMAY\tnot checked\trun it\t{result}"))
+            p = pathlib.Path(tmp) / "reg"
+            p.write_text(want)
+            return register_findings(shown, p, lambda s: len(s) >= 8 and known.startswith(s))
+        assert findings(f"passed 2026-01-01 at {known[:12]}") == [], findings("x")
+        assert "no commit of the published history" in findings("passed 2026-01-01 at 0badf00d")[0]
+        assert "no commit of the published history" in " ".join(findings("passed 2026-01-01 at 0badf00"))
+        assert findings("part 2026-01-01: SixOS 58bdc553d was read") == []
+        assert "no commit" in " ".join(findings("part 2026-01-01: read at 0badf00d"))
+        assert "write it as passed" in findings("failed 2026-01-01")[0]
+        assert findings("part 2026-01-01: read at " + known[:10]) == []
+        assert findings("") == []
     words = ("## 0. Kernel\n\n#### Terms\n\n- **thing**: what is there\n  and more\n- **OTHER ONE**: x\n\n"
              "A *fault* is a `*.sh` file, and a **bold** word is no term.\n\n## Appendix E - Terms\n\n| term |\n")
     assert [x[:2] for x in terms(words)] == [("thing", "0"), ("OTHER ONE", "0"), ("fault", "0")], terms(words)
@@ -525,6 +578,9 @@ def main():
         print("docform: §25 was not compared with the list of systemd's parts, "
               "which is in the implementation's repository", file=sys.stderr)
         found = [x for x in found if str(PARTS) not in x]
+    if not (PUBLISHED / ".git").exists():
+        print("docform: the commits that results cite were not resolved, because "
+              "the published history is not beside this repository", file=sys.stderr)
     print("\n".join(found) or f"docform: clean, {len(rules(text))} rules, "
                                f"{len(terms(text))} terms")
     return 1 if found else 0

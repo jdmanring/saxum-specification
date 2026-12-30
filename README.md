@@ -46,12 +46,11 @@ A state is what the text says about a rule. It is not evidence that
 anybody tested the system. For that, see
 [`rule_register.tsv`](rule_register.tsv), which gives every rule with
 the way it was checked and the result. A result that begins with "part"
-is not a pass: it says how far the reading got, and the rule stays not
-met. The commits, scripts, and paths in it belong to the repository
-where the system is built, which is private. A public copy of that
-repository is being prepared, with most of the scripts and without the
-old commits, so the commit numbers in the register are of use to the
-maintainer alone.
+is not a pass: it says how far the reading got, and the rule is not
+counted as met. The commits, scripts, and paths in it belong to the
+repository where the system is built, which is private while a public
+copy is being prepared. The commit numbers are those of that copy's
+cleaned history.
 
 ## The source
 
