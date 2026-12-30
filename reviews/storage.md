@@ -1,6 +1,6 @@
 # Storage
 
-`storage.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`storage.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -193,7 +193,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 | 06-5 | Space can be reserved, and the reservation has a name | For it: two programs could not promise the same space twice. Against it: of the operations that need a promise only one runs at a time ([27.4-7]), and a build, which may run beside it, cannot touch the reserve ([27.5-6]). Kept: the reserve itself ([27.5-1]) |
 | 11-2 | Nine words for nine kinds of snapshots | For it: people would speak about the same thing. Against it: nobody remembers nine words, and the rules differ for four kinds. Each checkpoint says what it is for ([27.8-3]) |
 | 11-4 | The states a snapshot passes through | For it: a crash in the middle is understood later. Against it: the two records of §27.4 say it already. What is prepared and not committed is cleaned up ([27.4-5]), and a deletion has the same records ([27.8-6]) |
-| 11-7 | What came from what, so that age alone does not decide | A record of which came from which. For it: old and new can be told apart. Against it: the record of each generation already names the one before it (§27.4) |
+| 11-7 | What came from what, so that age alone does not decide | A record of which came from which, inside the filesystem. For it: old and new can be told apart. Against it: the record of each generation is ours, and names the one before it (§27.4), while the PFS record of HAMMER2 keeps no field naming the snapshot it was made from. Kept: [27.8-11] to [27.8-13], which forbid deleting what another is built on |
 
 ## Part 6: given to another project
 

@@ -1,6 +1,6 @@
 # C libraries and old computers
 
-`c-libraries-and-old-computers.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`c-libraries-and-old-computers.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -202,7 +202,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 |---|---|---|
 | 32bit-3 | glibc only for programs that need it | Glibc only for single programs. For it: less memory, and fewer places for a flaw. Against it: the desktops, the graphics driver, and Steam need it, so it would be everywhere anyway |
 | 32bit-8 | A small desktop of our own | For it: control over every megabyte. Against it: neXtFCE is that desktop. The order in which its parts start is kept as [21.7-5] |
-| 32bit-22 | A list of what changes in the kernel and what it means for old computers | For it: we do patch the kernel. Against it: [18.3-22] records every patch, and a second list would only repeat it |
+| 32bit-22 | A list of what changes in the kernel and what it means for old computers | For it: we do patch the kernel, and an old machine notices what arrives. Against it: [18.3-22] records each patch we carry, which is not the same as a ledger of what arrives from upstream. Kept: the per-patch record. The intake ledger would be a second list, and nobody has asked what decision it would change |
 | 32bit-23 | Proof that nobody needs a piece of code before it is removed | For it: old drivers would not be lost. Against it: we remove nothing from the kernel |
 | 32bit-30 | How programs with two kinds of Qt interface share their inner part | For it: less work done twice. Against it: we write no program with two interfaces |
 | 32bit-42 | A serious failure cannot be talked down, whatever machine it is on | Five words for the grades. For it: everybody sees at once how bad a failure is. Against it: only one line decides anything, the one between what can be excepted and what cannot |

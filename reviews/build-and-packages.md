@@ -1,6 +1,6 @@
 # Building and packages
 
-`build-and-packages.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`build-and-packages.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -198,7 +198,7 @@ The editor's judgment, with what speaks for each and against it. Rebut it where 
 
 | idea | what it is | why |
 |---|---|---|
-| IBP-2 | The words and the checks of Void Linux's package tools (XBPS), with Nix doing the work | Files in XBPS's own format, and its programs beside Nix. For it: the tools exist and are tested. Against it: a second database of what is installed, which the document itself forbids. Kept: the words, the questions, and the index |
+| IBP-2 | The words and the checks of Void Linux's package tools (XBPS), with Nix doing the work | The repository half only: files in XBPS's own format, and its programs beside Nix. For it: the tools exist and are tested. Against it: that form needs a second database of what is installed, which the document itself forbids. Kept: the command and its checks, which are in [3.4.2-1] to [3.4.2-8], and the index, which waits above |
 
 ## Part 6: given to another project
 
