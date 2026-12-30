@@ -625,8 +625,8 @@ OpenAI in October 2025. Nothing read here says that Microsoft took part in this.
 In the pages linked above, each of the four gives the safety of children or teenagers as the reason.
 
 Brazil shows the same trade at work where somebody was watching. The Chamber of Deputies passed the children's online
-safety bill, PL 2628/2022, on 20 August 2025, and a reporter for the Agencia Publica spent that day in the chamber and
-published what it looked like. Teams from ["Google e Meta"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
+safety bill, PL 2628/2022, on 20 August 2025, and the Agencia Publica published an account of what that day in the
+chamber looked like. Teams from ["Google e Meta"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
 were both there, and so was the Conselho Digital, which the report describes as
 ["uma associação de lobby das empresas de tecnologia que tem como membros Google, Meta, TikTok, Kwai e Discord"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
 a technology lobby association whose members it names as Google, Meta, TikTok, Kwai and Discord. Its head of institutional
@@ -634,16 +634,17 @@ relations, ["Roberta Jacarandá"](https://apublica.org/2025/08/criancas-nas-rede
 spoke in the general commission on the invitation of a party, and a Meta safety manager told the chamber that
 ["a segurança dos jovens nas nossas plataformas é uma prioridade"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
 the safety of young people on our platforms is a priority. The association produced at least two documents proposing other
-wording for the articles, and the report says its arguments were
+wording for the articles, and a source who followed the day's meetings told the reporters that the association's
+arguments were
 ["bem próximos"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
 (very close) to those of a party bloc that opposed the bill, on the same points: that the text
 ["delegados poderes normativos extensos e desproporcionais"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
-to the new authority, and that only some people should be able to notify a platform. The report's own verdict is that on
-both points the association and the bloc
+to the national authority, and that only some people should be able to notify a platform. The report's own verdict is
+that on both points the association and the bloc
 ["obtiveram sucesso"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
 succeeded, and that on the authority it was
 ["um sucesso parcial"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
-a partial one, because the sanctions were split between the new authority and the courts. When the
+a partial one, because the sanctions were split between the autonomous administrative authority and the courts. When the
 revised text came out, the association's executive director, in the chamber, said
 ["Melhorou muito, muito"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
 it improved a great deal. The fine the passed text allows can reach
