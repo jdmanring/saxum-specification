@@ -23,10 +23,34 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,256 rules, 277 are met, 709 are
-  not, and 270 have not been checked.
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 277 are met, 713 are
+  not, and 269 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
+
+## Why the 713 are not met
+
+Each rule the register marks not met stands under a paragraph of the
+specification that says what is missing. Read that way, they fall into
+seven causes, and each cause is a piece of work rather than a rule:
+
+| what clears it | rules |
+|---|---|
+| one machine built and started | 274 |
+| the first release, built twice and signed | 76 |
+| a second machine, a graphics card, and what only hardware shows | 64 |
+| a package this project writes and gets wrong | 58 |
+| the earlier inner life that a step carries forward | 47 |
+| what another project decides or builds | 32 |
+| nothing started yet | 162 |
+
+The first two are the same work: a machine that starts is what a release
+is signed from. A rule in the fourth row is not a missing feature but a
+fault in what exists, and it is the only row that a reader who is not
+building this can act on now.
+
+This is a reading of the text, not a measurement, and no program keeps it
+current: a new rule with no paragraph of its own would go into no row.
 
 There are no dates. One person maintains the project.
 
