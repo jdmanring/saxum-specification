@@ -82,7 +82,7 @@ company, and an API that an operating system provides. The study group met on 18
 Mexico [made platforms identify their users' ages](https://dof.gob.mx/nota_detalle.php?codigo=5801237&fecha=14/10/2026)[^mexico]
 by a decree published on 14 October 2026, and says such a method "no deberán limitarse a la autodeclaración de las
 personas usuarias para la acreditación de la edad", which is to say that declaring an age cannot be the method on its
-own (translated here). The decree names no fine. In September 2026 Meta held an event in Mexico City to propose that
+own (translated here). The decree names no fine. At an event it held in Mexico City, Screen Smart México, Meta proposed that
 [the app store and the operating system identify the age](https://es.wired.com/articulos/meta-propone-llevar-la-verificacion-de-edad-a-tiendas-de-apps)[^mexico-meta],
 so that developers need not ask each user, and that general bans "redistribuyen el daño en lugar de reducirlo", or
 move the harm about rather than reduce it (translated here).
