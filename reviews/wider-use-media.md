@@ -193,7 +193,7 @@ Not in this form. Only an answer to what stands behind **To remove** helps:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
-An idea below marked (first judgment) comes from a proposal later than the catalogue that was reviewed before this file, so no earlier verdict exists to check its reason against.
+An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file, so no earlier verdict exists to check its reason against.
 
 | idea | what it is | why |
 |---|---|---|
