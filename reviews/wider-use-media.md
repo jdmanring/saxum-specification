@@ -193,11 +193,13 @@ Not in this form. Only an answer to what stands behind **To remove** helps:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (first judgment) comes from a proposal later than the catalogue that was reviewed before this file, so no earlier verdict exists to check its reason against.
+
 | idea | what it is | why |
 |---|---|---|
-| B21-4 | Roku's own system on this machine | For it: people know it. Against it: it is closed and made for its own devices. What is kept: a television that a Roku drives is still a screen |
-| B25-8 | An archive of public broadcasts with full text search | For it: much is lost each year. Against it: it needs rights, people, and storage that nobody here has. What is kept: each person's own recordings, in a form that an archive could take |
-| B27-7 | NDI | For it: studios use it. Against it: its program library is closed. What is kept: SRT, which does the same and is free |
+| B21-4 (first judgment) | Roku's own system on this machine | For it: people know it. Against it: it is closed and made for its own devices. What is kept: a television that a Roku drives is still a screen |
+| B25-8 (first judgment) | An archive of public broadcasts with full text search | For it: much is lost each year. Against it: it needs rights, people, and storage that nobody here has. What is kept: each person's own recordings, in a form that an archive could take |
+| B27-7 (first judgment) | NDI | For it: studios use it. Against it: its program library is closed. What is kept: SRT, which does the same and is free |
 
 ## Part 6: given to another project
 

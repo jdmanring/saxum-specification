@@ -202,13 +202,15 @@ Not in this form. Only an answer to what stands behind **To remove** helps:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (first judgment) comes from a proposal later than the catalogue that was reviewed before this file, so no earlier verdict exists to check its reason against.
+
 | idea | what it is | why |
 |---|---|---|
-| B01-8 | A second C library for a small footprint | For it: smaller programs. Against it: James decided on glibc everywhere, and each program would have to be tested twice. What is kept: the static programs of the boot path ([1-12]) |
-| B31-2 | An edition for routers | For it: a router that goes back after a bad update. Against it: drivers and rules for each country, and a whole network that depends on it. What is kept: this machine as a gateway, said honestly |
-| B34-6 | A promise of time for repairs | For it: companies need it. Against it: James decided, and one person cannot keep it. What is kept: the list of what is not repaired ([18.5-2]) |
-| B39-3 | Points and a winner | For it: easy to read. Against it: the points would be made up. What is kept: a source and a date in every field |
-| B40-2 | Dates | For it: people plan with them. Against it: one person cannot keep them. What is kept: the order, and what ends each step |
+| B01-8 (first judgment) | A second C library for a small footprint | For it: smaller programs. Against it: James decided on glibc everywhere, and each program would have to be tested twice. What is kept: the static programs of the boot path ([1-12]) |
+| B31-2 (first judgment) | An edition for routers | For it: a router that goes back after a bad update. Against it: drivers and rules for each country, and a whole network that depends on it. What is kept: this machine as a gateway, said honestly |
+| B34-6 (first judgment) | A promise of time for repairs | For it: companies need it. Against it: James decided, and one person cannot keep it. What is kept: the list of what is not repaired ([18.5-2]) |
+| B39-3 (first judgment) | Points and a winner | For it: easy to read. Against it: the points would be made up. What is kept: a source and a date in every field |
+| B40-2 (first judgment) | Dates | For it: people plan with them. Against it: one person cannot keep them. What is kept: the order, and what ends each step |
 
 ## Part 6: given to another project
 

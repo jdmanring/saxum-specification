@@ -187,10 +187,12 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (first judgment) comes from a proposal later than the catalogue that was reviewed before this file, so no earlier verdict exists to check its reason against.
+
 | idea | what it is | why |
 |---|---|---|
-| B06-5 | A mark for quality | For it: a teacher chooses faster. Against it: a number says more than anybody knows. What is kept: one honest sentence why the entry is there ([22.7-20]) |
-| B11-1 | LTI, OneRoster, Common Cartridge, and four others | For it: schools ask for them, and a school picks its system by them. Against it: they say how a learning platform and a school's records exchange data, so the thing that can meet one is a program and not an operating system, and the claim that this system meets them is what the row refuses. Not all seven are only for web applications: OneRoster 1.2 has a CSV mode beside its REST mode (briefs40/education.md, read 2026-12-24). Kept: a page in the guide names which programs meet which, and writing a course as a file (B07-6) is not closed |
+| B06-5 (first judgment) | A mark for quality | For it: a teacher chooses faster. Against it: a number says more than anybody knows. What is kept: one honest sentence why the entry is there ([22.7-20]) |
+| B11-1 (first judgment) | LTI, OneRoster, Common Cartridge, and four others | For it: schools ask for them, and a school picks its system by them. Against it: they say how a learning platform and a school's records exchange data, so the thing that can meet one is a program and not an operating system, and the claim that this system meets them is what the row refuses. Not all seven are only for web applications: OneRoster 1.2 has a CSV mode beside its REST mode (briefs40/education.md, read 2026-12-24). Kept: a page in the guide names which programs meet which, and writing a course as a file (B07-6) is not closed |
 
 ## Part 6: given to another project
 

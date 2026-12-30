@@ -1,6 +1,6 @@
 # Games and their preservation
 
-`games.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`games.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -199,13 +199,15 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (first judgment) comes from a proposal later than the catalogue that was reviewed before this file, so no earlier verdict exists to check its reason against.
+
 | idea | what it is | why |
 |---|---|---|
-| G-12 | A lawyer, an engineer, an archivist, and a tester sign each game | For it: four pairs of eyes. Against it: nobody has these four people, so nothing would ever ship. What is kept: the evidence is public with each game, a program checks what it can, and James releases |
-| G-13 | A number from 0 to 5 for quality | For it: weak games stay out. Against it: a number says more than anybody knows. What is kept: one honest sentence by somebody who played it |
-| G-14 | Formats of large archives (OCFL, PREMIS) | For it: libraries know them. Against it: Nix has the digest and the origin of every source already. What is kept: a second copy in another place, and a test that builds from it |
-| G-15 | A folder of our own for all saved games | For it: one place to save. Against it: games look where their makers chose, and saved games could not move to another system. What is kept: [22.7-19] |
-| G-17 | A number for each game that never changes | For it: names change. Against it: the name of the package does this already. What is kept: the old name stays as an entry that points on |
+| G-12 (first judgment) | A lawyer, an engineer, an archivist, and a tester sign each game | For it: four pairs of eyes. Against it: nobody has these four people, so nothing would ever ship. What is kept: the evidence is public with each game, a program checks what it can, and James releases |
+| G-13 (first judgment) | A number from 0 to 5 for quality | For it: weak games stay out. Against it: a number says more than anybody knows. What is kept: one honest sentence by somebody who played it |
+| G-14 (first judgment) | Formats of large archives (OCFL, PREMIS) | For it: libraries know them. Against it: Nix has the digest and the origin of every source already. What is kept: a second copy in another place, and a test that builds from it |
+| G-15 (first judgment) | A folder of our own for all saved games | For it: one place to save. Against it: games look where their makers chose, and saved games could not move to another system. What is kept: [22.7-19] |
+| G-17 (first judgment) | A number for each game that never changes | For it: names change. Against it: the name of the package does this already. What is kept: the old name stays as an entry that points on |
 
 ## Part 6: given to another project
 

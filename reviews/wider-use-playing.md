@@ -193,9 +193,11 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
+An idea below marked (first judgment) comes from a proposal later than the catalogue that was reviewed before this file, so no earlier verdict exists to check its reason against.
+
 | idea | what it is | why |
 |---|---|---|
-| B16-3 | Which variant is the real one | For it: a beginner needs a first choice. Against it: nobody can decide that for NetHack or Angband. What is kept: a collection of four to begin with, each with its reason |
+| B16-3 (first judgment) | Which variant is the real one | For it: a beginner needs a first choice. Against it: nobody can decide that for NetHack or Angband. What is kept: a collection of four to begin with, each with its reason |
 
 ## Part 6: given to another project
 
