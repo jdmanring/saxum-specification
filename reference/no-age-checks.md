@@ -1058,9 +1058,10 @@ A page that exaggerates helps those it is written against. So:
   | Meta's own | [5 in a hundred](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf) | 10 in a hundred | within two years |
 
   The document calls these ["Thresholds"](https://oag.ca.gov/system/files/attachments/press-docs/23-05448-ecf-572-1-exhibit-1-mdl-consent-judgment-final-settlment-agreement-fully-executed.pdf)[^meta-consent], and the numbers are presented as a limit on error rather than a
-  standard of success. Seven children in a hundred let through is the most that a company the size of Meta
-  must achieve in its first year with its own method. That figure is what the parties to the settlement set as
-  the limit of a working check.
+  standard of success. Three things about the table are worth saying. The looser figure is always the one for older
+  children, so the limit is set where the error costs least. The row for a method Meta buys is stricter than the row
+  for its own, which is the settlement saying which method the parties expect it to keep using. And the second year
+  tightens toward the first-year figures a bought method already had to meet.
 - Some rules forbid it. One of the two bills in Congress [bans "targeted
   advertising"](https://www.congress.gov/bill/119th-congress/senate-bill/5090/text)[^s5090] with this data. The other [does
   not mention advertising](https://www.congress.gov/bill/119th-congress/house-bill/8250/text)[^hr8250]. Brazil forbids any
