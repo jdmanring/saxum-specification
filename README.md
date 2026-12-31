@@ -86,16 +86,16 @@ nearly everything; a full build has not been timed here.
 
 | file or directory | what it is |
 |---|---|
-| `saxum_system_reference_v0.14.md` | the specification. Nothing else here binds anybody |
-| `rule_register.tsv` | all rules: how strongly each binds, whether it is met, and how that was checked |
-| `rule_gate.tsv` | each rule that is not met, the kind of act that clears it, and the line of the text that describes it. `python3 scripts/docform.py --gate` prints the count |
+| [saxum_system_reference_v0.14.md](saxum_system_reference_v0.14.md) | the specification. Nothing else here binds anybody |
+| [rule_register.tsv](rule_register.tsv) | all rules: how strongly each binds, whether it is met, and how that was checked |
+| [rule_gate.tsv](rule_gate.tsv) | each rule that is not met, the kind of act that clears it, and the line of the text that describes it. `python3 scripts/docform.py --gate` prints the count |
 | [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | how people work together here |
-| [`reviews/`](reviews/README.md) | proposals, what the editor thinks of each, and how to improve or rebut that judgment. Its `README.md` lists every file |
-| [`reference/`](reference/README.md) | measurements, readings, and a comparison with the specifications of other systems. Its `README.md` names each page |
-| [`scripts/`](scripts/README.md) | two programs: one checks the text, and one makes the web page and the book. Its `README.md` says what each flag does |
+| [`reviews/`](reviews/README.md) | proposals, what the editor thinks of each, and how to improve or rebut that judgment. Its [README.md](reviews/README.md) lists every file |
+| [`reference/`](reference/README.md) | measurements, readings, and a comparison with the specifications of other systems. Its [README.md](reference/README.md) names each page |
+| [`scripts/`](scripts/README.md) | two programs: one checks the text, and one makes the web page and the book. Its [README.md](scripts/README.md) says what each flag does |
 | [`figures/`](figures/README.md) | the drawings, as text for Graphviz, and the section each one belongs under |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
 

@@ -2,8 +2,8 @@
 
 They bind nothing. Eleven of these pages carry a reading, and each opens with SOURCE, MEASURED and SCOPE: where the
 facts come from and on which day, what was run, and what was not tried. Where MEASURED says that nothing was run, the
-page records what was read, and says so. The other three carry no reading: `no-age-checks.md` argues a case and cites
-its sources as it goes, `specification-comparison.md` names the day its documents were read, and `sources.md` is the
+page records what was read, and says so. The other three carry no reading: [no-age-checks.md](no-age-checks.md) argues a case and cites
+its sources as it goes, [specification-comparison.md](specification-comparison.md) names the day its documents were read, and [sources.md](sources.md) is the
 list the rest draw on. Everything here describes one day, so before you rely on a page, look whether the program has
 moved.
 

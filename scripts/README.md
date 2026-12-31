@@ -4,11 +4,11 @@ Two programs, both written in Python and needing no Python package. Each checks 
 fault and requires the program to catch it, and prints its own usage with `--help`. A flag that is not here is refused
 with a usage line, and the program exits 2.
 
-## `docform.py`: the specification and its two lists
+## [docform.py](docform.py): the specification and its two lists
 
 With no option it reads the specification and reports every finding with its line: the shape of a rule, the
 sentence it is written in, the terms, the examples, the gate, the commits it cites, and the arithmetic in
-`ROADMAP.md`.
+[ROADMAP.md](../ROADMAP.md).
 
 | what it takes | what it does |
 |---|---|
@@ -18,13 +18,13 @@ sentence it is written in, the terms, the examples, the gate, the commits it cit
 | `--gate` | what the first release waits for, by act, and what can wait past it |
 | `--number` | gives a number to each new rule in the file it reads |
 | `--terms` | writes the list of terms in Appendix E again |
-| `--register` | writes `rule_register.tsv` and `rule_gate.tsv` again, keeping each citation on its paragraph |
+| `--register` | writes [rule_register.tsv](../rule_register.tsv) and [rule_gate.tsv](../rule_gate.tsv) again, keeping each citation on its paragraph |
 | `--selftest` | checks that the checker still catches a planted fault |
 
 It compares section 25 with a list of systemd's parts, which is in the repository of the implementation.
 Without that list it says so, and checks everything else.
 
-## `publish.py`: the page and the book
+## [publish.py](publish.py): the page and the book
 
 | what it takes | what it does |
 |---|---|
@@ -34,8 +34,8 @@ Without that list it says so, and checks everything else.
 
 It needs Graphviz for the figures, and WeasyPrint for the book. When one is missing and Nix is installed,
 Nix fetches it from its cache, and the program says so. The figures it draws, and the section each one
-belongs under, are in `figures/README.md`.
+belongs under, are in [figures/README.md](../figures/README.md).
 
 `build/` holds the page and the book as they were last made here. Neither is
-the text: the text is `saxum_system_reference_v0.14.md`, and a copy in `build/` that
+the text: the text is [saxum_system_reference_v0.14.md](../saxum_system_reference_v0.14.md), and a copy in `build/` that
 disagrees with it is stale.

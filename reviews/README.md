@@ -38,8 +38,8 @@ The numbers count judgments. An idea can have two, when one half of it was accep
 
 | goes with | file | what it is |
 |---|---|---|
-| `games.md` | [`games.tsv`](games.tsv), [`games-README.md`](games-README.md) | the list of games, and how to correct it |
-| `cmmc.md` | [`sp800-171r2-evidence-inventory.md`](sp800-171r2-evidence-inventory.md) | the 320 questions of an assessor, and who can answer each |
+| [`games.md`](games.md) | [`games.tsv`](games.tsv), [`games-README.md`](games-README.md) | the list of games, and how to correct it |
+| [`cmmc.md`](cmmc.md) | [`sp800-171r2-evidence-inventory.md`](sp800-171r2-evidence-inventory.md) | the 320 questions of an assessor, and who can answer each |
 
 A program makes every file in this directory, so that all of them agree with one source. A change written here is
 lost, so propose it in an issue, titled with the name of the file, as step 3 says. Every proposal gets an answer,

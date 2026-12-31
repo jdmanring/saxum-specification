@@ -14,7 +14,7 @@ This is about the document. The system is built elsewhere and has versions of it
 What each stage rests on today, so that a reader can test the claim and
 not take it:
 
-- Stages 1 and 3, by `scripts/docform.py`. It reports a rule with no
+- Stages 1 and 3, by [scripts/docform.py](scripts/docform.py). It reports a rule with no
   number, a number used twice, a term defined in two places, a register
   that no longer matches the text, and a gate that no longer covers every
   rule not met.
@@ -45,14 +45,14 @@ not take it:
   that the printed pages carry their running heads, their page numbers and
   a contents list with a page number for each part. Whoever runs one writes
   what was used and what happened here.
-- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 315 are met, 706 are
+- Stage 5, by [rule_register.tsv](rule_register.tsv). Of 1,260 rules, 315 are met, 706 are
   not, 157 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 706, in the
+[rule_gate.tsv](rule_gate.tsv) stands every rule the text marks not met, all 706, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -321,7 +321,7 @@ name, and those three have a paragraph of their own; it now says what the
 table omits, which is measured boot, directory identity and several people
 on one machine. A blank result beside a not-met rule used to mean that its
 paragraph had not been read against the tree yet, and the sweep that began
-with those paragraphs read every one of them: `docform.py` now refuses a row
+with those paragraphs read every one of them: [docform.py](scripts/docform.py) now refuses a row
 that names neither a check nor a reading, so the state that sentence
 described cannot be written down again.
 
@@ -405,7 +405,7 @@ as long as the project makes releases. Six of them are not met, and the
 paragraph that names each says what the review found.
 
 The last review of each is kept where every other result is kept, in the
-result column of `rule_register.tsv`, with the day it ran and what it
+result column of [rule_register.tsv](rule_register.tsv), with the day it ran and what it
 read. A review writes its row and leaves it there: `docform.py --register`
 writes every row again from the document and carries `check` and `result`
 across from the file it is replacing.
@@ -434,8 +434,8 @@ commit.
 
 The text here is 0.14, and what it changes was measured rather than promised.
 It is a correction edition: five rules are new, one is retired, and seven now
-say which population they mean. `saxum_system_reference_v0.14.md` lists them
-under "Changes in 0.14", and `rule_register.tsv` holds the state of each.
+say which population they mean. [saxum_system_reference_v0.14.md](saxum_system_reference_v0.14.md) lists them
+under "Changes in 0.14", and [rule_register.tsv](rule_register.tsv) holds the state of each.
 
 An edition that promised all 706 rules that are not met would be the unbounded
 work that stalled before. `python3 scripts/docform.py --unmet` prints them;
