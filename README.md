@@ -1,18 +1,19 @@
 # Saxum Linux: the specification
 
 Saxum Linux is a Linux distribution without systemd. Nix builds the whole system from one description, s6
-starts and watches the services, and Limine is the bootloader. It has an edition with KDE Plasma 6, one with
-XFCE, and one for servers, all in development. A computer keeps earlier systems, and can go back to one of them
-when an update fails (section 19.7).
+starts and watches the services, and Limine is the bootloader. Three editions are in development: KDE Plasma 6,
+XFCE, and server. A machine keeps its earlier generations, so an update that goes wrong is undone by starting
+one of them (section 19.7).
 
 [![License: CC BY-SA 4.0](https://img.shields.io/github/license/jdmanring/saxum-specification.svg)](LICENSING.md)
 
 This repository says what the system has to be, and why. **There is no release yet.** The system is developed
 by one person, James Manring, with the assistance of AI tools. The first release will be an alpha for developers.
 
-**Saxum Linux is not offered for download in any place whose law requires a system like this one to ask for or check a
-person's age or identity.** It never does either. [Why it will never ask your age](reference/no-age-checks.md) shows who wants
-such laws, what they did with such data before, and who refuses. Section 18.12 has the rules.
+Saxum Linux is not offered for download where the law requires an operating system to ask a person's age or to
+check who they are. It asks no one's age and checks no one's identity. [Why it will never ask your
+age](reference/no-age-checks.md) shows who wants such laws, what was done with such data before, and who
+refuses; section 18.12 has the rules.
 
 ## Where to start
 
@@ -21,7 +22,7 @@ such laws, what they did with such data before, and who refuses. Section 18.12 h
 | know what the system is | the opening of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
 | know whether it is for you | sections 1, 11, and 14 |
 | see where the checks stand | stage 5 in [`ROADMAP.md`](ROADMAP.md), then [`rule_register.tsv`](rule_register.tsv) |
-| get the source of the system | not yet, see [below](#the-source) |
+| get the source of the system | not yet, see [The source](#the-source) |
 | write a part of it | section 0, which holds everywhere, then the section about your part |
 | check a claim about security | section 18, then [`SECURITY.md`](SECURITY.md) |
 | compare it with other systems | [`reference/specification-comparison.md`](reference/specification-comparison.md) |
@@ -29,9 +30,9 @@ such laws, what they did with such data before, and who refuses. Section 18.12 h
 | have an AI agent help you with it | [`AGENTS.md`](AGENTS.md) |
 | argue with a judgment about a proposal | [`reviews/`](reviews/README.md) |
 
-The text is long, and GitHub shows it without links between the rules. A web page with a table of contents, a link on
-every reference, and an index is on the
-[Releases page](https://github.com/jdmanring/saxum-specification/releases), together with a book as PDF.
+The text is long. GitHub shows it as one page, and a reference such as [9.1-2] does not lead to the rule it
+names. The [Releases page](https://github.com/jdmanring/saxum-specification/releases) has the same text as a
+web page, with a table of contents, a link on every reference, and an index, and as a book in PDF.
 `python3 scripts/publish.py --pdf` makes both in `build/`.
 
 ## How to read it
@@ -46,24 +47,23 @@ leaves no choice. One marked SHOULD can be set aside for a stated reason, and on
 - **Not decided**, in the text, marks an open question
 - **Not chosen**, in the text, marks an idea that was considered and turned down, with the reason given
 
-A state is what the text says about a rule. It is not evidence that
-anybody tested the system. For that, see
-[`rule_register.tsv`](rule_register.tsv), which gives every rule with
-the way it was checked and the result. A result that begins with "part"
-is not a pass: it says how far the reading got, and the rule is not
-counted as met. The commits, scripts, and paths in it belong to the
-repository where the system is built, which is private while a public
-copy is being prepared. The commit numbers are those of that copy's
-cleaned history.
+A state is what the text says about a rule. It is not evidence that anybody
+tested the system. [`rule_register.tsv`](rule_register.tsv) has one row for each
+rule, and says how it was checked and what came of it. Most rows are readings
+of the source rather than runs of a system, and each row says which it is. A
+result that begins with "part" is not a pass: it says how far the reading got,
+and the rule is not counted as met.
 
 ## The source
 
-This repository has the text and not the system. The source of the system is in the repository `saxum`, which is private
-while its public copy is being prepared. That copy will have the instructions for building, and this page will lead to them.
+This repository has the text and not the system. The source of the system is in the repository `saxum`, which
+is private while its public copy is prepared. That copy will have the instructions for building, and this page
+will lead to them. The commits, scripts, and paths that the register cites belong to it, and its commit numbers
+are those of the public copy's cleaned history.
 
-A build waits on [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the packages file by
-file, so that a build that was stopped can go on. No public cache has the finished packages either, so a build
-compiles nearly everything and takes many hours.
+A build waits on [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the packages
+file by file, so that a build that was stopped can go on. No public cache has the finished packages either, so
+a build compiles nearly everything and takes many hours.
 
 ## What is here
 
@@ -82,4 +82,4 @@ compiles nearly everything and takes many hours.
 | [`figures/`](figures/) | the drawings, as text |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
 
-The names of other products are the trademarks of their owners. None of them has reviewed this text.
+The names of other products are the trademarks of their owners. No owner of one has reviewed this text.
