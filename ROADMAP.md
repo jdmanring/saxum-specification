@@ -95,8 +95,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 375 results dated 2026-12-30
-and 2026-12-31: 35 met, 65 checked in part, and 275 not met. The 275 are
+that keeps this document. The register holds 386 results dated 2026-12-30
+and 2026-12-31: 35 met, 65 checked in part, and 286 not met. The 286 are
 paragraphs read against the tree, and two readings found that their paragraph
 no longer did: [18.10-14] and [18.10-16] are met, and the paragraph beside them
 is gone. One rule was added, [7.1-4], because section 7.1 listed four components
@@ -146,7 +146,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Two hundred seventy-five further paragraphs were read against the tree.
+Two hundred eighty-six further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -160,7 +160,10 @@ size, the files and what each package needs, a parts list that carries
 name, version, source, digest and license and none of those, a live medium
 that can install and nothing else, a console font with one size and no
 colors and no layout shown where a password is typed, nothing that restarts
-a part of the desktop, the
+a part of the desktop, no sandbox line in the Nix configuration and no second
+build anywhere, no custody of a signing key beyond one copy on one disk, no
+image published so no checksum or signature over one, and a release gate that
+moves its pointer without a note of what changed, the
 three overlay sets built without the systemd substitution, both rules about
 the terminal programs, the root file system mounted with its access time
 being written, and the NetworkManager build that leaves the ConsoleKit
