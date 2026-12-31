@@ -24,14 +24,14 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 300 are met, 724 are
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 305 are met, 719 are
   not, 153 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 724, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 719, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -42,12 +42,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 278 | waits for it |
+| a package or service this project writes and gets wrong | 273 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 412 rules stand between the text and a first release, and 312 can wait
+So 407 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -74,13 +74,12 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 89 results dated 2026-12-30:
-23 met, 63 checked in part, and 3 not met. Three more moved to not met when
-the reading found the system wrong: [25.2-4] and [25.2-5] for the NVIDIA
-sleep hook, and [0.9-5] for a runlevel that waits on the session tracker.
-Of the 82 rules left not checked, 57 are reviews held at each change or
-release, and 25 are checks not yet run, each of which needs a built or
-running machine.
+that keeps this document. The register holds 94 results dated 2026-12-30:
+28 met, 63 checked in part, and 3 not met. Five rules moved to not met
+because a reading found the system wrong, and all five are met or back in
+part now that the implementation tree has fixed them. Of the 82 rules left
+not checked, 57 are reviews held at each change or release, and 25 are
+checks not yet run, each of which needs a built or running machine.
 
 Each rule of the desk work ends in one of three ways: as passed, as
 checked in part with what the run did not cover, or as not met with a
@@ -90,27 +89,37 @@ next heading.
 
 ### The faults in what exists
 
-These need a change to the system, and each is recorded beside its rule.
-They are the ones a reader can act on without building anything:
+Five faults were found by reading the tree against the rules and filed with
+the implementation session on 2026-12-30. All five are repaired there, and
+each was checked here before its rule was recorded:
 
-- the size of a clock jump is printed to a oneshot with no logger, so
-  nothing keeps it ([3.8-10])
-- `-4` was dropped from the chronyd command line and nothing says why,
-  on a system that has IPv6 ([23.2-13])
-- three files outside the bootloader tag build their own `limine.conf`
-  ([5.1-7])
-- the NVIDIA driver ships a sleep hook at `lib/systemd/system-sleep/nvidia`
-  and nothing reads it, so there is no directory of hooks for a package to
-  put one in ([25.2-4], [25.2-5])
-- the runlevel of both desktop editions is ordered after the session
-  tracker, and its readiness step fails the boot when the tracker never
-  comes up ([0.9-5])
+- a clock jump is written to `/var/log/clock-jumps`, and `saxum-logs`
+  merges the logs across it ([3.8-10]). One defect remains: the wrapper of
+  that command passes a literal `$` to the merge in place of its arguments,
+  so the per-service form its own page documents prints nothing
+- `-4` stays off the chronyd line with its reason written where the line
+  is, because the time source also answers with an IPv6 address ([23.2-13],
+  checked in part: the comparison with each author's unit file is not done)
+- one library holds the form of the Limine menu, and the four writers pass
+  only their own paths and title ([5.1-7])
+- the directory of sleep hooks is read, in the order of the directory, with
+  the phase and the kind of sleep, and a failing `pre` cancels the sleep
+  ([25.2-4], [25.2-5])
+- the runlevel no longer waits on the session tracker. The wait moved to the
+  login screen, which starts anyway when the tracker never comes ([0.9-5])
+
+Three of the repairs ship a test that needs no machine, and each was run
+here with its selftest arm: the merge over a log tree with eleven readings,
+the readiness check and the login screen against a bus that never answers,
+at once or late, and the sleep hooks over a directory of hooks that record
+what they were called with. No fault found by reading is open, except the argument
+forwarding of that one command.
 
 ### One machine, built and started
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 278 rules, is cleared with it, as are the
+or service this project writes, 273 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 94 rules

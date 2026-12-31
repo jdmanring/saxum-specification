@@ -887,13 +887,6 @@ edition without one does not contain it.
 repaired MUST NOT depend on the session tracker. Such a component MUST NOT
 refuse an action because the tracker is absent.
 
-Not met ([0.9-5]): the runlevel of both desktop editions waits for the session
-tracker. `consolekit2` is ordered before `default`, and `consolekit2-ready`
-fails the boot when the name is never owned, so a ConsoleKit2 that does not
-start leaves the machine with its console and none of its services. The
-console itself is independent: s6-linux-init gives a loginless shell on `tty0`
-before `s6-rc` runs, and the server edition carries no tracker at all.
-
 #### An answer that is only likely
 
 A program that learned from examples gives its answer with a probability. It
@@ -2495,11 +2488,6 @@ Not met ([3.8-8]): the status report counts back by the uptime.
   known direction
 - [3.8-10] a merge across a recorded jump MUST say so
 
-Not met ([3.8-10]): no program merges logs at all. The loggers write a
-directory for each service with the boot identifier as a field, so a merge is a
-sort on that field, and the program that would sort them is not written. The
-size of a jump is printed by the boot step that makes it and nothing keeps it.
-
 A second, monotonic time on every line is not required.
 
 #### The boot identifier
@@ -2791,10 +2779,6 @@ Secure Boot starts.
 [5.1-7] Only the step that writes the menu, and the step that installs the
 bootloader, MAY know the form of its files. Another bootloader can then take
 its place without a change anywhere else.
-
-Not met ([5.1-7]): three files outside the bootloader tag write a menu of
-their own, the live medium's image, the installer, and the test machine's
-image. Each carries the heredoc that the form is written into.
 
 §27.10 owns what each selection resolves to on disk.
 
@@ -8647,12 +8631,6 @@ to the driver's node before the sleep and after the waking.
 - [25.2-5] they MUST run one at a time, in the order of the directory. A `pre`
   call that fails cancels the sleep, and `post` undoes what `pre` did. systemd
   runs them together and ignores failures, which cannot express an order
-
-Not met ([25.2-4], [25.2-5]): there is no directory of hooks. The NVIDIA
-driver ships `lib/systemd/system-sleep/nvidia` and nothing reads it, so its
-effect is produced by the three ConsoleKit2 scripts instead. That is one
-package's work done by hand, and not a way for a package to ask. Until a
-directory exists, a second package with such a hook has nowhere to put it.
 
 Not chosen: pm-utils, which passes the kind of sleep first, so that every hook
 would need a patch, and an s6-rc oneshot, because oneshots run when the service
