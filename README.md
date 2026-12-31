@@ -37,9 +37,9 @@ refuses; section 18.12 has the rules.
 
 GitHub shows the whole specification as one page, and a reference such as [9.1-2] does not lead to the rule it names;
 search the page for it, brackets included. The [Releases
-page](https://github.com/jdmanring/saxum-specification/releases) has the same text as a web page, with a table of
-contents, a link on every reference, and an index, and as a book in PDF. Both describe this draft, and neither is a
-release of the system. `python3 scripts/publish.py --pdf` makes both in `build/`.
+page](https://github.com/jdmanring/saxum-specification/releases) has the last published draft as a web page, with a
+table of contents, a link on every reference, and an index, and as a book in PDF. Both are the draft that page names,
+and neither is a release of the system. `python3 scripts/publish.py --pdf` makes both in `build/`.
 
 ## How to read it
 

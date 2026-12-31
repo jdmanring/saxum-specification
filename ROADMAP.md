@@ -7,7 +7,7 @@ This is about the document. The system is built elsewhere and has versions of it
 | 1. One correct text | each requirement is stated once, in the present tense, with a permanent number | finished with 0.9 |
 | 2. Nothing left out | every idea that reached the project, and everything that other specifications do better, is in the text, planned, or turned down with a reason | written, under review |
 | 3. Everything can be found | a register has all rules, a list has all terms, and every document says what it is for | nearly finished |
-| 4. The published form | the web page and the book have been used with a keyboard alone, with a screen reader, on a telephone, and on paper | both are made. What a program can settle, it settles; none of the four trials has been run |
+| 4. The published form | the web page and the book have been used with a keyboard alone, with a screen reader, on a telephone, and on paper | both are made. A program settles what a program can; no person has run any of the four trials |
 | 5. Checked against the system | every rule has a check that was seen to fail when the rule is broken, and its last result is recorded | begun. The rules the first release waits for come first |
 | 6. Final | reviewers who did not work on the text have read all of it, and no open question is left by accident | not started |
 
