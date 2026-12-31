@@ -65,9 +65,9 @@ what a rule asks, the rule stays in place and the register says it is not met.
 ## What has been run
 
 In virtual machines, and never on real hardware: the server edition has been installed and started, on a plain
-disk and with its root on OpenZFS, and it came back from a power cut taken in the middle of writes; the live
-medium booted as a BIOS CD and as a UEFI disk, and opened its desktop; an install from it restarted with the
-medium gone. Those runs used systems built before this draft was finished, in places with files changed by hand
+disk and with its root on OpenZFS, and the OpenZFS root came back from a power cut taken during writes; the
+live medium booted as a BIOS CD and as a UEFI disk, and opened its desktop; an install from it restarted with
+the medium gone. Those runs used systems built before this draft was finished, in places with files changed by hand
 to match the text, so each proves a mechanism rather than an edition. No build from the present text has been
 started.
 
