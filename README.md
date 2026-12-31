@@ -62,6 +62,15 @@ a pass: it says how far the reading got, and the rule is not counted as met.
 The text came first. The system is built to it, so where the system does not do
 what a rule asks, the rule stays in place and the register says it is not met.
 
+## What has been run
+
+In virtual machines, and never on real hardware: the server edition has been installed and started, on a plain
+disk and with its root on OpenZFS, and it came back from a power cut taken in the middle of writes; the live
+medium booted as a BIOS CD and as a UEFI disk, and opened its desktop; an install from it restarted with the
+medium gone. Those runs used systems built before this draft was finished, in places with files changed by hand
+to match the text, so each proves a mechanism rather than an edition. No build from the present text has been
+started.
+
 ## The source
 
 This repository has the text and not the system. The source of the system is in the repository `saxum`, which
