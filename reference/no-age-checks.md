@@ -278,7 +278,7 @@ Against this, projects exist for no other reason than to undo it. By the end of 
 [Ageless Linux](https://agelesslinux.org/)[^ageless] is a conversion script for Debian,
 which, in the project's words, "neutralizes the systemd userdb birthDate field" and leaves an age interface that
 returns nothing. Its author invites the attorney general of California to fine him. It is named here because it is
-doing what this page argues for, and because its organisers reached the same conclusion: a law which
+doing what this page argues for, and because its organizers reached the same conclusion: a law which
 the largest companies can meet for nothing, and which a volunteer project cannot meet at all, is
 [a "drafting problem"](https://agelesslinux.org/) before it is anything else.
 
@@ -390,7 +390,7 @@ The map matters for the same reason. Where a state has a working identity system
 Türkiye through e-Devlet, Malaysia against government-issued records, Colombia through the national registry's attribute
 attestation. Where a state does not, the law hands the job to the platform and lists the shortcuts, which is what
 Kenya's
-credit card and the Philippines' behavioural inference are. So the same companies are handed the age of an entire
+credit card and the Philippines' behavioral inference are. So the same companies are handed the age of an entire
 population in the countries least able to audit what they do with it, and the fine they would face there is the smallest
 of all. A company weighing whether to obey has one arithmetic: what the checked population is worth, against what the
 weakest regulator it operates under can charge.

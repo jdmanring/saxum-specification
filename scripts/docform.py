@@ -814,7 +814,7 @@ def main():
                                                 "--terms", "--register", "--gate", "--help", "-h")]
     if unknown or len(sys.argv) > 2:
         print("usage: docform.py [--selftest | --rules | --unmet | --number | --terms | --register | --gate]\n"
-              f"unrecognised argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
+              f"unrecognized argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
         return 2
     if "--help" in sys.argv or "-h" in sys.argv:
         print("usage: docform.py [--rules | --unmet | --gate | --number | --terms | --register | --selftest]\n"

@@ -517,7 +517,7 @@ def claims(out, root):
         want = int(found.group(1)) if found.group(1).isdigit() else COUNTED.get(found.group(1), -1)
         if want != n:
             bad.append(f"ROADMAP says {found.group(1)} {what}, and the page has {n}")
-    # EACH CONTRAST NUMBER IS NAMED BY ITS TWO COLOURS, so it can be recomputed instead of believed. Both
+    # EACH CONTRAST NUMBER IS NAMED BY ITS TWO COLORS, so it can be recomputed instead of believed. Both
     # are read from the light palette, which is the one that holds them.
     css = out.split("</style>")[0]
     i = css.index(":root{")
