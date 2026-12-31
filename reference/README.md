@@ -1,7 +1,10 @@
 # Measurements and readings
 
-They bind nothing. Each page begins with where its facts come from, on which day, and what it does not cover. It
-describes that day: before you rely on one, look whether the program has moved.
+They bind nothing. The eleven pages that measure something open with SOURCE, MEASURED and SCOPE: where the
+facts come from and on which day, what was run, and what was not tried. The other three are not measurements.
+`no-age-checks.md` argues a case and cites its sources as it goes, `specification-comparison.md` names the day
+its documents were read, and `sources.md` is the list the rest draw on. Everything here describes one day, so
+before you rely on a page, look whether the program has moved.
 
 | page | what is in it |
 |---|---|
