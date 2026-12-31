@@ -424,3 +424,15 @@ reviewed, and checked like every other.
 
 After 1.0, a change of a rule names its number and its reason, and stands in the list of changes at the front of
 the next version.
+
+## The version numbers
+
+A version number names one text. `draft-0.13` is commit 9113d88, which the tag and the release of that name
+carry: the page and the book on the release are the two files that commit builds.
+
+The text here is past it. 153 commits and 465 changed lines of the specification stand between that commit and
+the tree this file is in, so a reader who cites 0.13 is citing the tag, and what is here is the next edition.
+
+That edition is 0.14, and it is published under its own number rather than added to this one. What it changes is
+chosen before the text moves: `python3 scripts/docform.py --unmet` prints the 706 rules that are not met, and
+an edition that promised all of them would be the unbounded work that stalled before.
