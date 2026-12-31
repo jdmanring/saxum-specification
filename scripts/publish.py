@@ -574,7 +574,99 @@ def selftest():
             (re.sub(r"figure\{[^}]*overflow[^}]*\}", "", out), "a figure element has no rule")):
         assert broken != out, "the arm planted nothing at all: " + wanted
         assert wanted in " ".join(claims(broken, room)), (wanted, claims(broken, room))
+    # The book is a separate artifact and nothing else reads it, so its page numbers and its contents are
+    # judged here or nowhere.
+    book = ["Saxum system reference\n1260 numbered rules",
+            "2\n0 Kernel . . . . . 3\n0.1 Purpose . . . . . 3",
+            "3\n0 Kernel\n0.1 Purpose\nprose"]
+    assert print_findings(book) == [], print_findings(book)
+    for broken, wanted in (
+            ([book[0], "0 Kernel . . . . . 3", book[2]], "page 2 carries no page number"),
+            ([book[0], book[1], "4\n0 Kernel\n0.1 Purpose\nprose"], "page 3 is numbered 4"),
+            ([book[0], book[1], "3\n0 Kernel\nprose about scheduling"], "no heading there begins with it"),
+            ([book[0], "2\n0 Kernel . . . . . 9", book[2]], "names page 9"),
+            ([book[0], "", book[2]], "page 2 is blank"),
+            (["cover", "2\nno leaders here", "3\nprose"], "no contents list")):
+        got = " ".join(print_findings(broken))
+        assert wanted in got, (wanted, print_findings(broken))
     print("publish: selftest passed")
+
+
+def print_findings(pages):
+    """-> findings. The book carries its own number on every page, and its contents names the page a part starts on.
+
+    THE BOOK IS A SEPARATE ARTIFACT and nothing else reads it. A page number that is wrong, and a contents line
+    that leads to a page without that part's heading, are both invisible on screen and both stop a printed copy
+    being usable. The cover carries no number, because it is a title page.
+
+    THE TEST IS A HEADING AND NOT A MENTION. A page of prose about a subject contains the words of its heading, so
+    a substring test called the page after a part's start a page that carries it, and missed most one-page moves.
+    The contents line is held instead to a line of that page beginning with the part's number and the first words
+    of its title, with the running head dropped because it repeats the section's title on every page. Measured on
+    this book: 207 of 207 entries found that way, and all 207 one-page moves caught, with no finding on the book
+    as it is built.
+    """
+    if len(pages) < 3:
+        return ["the book has %d pages, which is too few to hold the text" % len(pages)]
+    bad, body = [], {}
+    for i, p in enumerate(pages, 1):
+        lines = [l.strip() for l in p.split("\n") if l.strip()]
+        body[i] = lines[1:]
+        if not lines:
+            bad.append("page %d is blank" % i)
+            continue
+        if i == 1:
+            continue
+        found = [c for c in (lines[0], lines[-1]) if re.fullmatch(r"\d{1,3}", c)]
+        if not found:
+            bad.append("page %d carries no page number" % i)
+        elif int(found[0]) != i:
+            bad.append("page %d is numbered %s" % (i, found[0]))
+
+    def starts_here(num, title, n):
+        words = [w for w in re.sub(r"[^a-z0-9 ]", " ", title.lower()).split() if w][:3]
+        for line in body.get(n, ()):
+            low = re.sub(r"[^a-z0-9. ]", " ", line.lower()).lstrip()
+            if not (low.startswith(num + " ") or low.startswith(num + ". ")):
+                continue
+            if all(w in low for w in words):
+                return True
+        return False
+
+    entry = re.compile(r"^\s*(\d+(?:\.\d+)*)\s+(\S.*?)\s*\.(?:\s*\.)+\s*(\d+)\s*$")
+    seen = 0
+    for p in pages[1:]:
+        listed = False
+        for line in p.split("\n"):
+            m = entry.match(line)
+            if not m:
+                continue
+            listed, seen = True, seen + 1
+            at = int(m.group(3))
+            title = m.group(2).split("  ")[0].strip()
+            if at not in body:
+                bad.append("the contents names page %d, and the book has %d pages" % (at, len(pages)))
+            elif not starts_here(m.group(1), title, at):
+                bad.append("the contents says %s starts on page %d, and no heading there begins with it"
+                           % (m.group(1), at))
+        if not listed:                      # the contents is the front matter, and it ends at the first page
+            break                            # that lists nothing
+    if not seen:
+        bad.append("the book has no contents list, so no page number was checked against a part")
+    return bad
+
+
+def printed(path):
+    """-> findings from the PDF itself. A reader that is not installed asked nothing, and says so."""
+    if not shutil.which("pdftotext"):
+        return ["pdftotext is not installed, so the book's pages were not read"]
+    ran = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True)
+    if ran.returncode:
+        return ["pdftotext could not read the book: %s" % " ".join(ran.stderr.split())[-200:]]
+    pages = ran.stdout.split("\f")
+    if pages and not pages[-1].strip():
+        pages = pages[:-1]
+    return print_findings(pages)
 
 
 def pdf(source, to):
@@ -587,6 +679,10 @@ def pdf(source, to):
         print("publish: the PDF failed:\n" + ("\n".join(errors) or ran.stderr), file=sys.stderr)
         return 1
     print(f"{to}: written")
+    bad = printed(to)
+    if bad:
+        print("\n".join("publish: " + x for x in bad), file=sys.stderr)
+        return 1
     return 0
 
 

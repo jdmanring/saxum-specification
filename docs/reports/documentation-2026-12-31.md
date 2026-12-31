@@ -73,3 +73,25 @@ what it writes, `scripts/README.md` as the place a failure is explained, and the
   reads exactly like one that is right.
 - **Question 8 of Test 1 asks a reader where the answer is** and not whether the license text supports it. The
   sentence was copied from `LICENSING.md`, which is the summary of the two licenses and says so.
+
+## The printed book
+
+Stage 4 of the roadmap states that the printed pages carry their running heads, their page numbers, and a contents
+list with a page number for each part. A program could settle that, and nothing did, so it was measured on the book
+this tree builds, 279 pages, and the measurement is now part of `scripts/publish.py`: `--pdf` reads back what it
+wrote and reports a page with no number, a page numbered out of its place, a blank page, a contents line that names
+a page the book does not have, and a contents line whose page does not open with that part's heading.
+
+On the book as built, every page after the cover carries its own number, each number is the page's place, the
+contents lists 245 parts, which is what the publisher counts, and all 207 entries a reader can take from a single
+line begin a heading on the page they name. Broken on purpose, on that same book: a page stripped of its number, a
+page emptied, and each of the 207 contents lines moved one page on. Every plant was reported.
+
+The test is a heading and not a mention. A page of prose about a subject holds the words of its heading, so the
+first version of the check read the page after a part's start as a page that carries it, and passed three of four
+one-page moves. It now asks for a line that begins with the part's number and the first words of its title, with the
+running head dropped because that head repeats the section's title on every page of the section.
+
+What this does not settle: whether the running heads say the right thing to a reader, whether the type is
+comfortable on paper, and whether the page size is the one somebody prints. Those are trials a person runs, and none
+has been.
