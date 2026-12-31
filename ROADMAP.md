@@ -24,14 +24,14 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 309 are met, 714 are
-  not, 154 have been checked in part, and 82 have not been checked.
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 309 are met, 713 are
+  not, 155 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 714, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 713, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -42,12 +42,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 268 | waits for it |
+| a package or service this project writes and gets wrong | 267 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 402 rules stand between the text and a first release, and 312 can wait
+So 401 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -74,13 +74,13 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 171 results dated 2026-12-30:
-32 met, 64 checked in part, and 75 not met. The 75 are paragraphs read
+that keeps this document. The register holds 179 results dated 2026-12-30:
+32 met, 65 checked in part, and 82 not met. The 82 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
-met or back in part now that the implementation tree has fixed them. Of the 82 rules left
-not checked, 57 are reviews held at each change or release, and 25 are
-checks not yet run, each of which needs a built or running machine.
+met or back in part now that the implementation tree has fixed them. Of the
+82 rules left not checked, 57 are reviews held at each change or release, and
+25 are checks not yet run, each of which needs a built or running machine.
 
 Each rule of the desk work ends in one of three ways: as passed, as
 checked in part with what the run did not cover, or as not met with a
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Seventy-five further paragraphs were read against the tree and stand.
+Eighty-two further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -153,7 +153,17 @@ whose own definition by SixOS marks it while its after list names the two
 mounts and the oneshot that makes the paths for foreign programs rather than
 being named by it; no capability is declared, so four services name ConsoleKit
 rather than what they need from it; and no role field exists at all. The
-C-library rules were read last: one script reads a built system's closure and no build
+edition rules were read next. The closure check does fail on a compiler or a
+linker in a built system and names what holds it, but it is a release gate
+rather than part of a build, so [3.2-7] moved to checked in part and [3.2-5]
+stands on the last server built. The build width is worked out at every start
+from the processor count and the free memory, while `system-features` in the
+same file still claims `kvm` and the Zen 4 architecture from the edition
+rather than from a machine declaration, so the paragraph beside [3.2.2-3] and
+[3.2.2-4] was rewritten to that. `lock-fd` and `max-death-tally` are still
+arguments that `mkFunnel` never writes, the status report still prints
+`runs_as` and dependencies outside the declared key, and the live medium still
+compares no digest. The C-library rules were read last: one script reads a built system's closure and no build
 runs it, it reads one program at a time so two libraries in one process is
 invisible to it, and the boot and shutdown scripts run with the dynamic
 `bash` and `s6-linux-init`. Its negative control now fails with the reason
@@ -200,7 +210,7 @@ what they were called with. No fault found by reading is open.
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 268 rules, is cleared with it, as are the
+or service this project writes, 267 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 94 rules

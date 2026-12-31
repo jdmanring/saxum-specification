@@ -1,6 +1,6 @@
 # Space systems and resilience
 
-`space-and-resilience.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`space-and-resilience.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -337,7 +337,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[3-11]** (met) it MUST NOT be the compositor of the edition's desktop. A login screen that fails with the desktop cannot be used to repair the desktop. The reason is independent failure, not size
 - **[3.2-3]** (checked in part) a build that is interrupted MUST keep what it finished. Nix resumes only between derivations, so an expensive package is split until each compiled file is a derivation of its own. A build of such a package that cannot be resumed MUST be refused
 - **[3.2-5]** (not met) a tool that is used only for building, such as a compiler or a linker, MUST NOT be part of a generation, unless the edition offers it to a person
-- **[3.2-7]** (not met) the build MUST search the finished system for such tools and MUST fail when it finds one. An exception MUST name who needs it
+- **[3.2-7]** (checked in part) the build MUST search the finished system for such tools and MUST fail when it finds one. An exception MUST name who needs it
 - **[3.4.2-1]** (not met) each generation MUST contain a list of its packages, made when it is built: name, version, description, license, size, files, which other packages of the generation it needs, and whether the machine declaration names it. The step that makes the record of [18.5-5] MUST make it too, so that the two cannot differ
 - **[3.8-24]** (checked in part) the clock MAY jump at the points that the table in §25.7 names and at no other. The size of each jump MUST be recorded. Between two of them the clock MUST be corrected gradually. A jump destroys the order of the records. A gradual correction leaves early records wrong by a bounded amount in a known direction
 - **[5-5]** (not met) a live medium MUST be able to open the disk of an installed system, encrypted or not, list its generations, write its boot entries again, and copy a person's files to another disk. It MUST NOT run or trust anything from that system to do so

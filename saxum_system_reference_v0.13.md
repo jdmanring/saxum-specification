@@ -1843,12 +1843,10 @@ another project for s6-rc and started three of them.
 - [3.2-6] a component that is not finished MUST NOT be reachable from any
   edition. One that fails to build stops every edition that names it
 
-Not met ([3.2-5], [3.2-7]): the server that was last built carries a complete C
+Not met ([3.2-5]): the server that was last built carries a complete C
 compiler. The static libraries of elfutils name the compiler's folder, and that
-is enough to bring it in. The implementation has a check that finds this, and
-no build has passed it yet. That server also has a linker and an assembler on
-the PATH.
-The source no longer brings these in, and no server was built from it yet.
+is enough to bring it in. That server also has a linker and an assembler on the
+PATH. The source no longer brings these in, and no server was built from it yet.
 
 #### 3.2.1 Purpose
 
@@ -1904,10 +1902,17 @@ warning, and nothing marks it as chosen for other hardware.
   definition, the machine declaration, or an act of a person that §10 or §3.4
   allows. Anything else that is found MUST be reported as a fault
 
-Not met ([3.2.2-3], [3.2.2-4]): every edition is marked as a virtual machine,
-which adds a mount option for a solid-state disk, and every machine says that
-it can build for Zen 4. The status report names services that nobody declared,
-and no other foreign file.
+Not met ([3.2.2-3], [3.2.2-4]): how many programs are built at once is worked
+out at every start, from the processor count and the memory the machine has
+free, and written to `/run/nix/sizing.conf` over a static pair that stays in
+force where that file cannot be written, so that half of the rule is met. What
+still comes from the definition is the rest of `system-features` in the same
+file: `kvm` is claimed by every edition whether or not the machine has it, and
+the Zen 4 architecture features are named by the edition rather than by the
+machine declaration that §17.9 allows. The mount option for a solid-state disk
+is no longer a marking of the edition; the initrd adds `ssd` to a guest's
+`/dev/vd*` disk and to nothing else. The status report names services that
+nobody declared, and no other foreign file.
 
 #### 3.2.3 Evaluation phase (Nix)
 
