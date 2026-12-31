@@ -40,7 +40,8 @@ An idea is not turned down for being unusual. When one is, the specification nam
 2. Write a rule as one requirement that somebody can check, with MUST, MUST NOT, SHOULD, or MAY in capitals.
    The reason stands beside it and is no rule.
 3. Do not type a number. `python3 scripts/docform.py --number` gives one to each new rule.
-4. If the system does not do it yet, add a paragraph: `Not met ([9.1-2]): what is missing.`
+4. If the system does not do it yet, add a paragraph under the rule: `Not met ([9.1-2]): what is missing.`
+   Here 9.1-2 is the rule's own number, and the sentence after the colon says what the system does not do.
 5. Write what is true now, and not what it was before. Plain words, American spelling. A line in the
    specification ends at 79 columns, and a line in a page around it at 120, unless the line holds a link
    that cannot be broken.
@@ -58,7 +59,8 @@ python3 scripts/publish.py --selftest    # the publisher still catches a fault
 
 The three checks each print one line, and these are what a clean run looks like:
 `docform: clean, 1260 rules, 56 terms`, `docform: selftest passed`, and
-`publish: selftest passed`.
+`publish: selftest passed`. A run that finds something prints one line for each finding, beginning with the
+name of the check, such as `RULENUM`, `GATE` or `ROADMAP`, and exits 1.
 
 A result in the register begins with `passed` or with `part`, and cites a
 commit of at least eight characters, of the history that is published.
