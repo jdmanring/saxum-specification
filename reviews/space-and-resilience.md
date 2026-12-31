@@ -322,7 +322,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 ### The rules in full
 
 - **[0.7-36]** (met) every supervised service ([9-19]) MUST declare the account that it starts as, or why it starts as root. The build MUST fail for one that declares neither. A oneshot runs as root and declares no reason
-- **[0.7-37]** (not met) the system MUST declare several deaths and a time. A service that dies more than that within that time MUST be reported as a fault, also when it has no restart policy and is started again each time
+- **[0.7-37]** (not met) the system MUST declare a death count and a time. A service that dies more often than that count within that time MUST be reported as a fault, also when it has no restart policy and is started again each time
 - **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-6]** (met) a result MUST name the generation, the kernel, the C library, the version of the suite, and whether the tests ran with privilege. A number without them is not a result
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic

@@ -97,17 +97,15 @@ They are the ones a reader can act on without building anything:
   on a system that has IPv6 ([23.2-13])
 - three files outside the bootloader tag build their own `limine.conf`
   ([5.1-7])
-- [0.7-37] was reworded to `several deaths` from a count, to satisfy a
-  rule of prose, which may have weakened a declaration of a number
-- no decision on disk says that neither package cache belongs in
-  `substituters`; only the deferral beside it says the cache has no
-  address
+- the NVIDIA driver ships a sleep hook at `lib/systemd/system-sleep/nvidia`
+  and nothing reads it, so there is no directory of hooks for a package to
+  put one in ([25.2-4], [25.2-5])
 
 ### One machine, built and started
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 275 rules, is cleared with it, as are the
+or service this project writes, 277 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 94 rules
