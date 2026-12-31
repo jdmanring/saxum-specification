@@ -40,10 +40,12 @@ The numbers count judgments. An idea can have two, when one half of it was accep
 | `games.md` | [`games.tsv`](games.tsv), [`games-README.md`](games-README.md) | the list of games, and how to correct it |
 | `cmmc.md` | [`sp800-171r2-evidence-inventory.md`](sp800-171r2-evidence-inventory.md) | the 320 questions of an assessor, and who can answer each |
 
-A program makes every file in this directory, so a change to one of them is lost. Propose it in an issue.
+A program makes every file in this directory, so that all of them agree with one source. A change written here is
+lost, so propose it in an issue, titled with the name of the file, as step 3 says. Every proposal gets an answer,
+and the next edition of the file carries it.
 
-That program is not in this repository, and those who read these files cannot run it. It reads the documents that the
-ideas came from, which are not public. So an issue is the only way to change a line here.
+That program is not in this repository, and neither are the documents it reads: they are the drafts the ideas came
+from, and they are not public. So no one who reads these files can run it, and an issue is how a line here changes.
 
 The counts above are smaller than what the files hold: they leave out the ideas given to another project, which part 6 of
 each file lists. A row counted as turned down can be half of an idea: the same number may also stand in part 7, accepted.
