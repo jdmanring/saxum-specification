@@ -4615,8 +4615,10 @@ nobody has followed them with an empty store, and the source is not public.
 Not met ([14-6]): the programs of CUPS and three programs of binutils are
 installed without their pages.
 
-Not met ([14-8]): the chapters about the password and about adding software do
-not say what a person sees when it worked, or what to do when it did not.
+Not met ([14-8]): the chapters about the password and about adding software now
+say both what a person sees and what to do when it did not. The ones about the
+network, the printer, the sound and the browser say what a person sees and not
+what to do when it does not appear.
 
 ## 15. State model
 
@@ -4846,7 +4848,10 @@ chosen afterward.
 
 It has no part in deciding whether a session is correct (§6.2.1).
 
-Not met ([17.6-1]): the installer lists the disks and determines nothing else.
+Not met ([17.6-1]): the installer determines the storage devices, the processor
+and the memory, and refuses on a processor or a memory size that does not fit.
+It determines nothing about the graphics processor, the audio hardware or the
+network interfaces.
 
 ### 17.7 Installer safety rules
 
@@ -4912,10 +4917,13 @@ write. A refusal to cancel without a gate before it would erase a disk that
 nobody agreed to erase. For an unattended install the gate is an explicit
 option on the command. A canceled install leaves nothing behind.
 
-Not met ([17.7-1], [17.7-3], [17.7-6], [17.7-8], [17.7-12], [17.7-28]): no
-installer checks the processor. The one for the terminal can still be
-interrupted after its first write. The graphical installer divides the disk
-before it reads the machine declaration. Encryption is not offered.
+Not met ([17.7-1], [17.7-3], [17.7-6], [17.7-8], [17.7-12], [17.7-28]): the
+processor check is written and no machine below the level of the medium has been
+put in front of it. The medium's own system is verified before the disk is
+touched, by both installers, and only the terminal one verifies the machine
+declaration, so the graphical installer divides the disk before it reads it.
+The terminal installer can still be interrupted after its first write.
+Encryption is not offered.
 
 #### Ways to use the disk
 

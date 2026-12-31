@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 196 results dated 2026-12-30:
-33 met, 65 checked in part, and 98 not met. The 98 are paragraphs read
+that keeps this document. The register holds 206 results dated 2026-12-30:
+33 met, 65 checked in part, and 108 not met. The 108 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Ninety-eight further paragraphs were read against the tree and stand.
+One hundred eight further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -174,7 +174,17 @@ declared. The control center stands as written too: the permission step takes
 only the names from the declaration and grants two fixed values, it reports
 nothing it changed, both views poll on a timer rather than subscribing, their
 sign follows the process rather than readiness, a dead supervisor is read as a
-down service, and neither lists everything that starts with a session. The session and settings rules stand too: the script that starts a
+down service, and neither lists everything that starts with a session. The
+installer was read next, and three of its claims had gone stale. It does
+determine the processor and the memory and refuse where either does not fit,
+it does list the storage devices, and the system on the medium is verified by
+both installers before the disk is touched; only the machine declaration is
+unverified there, and only the graphical installer leaves it out. The chapter
+of the user guide about the password now says what a person sees and what to do
+when it does not, as does the one about adding software, while the network,
+printer, sound and browser chapters still say only the first half. Encryption
+is still not offered, and a person still adds software with the commands of
+Nix. The session and settings rules stand too: the script that starts a
 session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
 change does for a session is a script rather than a unit of the per-user
 tree, the bus forks `Exec=` outside the service graph with no bridge built,
