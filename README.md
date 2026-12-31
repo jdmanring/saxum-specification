@@ -41,6 +41,21 @@ page](https://github.com/jdmanring/saxum-specification/releases) has the last pu
 table of contents, a link on every reference, and an index, and as a book in PDF. Both are the draft that page names,
 and neither is a release of the system. `python3 scripts/publish.py --pdf` makes both in `build/`.
 
+## Start
+
+Nothing can be installed yet. There is no release of the system, and the source of the system is in a private
+repository, so no command here builds or starts it. What this repository holds is the text and the two programs that
+check it, and the only command a reader can run is the one that writes the web page and the book:
+
+```sh
+python3 scripts/publish.py --pdf
+```
+
+That needs Python 3 and nothing else for the page, and Graphviz and WeasyPrint for the book; where Nix is installed it
+fetches those two. It writes `build/saxum-0.14.html` and `build/saxum-0.14.pdf`, and prints the number of headings,
+index entries and unmet rules as it goes. If it fails, [scripts/README.md](scripts/README.md) says what each flag does
+and which program it needs.
+
 ## How to read it
 
 Every requirement is a rule with a number that never changes, such as [9.1-2]. A rule marked MUST or MUST NOT
@@ -88,7 +103,7 @@ nearly everything; a full build has not been timed here.
 |---|---|
 | [saxum_system_reference_v0.14.md](saxum_system_reference_v0.14.md) | the specification. Nothing else here binds anybody |
 | [rule_register.tsv](rule_register.tsv) | all rules: how strongly each binds, whether it is met, and how that was checked |
-| [rule_gate.tsv](rule_gate.tsv) | each rule that is not met, the kind of act that clears it, and the line of the text that describes it. `python3 scripts/docform.py --gate` prints the count |
+| [rule_gate.tsv](rule_gate.tsv) | each rule that is not met, whether the first release waits for it or it can wait past, the kind of act that clears it, and the line of the text that describes it. `python3 scripts/docform.py --gate` prints the count |
 | [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
@@ -98,5 +113,12 @@ nearly everything; a full build has not been timed here.
 | [`scripts/`](scripts/README.md) | two programs: one checks the text, and one makes the web page and the book. Its [README.md](scripts/README.md) says what each flag does |
 | [`figures/`](figures/README.md) | the drawings, as text for Graphviz, and the section each one belongs under |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
+
+## License
+
+**You may build a system from this specification, sell it, and license it as you like.** The text is CC BY-SA 4.0, so
+you may copy it, change it and sell it, and when you publish a changed copy you name the author, link this source, and
+say what you changed. A block of code that you copy from the text stays under MPL-2.0. [LICENSING.md](LICENSING.md)
+says which license covers what.
 
 The names of other products are the trademarks of their owners. No owner of any of them has reviewed this text.

@@ -11,7 +11,8 @@ Draft 0.14
   (<https://creativecommons.org/licenses/by-sa/4.0/>), and the code in it under
   MPL-2.0 (<https://www.mozilla.org/MPL/2.0/>). A system that is built from
   this text may have any license
-- **errors**: to the editor, with the section and the words that are wrong
+- **errors**: in an issue on this repository, with the section and the words that
+  are wrong. CONTRIBUTING.md says what else makes one usable
 
 Products are named because the system uses them or was compared with them.
 Their names are the trademarks of their owners.
