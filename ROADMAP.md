@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 142 results dated 2026-12-30:
-32 met, 63 checked in part, and 47 not met. The 47 are paragraphs read
+that keeps this document. The register holds 151 results dated 2026-12-30:
+32 met, 63 checked in part, and 56 not met. The 56 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the 82 rules left
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Forty-one further paragraphs were read against the tree and stand.
+Fifty further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -136,9 +136,15 @@ against the three protected ones. The logging rules were read last: the four
 daemons that write to the system log socket come after none of the services
 that make it, the boot time in the status report is the current time minus
 `/proc/uptime`, one logger is an `s6-cat` that writes no boot identifier, and
-the early-boot log in `/run` is read by nothing and kept by nothing. A blank
-result beside a not-met rule therefore means its paragraph has not been read
-against the tree yet.
+the early-boot log in `/run` is read by nothing and kept by nothing. The
+activation rules stand as well: `bin/activate` is SixOS's and this tree
+overrides none of it, so the disturbed set, the refusal when the two databases
+disagree, the report of configuration that changed with no service, and the
+list of parts that cannot be exchanged are all absent. The one thing kept
+across an activation is the escalation program, and it reads its policy
+through a link into the new generation rather than a copy. A blank result
+beside a not-met rule therefore means its paragraph has not been read against
+the tree yet.
 
 ### The faults in what exists
 
