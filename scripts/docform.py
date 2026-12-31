@@ -342,15 +342,29 @@ def gate_findings(text, root):
     return out
 
 
-def prune_gate(root):
-    """A rule that is no longer not met drops out of the act it stood in."""
-    path, reg = root / "rule_gate.tsv", root / REGISTER
-    if not path.exists() or not reg.exists():
+def refresh_gate(root):
+    """A rule that is no longer not met leaves the gate, and each line follows the text.
+
+    The line is where the paragraph stands now, not where it stood when the act was
+    read: an edit above it moves every paragraph below, and a citation that has to be
+    corrected by hand is one nobody checks.
+    """
+    path, reg, doc = root / "rule_gate.tsv", root / REGISTER, root / DEFAULT
+    if not path.exists() or not reg.exists() or not doc.exists():
         return
     open_ = {r[0] for r in (x.split("\t") for x in reg.read_text(encoding="utf-8").split("\n")[1:])
              if len(r) == 6 and r[2] == "not met"}
-    keep = [row for row in path.read_text(encoding="utf-8").split("\n")[1:]
-            if row.strip() and row.split("\t")[0] in open_]
+    at = {}
+    for where, _, line in unmet(doc.read_text(encoding="utf-8")):
+        for num in named(where):
+            at.setdefault(num, line)
+    keep = []
+    for row in path.read_text(encoding="utf-8").split("\n")[1:]:
+        if not row.strip():
+            continue
+        num, scope, cause, _ = row.split("\t")
+        if num in open_ and num in at:
+            keep.append("\t".join([num, scope, cause, str(at[num])]))
     path.write_text("\t".join(GATE_COLUMNS) + "\n" + "".join(r + "\n" for r in keep), encoding="utf-8")
 
 
@@ -674,10 +688,21 @@ def selftest():
         assert "is not met and stands in no act" in " ".join(gate_findings(small, root))
         gate.unlink()
         assert "is not here" in gate_findings(small, root)[0]
-        # A rule that stops being not met leaves the act, and --register does that.
+        # A rule that is no longer not met leaves the gate, and a citation follows its
+        # paragraph when the text above that paragraph moves.
+        root.joinpath(DEFAULT).write_text(small, encoding="utf-8")
         gate.write_text(good, encoding="utf-8")
-        prune_gate(root)
+        refresh_gate(root)
         assert gate.read_text(encoding="utf-8").count("0-1") == 1
+        moved = small.replace("**Rules:**", "One line above.\n\n**Rules:**")
+        root.joinpath(DEFAULT).write_text(moved, encoding="utf-8")
+        refresh_gate(root)
+        assert gate_findings(moved, root) == [], gate_findings(moved, root)
+        done = small.replace("Not met ([0-1]): it MUST have a third.\n", "")
+        root.joinpath(DEFAULT).write_text(done, encoding="utf-8")
+        root.joinpath(REGISTER).write_text(register(done), encoding="utf-8")
+        refresh_gate(root)
+        assert gate.read_text(encoding="utf-8").strip() == "\t".join(GATE_COLUMNS)
     print("docform: selftest passed")
 
 
@@ -707,7 +732,7 @@ def main():
         path = ROOT / REGISTER
         path.write_text(register(text, path.read_text(encoding="utf-8") if path.exists() else ""),
                         encoding="utf-8")
-        prune_gate(ROOT)
+        refresh_gate(ROOT)
         return 0
     if "--number" in sys.argv:
         doc.write_text(number(text, committed(ROOT)), encoding="utf-8")
