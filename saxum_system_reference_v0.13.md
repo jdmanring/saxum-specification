@@ -2866,9 +2866,6 @@ login screen. The server edition has no session.
   Restarting the login screen's service ends every session, so it MUST be
   announced first ([6.2.1-18])
 
-Not met ([6.2.1-3]): the deployment tool says that sessions will end only when
-it is asked for a trial run. A real run lists the services and does not say it.
-If it cannot find out what else restarts, it says that nothing does.
 
 ##### The runtime directory
 
@@ -2955,9 +2952,12 @@ that starts every desktop session puts paths in the store into `PATH`,
 `FONTCONFIG_FILE`, and `LD_PRELOAD`, and the XFCE session does so for its
 settings schemas.
 
-Not met ([6.2.1-17], [6.2.1-18]): the tool compares the files of
-`XDG_CONFIG_DIRS` only. It is silent about the language, the keyboard, and the
-search path. The forecast does not say what changes in running sessions.
+Not met ([6.2.1-17], [6.2.1-18]): the tool compares `/etc` and the
+`XDG_CONFIG_DIRS` cascade, file by file, and reports what moved in each. It is
+silent about the language, the keyboard, and the search path, which a session
+also reads once at login. It names the services it will restart, warns when the
+login screen is one of them, and says that a cascade change waits for a logout,
+but it does not say what else changed in a running session.
 
 ##### Order
 

@@ -124,11 +124,10 @@ rule	scope	cause	where
 5-13	gate	the first release, built twice and signed	2685
 5-14	gate	the first release, built twice and signed	2685
 5-15	gate	a package or service this project writes and gets wrong	2647
-6.2.1-3	gate	a package or service this project writes and gets wrong	2869
-6.2.1-9	gate	a package or service this project writes and gets wrong	2952
-6.2.1-14	gate	a package or service this project writes and gets wrong	2952
-6.2.1-17	gate	a package or service this project writes and gets wrong	2958
-6.2.1-18	gate	a package or service this project writes and gets wrong	2958
+6.2.1-9	gate	a package or service this project writes and gets wrong	2949
+6.2.1-14	gate	a package or service this project writes and gets wrong	2949
+6.2.1-17	gate	a package or service this project writes and gets wrong	2955
+6.2.1-18	gate	a package or service this project writes and gets wrong	2955
 6.2.3-3	gate	a package or service this project writes and gets wrong	3078
 6.2.3-4	gate	a package or service this project writes and gets wrong	3078
 6.3-1	gate	a package or service this project writes and gets wrong	3221
