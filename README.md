@@ -1,17 +1,17 @@
 # Saxum Linux: the specification
 
-Saxum Linux is a Linux distribution without systemd. Nix builds the whole system from one description, s6
-supervises the services from a graph compiled when the system is built, and Limine is the bootloader. Nothing
-that systemd does is missing (section 1). Three editions are in development: KDE Plasma 6, XFCE, and server. A
-machine keeps its earlier generations, so an update that goes wrong is undone by starting one of them
-(section 19.7).
+Saxum Linux is a Linux distribution without systemd. Nix builds the whole system from one description, s6 supervises the
+services, and s6-rc starts them in the order of a graph compiled when the system is built; Limine is the bootloader.
+Section 25 takes every part of systemd in turn and records what replaces it, or why it is out of scope here. Three
+editions are in development: KDE Plasma 6, XFCE, and server. A machine keeps its earlier generations, so an update that
+goes wrong is undone by starting one of them (section 19.7).
 
 [![License: CC BY-SA 4.0](https://img.shields.io/github/license/jdmanring/saxum-specification.svg)](LICENSING.md)
 
-This repository says what the system has to be, and why. **There is no release yet**; this is draft 0.13 of the
-text. The system is developed by one person, James Manring, with the assistance of AI tools. The first release
-will be an alpha for developers. The goal is a desktop that replaces Windows or macOS without asking its owner
-to adapt (section 22.9).
+This repository says what the system has to be, and why. **There is no release yet**, and nothing has run on real
+hardware; this is draft 0.13 of the text. The system is developed by one person, James Manring, with the assistance of
+AI tools. The first release will be an alpha for developers. The goal is a desktop that replaces Windows or macOS
+without asking its owner to adapt (section 22.9).
 
 ## Age and identity checks
 
