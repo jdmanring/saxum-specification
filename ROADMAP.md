@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 98 results dated 2026-12-30:
-32 met, 63 checked in part, and 3 not met. Five rules moved to not met
+that keeps this document. The register holds 101 results dated 2026-12-30:
+32 met, 63 checked in part, and 6 not met. Five rules moved to not met
 because a reading found the system wrong, and all five are met or back in
 part now that the implementation tree has fixed them. Of the 82 rules left
 not checked, 57 are reviews held at each change or release, and 25 are
@@ -107,6 +107,17 @@ each person's directory is made and given to them before their tree
 starts, the entries are reconciled against the list of accounts, and no
 session script starts the audio daemons itself. The paragraphs that said
 one tree was written by hand for the first person are gone.
+
+The rollback path was re-read for [19.7-14] and [19.7-15] and stands.
+`--rollback` picks the generation from `/nix/var/nix/profiles/last-good`
+rather than by position, runs that generation's `activate` and then its
+`nextboot`, and prints "rollback complete; both facts agree". The running
+kernel is therefore the one it was, and a NEXTBOOT write is what the tool
+calls the rollback, with no question asked first. The reading recorded for
+[24.4-6] was corrected: `btrfs-headroom.sh` does rebalance once unassigned
+space falls below a floor, and does exit with a message when it cannot read
+the usage, but nothing installs or schedules it and the floor is the
+script's own default rather than an amount the system declares.
 
 ### The faults in what exists
 
