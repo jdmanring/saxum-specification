@@ -10297,7 +10297,11 @@ levels and these rules.
 
 Not met ([27.1-3], [27.3-3] to [27.3-9]): neither backend that can hold a root
 has a written declaration, so nothing can choose by one. That of HAMMER2 is a
-page for people. No program passes on an error of a backend in this form.
+table of its capabilities at one of the six levels, read from the port's own
+measurements and held equal to them by a test that nothing runs. A capability
+the port does not name has no row in it, so what nobody measured is absent
+rather than declared unmeasured. No program passes on an error of a backend in
+this form.
 
 ### 27.4 Generation transaction
 

@@ -95,11 +95,11 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 309 results dated 2026-12-30
-and 2026-12-31: 35 met, 65 checked in part, and 209 not met. The 209 are
-paragraphs read against the tree and found to hold, and two readings found that
-their paragraph no longer did: [18.10-14] and [18.10-16] are met, and the
-paragraph beside them is gone. Every rule whose cause is a package or a service
+that keeps this document. The register holds 328 results dated 2026-12-30
+and 2026-12-31: 35 met, 65 checked in part, and 228 not met. The 228 are
+paragraphs read against the tree, and two readings found that their paragraph
+no longer did: [18.10-14] and [18.10-16] are met, and the paragraph beside them
+is gone. Every rule whose cause is a package or a service
 this project writes and gets wrong now carries a reading; none of them rests on
 its paragraph alone. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
@@ -145,7 +145,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Two hundred nine further paragraphs were read against the tree and stand.
+Two hundred twenty-eight further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -230,7 +230,15 @@ default. The assurance rules stand too, apart from the two the paragraph had
 wrong. Both rules about what a text claims are met: the compliance page and the
 pillars page each say that a company is certified and never an operating system,
 and both sentences a person reads after a return name what was measured rather
-than asserting that an update failed. The user guide still says only how to
+than asserting that an update failed. The storage rules stand: no backend that
+can hold a root has a written capability declaration, no commit record and no
+checkpoint exists, no test interrupts a write, nothing works out or reserves
+the space a change of generation needs, no filesystem has been through the test
+list that section 27.4 defines, OpenZFS's gaps are published nowhere, the script
+that frees btrfs space is run by nobody, and no edition has a backup. The one
+table of capabilities in the tree is HAMMER2's, at the six levels, taken from
+the port's own measurements - and the test that holds the two equal is named
+neither by a gate, nor by the local CI list, nor by the catalog of them. The user guide still says only how to
 switch Secure Boot off
 and nothing about a key that is lost or a security chip that fails, no key case
 has been carried out in a virtual machine, the posture table has no value in any
