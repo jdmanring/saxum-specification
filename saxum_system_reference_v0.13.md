@@ -3491,8 +3491,14 @@ STATUS: REQUIRED
 - MangoHud
 - OBS Studio (NVENC enabled)
 
-Not met ([7.1-2], [7.1-3]): no edition enables the NVIDIA driver, which
-NVENC needs (§3.6).
+**Rule:**
+
+[7.1-4] a component that this section lists MUST do what the list says it does
+on the edition that carries it. Where an edition cannot provide what the list
+names, its release notes MUST say which, and why
+
+Not met ([7.1-4]): no edition enables the NVIDIA driver, which NVENC needs
+(§3.6).
 
 #### Activation dependency
 
@@ -3500,8 +3506,8 @@ GameMode is started by the session bus and not by supervision. It runs as the
 person who is logged in, so §6.2.3 does not cover it. To change the processor
 governor it runs a helper as root through `pkexec`.
 
-Not met ([7.1-2], [7.1-3]): GameMode does not change the governor, because
-`pkexec` cannot become root on this system (§18.6).
+Not met ([7.1-4]): GameMode does not change the governor, because `pkexec`
+cannot become root on this system (§18.6).
 
 **Rule:**
 

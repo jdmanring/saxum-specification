@@ -45,14 +45,14 @@ not take it:
   that the printed pages carry their running heads, their page numbers and
   a contents list with a page number for each part. Whoever runs one writes
   what was used and what happened here.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 312 are met, 710 are
+- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 312 are met, 711 are
   not, 155 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 710, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 711, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -63,12 +63,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 264 | waits for it |
+| a package or service this project writes and gets wrong | 265 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 398 rules stand between the text and a first release, and 312 can wait
+So 399 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -95,11 +95,12 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 358 results dated 2026-12-30
-and 2026-12-31: 35 met, 65 checked in part, and 258 not met. The 258 are
+that keeps this document. The register holds 375 results dated 2026-12-30
+and 2026-12-31: 35 met, 65 checked in part, and 275 not met. The 275 are
 paragraphs read against the tree, and two readings found that their paragraph
 no longer did: [18.10-14] and [18.10-16] are met, and the paragraph beside them
-is gone. Every rule whose cause is a package or a service
+is gone. One rule was added, [7.1-4], because section 7.1 listed four components
+and no rule required any of them to work. Every rule whose cause is a package or a service
 this project writes and gets wrong now carries a reading; none of them rests on
 its paragraph alone. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
@@ -145,7 +146,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Two hundred fifty-eight further paragraphs were read against the tree.
+Two hundred seventy-five further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -156,7 +157,10 @@ command that describes the desktop, no way for anyone to be let in with the
 reason the package is left out, no accessibility list and no screen reader
 and no input method, no per-generation package list with a description, a
 size, the files and what each package needs, a parts list that carries
-name, version, source, digest and license and none of those, the
+name, version, source, digest and license and none of those, a live medium
+that can install and nothing else, a console font with one size and no
+colors and no layout shown where a password is typed, nothing that restarts
+a part of the desktop, the
 three overlay sets built without the systemd substitution, both rules about
 the terminal programs, the root file system mounted with its access time
 being written, and the NetworkManager build that leaves the ConsoleKit
