@@ -3740,7 +3740,7 @@ change what is built. Each is a tag of the build layer, true or false:
 | has-managed-network | NetworkManager |
 | has-remote-shell | sshd |
 | is-build-host | who may use the Nix daemon and gain privilege (§18.10) |
-| is-virtual-guest | the Btrfs `ssd` mount option |
+| is-virtual-guest | the option that tells the filesystem it is on a solid-state disk, which Btrfs names `ssd` |
 | has-concurrent-users | nothing yet (§18.10) |
 | has-measured-boot | nothing yet (§18.10) |
 
