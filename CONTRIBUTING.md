@@ -44,8 +44,8 @@ An idea is not turned down for being unusual. When one is, the specification nam
 5. Write what is true now, and not what it was before. Plain words, American spelling. A line in the
    specification ends at 79 columns, and a line in a page around it at 120, unless the line holds a link
    that cannot be broken.
-6. Run these six. The first two write the lists again; the last four check,
-   and each has to end without a finding:
+6. Run these six. The first two write a list again, and the fifth writes the page and the book into
+   `build/`. The other three check, and each has to end without a finding:
 
 ```sh
 python3 scripts/docform.py --terms       # writes the list of terms again
@@ -55,6 +55,10 @@ python3 scripts/docform.py --selftest    # the checker still catches a fault
 python3 scripts/publish.py               # every reference
 python3 scripts/publish.py --selftest    # the publisher still catches a fault
 ```
+
+The three checks each print one line, and these are what a clean run looks like:
+`docform: clean, 1260 rules, 56 terms`, `docform: selftest passed`, and
+`publish: selftest passed`.
 
 A result in the register begins with `passed` or with `part`, and cites a
 commit of at least eight characters, of the history that is published.

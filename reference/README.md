@@ -27,3 +27,5 @@ before you rely on a page, look whether the program has moved.
 |---|---|
 | [`c-library-trial.md`](c-library-trial.md) | whether LLVM's C library can start this system |
 | [`nvidia-drivers-compared.md`](nvidia-drivers-compared.md) | NVIDIA's modules, nvdriver, Nova, and nouveau with NVK |
+
+Those two are among the eleven: they open with the same three headings.

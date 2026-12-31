@@ -52,7 +52,7 @@ table differs from the section, the section is right.
 | dispositions of a part of systemd | 25 | REPLACED, OMITTED, and the others there |
 | levels of a capability | 27.3 | native, composed, emulated, limited, unavailable, unsafe |
 | levels of integrity | 27.11 | L0 to L5 |
-| tiers of storage | 27.12 | 0 to 4 |
+| profiles and tiers of storage | 27.12 | 0 to 4 |
 
 ## What every section takes as given
 

@@ -1,7 +1,8 @@
 # Programs of this repository
 
 Two programs, both written in Python and needing no Python package. Each one checks itself with `--selftest`,
-which plants a fault and requires the program to catch it. A flag that is not here is refused with a usage line,
+which plants a fault and requires the program to catch it. Each prints its own usage with `--help`. A flag that is not
+here is refused with a usage line,
 and the program exits 2.
 
 ## `docform.py`: the specification and its two lists
@@ -35,3 +36,7 @@ Without that list it says so, and checks everything else.
 It needs Graphviz for the figures, and WeasyPrint for the book. When one is missing and Nix is installed,
 Nix fetches it from its cache, and the program says so. The figures it draws, and the section each one
 belongs under, are in `figures/README.md`.
+
+`build/` holds the page and the book as they were last made here. Neither is
+the text: the text is `saxum_system_reference_v0.13.md`, and a copy in `build/` that
+disagrees with it is stale.

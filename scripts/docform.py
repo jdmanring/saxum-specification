@@ -768,11 +768,24 @@ def selftest():
 
 def main():
     unknown = [a for a in sys.argv[1:] if a not in ("--selftest", "--rules", "--unmet", "--number",
-                                                "--terms", "--register", "--gate")]
+                                                "--terms", "--register", "--gate", "--help", "-h")]
     if unknown or len(sys.argv) > 2:
         print("usage: docform.py [--selftest | --rules | --unmet | --number | --terms | --register | --gate]\n"
               f"unrecognised argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
         return 2
+    if "--help" in sys.argv or "-h" in sys.argv:
+        print("usage: docform.py [--rules | --unmet | --gate | --number | --terms | --register | --selftest]\n"
+              "\n"
+              "  --rules     every rule, with its strength and its text\n"
+              "  --unmet     every rule the system does not meet yet, and how many there are\n"
+              "  --gate      what the first release waits for, by act, and what can wait past it\n"
+              "  --number    gives a number to each new rule\n"
+              "  --terms     writes the list of terms again\n"
+              "  --register  writes rule_register.tsv and rule_gate.tsv again\n"
+              "  --selftest  checks that the checker still catches a planted fault\n"
+              "\n"
+              "With no option: the form of the text, the gate, and the commits it cites.")
+        return 0
     if "--selftest" in sys.argv:
         return selftest()
     doc = ROOT / DEFAULT
@@ -784,6 +797,9 @@ def main():
     if "--unmet" in sys.argv:
         for where, body, _ in unmet(text):
             print(f"{where}\t{body}")
+        rows = [r.split("\t") for r in register(text).split("\n")[1:] if len(r.split("\t")) == 6]
+        print(f"{sum(1 for r in rows if r[2] == 'not met')} rules are not met. --gate counts the subset")
+        print("that holds the first release, which is a smaller number.")
         return 0
     if "--terms" in sys.argv:
         doc.write_text(with_terms(text), encoding="utf-8")

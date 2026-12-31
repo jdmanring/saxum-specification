@@ -47,9 +47,14 @@ so.
 ## The two tables
 
 `rule_register.tsv` has a column for each of `rule`, `strength`, `state`, `check`, `result`, and the text of
-the rule. `rule_gate.tsv` has `rule`, `scope` (`gate` or `defer`, which says whether it holds the first
-release), `cause`, and `where`, the one act that clears it. Both are written by
+the rule. `rule_gate.tsv` has `rule`, `scope` (`gate`, or `deferred` for a rule that can wait past the first release),
+`cause` (the kind of act that clears it), and `where` (the line of the specification
+that describes what is not met). Both are written by
 `python3 scripts/docform.py --register`, so an edit made by hand is lost.
+
+The counts, when you need one: `python3 scripts/docform.py --unmet` prints every rule the
+system does not meet, and then how many there are. `--gate` prints a smaller number, the
+rules that hold the first release, and it is not that total.
 
 ## Check the repository before you call it sound
 
@@ -66,7 +71,7 @@ the text is in good form, made without running the first command, is a guess.
 ## Change something
 
 `CONTRIBUTING.md` has the rules for the text, and the commands to run.
-Two of them write a list; two check the result. Do not type the number of
+Two write a list, one writes the page and the book, and three check. Do not type the number of
 a new rule, and do not edit `rule_register.tsv`, the list of terms, or
 the files in `reviews/` by hand: programs write them.
 

@@ -10,7 +10,8 @@ goes wrong is undone by starting one of them (section 19.7).
 
 This repository says what the system has to be, and why. **There is no release yet**, and nothing has run on real
 hardware; this is draft 0.13 of the text. The system is developed by one person, James Manring, with the assistance of
-AI tools. The first release of the system will be an alpha for developers. The goal is a desktop that would replace Windows
+AI tools. The first release of the system will be an alpha for developers. The goal is a desktop that would replace
+Windows
 or macOS without asking its owner to adapt (section 22.9).
 
 ## Age and identity checks
@@ -36,9 +37,11 @@ refuses; section 18.12 has the rules.
 | argue with a judgment about a proposal | [`reviews/`](reviews/README.md) |
 
 The text is long. GitHub shows it as one page, and a reference such as [9.1-2] does not lead to the rule it
-names. The [Releases page](https://github.com/jdmanring/saxum-specification/releases) has the same text as a
-web page, with a table of contents, a link on every reference, and an index, and as a book in PDF.
-`python3 scripts/publish.py --pdf` makes both in `build/`.
+names; search the page for it, brackets included. The
+[Releases page](https://github.com/jdmanring/saxum-specification/releases) has the same text as a web page,
+with a table of contents, a link on every reference, and an index, and as a book in PDF. Both describe this
+draft, and neither is a release of the system. `python3 scripts/publish.py --pdf` makes both in
+`build/`.
 
 ## How to read it
 

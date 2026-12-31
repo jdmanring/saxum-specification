@@ -452,11 +452,19 @@ def pdf(source, to):
 
 
 def main():
-    unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in ("--selftest", "--pdf")]
+    unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in ("--selftest", "--pdf", "--help", "-h")]
     if unknown or len(sys.argv) > 2:
         print("usage: publish.py [OUT | --pdf | --selftest]\n"
               f"unrecognised argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
         return 2
+    if "--help" in sys.argv or "-h" in sys.argv:
+        print("usage: publish.py [OUT | --pdf | --selftest]\n"
+              "\n"
+              "  OUT         writes the web page to OUT\n"
+              "  (no option) writes it to build/\n"
+              "  --pdf       writes the book as a PDF beside it\n"
+              "  --selftest  checks that the publisher still catches a planted fault")
+        return 0
     if "--selftest" in sys.argv:
         return selftest()
     root = pathlib.Path(__file__).resolve().parent.parent
