@@ -80,7 +80,8 @@ graphical session?
 | in a terminal | `antiX-cli-cc`, a shell script of 503 lines with a menu of its own | none |
 
 - The two programs of antiX are not two views of one thing. The graphical one changes settings. The one for the
-  terminal mostly starts applications. Of the antiX tools that they call, one is the same.
+  terminal launches applications: three of its four menus hold applications, and the fourth holds configuration
+  files. Of the antiX tools that they call, one is the same.
 - `mx-service-manager` was started without a display. It ended before it read its arguments. With Qt's `offscreen`
   platform it asked `pkexec` for more rights. That was refused, because no program was there to ask a person, and
   it then waited until it was ended after 8 seconds.

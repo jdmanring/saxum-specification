@@ -949,8 +949,7 @@ them.
   age, the consent of parents, and the ratings for apps ["likely directly and materially advances Texas's substantial
   interest in
   protecting children's data, safety, and privacy"](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]. It was an early decision, on whether the law may take
-  effect while the case goes on, and about app stores. It says that Texas will probably win, and the Supreme Court left
-  it in
+  effect while the case goes on, and about app stores. It let the law take effect, and the Supreme Court left it in
   force. Neither court said that no better way exists.
 - **Parents want it.** Meta says that [88 percent of the parents in the United States](https://about.fb.com/news/2026/05/ai-age-assurance-teens/)[^meta-2026] support its approach. How
   they were asked is not shown. Parents want help with this, and they should have it without telling a company about

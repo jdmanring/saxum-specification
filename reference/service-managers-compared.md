@@ -51,7 +51,7 @@ Both make a system without systemd from nixpkgs.
 | commits, and those of the main author | 671, of which 669 | 1,092, of which 683 |
 | commits since 2025-12-26 | 254 | 745 |
 | how modules are written | its own way, without the module system of NixOS | the module system of NixOS |
-| folders under `modules/services` | does not apply | 84, among them SDDM, NVIDIA, ZFS, Flatpak, and polkit. Its authors say that a number of them were not tested for some time |
+| folders under `modules/services` | does not apply | 84, among them SDDM, NVIDIA, ZFS, Flatpak, and polkit. Its authors say that several of them were not tested for some time |
 | exchangeable parts | tags | *providers*: a service names an ability, such as "devices", and not the program behind it |
 | services of each person | not looked at | planned for the next large version of finit |
 | a system that failed to start | nothing | nothing found |
