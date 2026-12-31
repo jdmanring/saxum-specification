@@ -733,7 +733,7 @@ service therefore needs no readiness declaration from it.
 - [0.7-35] the report MUST be a fault object (§26). Who may act on a running
   service is decided by §9, not by this field
 - [0.7-37] the system MUST declare a number of deaths and a time. A service
-  that dies more often than that within that time MUST be reported as a fault,
+  that dies more than that within that time MUST be reported as a fault,
   also when it has no restart policy and is started again each time
 
 Not met ([0.7-14], [0.7-16], [0.7-18], [0.7-20], [0.7-23], [0.7-29], [0.7-31]
@@ -2475,6 +2475,11 @@ Not met ([3.8-8]): the status report counts back by the uptime.
   A gradual correction leaves early records wrong by a bounded amount in a
   known direction
 - [3.8-10] a merge across a recorded jump MUST say so
+
+Not met ([3.8-10]): no program merges logs at all. The loggers write a
+directory for each service with the boot identifier as a field, so a merge is a
+sort on that field, and the program that would sort them is not written. The
+size of a jump is printed by the boot step that makes it and nothing keeps it.
 
 A second, monotonic time on every line is not required.
 
