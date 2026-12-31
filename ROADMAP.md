@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 128 results dated 2026-12-30:
-32 met, 63 checked in part, and 33 not met. The 33 are paragraphs read
+that keeps this document. The register holds 136 results dated 2026-12-30:
+32 met, 63 checked in part, and 41 not met. The 41 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the 82 rules left
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Twenty-seven further paragraphs were read against the tree and stand.
+Thirty-five further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -128,8 +128,12 @@ services s6-rc adds, a report that emits none of the fields §9.2 names, the
 three overlay sets built without the systemd substitution, both rules about
 the terminal programs, the root file system mounted with its access time
 being written, and the NetworkManager build that leaves the ConsoleKit
-switch alone. A blank result beside a not-met rule therefore means its
-paragraph has not been read against the tree yet.
+switch alone. On the bootloader side, no service declares where its stored
+data lies or which versions read it, the BIOS menu has its five seconds but
+nothing makes the fallback the default again after the disk passphrase, and
+`delete-generations` removes generations by number without comparing them
+against the three protected ones. A blank result beside a not-met rule
+therefore means its paragraph has not been read against the tree yet.
 
 ### The faults in what exists
 
