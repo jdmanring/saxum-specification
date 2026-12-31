@@ -256,7 +256,7 @@ None.
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[14-3]** (not met) every edition MUST carry the user guide with every chapter that applies to it
 - **[14-30]** (not met) the project MUST publish a list of the machines on which the system was tried: the model, the version of its firmware, and the release. For the start, Secure Boot, the security chip, graphics, network, sound, and sleep it says whether each worked, failed, or was not tried. The reports of [9.2-14] and [18.10-30] name the machine and its firmware, so that others can add theirs. What worked, a person adds
-- **[18.1-2]** (not met) for each row of the first table it MUST be said what still protects the person when its answer fails, or that nothing does
+- **[18.1-2]** (met) for each row of the first table it MUST be said what still protects the person when its answer fails, or that nothing does
 - **[18.1-3]** (not met) where something is said to protect still, a test MUST switch the answer off, make the attack, and show what held
 - **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
 - **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.

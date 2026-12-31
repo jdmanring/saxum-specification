@@ -544,8 +544,9 @@ by one of two routes, both declared at build time:
   own definition. The service manager otherwise waits without limit, and one
   daemon that dies before signaling holds up everything behind it. A translated
   signal does not move or weaken this bound
-- [0.7-6] the graph MUST NOT require readiness of every service (§23.8). Some
-  daemons can neither signal nor be polled, and a check can run out of attempts
+- [0.7-6] the compiled graph ([9-19]) MUST NOT require readiness of every
+  service (§23.8). Some daemons can neither signal nor be polled, and a check
+  can run out of attempts
 
 Not met ([0.7-2], [0.7-4]): polkit, rtkit, and NetworkManager wait until
 ConsoleKit has started and not until it is ready. Its readiness check asks the
@@ -680,7 +681,8 @@ without limit, and to remain down with a report.
   signal that does
 - [0.7-25] every supervised service ([9-19]) MUST bound the time between its
   stop signal and the kill. A stop that never completes aborts the whole switch
-  to a new generation, and every service the switch had not reached stays down
+  to a new generation, and every supervised service the switch had not reached
+  stays down
 - [0.7-26] a finish action MUST exit zero, except to tell the supervisor that
   the restart policy has declared permanent failure (exit code 125 in s6). So
   MUST the down action of a oneshot. It records a failure that it cannot handle
@@ -716,8 +718,8 @@ service therefore needs no readiness declaration from it.
   MUST NOT be applied to the whole system. A service that starts a privileged
   helper cannot work under one, so nobody may assume it for a service that
   nobody has examined
-- [0.7-36] every service with a process of its own MUST declare the account
-  that it starts as, or why it starts as root. The build MUST fail for one that
+- [0.7-36] every supervised service ([9-19]) MUST declare the account that it
+  starts as, or why it starts as root. The build MUST fail for one that
   declares neither. A oneshot runs as root and declares no reason
 
 **Rules for failure:**
@@ -797,10 +799,10 @@ CURRENT_SYSTEM that the system is serving.
 
 #### What an activation disturbs
 
-The *disturbed set* is every service the switch will stop. It is larger than
-the set that changed. A service is stopped when it changed, when a service it
-depends on is stopped, and when it gains a dependency on a service that is new
-in this generation.
+The *disturbed set* is every supervised service the switch will stop. It is
+larger than the set that changed. A service is stopped when it changed, when a
+service it depends on is stopped, and when it gains a dependency on a service
+that is new in this generation.
 
 **Rules:**
 
@@ -1755,7 +1757,7 @@ failure in any of them produces no generation.
 | step | what its success shows |
 |---|---|
 | Nix evaluation | every package dependency resolves |
-| the builds | every service script and artifact was produced |
+| the builds | every script and artifact of the compiled graph was produced |
 | s6-rc compilation | the service graph is valid |
 
 Success shows that the generation is well formed. It does not show that the
@@ -2022,7 +2024,7 @@ SixOS output -> s6 service directories -> s6-rc source graph
 
 ##### What this stage is given
 
-- every service exists as files
+- every service of the compiled graph exists as files
 - every dependency is resolved
 - every ordering constraint is explicit
 
@@ -2809,9 +2811,9 @@ defines each way a boot fails and what a person does next.
 
 ```text
 a power command -> shutdownd, a supervised service -> rc.shutdown stops
-every service in reverse dependency order and syncs -> SIGTERM to all
-processes, then SIGKILL after the grace time -> filesystems unmounted
--> halt, power off, or reboot, as asked
+every supervised service in reverse dependency order and syncs
+-> SIGTERM to all processes, then SIGKILL after the grace time
+-> filesystems unmounted -> halt, power off, or reboot, as asked
 ```
 
 **Rules:**
@@ -3411,9 +3413,10 @@ No journal exists. The evidence at recovery time is:
   other logs
 - [6.5-6] the recovery model MUST NOT assume that a service's own log explains
   its failure. The cause can be visible in process state alone
-- [6.5-7] for the login screen's service, every service it depends on, and the
-  login screen's compositor and greeter, the generation MUST record where the
-  output ends up. It MUST record the sink reached and not the mechanism used
+- [6.5-7] for the login screen's service, every service of the compiled graph
+  that it depends on, and the login screen's compositor and greeter, the
+  generation MUST record where the output ends up. It MUST record the sink
+  reached and not the mechanism used
 - [6.5-8] a recorded sink MUST be an absolute path outside world-writable
   space. There a local user can create the file first, and then controls the
   record that the recovery depends on
@@ -3922,10 +3925,6 @@ MUST say which:
   oneshots and bundles, which have no process
 - **the supervised set**: what has a supervisor. It includes the init system's
   own services, which no database defines
-
-Not met ([9-19]): fifteen statements say "every service" and three name which
-population they mean. Eight are about the compiled graph and four about the
-supervised set, and each of the twelve leaves the reader to work it out.
 
 **Rule:**
 
@@ -5122,6 +5121,7 @@ key was refused. The same test with the check switched off is not recorded.
 | a program of the person is hostile | the permissions between accounts, and the password for `doas` | that person's files. Where `doas` asks for no password, the whole machine |
 | root was taken on the running system | a live medium that was checked, and copies on other machines (§27.13) | the machine, and what a rollback returns to |
 | another account got around the permissions | copies on other machines (§27.13) | everything, as with root |
+| default-deny failed, so the machine answers on the network | the account that each listening service runs as, and a system that nothing running on it can change | what those accounts may read, and every machine if one of them runs as root |
 | a service that listens on the network was taken over | the permissions of the account it runs as | what that account may read. As root, the whole machine |
 | a new USB device works while the screen is locked | the login password, and the wait after wrong ones | the kernel's driver for that device, and through it the machine |
 | a USB device typed on an unlocked screen | the password for `doas` | that person's files |
@@ -5137,10 +5137,6 @@ key was refused. The same test with the check switched off is not recorded.
   the person when its answer fails, or that nothing does
 - [18.1-3] where something is said to protect still, a test MUST switch the
   answer off, make the attack, and show what held
-
-Not met ([18.1-2]): eleven rows of the first table have a row here that says
-what holds when their answer fails. The twelfth, the network, has none: what
-holds when default-deny fails is not said.
 
 Not met ([18.1-3]): what is here is reasoned from this text, and no test has
 shown it.
@@ -8049,8 +8045,8 @@ would need a field that neither defines is a defect in §9.
   one is up right after a start, before anybody asked for it. A oneshot has no
   supervisor, and C3 covers it. A MASKED service is not in the manifest, so one
   that runs fails C2
-- **note**: C2 can pass while this fails, when every service is known and one
-  of them runs that should not
+- **note**: C2 can pass while this fails, when every service of the compiled
+  graph is known and one of them runs that should not
 
 #### C3 Required dependency satisfaction
 
@@ -8090,8 +8086,9 @@ would need a field that neither defines is a defect in §9.
 - [23.8-3] a condition counts as tested only when it has been seen to pass and
   to fail. Where a failure cannot be produced on a real system, it MUST be
   produced from made-up input
-- [23.8-4] a condition MUST NOT require every service to be ready, because §0.7
-  does not. Only a service that declares readiness can be asked for it (§9.2)
+- [23.8-4] a condition MUST NOT require every service of the compiled graph to
+  be ready, because §0.7 does not. Only a service that declares readiness can
+  be asked for it (§9.2)
 
 - [23.8-6] Secure Boot counts as tested only when a machine has refused each of
   these: a bootloader without a signature, a changed menu, a changed kernel, a
@@ -8564,7 +8561,7 @@ answer every component below.
 | notify | REPLACED by the readiness routes of §0.7. `s6-notify-fd-from-socket` translates the signal of a daemon that uses `sd_notify` |
 | path | OMITTED. It prints standard paths, and nothing here asks it |
 | ptybroker | OMITTED. It keeps terminals for other services of systemd |
-| run | OMITTED. It turns a command into a service while the system runs. Here every service is defined by a generation (§0.7) |
+| run | OMITTED. It turns a command into a service while the system runs. Here every service of the compiled graph is defined by a generation (§0.7) |
 | run-generator | OMITTED, like `run`. It takes the command from the kernel command line |
 | shutdown | REPLACED by `s6-linux-init-shutdown` |
 | sleep | REPLACED by ConsoleKit2, which puts the machine to sleep. Hooks of other packages are not run (below) |
@@ -9275,8 +9272,8 @@ and every other program asks a daemon through a socket.
   the caller. A user MAY add a line about that user to the history, and to
   nothing else. Only root and the group `utmp` MAY write the list of present
   logins
-- [25.6-9] every service through which a person can log in MUST start after
-  both daemons
+- [25.6-9] every supervised service through which a person can log in MUST
+  start after both daemons
 - [25.6-10] the list of present logins MUST start empty. The history MUST be
   kept, and MUST NOT be cut when the machine starts
 - [25.6-11] the record of failed logins MUST be readable by root only. People
