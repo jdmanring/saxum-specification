@@ -273,7 +273,13 @@ def register_findings(text, path, history=None):
         return [f"REGISTER  {path.name} is not the list that the text gives, run docform.py --register"]
     out = []
     rows = [x.split("\t") for x in old.split("\n")[1:] if len(x.split("\t")) == 6]
-    for num, _, state, _, result, _ in rows:
+    for num, _, state, check, result, _ in rows:
+        # A row with neither a way to look nor a reading is one nobody has started.
+        # It reads as "not checked" beside nothing, which is how a sweep leaves a
+        # rule behind while the register looks complete.
+        if not check.strip() and not result.strip():
+            out.append(f"REGISTER  [{num}] names no check and carries no result: "
+                       f"say how it is looked at, or read it and say what you found")
         # A state that is not "not met" rests on its result, so a result that is not
         # "passed" or "part" leaves a reader unable to tell what it says.
         if state != "not met" and marked(result) not in ("", "passed", "part"):
@@ -635,9 +641,17 @@ def selftest():
     # What a result cites, and the word it starts with, both have to hold up.
     known = "1234567890abcdef1234567890abcdef12345678"
     with tempfile.TemporaryDirectory() as tmp:
+        # Every row needs a check or a result, so the fixture gives each row a check
+        # and leaves the result to the arm under test. 0-2 is the one row the last
+        # assertion below takes the check away from, which is the break it places.
+        def checked(text):
+            return "\n".join("\t".join(f[:3] + ["run it"] + f[4:])
+                             if (len(f) == 6 and not f[3].strip() and not f[4].strip()) else row
+                             for row in text.split("\n") for f in [row.split("\t")])
+        filled = checked(reg)
         def findings(result):
-            want = register(shown, reg.replace("0-2\tMAY\tnot checked\t\t",
-                                               f"0-2\tMAY\tnot checked\trun it\t{result}"))
+            want = register(shown, checked(reg).replace("0-2\tMAY\tnot checked\trun it\t",
+                                                       f"0-2\tMAY\tnot checked\trun it\t{result}"))
             p = pathlib.Path(tmp) / "reg"
             p.write_text(want)
             return register_findings(shown, p, lambda s: len(s) >= 8 and known.startswith(s))
@@ -649,6 +663,11 @@ def selftest():
         assert "write it as passed" in findings("failed 2026-01-01")[0]
         assert findings("part 2026-01-01: read at " + known[:10]) == []
         assert findings("") == []
+        # The placed break: 0-2 has neither a check nor a result, and no other row does.
+        q = pathlib.Path(tmp) / "blank"
+        q.write_text(filled.replace("0-2\tMAY\tnot checked\trun it\t", "0-2\tMAY\tnot checked\t\t"))
+        blank = register_findings(shown, q, lambda sha: True)
+        assert len(blank) == 1 and "names no check" in blank[0], blank
     words = ("## 0. Kernel\n\n#### Terms\n\n- **thing**: what is there\n  and more\n- **OTHER ONE**: x\n\n"
              "A *fault* is a `*.sh` file, and a **bold** word is no term.\n\n## Appendix E - Terms\n\n| term |\n")
     assert [x[:2] for x in terms(words)] == [("thing", "0"), ("OTHER ONE", "0"), ("fault", "0")], terms(words)

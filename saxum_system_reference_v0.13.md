@@ -4615,16 +4615,19 @@ It has these parts, in this order, without those that do not apply:
   Where a build cannot succeed or is not worth starting, the page where people
   find the source MUST say so, and what it waits for
 
-Not met ([14-2] to [14-5], [14-11] to [14-28], [14-30] to [14-39]): no figure
-is measured, and there is no list of checks and no signed record. A test
-cannot ask the desktop yet (§9.3). Gaming and streaming cannot be tested yet,
-because no edition has the NVIDIA driver. The other classes of §1 have no
+Not met ([14-2], [14-3], [14-5], [14-11] to [14-28], [14-30] to [14-39]): no
+figure is measured, and there is no list of checks and no signed record. A
+test cannot ask the desktop yet (§9.3). Gaming and streaming cannot be tested
+yet, because no edition has the NVIDIA driver. The other classes of §1 have no
 criterion of their own. The user guide has all its chapters, and nobody has
 followed it on an installed system. The commands of this project have manual
 pages; the build checks their form and that each has one, and a script checks
 that a page and its command agree on options, which the build does not run.
-The services have none. The instructions for building are written, nobody has
-followed them with an empty store, and the source is not public.
+The services and the settings files have pages as well, 96 in all and checked
+the same way, so [14-4] is checked in part: nothing enumerates the services of
+an edition to find one without a page. The instructions for building are
+written, nobody has followed them with an empty store, and the source is not
+public.
 
 Not met ([14-6]): the programs of CUPS and three programs of binutils are
 installed without their pages.

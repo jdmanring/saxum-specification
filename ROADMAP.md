@@ -45,14 +45,14 @@ not take it:
   that the printed pages carry their running heads, their page numbers and
   a contents list with a page number for each part. Whoever runs one writes
   what was used and what happened here.
-- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 315 are met, 707 are
-  not, 156 have been checked in part, and 82 have not been checked.
+- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 315 are met, 706 are
+  not, 157 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 707, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 706, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -95,8 +95,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session that
-keeps this document. The register holds 546 results dated 2026-12-30 and
-2026-12-31: 38 met, 66 checked in part, and 442 not met. The 442 are
+keeps this document. The register holds 738 results dated 2026-12-30 and
+2026-12-31: 38 met, 67 checked in part, and 633 not met. The 633 are
 paragraphs read against the tree, and six readings found that their paragraph
 no longer did: [18.10-14], [18.10-16], [18.10.1-6], [8.2-1] and [18.7-1] are
 met, [18.7-2] is checked in part, and what a paragraph said beside each is
@@ -109,14 +109,15 @@ the disk and removes them from the firmware only once the copy is made. The
 rule stays unmet, because a machine that starts with BIOS has no such store
 and loses them without a word. One rule was added, [7.1-4], because section
 7.1 listed four components and no rule required any of them to work. What
-remains of the reading is 191 rules marked not met that rest on the paragraph
-beside them with no reading of their own, 7 of them in the fault cause. The
-sweep's own script read that as zero, because it counted only the paragraphs
-it could match; the register is what counts. Earlier in the pass five rules
-were moved to not met because a reading found the system wrong, and all five
-are met or back in part now that the implementation tree has fixed them. Of
-the 82 rules left not checked, 57 are reviews held at each change or release,
-and 25 are checks not yet run, each of which needs a built or running machine.
+remains of the reading is none: every rule of the register carries a check or
+a reading of its own, which the gate now refuses to let a row lose. The
+sweep's own script read that as zero when 268 rules still rested on their
+paragraph, because it counted only the paragraphs it could match; the register
+is what counts, and it agrees at zero. Earlier in the pass five rules were
+moved to not met because a reading found the system wrong, and all five are
+met or back in part now that the implementation tree has fixed them. Of the 82
+rules left not checked, 57 are reviews held at each change or release, and 25
+are checks not yet run, each of which needs a built or running machine.
 
 Each rule of the desk work ends in one of three ways: as passed, as
 checked in part with what the run did not cover, or as not met with a
