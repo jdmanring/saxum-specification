@@ -24,14 +24,14 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 280 are met, 721 are
-  not, 130 have been checked in part, and 128 have not been checked.
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 292 are met, 723 are
+  not, 137 have been checked in part, and 107 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 721, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 723, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -42,12 +42,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 275 | waits for it |
+| a package or service this project writes and gets wrong | 277 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 409 rules stand between the text and a first release, and 312 can wait
+So 411 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -71,21 +71,20 @@ means, and the twelve that left it to the reader now say. [18.1-2] asked for
 a counterpart to every row of the first threat table, and the network, the
 one without, has it. Both left the gate with the edit.
 
-### The desk work: 52 rules
+### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document.
+that keeps this document. The register holds 65 results dated 2026-12-30:
+15 met, 47 checked in part, and 3 not met. Two more moved to not met when
+the reading found the NVIDIA sleep hook unread, [25.2-4] and [25.2-5]. Of
+the 107 rules left not checked, 57 are reviews held at each change or
+release, and 50 are checks not yet run, most of them on a built machine.
 
-| what its check needs | rules |
-|---|---|
-| a reading of this tree or document | 32 |
-| a check named as something else | 18 |
-| no check named (18.12-11, 18.12-15) | 2 |
-
-Each ends in one of three ways: as passed, as checked in part with what
-the run did not cover, or as not met with a paragraph beside the rule. A
-reading that finds the system wrong does not clear a row. It moves the
-row to not met and files the fault under the next heading.
+Each rule of the desk work ends in one of three ways: as passed, as
+checked in part with what the run did not cover, or as not met with a
+paragraph beside the rule. A reading that finds the system wrong does not
+clear a row. It moves the row to not met and files the fault under the
+next heading.
 
 ### The faults in what exists
 
