@@ -422,16 +422,55 @@ def ratio(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
+def shape(out):
+    """-> findings. What the page must be, whatever any page about it says.
+
+    These hold on every page this program makes, so they are judged before ROADMAP.md is opened: a check that
+    returned early because a file was absent would report a broken page as clean.
+    """
+    css = out.split("</style>")[0]
+    tables = re.findall(r"<table\b.*?</table>", out, re.S)
+    levels = sorted({int(x) for x in re.findall(r"<h([1-6])[ >]", out)})
+    bad = [f"the headings skip a level, at {b}: {a} then {b}" for a, b in zip(levels, levels[1:]) if b > a + 1]
+    for t in tables:
+        row = re.search(r"<tr\b.*?</tr>", t, re.S)
+        if not row or "<th" not in row.group():
+            bad.append("a table's first row is not a header row")
+    bad += [f"an image has no text: {m[:50]}" for m in re.findall(r"<img\b[^>]*>", out) if "alt=" not in m]
+    bad += [f"an empty link: {m[:50]}" for m in re.findall(r"<a\b[^>]*>\s*</a>", out)]
+    # A LINK SKIPS TO THE TEXT BEFORE ANYTHING ELSE and shows itself when it has the focus, and every wide
+    # element sits in a container of its own that scrolls. Both are what a keyboard or a hand-width screen
+    # meets first, and both were prose that nothing read.
+    top = out.partition("<body>")[2].lstrip()
+    if not re.match(r"<a class=[\"']?skip", top):
+        bad.append("the first element of the body is not the link that skips to the text")
+    elif 'href="#text"' not in top.partition(">")[0]:
+        bad.append("the first link in the body does not lead to the text")
+    elif 'id="text"' not in out:
+        bad.append("the skip link leads to an id the page does not have")
+    if not re.search(r"\.skip:focus\{[^}]*(?<!-)left:\s*[^-]", css):
+        bad.append("the skip link has no focus rule that brings it into view")
+    scroll = re.compile(r"<div class=[\"']?scroll[\"']?>\s*$")
+    bad += [f"a table is not in a container of its own that scrolls, at {i}"
+            for i in (m.start() for m in re.finditer(r"<table\b", out)) if not scroll.search(out[:i][-60:])]
+    # A code block and a drawing carry their own overflow on screen; in print they must not, and that is the
+    # one place the rule is allowed to say otherwise.
+    on_screen = css.partition("@media print")[0]
+    bad += [f"a {sel} element has no rule of its own that scrolls" for sel in ("pre", "figure")
+            if not re.search(r"(?<![\w.-])%s\{[^}]*overflow" % sel, on_screen)]
+    return bad
+
+
 def claims(out, root):
     """-> findings. What ROADMAP.md states about this page is true of the page just made."""
+    bad = shape(out)
     page_file = root / "ROADMAP.md"
     if not page_file.exists():
-        return []
+        return bad
     said = re.sub(r"\s+", " ", page_file.read_text(encoding="utf-8"))
     tables = re.findall(r"<table\b.*?</table>", out, re.S)
     heads = sum(len(re.findall(r"<th\b", t)) for t in tables)
     levels = sorted({int(x) for x in re.findall(r"<h([1-6])[ >]", out)})
-    bad = []
     for what, n, pattern in (
             ("tables", len(tables), r"All (\d+) tables carry a header row"),
             ("header cells", heads, r"all (\d+) header cells say whether"),
@@ -444,13 +483,6 @@ def claims(out, root):
         want = int(found.group(1)) if found.group(1).isdigit() else COUNTED.get(found.group(1), -1)
         if want != n:
             bad.append(f"ROADMAP says {found.group(1)} {what}, and the page has {n}")
-    bad += [f"the headings skip a level, at {b}: {a} then {b}" for a, b in zip(levels, levels[1:]) if b > a + 1]
-    for t in tables:
-        first = re.search(r"<tr\b.*?</tr>", t, re.S)
-        if not first or "<th" not in first.group():
-            bad.append("a table's first row is not a header row")
-    bad += [f"an image has no text: {m[:50]}" for m in re.findall(r"<img\b[^>]*>", out) if "alt=" not in m]
-    bad += [f"an empty link: {m[:50]}" for m in re.findall(r"<a\b[^>]*>\s*</a>", out)]
     # EACH CONTRAST NUMBER IS NAMED BY ITS TWO COLOURS, so it can be recomputed instead of believed. Both
     # are read from the light palette, which is the one that holds them.
     css = out.split("</style>")[0]
@@ -529,6 +561,19 @@ def selftest():
         assert "names no lowest contrast pair" in " ".join(claims(out, room)), claims(out, room)
         (room / "ROADMAP.md").write_text("", encoding="utf-8")
         assert "no count of the tables" in " ".join(claims(out, room)), claims(out, room)
+    # The skip link and the scroll containers, each broken where the page carries it. A check that reads a
+    # shape the page does not use passes on the day it is written and says nothing afterward.
+    link = '<a class="skip" href="#text">Skip to the text</a>'
+    assert link in out, "the skip link is not where this arm expects it"
+    for broken, wanted in (
+            (out.replace(link, ""), "is not the link that skips"),
+            (out.replace('href="#text">Skip', 'href="#nowhere">Skip'), "does not lead to the text"),
+            (re.sub(r"\.skip:focus\{[^}]*\}", "", out), "no focus rule"),
+            (re.sub(r"<div class=\"?scroll\"?>\s*", "", out), "is not in a container of its own"),
+            (re.sub(r"pre\{[^}]*overflow[^}]*\}", "", out), "a pre element has no rule"),
+            (re.sub(r"figure\{[^}]*overflow[^}]*\}", "", out), "a figure element has no rule")):
+        assert broken != out, "the arm planted nothing at all: " + wanted
+        assert wanted in " ".join(claims(broken, room)), (wanted, claims(broken, room))
     print("publish: selftest passed")
 
 
