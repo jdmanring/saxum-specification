@@ -94,24 +94,29 @@ one without, has it. Both left the gate with the edit.
 
 ### The desk work
 
-Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 444 results dated 2026-12-30
-and 2026-12-31: 38 met, 66 checked in part, and 340 not met. The 340 are
-paragraphs read against the tree, and six readings found that their
-paragraph no longer did: [18.10-14], [18.10-16], [18.10.1-6], [8.2-1] and
-[18.7-1] are met, [18.7-2] is checked in part, and what a paragraph said
-beside each is gone or now names what the tree declares. One was wrong
-about the system rather than by omission: [7.3-1] said no firewall
-command existed, and `saxum-network` does, though no service starts it. One
-rule was added, [7.1-4], because section 7.1 listed four
-components and no rule required any of them to work. Every rule whose cause
-is a package or a service this project writes and gets wrong now carries a
-reading; none of them rests on its paragraph alone. Earlier in the pass five
-rules were moved to not met because a reading found the system wrong, and
-all five are met or back in part now that the implementation tree has fixed
-them. Of the 82 rules left not checked, 57 are reviews held at each
-change or release, and 25 are checks not yet run, each of which needs a
-built or running machine.
+Needs the tree and this document, and no machine. The act is the session that
+keeps this document. The register holds 458 results dated 2026-12-30 and
+2026-12-31: 38 met, 66 checked in part, and 354 not met. The 354 are
+paragraphs read against the tree, and six readings found that their paragraph
+no longer did: [18.10-14], [18.10-16], [18.10.1-6], [8.2-1] and [18.7-1] are
+met, [18.7-2] is checked in part, and what a paragraph said beside each is
+gone or now names what the tree declares. One was wrong about the system
+rather than by omission: [7.3-1] said no firewall command existed, and
+`saxum-network` does, though no service starts it. One more was incomplete
+rather than wrong: the paragraph beside [26.1-7] said a UEFI machine keeps the
+kernel's last messages in its firmware, and the `pstore` oneshot moves them to
+the disk and removes them from the firmware only once the copy is made. The
+rule stays unmet, because a machine that starts with BIOS has no such store
+and loses them without a word. One rule was added, [7.1-4], because section
+7.1 listed four components and no rule required any of them to work. What
+remains of the reading is 268 rules marked not met that rest on the paragraph
+beside them with no reading of their own, 31 of them in the fault cause. The
+sweep's own script read that as zero, because it counted only the paragraphs
+it could match; the register is what counts. Earlier in the pass five rules
+were moved to not met because a reading found the system wrong, and all five
+are met or back in part now that the implementation tree has fixed them. Of
+the 82 rules left not checked, 57 are reviews held at each change or release,
+and 25 are checks not yet run, each of which needs a built or running machine.
 
 Each rule of the desk work ends in one of three ways: as passed, as
 checked in part with what the run did not cover, or as not met with a
@@ -151,7 +156,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Three hundred forty further paragraphs were read against the tree.
+Three hundred fifty-four further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two

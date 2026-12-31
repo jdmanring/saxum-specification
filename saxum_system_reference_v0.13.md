@@ -10143,8 +10143,12 @@ same kind, because the place that is recorded lies in the C library. So does
 every crash of one program whose place is not found. A program that crashes
 before `/var` is mounted leaves no record.
 
-Not met ([26.1-7]): a UEFI machine keeps the messages in its firmware. A
-machine that starts with BIOS loses them.
+Not met ([26.1-7]): a UEFI machine keeps them. The `pstore` oneshot moves
+what the firmware holds to `/var/log/pstore/` at each start, removes it from
+the firmware only once the copy is on the disk, and says on stderr when it
+cannot, which is where the logger keeps it. A machine that starts with BIOS
+has no such store: there the oneshot finds no directory, exits without a
+word, and the messages are gone.
 
 ### 26.2 Fault identity
 
