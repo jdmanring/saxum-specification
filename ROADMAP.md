@@ -74,9 +74,11 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 257 results dated 2026-12-30
-and 2026-12-31: 33 met, 65 checked in part, and 159 not met. The 159 are
-paragraphs read against the tree and found to hold. Earlier in the pass five rules were
+that keeps this document. The register holds 290 results dated 2026-12-30
+and 2026-12-31: 33 met, 65 checked in part, and 192 not met. The 192 are
+paragraphs read against the tree and found to hold. Every rule whose cause is a
+package or a service this project writes and gets wrong now carries a reading;
+none of them rests on its paragraph alone. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
 82 rules left not checked, 57 are reviews held at each change or release, and
@@ -120,7 +122,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-One hundred fifty-nine further paragraphs were read against the tree and stand.
+One hundred ninety-two further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -238,7 +240,19 @@ reached its restart limit is read from the supervisor at report time and never
 recorded. The recorder itself is sound, since a record is written once, moved
 into place and owned by the person whose program died, but the verdict names
 only the last record and a count, so a reader cannot trace it to each record
-it came from. One rule left the gate: [8.2-8] is met, because the
+it came from. The device, clock, encryption and filesystem rules stand as well:
+there is no group for a receiver, an actuator or a radio transmitter, and the
+device table gives the video nodes to root until the label step hands them on;
+nothing marks a run as real or simulated, the firmware's own strings being the
+only thing that names a simulated machine; the status report has no field for
+the clock and nothing says since when it has run on its own; no receiver for the
+satellites can be declared; no edition encrypts a disk, so the passphrase
+question, the recovery key, encrypted swap and the signature on the boot
+filesystem have no subject; no service declares a confinement or a recovery
+disposition, and `/dev/mqueue` is not mounted; no disk is asked for its health;
+and the installer still fixes Btrfs in the code while offering both filesystems,
+with no edition naming a workload class for it to choose by. One rule left the
+gate: [8.2-8] is met, because the
 `is-virtual-guest` setting no longer exists
 and the initrd adds `ssd` only to a `/dev/vd*` disk.
 
