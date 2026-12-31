@@ -411,7 +411,7 @@ COUNTED = {w: n for n, w in enumerate("zero one two three four five six seven ei
 
 
 def ratio(a, b):
-    """The contrast between two colours, as WCAG defines it. A three-digit hex is doubled first."""
+    """The contrast between two colors, as WCAG defines it. A three-digit hex is doubled first."""
     def lum(c):
         c = c.lstrip("#")
         c = "".join(x * 2 for x in c) if len(c) == 3 else c
@@ -492,14 +492,14 @@ def claims(out, root):
     def pair(n, tok_a, tok_b):
         a, b = palette.get(tok_a), palette.get(tok_b)
         if not a or not b:
-            return [f"ROADMAP compares {tok_a} with {tok_b}, and one is no colour of the page"]
+            return [f"ROADMAP compares {tok_a} with {tok_b}, and one is no color of the page"]
         if abs(ratio(a, b) - n) > 0.005:
             return [f"ROADMAP says {n} to 1 for {tok_a} on {tok_b}, and the page makes {ratio(a, b):.2f}"]
         return []
 
     lowest = re.search(r"The lowest is ([\d.]+) to 1, at `(--[\w-]+)` on `(--[\w-]+)`", said)
     if not lowest:
-        bad.append("ROADMAP names no lowest contrast pair by its two colours")
+        bad.append("ROADMAP names no lowest contrast pair by its two colors")
     else:
         bad += pair(float(lowest.group(1)), lowest.group(2), lowest.group(3))
     # The pair the page never puts together is stated too, so a reader who recomputes it finds the same number.
@@ -589,6 +589,20 @@ def selftest():
             (["cover", "2\nno leaders here", "3\nprose"], "no contents list")):
         got = " ".join(print_findings(broken))
         assert wanted in got, (wanted, print_findings(broken))
+    # What the book says about itself, which no reader of the text ever meets.
+    good_info = {"Title": "Saxum System Reference 0.14", "Tagged": "yes"}
+    good_cat = "<< /Lang (en) /DisplayDocTitle true /MarkInfo << /Marked true >> >>"
+    good_struct = "Document\n  Div\n    H2 (block)\n      Span (inline)\n"
+    assert metadata_findings(good_info, good_cat, good_struct) == [], \
+        metadata_findings(good_info, good_cat, good_struct)
+    for info, cat, struct, wanted in (
+            ({"Title": "", "Tagged": "yes"}, good_cat, good_struct, "carries no title"),
+            ({"Title": "x", "Tagged": "no"}, good_cat, good_struct, "is not tagged"),
+            (good_info, "<< /DisplayDocTitle true >>", good_struct, "declares no language"),
+            (good_info, "<< /Lang (en) >>", good_struct, "does not ask a reader to show its title"),
+            (good_info, good_cat, "Document\n  Div\n    P (block)\n", "no heading of the book is marked")):
+        got = " ".join(metadata_findings(info, cat, struct))
+        assert wanted in got, (wanted, metadata_findings(info, cat, struct))
     print("publish: selftest passed")
 
 
@@ -656,6 +670,53 @@ def print_findings(pages):
     return bad
 
 
+def metadata_findings(info, catalog, struct):
+    """-> findings. What the book says about itself to a reader who cannot see the page.
+
+    THE THIRD PROMISE OF THIS PROGRAM IS TAGS FOR A SCREEN READER, and it is the one a reader of the Markdown
+    never meets: the title page and the page numbers are visible, the tagging is not. A book with no title is
+    announced by its file name, a book with no marked headings gives a reader nothing to move by, and a book that
+    does not display its title shows the file name in the window instead.
+    """
+    bad = []
+    title = info.get("Title", "").strip()
+    if not title:
+        bad.append("the book carries no title, so a reader announces its file name")
+    if info.get("Tagged", "no").strip().lower() != "yes":
+        bad.append("the book is not tagged, so a reader gets its text and no structure")
+    if "/Lang" not in catalog:
+        bad.append("the book declares no language, so a reader guesses how to pronounce it")
+    if "/DisplayDocTitle" not in catalog:
+        bad.append("the book does not ask a reader to show its title, so a window shows the file name")
+    if not re.search(r"^\s+H[1-6] \(", struct, re.M):
+        bad.append("no heading of the book is marked as a heading, so a reader cannot move by them")
+    return bad
+
+
+def book_metadata(path):
+    """-> findings about the finished book. A tool that is not installed asked nothing, and says so."""
+    if not shutil.which("pdfinfo"):
+        return ["pdfinfo is not installed, so the book's description of itself was not read"]
+    ran = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True)
+    if ran.returncode:
+        return ["pdfinfo could not read the book: %s" % " ".join(ran.stderr.split())[-200:]]
+    info = dict(re.findall(r"^([A-Z][A-Za-z ]+):\s+(.+)$", ran.stdout, re.M))
+    struct = subprocess.run(["pdfinfo", "-struct", str(path)], capture_output=True, text=True).stdout
+    # THE CATALOG, WHERE THE LANGUAGE AND THE WINDOW TITLE LIVE. pdfinfo reports neither.
+    catalog = ""
+    if shutil.which("qpdf"):
+        trailer = subprocess.run(["qpdf", "--show-object=trailer", str(path)],
+                                 capture_output=True, text=True).stdout
+        root = re.search(r"/Root (\d+) 0 R", trailer)
+        if root:
+            catalog = subprocess.run(["qpdf", "--show-object=%s" % root.group(1), str(path)],
+                                     capture_output=True, text=True).stdout
+    else:
+        return metadata_findings(info, "", struct) + [
+            "qpdf is not installed, so the book's language and window title were not read"]
+    return metadata_findings(info, catalog, struct)
+
+
 def printed(path):
     """-> findings from the PDF itself. A reader that is not installed asked nothing, and says so."""
     if not shutil.which("pdftotext"):
@@ -666,7 +727,7 @@ def printed(path):
     pages = ran.stdout.split("\f")
     if pages and not pages[-1].strip():
         pages = pages[:-1]
-    return print_findings(pages)
+    return print_findings(pages) + book_metadata(path)
 
 
 def pdf(source, to):
@@ -690,7 +751,7 @@ def main():
     unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in ("--selftest", "--pdf", "--help", "-h")]
     if unknown or len(sys.argv) > 2:
         print("usage: publish.py [OUT | --pdf | --selftest]\n"
-              f"unrecognised argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
+              f"unrecognized argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
         return 2
     if "--help" in sys.argv or "-h" in sys.argv:
         print("usage: publish.py [OUT | --pdf | --selftest]\n"

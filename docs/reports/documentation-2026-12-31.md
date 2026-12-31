@@ -95,3 +95,21 @@ running head dropped because that head repeats the section's title on every page
 What this does not settle: whether the running heads say the right thing to a reader, whether the type is
 comfortable on paper, and whether the page size is the one somebody prints. Those are trials a person runs, and none
 has been.
+
+## What the book says about itself
+
+The program's own description promises the book "adds a title page, page numbers, and tags for a screen reader." The
+first two are visible to anyone who opens it. The third is not, so it was the part nothing had ever checked, and a
+reader of the Markdown never meets it at all.
+
+Measured on the book this tree builds: a title, 279 pages, tag `yes`, a catalog declaring the language `en` and
+asking a window to show that title rather than the file name, and 586 headings marked as headings in the structure a
+reader moves by. All of it is right.
+
+It is checked now. `scripts/publish.py` reads those five things back after writing the file and reports a book with
+no title, no tag, no declared language, no request to display its title, or no heading marked as one. Each was broken
+on purpose against the real book and each was reported.
+
+The parts of accessibility that no program can settle stay where the roadmap puts them: whether the reading order
+makes sense, whether a table's headers are read with the cells of a row, and whether the four trials of the published
+page have been run by a person.
