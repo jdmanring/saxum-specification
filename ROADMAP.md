@@ -61,14 +61,14 @@ above it moves the paragraph.
 | the act that clears it | rules | the release |
 |---|---|---|
 | one machine built and started | 16 | waits for it |
-| the first release, built twice and signed | 94 | waits for it |
+| the first release, built twice and signed | 93 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
 | a package or service this project writes and gets wrong | 264 | waits for it |
 | a second machine, or a card the maintainer does not have | 5 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 292 | can wait past it |
 
-So 398 rules stand between the text and a first release, and 309 can wait
+So 397 rules stand between the text and a first release, and 309 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -157,179 +157,159 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Three hundred fifty-four further paragraphs were read against the tree.
-Each now carries a reading in its result column naming what was checked:
-the single wait on `consolekit2-ready` with nothing else ordered after it,
-the manifest collected from the targets and so still missing the two
-services s6-rc adds, a report that emits none of the fields §9.2 names and
-carries none of the five signs of tampering, no surface that shows its
-generation or records why the page reads a log and the applet cannot, no
-command that describes the desktop, no way for anyone to be let in with the
-reason the package is left out, no accessibility list and no screen reader
-and no input method, no per-generation package list with a description, a
-size, the files and what each package needs, a parts list that carries
-name, version, source, digest and license and none of those, a live medium
-that can install and nothing else, a console font with one size and no
-colors and no layout shown where a password is typed, nothing that restarts
-a part of the desktop, no sandbox line in the Nix configuration and no second
-build anywhere, no custody of a signing key beyond one copy on one disk, no
-image published so no checksum or signature over one, and a release gate that
-moves its pointer without a note of what changed, no second factor and no smart
-card at any way of logging in, no cryptographic module built from the unchanged
-source of a certificate, an update that reads one network place and no disk,
-and a boot-write test whose definition has produced no edition, generations
-that can be neither kept by name nor held in an ephemeral session, no surround
-sound and no output held on in a pause, and no compiler setting measured with a
-gain written down for what is enough to keep it, no store of applications, no list
-of what under /etc is the machine's own, nothing that reports a file a person put
-where a link belongs, no program that notices a network wanting a sign-in, and a
-network change that never goes back by itself, the
-three overlay sets built without the systemd substitution, both rules about
-the terminal programs, the root file system mounted with its access time
-being written, and the NetworkManager build that leaves the ConsoleKit
-switch alone. On the bootloader side, no service declares where its stored
-data lies or which versions read it, the BIOS menu has its five seconds but
-nothing makes the fallback the default again after the disk passphrase, and
-`delete-generations` removes generations by number without comparing them
-against the three protected ones. The logging rules were read last: the four
-daemons that write to the system log socket come after none of the services
-that make it, the boot time in the status report is the current time minus
-`/proc/uptime`, one logger is an `s6-cat` that writes no boot identifier, and
-the early-boot log in `/run` is read by nothing and kept by nothing. The
-activation rules stand as well: `bin/activate` is SixOS's and this tree
-overrides none of it, so the disturbed set, the refusal when the two databases
-disagree, the report of configuration that changed with no service, and the
-list of parts that cannot be exchanged are all absent. The one thing kept
-across an activation is the escalation program, and it reads its policy
-through a link into the new generation rather than a copy. The first programs stand as well: the bus forks the
-Exec= line of each service file itself and none of those names is in the
-service database, none of the project's own programs is translated or tested
-with a screen reader, six of the project's programs are written in C and one
-of them is compiled into the power-button target that runs as root, and no
-wrapper keeps busybox's `init` off the default PATH.
-The service model stands too: one service is marked essential, and it is the device manager,
-whose own definition by SixOS marks it while its after list names the two
-mounts and the oneshot that makes the paths for foreign programs rather than
-being named by it; no capability is declared, so four services name ConsoleKit
-rather than what they need from it; and no role field exists at all. The
-edition rules were read next. The closure check does fail on a compiler or a
-linker in a built system and names what holds it, but it is a release gate
-rather than part of a build, so [3.2-7] moved to checked in part and [3.2-5]
-stands on the last server built. The build width is worked out at every start
-from the processor count and the free memory, while `system-features` in the
-same file still claims `kvm` and the Zen 4 architecture from the edition
-rather than from a machine declaration, so the paragraph beside [3.2.2-3] and
-[3.2.2-4] was rewritten to that. `lock-fd` and `max-death-tally` are still
-arguments that `mkFunnel` never writes, the status report still prints
-`runs_as` and dependencies outside the declared key, and the live medium still
-compares no digest. The C-library rules were read last: one script reads a built system's closure and no build
-runs it, it reads one program at a time so two libraries in one process is
-invisible to it, and the boot and shutdown scripts run with the dynamic
-`bash` and `s6-linux-init`. Its negative control now fails with the reason
-written out where a closure carries none of the x86-64 names, instead of
-skipping, so [1-11] moved to checked in part: the check obeys the rule, and
-the 75 patches have no field in which an architecture they hold for could be
-declared. The control center stands as written too: the permission step takes
-only the names from the declaration and grants two fixed values, it reports
-nothing it changed, both views poll on a timer rather than subscribing, their
-sign follows the process rather than readiness, a dead supervisor is read as a
-down service, and neither lists everything that starts with a session. The
-installer was read next, and three of its claims had gone stale. It does
-determine the processor and the memory and refuse where either does not fit,
-it does list the storage devices, and the system on the medium is verified by
-both installers before the disk is touched; only the machine declaration is
-unverified there, and only the graphical installer leaves it out. The chapter
-of the user guide about the password now says what a person sees and what to do
-when it does not, as does the one about adding software, while the network,
-printer, sound and browser chapters still say only the first half. Encryption
-is still not offered, and a person still adds software with the commands of
-Nix. The Nix rules stand as written: both lists are declared in nix.conf and
-`trusted-users` names `james` on every development desktop, which section 18.10
-allows only root to be, and nothing reports the grant; `kvm` and `uid-range` sit
-in `system-features` with no rule selecting the packages that want them; and the
-small-step build is reached through the two mounts `/nn-driver` and `/nn-task`,
-which only the workstation provides. The patch page is one sentence for the
-whole page rather than a field per patch, so 76 rows stand for 75 files with a
-drop condition named in two of them, and its own summary still says no patch
-has been sent to anyone. The postures and confinement rules stand as well: there
-is no posture in the tree for the table to have rows against, no file selects
-the console shell or refuses it, the development desktops still give `wheel`
-`permit nopass` with nothing reporting it, and the boot menu's editor is on by
-every edition, with the note beside the menu saying so. `scripts/module-request.sh`
-refuses eight patterns and loads every other name it is asked for, recording it.
-The account numbers are per-group constants rather than declared ranges, nothing
-takes an account from a directory service, nothing strips a control character
-from a log line before printing it, and konsole's clipboard is left at its own
-default. The assurance rules stand too, apart from the two the paragraph had
-wrong. Both rules about what a text claims are met: the compliance page and the
-pillars page each say that a company is certified and never an operating system,
-and both sentences a person reads after a return name what was measured rather
-than asserting that an update failed. The storage rules stand: no backend that
-can hold a root has a written capability declaration, no commit record and no
-checkpoint exists, no test interrupts a write, nothing works out or reserves
-the space a change of generation needs, no filesystem has been through the test
-list that section 27.4 defines, OpenZFS's gaps are published nowhere, the script
-that frees btrfs space is run by nobody, and no edition has a backup. The one
-table of capabilities in the tree is HAMMER2's, at the six levels, taken from
-the port's own measurements, and the test that holds the two equal is in the
-local runner twice and in the catalog of tests, where it passed against the
-port's table of 32 capabilities in under a second; nothing in a build runs it.
-The user guide still says only how to switch Secure Boot off
-and nothing about a key that is lost or a security chip that fails, no key case
-has been carried out in a virtual machine, the posture table has no value in any
-row, the one AppArmor profile carries no list of the requests its program
-accepts, and no edition has a limit that a person could be shown. The session and settings rules stand too: the script
-that starts a
-session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
-change does for a session is a script rather than a unit of the per-user
-tree, the bus forks `Exec=` outside the service graph with no bridge built,
-the check for a name both the bus and s6 can start is a hand-kept list read
-at runtime, neither desktop offers to show, erase or turn off a remembered session,
-and four of the ten settings of §8.2 are not tags at all. The boot trial and
-the graphics rules stand too: the trial counts only a login and never the root
-filesystem or an essential service, it keeps no count of failures, nothing
-opens a hardware watchdog or restarts a machine after a declared time, and
-neither the status report nor the user guide says whether the machine has one.
-The early driver list in the initrd is five hand-written modules and the
-installer records no disk or controller for a generation to follow.
-`scripts/test-store-paths.nix` realizes every path the overlay declares, but
-no build runs it and it reads that list rather than the paths written inside
-the driver's own file. No edition has `fwupd`, and the control center and its
-panel applet ask on a timer without subscribing to anything. The snapshot and
-fault rules stand too. There are no snapshots of any kind: `@home` and `@var`
-are declared subvolumes and nothing takes a snapshot of either, so the three
-rules about Flatpak data, about keeping a person's files out of a rollback and
-about keeping the logs of the state a restore replaces have no subject yet.
-The status report decides health from log text - the size of each log, the
-lines that do not match its declared pattern, and the lines since the boot -
-and reads a real object for only two things, the crash records and the damage
-lines from the disk check. Of the three faults the text names, only a crash
-leaves an object: a storage error is a line in a log, and a service that
-reached its restart limit is read from the supervisor at report time and never
-recorded. The recorder itself is sound, since a record is written once, moved
-into place and owned by the person whose program died, but the verdict names
-only the last record and a count, so a reader cannot trace it to each record
-it came from. The device, clock, encryption and filesystem rules stand as well:
-there is no group for a receiver, an actuator or a radio transmitter, and the
-device table gives the video nodes to root until the label step hands them on;
-nothing marks a run as real or simulated, the firmware's own strings being the
-only thing that names a simulated machine; the status report has no field for
-the clock and nothing says since when it has run on its own; no receiver for the
-satellites can be declared; no edition encrypts a disk, so the passphrase
-question, the recovery key, encrypted swap and the signature on the boot
-filesystem have no subject; no service declares a confinement or a recovery
-disposition, and `/dev/mqueue` is not mounted; no disk is asked for its health;
-and the installer still fixes Btrfs in the code while offering both filesystems,
-with no edition naming a workload class for it to choose by. The audit
-rules stand: nothing records a login, the use of `doas`, a change of a
-generation or a restore, nothing sends the trail to another
-machine, and no deployment can declare a text that every way of logging in
-shows before it asks for a password. What the trail keeps is declared
-instead, in one file that the oneshot writes and the gate reads, at 50 MiB
-with ten files kept, an alert at 500 MiB free and a stop at 250 MiB rather
-than a full disk; its test was run here and passed. That declaration
-refuses the two actions that would change the runlevel, because both exec
-`/sbin/init` and the first process of this machine is s6.
+Three hundred fifty-four further paragraphs were read against the tree. Each now carries a reading
+in its result column naming what was checked:
+
+the single wait on `consolekit2-ready` with nothing else ordered after it, the manifest collected
+from the targets and so still missing the two services s6-rc adds, a report that emits none of the
+fields §9.2 names and carries none of the five signs of tampering, no surface that shows its
+generation or records why the page reads a log and the applet cannot, no command that describes the
+desktop, no way for anyone to be let in with the reason the package is left out, no accessibility
+list and no screen reader and no input method, no per-generation package list with a description, a
+size, the files and what each package needs, a parts list that carries name, version, source, digest
+and license and none of those, a live medium that can install and nothing else, a console font with
+one size and no colors and no layout shown where a password is typed, nothing that restarts a part
+of the desktop, no sandbox line in the Nix configuration and no second build anywhere, no custody of
+a signing key beyond one copy on one disk, no image published so no checksum or signature over one,
+and a release gate that moves its pointer without a note of what changed, no second factor and no
+smart card at any way of logging in, no cryptographic module built from the unchanged source of a
+certificate, an update that reads one network place and no disk, and a boot-write test whose
+definition has produced no edition, generations that can be neither kept by name nor held in an
+ephemeral session, no surround sound and no output held on in a pause, and no compiler setting
+measured with a gain written down for what is enough to keep it, no store of applications, no list
+of what under /etc is the machine's own, nothing that reports a file a person put where a link
+belongs, no program that notices a network wanting a sign-in, and a network change that never goes
+back by itself, the three overlay sets built without the systemd substitution, both rules about the
+terminal programs, the root file system mounted with its access time being written, and the
+NetworkManager build that leaves the ConsoleKit switch alone.
+
+**Bootloader.** no service declares where its stored data lies or which versions read it, the BIOS
+menu has its five seconds but nothing makes the fallback the default again after the disk
+passphrase, and `delete-generations` removes generations by number without comparing them against
+the three protected ones.
+
+**Logging.** the four daemons that write to the system log socket come after none of the services
+that make it, the boot time in the status report is the current time minus `/proc/uptime`, one
+logger is an `s6-cat` that writes no boot identifier, and the early-boot log in `/run` is read by
+nothing and kept by nothing.
+
+**Activation.** `bin/activate` is SixOS's and this tree overrides none of it, so the disturbed set,
+the refusal when the two databases disagree, the report of configuration that changed with no
+service, and the list of parts that cannot be exchanged are all absent. The one thing kept across an
+activation is the escalation program, and it reads its policy through a link into the new generation
+rather than a copy.
+
+**The first programs.** the bus forks the Exec= line of each service file itself and none of those
+names is in the service database, none of the project's own programs is translated or tested with a
+screen reader, six of the project's programs are written in C and one of them is compiled into the
+power-button target that runs as root, and no wrapper keeps busybox's `init` off the default PATH.
+
+**The service model.** one service is marked essential, and it is the device manager, whose own
+definition by SixOS marks it while its after list names the two mounts and the oneshot that makes
+the paths for foreign programs rather than being named by it; no capability is declared, so four
+services name ConsoleKit rather than what they need from it; and no role field exists at all.
+
+**Editions and the build.** The closure check does fail on a compiler or a linker in a built system
+and names what holds it, but it is a release gate rather than part of a build, so [3.2-7] moved to
+checked in part and [3.2-5] stands on the last server built. The build width is worked out at every
+start from the processor count and the free memory, while `system-features` in the same file still
+claims `kvm` and the Zen 4 architecture from the edition rather than from a machine declaration, so
+the paragraph beside [3.2.2-3] and [3.2.2-4] was rewritten to that. `lock-fd` and `max-death-tally`
+are still arguments that `mkFunnel` never writes, the status report still prints `runs_as` and
+dependencies outside the declared key, and the live medium still compares no digest.
+
+**The C library.** one script reads a built system's closure and no build runs it, it reads one
+program at a time so two libraries in one process is invisible to it, and the boot and shutdown
+scripts run with the dynamic `bash` and `s6-linux-init`. Its negative control now fails with the
+reason written out where a closure carries none of the x86-64 names, instead of skipping, so [1-11]
+moved to checked in part: the check obeys the rule, and the 75 patches have no field in which an
+architecture they hold for could be declared.
+
+**The control center.** the permission step takes only the names from the declaration and grants two
+fixed values, it reports nothing it changed, both views poll on a timer rather than subscribing,
+their sign follows the process rather than readiness, a dead supervisor is read as a down service,
+and neither lists everything that starts with a session.
+
+**The installer.** It does determine the processor and the memory and refuse where either does not
+fit, it does list the storage devices, and the system on the medium is verified by both installers
+before the disk is touched; only the machine declaration is unverified there, and only the graphical
+installer leaves it out. The chapter of the user guide about the password now says what a person
+sees and what to do when it does not, as does the one about adding software, while the network,
+printer, sound and browser chapters still say only the first half. Encryption is still not offered,
+and a person still adds software with the commands of Nix.
+
+**Nix.** both lists are declared in nix.conf and `trusted-users` names `james` on every development
+desktop, which section 18.10 allows only root to be, and nothing reports the grant; `kvm` and
+`uid-range` sit in `system-features` with no rule selecting the packages that want them; and the
+small-step build is reached through the two mounts `/nn-driver` and `/nn-task`, which only the
+workstation provides.
+
+**Patches.** so 76 rows stand for 75 files with a drop condition named in two of them, and its own
+summary still says no patch has been sent to anyone.
+
+**Postures and confinement.** there is no posture in the tree for the table to have rows against, no
+file selects the console shell or refuses it, the development desktops still give `wheel` `permit
+nopass` with nothing reporting it, and the boot menu's editor is on by every edition, with the note
+beside the menu saying so. `scripts/module-request.sh` refuses eight patterns and loads every other
+name it is asked for, recording it. The account numbers are per-group constants rather than declared
+ranges, nothing takes an account from a directory service, nothing strips a control character from a
+log line before printing it, and konsole's clipboard is left at its own default.
+
+**Assurance.** wrong. Both rules about what a text claims are met: the compliance page and the
+pillars page each say that a company is certified and never an operating system, and both sentences
+a person reads after a return name what was measured rather than asserting that an update failed.
+The storage rules stand: no backend that can hold a root has a written capability declaration, no
+commit record and no checkpoint exists, no test interrupts a write, nothing works out or reserves
+the space a change of generation needs, no filesystem has been through the test list that section
+27.4 defines, OpenZFS's gaps are published nowhere, the script that frees btrfs space is run by
+nobody, and no edition has a backup. The one table of capabilities in the tree is HAMMER2's, at the
+six levels, taken from the port's own measurements, and the test that holds the two equal is in the
+local runner twice and in the catalog of tests, where it passed against the port's table of 32
+capabilities in under a second; nothing in a build runs it. The user guide still says only how to
+switch Secure Boot off and nothing about a key that is lost or a security chip that fails, no key
+case has been carried out in a virtual machine, the posture table has no value in any row, the one
+AppArmor profile carries no list of the requests its program accepts, and no edition has a limit
+that a person could be shown. The session and settings rules stand too: the script that starts a
+session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation change does for a
+session is a script rather than a unit of the per-user tree, the bus forks `Exec=` outside the
+service graph with no bridge built, the check for a name both the bus and s6 can start is a
+hand-kept list read at runtime, neither desktop offers to show, erase or turn off a remembered
+session, and four of the ten settings of §8.2 are not tags at all. The boot trial and the graphics
+rules stand too: the trial counts only a login and never the root filesystem or an essential
+service, it keeps no count of failures, nothing opens a hardware watchdog or restarts a machine
+after a declared time, and neither the status report nor the user guide says whether the machine has
+one. The early driver list in the initrd is five hand-written modules and the installer records no
+disk or controller for a generation to follow. `scripts/test-store-paths.nix` realizes every path
+the overlay declares, but no build runs it and it reads that list rather than the paths written
+inside the driver's own file. No edition has `fwupd`, and the control center and its panel applet
+ask on a timer without subscribing to anything. The snapshot and fault rules stand too. There are no
+snapshots of any kind: `@home` and `@var` are declared subvolumes and nothing takes a snapshot of
+either, so the three rules about Flatpak data, about keeping a person's files out of a rollback and
+about keeping the logs of the state a restore replaces have no subject yet. The status report
+decides health from log text - the size of each log, the lines that do not match its declared
+pattern, and the lines since the boot - and reads a real object for only two things, the crash
+records and the damage lines from the disk check. Of the three faults the text names, only a crash
+leaves an object: a storage error is a line in a log, and a service that reached its restart limit
+is read from the supervisor at report time and never recorded. The recorder itself is sound, since a
+record is written once, moved into place and owned by the person whose program died, but the verdict
+names only the last record and a count, so a reader cannot trace it to each record it came from. The
+device, clock, encryption and filesystem rules stand as well: there is no group for a receiver, an
+actuator or a radio transmitter, and the device table gives the video nodes to root until the label
+step hands them on; nothing marks a run as real or simulated, the firmware's own strings being the
+only thing that names a simulated machine; the status report has no field for the clock and nothing
+says since when it has run on its own; no receiver for the satellites can be declared; no edition
+encrypts a disk, so the passphrase question, the recovery key, encrypted swap and the signature on
+the boot filesystem have no subject; no service declares a confinement or a recovery disposition,
+and `/dev/mqueue` is not mounted; no disk is asked for its health; and the installer still fixes
+Btrfs in the code while offering both filesystems, with no edition naming a workload class for it to
+choose by. The audit rules stand: nothing records a login, the use of `doas`, a change of a
+generation or a restore, nothing sends the trail to another machine, and no deployment can declare a
+text that every way of logging in shows before it asks for a password. What the trail keeps is
+declared instead, in one file that the oneshot writes and the gate reads, at 50 MiB with ten files
+kept, an alert at 500 MiB free and a stop at 250 MiB rather than a full disk; its test was run here
+and passed. That declaration refuses the two actions that would change the runlevel, because both
+exec `/sbin/init` and the first process of this machine is s6.
+
 
 One rule left the gate: [8.2-8] is met, because the
 `is-virtual-guest` setting no longer exists
@@ -411,7 +391,7 @@ act is the implementation session. Everything that is a fault in a package
 or service this project writes, 264 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
-### The first release, built twice and signed: 94 rules
+### The first release, built twice and signed: 93 rules
 
 Needs the machine above, and a second build of the same paths for
 [18.3-27]. It is the same work as the machine, seen from the other end.

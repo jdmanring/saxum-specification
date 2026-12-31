@@ -210,7 +210,8 @@ checked against the new release and this block follows.
 ## Changes in 0.13
 
 The second collection of ideas is in: forty briefs about the wider use of
-Saxum, and a pack about games and their preservation. Each idea was judged by itself.
+Saxum, and a pack about games and their preservation. Each idea was judged by
+itself.
 
 | section | new rules | what they are about |
 |---|---|---|
@@ -744,7 +745,8 @@ service therefore needs no readiness declaration from it.
   a fault, also when it has no restart policy and is started again each time
 
 Not met ([0.7-14], [0.7-16], [0.7-18], [0.7-20], [0.7-23], [0.7-29], [0.7-31]
-to [0.7-35]): no service declares an optional dependency, a capability, a role, a
+to [0.7-35]): no service declares an optional dependency, a capability, a role,
+a
 conflict, a stop scope, a resource limit, a restart policy, or a recovery
 disposition. The system declares no disposition of its own, and no ceiling on
 resource limits is set at boot. One service declares a privilege restriction.
@@ -1119,7 +1121,8 @@ above.
   application side MUST NOT become static because a build found a static
   library. The build MUST check the finished programs for both
 
-**Rules for starting, stopping, and repairing, which must not depend on what the desktop uses:**
+**Rules for starting, stopping, and repairing, which must not depend on what
+the desktop uses:**
 
 - [1-12] the way from the first program to the start of the services, the
   emergency shell, and the whole way down MUST work without the dynamic C
@@ -1846,7 +1849,8 @@ another project for s6-rc and started three of them.
 Not met ([3.2-5]): the server that was last built carries a complete C
 compiler. The static libraries of elfutils name the compiler's folder, and that
 is enough to bring it in. That server also has a linker and an assembler on the
-PATH. The source no longer brings these in, and no server was built from it yet.
+PATH. The source no longer brings these in, and no server was built from it
+yet.
 
 #### 3.2.1 Purpose
 
@@ -2518,7 +2522,8 @@ place in memory.
   it MUST be kept after the machine stops. Checking it answers whether
   something is wrong now, and not what happened last time
 
-Not met ([3.8-14], [3.8-15]): the log of early boot is lost at power-off. Copying it once
+Not met ([3.8-14], [3.8-15]): the log of early boot is lost at power-off.
+Copying it once
 the disks are writable is the safest of the possible repairs. Moving the
 destination itself risks the boot. Nothing reads the log of the init's own
 logger, and on the server edition nothing reads the device manager's.
@@ -3201,7 +3206,8 @@ service graph and the definition stay as they were built, so [0.8-3] holds.
 s6 has this as an *instanced service* (2.11.2.0 or later).
 `s6-instance-maker` writes the node at build time, also as a source definition
 for s6-rc. `s6-instance-create` and `s6-instance-delete` add and remove an
-entry, and `s6-instance-status` shows one. Where the template has a logger, each
+entry, and `s6-instance-status` shows one. Where the template has a logger,
+each
 person's tree has a log of its own. The number of entries has a limit, 500
 unless the build sets another.
 
@@ -3211,8 +3217,10 @@ one person is not. A report about the system therefore has to ask for each
 entry ([0.8-14]).
 
 The supervisor that holds the entries is not a common point of failure in the
-way it looks. Tried with s6 2.15.1.1: when it is killed, the trees of all people
-go on, and a new one starts. It cannot take them over, says so every second, and
+way it looks. Tried with s6 2.15.1.1: when it is killed, the trees of all
+people
+go on, and a new one starts. It cannot take them over, says so every second,
+and
 the removal of an entry then waits without end. Ending the old supervisor of an
 entry with `s6-svc -xd` hands that entry over, at the price of one restart for
 that person. A removal therefore needs a time limit.
@@ -3222,7 +3230,8 @@ Not chosen: a node for each of the first numbers of the range, made with
 folder that was left behind, so no count of first numbers is sure to reach it.
 Each number without an account would also be a service that is down on purpose.
 
-Many sound cards can be opened by one program at a time. Where two people have a
+Many sound cards can be opened by one program at a time. Where two people have
+a
 tree, both start at boot and try the card. When they do so at the same moment,
 one of them can be left without sound, and while one person plays, the other
 cannot open the card. [25.3-19] decides whose it is, so the tree of a second
@@ -3582,9 +3591,11 @@ join. Nobody needs an account, and no company stands in between.
 - [7.3-7] where a game announces itself on the network, the desktop MUST say so
   before the game is opened for others
 
-Not met ([7.3-1] to [7.3-7]): the only game software is Steam's client, which has
+Not met ([7.3-1] to [7.3-7]): the only game software is Steam's client, which
+has
 no server program, and no surface on the desktop says that a game has announced
-itself. A firewall command exists, `saxum-network`, but no service starts it, so
+itself. A firewall command exists, `saxum-network`, but no service starts it,
+so
 nothing would report what a game opened.
 
 ### 7.4 Television, films, and recordings
@@ -3719,7 +3730,8 @@ everything else in it. A person changes it later in the store (§22.7) or on the
 - [8.2-9] a preset MUST be one of the collections of the store (§22.7), so that
   the installer and the store show the same programs
 
-Not met ([8.2-9], §8.2): the installer has no software page, so no preset exists
+Not met ([8.2-9], §8.2): the installer has no software page, so no preset
+exists
 for the store's collections to be shown on. A machine is updated, by
 `saxum-update`, which says it knows no place to update from until releases are
 published (§19.3). [8.2-1] is met: both editions carry a browser and the
@@ -3761,7 +3773,8 @@ example, declares GPU compute and a remote shell and has no desktop.
 Not met ([8.2-5]): of the ten settings the table names, four are not tags at
 all, and the build layer records that nothing reads the workload ones yet. The
 two GPU axes are read only through the `has-nvidia` they imply, and
-`is-build-host` is the one setting a service reads directly. `has-concurrent-users`
+`is-build-host` is the one setting a service reads directly.
+`has-concurrent-users`
 and `has-measured-boot` are recorded as deliberately not declared, which this
 rule allows where the setting says there is nothing yet.
 
@@ -4935,7 +4948,8 @@ nobody agreed to erase. For an unattended install the gate is an explicit
 option on the command. A canceled install leaves nothing behind.
 
 Not met ([17.7-1], [17.7-3], [17.7-6], [17.7-8], [17.7-12], [17.7-28]): the
-processor check is written and no machine below the level of the medium has been
+processor check is written and no machine below the level of the medium has
+been
 put in front of it. The medium's own system is verified before the disk is
 touched, by both installers, and only the terminal one verifies the machine
 declaration, so the graphical installer divides the disk before it reads it.
@@ -4958,7 +4972,8 @@ Encryption is not offered.
   system. The firmware starts Saxum first, and Saxum's boot menu MUST offer the
   other systems
 - [17.7-23] where another system can no longer be started afterward, the
-  installer MUST say so before the gate of [17.7-12]. This happens on a computer
+  installer MUST say so before the gate of [17.7-12]. This happens on a
+  computer
   that starts through BIOS, when the loader of another Linux is in the first
   sectors of the disk
 - [17.7-24] partitions from which Saxum could not start MUST be refused before
@@ -4975,7 +4990,8 @@ Encryption is not offered.
   was made, or the person MUST be able to go back to that page with everything
   else that they entered
 
-These rules were tried with the graphical installer in virtual machines, and the
+These rules were tried with the graphical installer in virtual machines, and
+the
 register says how far. Nobody has tried them on a real computer or
 beside a real Windows.
 
@@ -6115,7 +6131,8 @@ one of §8's presets, and no preset changes it.
   declare it, and the report below MUST show it. While a password is
   remembered, a program in the same terminal can use it
 - [18.10-41] what a medium installs MUST NOT have the looser setting. It is for
-  the machine on which this system is developed, whose tests become root without
+  the machine on which this system is developed, whose tests become root
+  without
   a person
 
 Building packages does not need it: a person who may use the daemon can build,
@@ -6982,7 +6999,8 @@ Not met ([19.7-5], [19.7-17], [0.3-6], [19.7-25] to [19.7-33]): the test looks
 at the login only. It checks neither the root filesystem nor the ESSENTIAL
 services. On the server only the status report says that it went back, and the
 person who logs in is not told. On the desktop a notification says it, and it
-says the update did not start even when somebody chose the fallback in the menu.
+says the update did not start even when somebody chose the fallback in the
+menu.
 The fallback is written from the generation that started before, and nothing
 records a confirmation, because nothing asks for one. No program opens a
 hardware watchdog, and the trial keeps no count of failures.
@@ -7554,7 +7572,8 @@ on a running system. What influences performance are these parts:
 | rtkit and PipeWire (§25.6) | realtime priority for audio |
 | the NVIDIA driver (§3.6) | display, compute, and video encoding |
 
-#### Defaults that differ from the kernel's own, or were kept after consideration
+#### Defaults that differ from the kernel's own, or were kept after
+consideration
 
 | setting | value and reason |
 |---|---|
@@ -8822,7 +8841,8 @@ It takes no device or subsystem as an argument, so it does not replace a
 - [25.3-19] on such a machine, access to these devices MUST belong to the
   person whose session is in front on the screen. It MUST end when that session
   ends or another person's comes to the front, also for a program that has the
-  device open already. The services that a person has from boot on (§6.3) are no
+  device open already. The services that a person has from boot on (§6.3) are
+  no
   exception
 - [25.3-4] a rule that denies a device MUST be findable. The program that fails
   says only "Permission denied"

@@ -1,6 +1,8 @@
 # Licensing
 
-Copyright James Manring. Who contributes keeps the copyright to their own part.
+This page says which license covers what in this repository, and what a reader may do with either.
+
+Copyright James Manring. Whoever contributes keeps the copyright to their own part.
 
 | what | license |
 |---|---|

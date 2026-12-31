@@ -10,8 +10,8 @@ goes wrong is undone by starting one of them (section 19.7).
 
 This repository says what the system has to be, and why. **There is no release yet**, and nothing has run on real
 hardware; this is draft 0.13 of the text. The system is developed by one person, James Manring, with the assistance of
-AI tools. The first release will be an alpha for developers. The goal is a desktop that replaces Windows or macOS
-without asking its owner to adapt (section 22.9).
+AI tools. The first release of the system will be an alpha for developers. The goal is a desktop that would replace Windows
+or macOS without asking its owner to adapt (section 22.9).
 
 ## Age and identity checks
 
@@ -64,12 +64,11 @@ what a rule asks, the rule stays in place and the register says it is not met.
 
 ## What has been run
 
-In virtual machines, and never on real hardware: the server edition has been installed and started, on a plain
-disk and with its root on OpenZFS, and the OpenZFS root came back from a power cut taken during writes; the
-live medium booted as a BIOS CD and as a UEFI disk, and opened its desktop; an install from it restarted with
-the medium gone. Those runs used systems built before this draft was finished, in places with files changed by hand
-to match the text, so each proves a mechanism rather than an edition. No build from the present text has been
-started.
+In virtual machines, and never on real hardware: the server edition has been installed and started, on a plain disk and
+with its root on OpenZFS, and the OpenZFS root came back from a power cut taken during writes; the live medium booted as
+a BIOS CD and as a UEFI disk, and opened its desktop; an install from it restarted with the medium gone. Those runs used
+systems built before this draft was finished, in places with files changed by hand to match the text, so each proves a
+mechanism rather than an edition. No system has been built from the present text.
 
 ## The source
 

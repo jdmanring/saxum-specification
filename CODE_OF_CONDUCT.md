@@ -28,7 +28,9 @@ page is broken. Within these files his decision ends the matter. Disagreeing wit
 own route, in [CONTRIBUTING.md](CONTRIBUTING.md) and [reviews/README.md](reviews/README.md).
 
 To report a breach, use the private form that [SECURITY.md](SECURITY.md) names, and say what was said, where,
-and when. The report reaches the maintainer and nobody else. A report made in good faith is never itself the
+and when. That form is the repository's one private channel. SECURITY.md describes it under security because
+most reports that arrive there are security flaws; it takes this kind too. The report reaches the maintainer and nobody
+else. A report made in good faith is never itself the
 problem, and retaliation for one is a breach of this page.
 
 There is no committee and no release yet. One person reads what arrives, and this page says so.

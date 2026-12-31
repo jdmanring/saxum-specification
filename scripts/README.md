@@ -1,11 +1,37 @@
 # Programs of this repository
 
-Both are written in Python and need no Python packages. `--selftest` checks the program itself.
+Two programs, both written in Python and needing no Python package. Each one checks itself with `--selftest`,
+which plants a fault and requires the program to catch it. A flag that is not here is refused with a usage line,
+and the program exits 2.
 
-| program | what it does |
+## `docform.py`: the specification and its two lists
+
+With no option it reads the specification and reports every finding with its line: the shape of a rule, the
+sentence it is written in, the terms, the examples, the gate, the commits it cites, and the arithmetic in
+`ROADMAP.md`.
+
+| what it takes | what it does |
 |---|---|
-| `docform.py` | without an option it checks the form of the specification. `--rules` prints every rule, `--unmet` what the system does not do yet, `--gate` what the first release waits for and what can wait past it, `--number` gives a number to new rules, and `--terms` and `--register` write the two lists again. `--register` also keeps `rule_gate.tsv` in step: a rule that is no longer not met leaves it, and each citation moves to where its paragraph now stands |
-| `publish.py` | makes the web page, and with `--pdf` the book, in `build/`. It needs Graphviz for the figures, and WeasyPrint for the book. When one is missing and Nix is installed, Nix fetches it from its cache, and the program says so |
+| (no option) | the checks above. Exit 1 with each finding on its own line, or 0 and `docform: clean` |
+| `--rules` | every rule, one to a line: its number, its strength, and its text |
+| `--unmet` | every rule the system does not meet yet, with what is missing |
+| `--gate` | what the first release waits for, by act, and what can wait past it |
+| `--number` | gives a number to each new rule in the file it reads |
+| `--terms` | writes the list of terms in Appendix E again |
+| `--register` | writes `rule_register.tsv` and `rule_gate.tsv` again, keeping each citation on its paragraph |
+| `--selftest` | checks that the checker still catches a planted fault |
 
-`docform.py` compares section 25 with a list of systemd's parts, which is in the repository of the implementation.
-Without it, the program says so and checks everything else.
+It compares section 25 with a list of systemd's parts, which is in the repository of the implementation.
+Without that list it says so, and checks everything else.
+
+## `publish.py`: the page and the book
+
+| what it takes | what it does |
+|---|---|
+| (no option) | writes the web page into `build/` |
+| `--pdf` | writes the book as a PDF into `build/` as well |
+| `--selftest` | checks that the publisher still catches a planted fault |
+
+It needs Graphviz for the figures, and WeasyPrint for the book. When one is missing and Nix is installed,
+Nix fetches it from its cache, and the program says so. The figures it draws, and the section each one
+belongs under, are in `figures/README.md`.

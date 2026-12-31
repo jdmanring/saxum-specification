@@ -64,7 +64,8 @@ in Appendix D, and the new rule gets a new one.
 
 ## The assistance of AI tools
 
-This project is made with the assistance of AI tools, and a contribution may be too. Say so if you are asked.
+This project is made with the assistance of AI tools, and a contribution may be too. Say that you used them, if you are
+asked.
 A commit message is about the change, and names no tools. The same holds for such a contribution as for any
 other: a source for each claim, nothing from memory that could be looked up, and somebody who has read it and
 stands behind it.

@@ -581,6 +581,37 @@ def in_history(sha):
     return bool(full) and git("merge-base", "--is-ancestor", full, "HEAD").returncode == 0
 
 
+def roadmap_findings(root):
+    """The arithmetic that ROADMAP.md states is the arithmetic that rule_gate.tsv holds.
+
+    The page counts the rules each act clears, and a rule that moves between acts
+    makes the page wrong while the register stays right. Two numbers cannot be
+    allowed to part company in silence.
+    """
+    page, gate = root / "ROADMAP.md", root / "rule_gate.tsv"
+    if not page.exists() or not gate.exists():
+        return []
+    rows = [r.split("\t") for r in gate.read_text(encoding="utf-8").split("\n")[1:] if r.strip()]
+    held, waiting = {}, 0
+    for row in rows:
+        if len(row) != 4:
+            continue
+        held[row[2]] = held.get(row[2], 0) + 1
+        if row[1] == "gate":
+            waiting += 1
+    text, out = page.read_text(encoding="utf-8"), []
+    for act, n in re.findall(r"^\| ([^|]+?) \| (\d+) \| (?:waits for it|can wait past it) \|$", text, re.M):
+        if act not in held:
+            out.append(f"ROADMAP    the page counts an act that rule_gate.tsv does not hold: {act}")
+        elif held[act] != int(n):
+            out.append(f"ROADMAP    {act}: the page says {n}, and rule_gate.tsv holds {held[act]}")
+    found = re.search(r"So (\d+) rules stand between the text and a first release", text)
+    if found and int(found.group(1)) != waiting:
+        out.append(f"ROADMAP    the page says {found.group(1)} rules stand between the text and a first "
+                   f"release, and rule_gate.tsv holds {waiting}")
+    return out
+
+
 def form(root):
     """Every finding about the document at ROOT."""
     doc = root / DEFAULT
@@ -589,7 +620,7 @@ def form(root):
     text = doc.read_text(encoding="utf-8")
     return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
             + register_findings(text, root / REGISTER, in_history) + example_findings(text)
-            + component_findings(text) + gate_findings(text, root))
+            + component_findings(text) + gate_findings(text, root) + roadmap_findings(root))
 
 
 def selftest():
@@ -711,6 +742,16 @@ def selftest():
         # paragraph when the text above that paragraph moves.
         root.joinpath(DEFAULT).write_text(small, encoding="utf-8")
         gate.write_text(good, encoding="utf-8")
+        # The roadmap's arithmetic is the register's, or the page is wrong.
+        roadmap = root / "ROADMAP.md"
+        roadmap.write_text("| " + GATE_CAUSES[0] + " | 1 | waits for it |\n\n"
+                           "So 1 rules stand between the text and a first release\n", encoding="utf-8")
+        assert roadmap_findings(root) == [], roadmap_findings(root)
+        roadmap.write_text(roadmap.read_text(encoding="utf-8").replace("| 1 |", "| 2 |"), encoding="utf-8")
+        assert "holds 1" in " ".join(roadmap_findings(root)), roadmap_findings(root)
+        roadmap.write_text("| a machine that never was | 1 | can wait past it |\n", encoding="utf-8")
+        assert "does not hold" in " ".join(roadmap_findings(root)), roadmap_findings(root)
+        roadmap.unlink()
         refresh_gate(root)
         assert gate.read_text(encoding="utf-8").count("0-1") == 1
         moved = small.replace("**Rules:**", "One line above.\n\n**Rules:**")
