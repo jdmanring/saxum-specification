@@ -5124,6 +5124,10 @@ key was refused. The same test with the check switched off is not recorded.
 - [18.1-3] where something is said to protect still, a test MUST switch the
   answer off, make the attack, and show what held
 
+Not met ([18.1-2]): eleven rows of the first table have a row here that says
+what holds when their answer fails. The twelfth, the network, has none: what
+holds when default-deny fails is not said.
+
 Not met ([18.1-3]): what is here is reasoned from this text, and no test has
 shown it.
 
