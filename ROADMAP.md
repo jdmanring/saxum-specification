@@ -95,8 +95,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 417 results dated 2026-12-30
-and 2026-12-31: 36 met, 65 checked in part, and 316 not met. The 316 are
+that keeps this document. The register holds 418 results dated 2026-12-30
+and 2026-12-31: 36 met, 65 checked in part, and 317 not met. The 317 are
 paragraphs read against the tree, and three readings found that their
 paragraph no longer did: [18.10-14], [18.10-16] and [18.10.1-6] are met, and
 what a paragraph said beside each is gone or now names what the tree
@@ -148,7 +148,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Three hundred sixteen further paragraphs were read against the tree.
+Three hundred seventeen further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -262,9 +262,10 @@ the space a change of generation needs, no filesystem has been through the test
 list that section 27.4 defines, OpenZFS's gaps are published nowhere, the script
 that frees btrfs space is run by nobody, and no edition has a backup. The one
 table of capabilities in the tree is HAMMER2's, at the six levels, taken from
-the port's own measurements - and the test that holds the two equal is named
-neither by a gate, nor by the local CI list, nor by the catalog of them. The user guide still says only how to
-switch Secure Boot off
+the port's own measurements, and the test that holds the two equal is in the
+local runner twice and in the catalog of tests, where it passed against the
+port's table of 32 capabilities in under a second; nothing in a build runs it.
+The user guide still says only how to switch Secure Boot off
 and nothing about a key that is lost or a security chip that fails, no key case
 has been carried out in a virtual machine, the posture table has no value in any
 row, the one AppArmor profile carries no list of the requests its program
@@ -342,9 +343,9 @@ mistake, and reading a batch as a paragraph is how it went unnoticed.
 
 ### The faults in what exists
 
-Five faults were found by reading the tree against the rules and filed with
-the implementation session on 2026-12-30. All five are repaired there, and
-each was checked here before its rule was recorded:
+Ten faults were found by reading the tree against the rules and filed with the
+implementation session: five on 2026-12-30 and five on 2026-12-31. All ten are
+repaired there, and each was checked here before its rule was recorded:
 
 - a clock jump is written to `/var/log/clock-jumps`, and `saxum-logs`
   merges the logs across it ([3.8-10]). Its wrapper hands the merge the
@@ -361,11 +362,34 @@ each was checked here before its rule was recorded:
 - the runlevel no longer waits on the session tracker. The wait moved to the
   login screen, which starts anyway when the tracker never comes ([0.9-5])
 
-Three of the repairs ship a test that needs no machine, and each was run
-here with its selftest arm: the merge over a log tree with eleven readings,
-the readiness check and the login screen against a bus that never answers,
-at once or late, and the sleep hooks over a directory of hooks that record
-what they were called with. No fault found by reading is open.
+The five found on 2026-12-31 were:
+
+- nothing declared how long the audit trail is kept or what happens when its
+  space is full. One file now does, and both the oneshot that writes
+  `/etc/audit/auditd.conf` and the check that reads it open that file
+  ([18.10.1-6], met)
+- the KDE edition carried no backend for screen capture, so a program that
+  records the screen went through a portal that could not do it. That
+  backend's own key makes it the only candidate there, and no
+  `kde-portals.conf` is needed ([7.1-2])
+- the boot trial told a person that an update had failed when the person had
+  chosen the fallback from the menu. It now names both causes, and neither
+  of the two rules is met for what it asks of a built machine ([19.7-5],
+  [19.7-32])
+- the pillars page took a company's certification for the system's. Both
+  pages now say what is certified and what was measured ([18.10-14], met)
+- the test that holds HAMMER2's capability table equal to the port's own was
+  named by neither the runner nor the catalog of tests. It is in both, twice
+  in the runner, and it passed here against 32 capabilities in under a
+  second; the rule stays unmet because two backends have no declaration at
+  all ([27.1-3], [27.3-4])
+
+Five of the repairs ship a test that needs no machine, and each was run here
+with its selftest arm: the merge over a log tree with eleven readings, the
+readiness check and the login screen against a bus that never answers, at once
+or late, the sleep hooks over a directory of hooks that record what they were
+called with, the audit trail's declared retention, and HAMMER2's table against
+the port's own. No fault found by reading is open.
 
 ### One machine, built and started
 
