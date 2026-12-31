@@ -1,6 +1,6 @@
 # C libraries and old computers
 
-`c-libraries-and-old-computers.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`c-libraries-and-old-computers.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -291,7 +291,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[3.1-6]** (met) the display protocol is a property of the session and MUST follow the same rules. A Wayland session and an X11 session of one desktop can be in one generation
 - **[3.1-10]** (not met) the standalone X server MUST belong to the generation together with its input and video drivers, and §6 governs its access to consoles and devices
 - **[3.2.2-3]** (not met) a setting whose correct value depends on the machine MUST be worked out by the machine itself when it starts, or be part of the machine declaration (§17.9). How many programs are built at once is such a setting. It follows from the processors and the free memory
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[9.2-9]** (not met) a check that could not run, or was not permitted to read something, MUST be reported as a fault of its own and never as healthy
 - **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
 - **[14-2]** (not met) these figures MUST be measured for each release, on a named machine and by a stated method: the time from power-on to the login screen, the time an update takes to become active, and the share of late frames in a named game. A release that is worse than the one before MUST say so

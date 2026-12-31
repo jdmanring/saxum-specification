@@ -1,6 +1,6 @@
 # The wider use of Saxum: television, radio, music, and films
 
-`wider-use-media.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`wider-use-media.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -276,7 +276,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[7.5-6]** (not met) where a radio receiver is connected, warnings MUST work without the internet
 - **[7.5-7]** (not met) the program MUST show when it last heard from each source, and MUST say when one has been silent for longer than usual. An empty list would otherwise look like safety
 - **[7.5-9]** (not met) where it is turned on it MUST say that it does not replace a siren, a telephone, or a radio with a battery, since this machine can be off
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
 - **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it (§3.6) then have no network, and MUST reach other programs only through this interface
 - **[14-30]** (not met) the project MUST publish a list of the machines on which the system was tried: the model, the version of its firmware, and the release. For the start, Secure Boot, the security chip, graphics, network, sound, and sleep it says whether each worked, failed, or was not tried. The reports of [9.2-14] and [18.10-30] name the machine and its firmware, so that others can add theirs. What worked, a person adds

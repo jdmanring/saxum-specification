@@ -1,6 +1,6 @@
 # The wider use of Saxum: games, and playing together
 
-`wider-use-playing.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`wider-use-playing.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -272,7 +272,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[7.3-5]** (not met) where the game of the host is the server, as in most games that are played at home, [7.3-2] and [7.3-3] MUST hold for the program that the host started, for as long as others can join. It needs no service
 - **[7.3-6]** (not met) the desktop MUST have one place where a person picks a game, starts it for the others, sees the address, and ends it. A keyboard alone MUST be enough to use it, and so MUST one game controller. Where the game tells who has joined, that place shows it
 - **[7.3-7]** (not met) where a game announces itself on the network, the desktop MUST say so before the game is opened for others
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
 - **[18.2-9]** (met) a home directory MUST NOT be readable by another ordinary account
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done

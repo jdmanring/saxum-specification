@@ -1,6 +1,6 @@
 # Building and packages
 
-`build-and-packages.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`build-and-packages.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -275,7 +275,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[3.4.2-7]** (not met) asked why a program is here, the command MUST answer in one sentence: a person asked for it, it belongs to the edition, or another program needs it. For the last it MUST name the whole way back to what a person or the edition named. The list of [3.4.2-1] MUST therefore also say which packages the edition names
 - **[3.4.2-8]** (not met) before it removes a program, the command MUST say what goes with it and what needs it, and that the person's own files stay
 - **[5.1-3]** (met) an entry MUST be a complete system: a kernel, an initramfs, and a command line. The command line MUST name the generation by the path of its init program
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[17.7-9]** (met) an installer MUST lay down a closure that is already present in the environment it is running from, and MUST NOT build or fetch during an install
 - **[17.9-4]** (checked in part) A medium MUST carry every closure it can install, because §17.7 forbids acquiring one during an install.

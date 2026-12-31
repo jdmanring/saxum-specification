@@ -1,6 +1,6 @@
 # The next desktop: neXtFCE
 
-`next-desktop.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`next-desktop.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -335,7 +335,7 @@ None.
 - **[6.6-2]** (not met) where such a desktop could not open a program again, it MUST say which one after the login
 - **[7.1-2]** (not met) Every desktop edition MUST install both. A portal backend can arrive as another package's dependency while nothing brings the frontend. That state reports no error. KDE's own capture interface is no substitute, because it does not exist outside Plasma. Where several portal backends are installed, the edition's portal configuration MUST name the one that serves ScreenCast. Without that, capture fails and does not say why.
 - **[7.1-3]** (not met) notices that are not urgent MUST wait until it no longer fills the screen, and MUST be shown then
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[9-17]** (met) the two MUST NOT be mixed, and neither is read from output meant for people
 - **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[9.2-13]** (not met) A fault that is shown to a person MUST say what does not work, the cause as far as it is known, and what the person can do. It MUST NOT be only a code.

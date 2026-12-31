@@ -329,7 +329,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[3.6-9]** (not met) a person MUST be able to keep a part of the graphics card's memory free for the desktop. A program that this project writes MUST count it as not free ([3.6-8])
 - **[3.6-10]** (not met) where a program of this project limits the memory that a program may take on the card, it MUST name what enforces the limit. Where nothing does, it MUST say that the limit is not enforced. For a container, [25.10-4] applies instead
 - **[3.6-11]** (not met) a model that a program of this project downloads MUST be compared with a recorded digest. Before the download the person MUST see its license, where it comes from, and its size
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[8.2-4]** (met) a separate image for each audience MUST NOT be made. One computer is often used for games, development, and audio work at once
 - **[8.2-5]** (not met) a setting MUST name something this system builds, or say that there is nothing yet, and something in the build MUST read it
 - **[8.2-6]** (met) a tag that nobody sets MUST be false. A service that exists only under a tag is therefore missing wherever the tag was forgotten

@@ -45,14 +45,14 @@ not take it:
   that the printed pages carry their running heads, their page numbers and
   a contents list with a page number for each part. Whoever runs one writes
   what was used and what happened here.
-- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 313 are met, 710 are
+- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 314 are met, 709 are
   not, 155 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 710, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 709, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -66,9 +66,9 @@ above it moves the paragraph.
 | a package or service this project writes and gets wrong | 264 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
-| nothing started yet | 293 | can wait past it |
+| nothing started yet | 292 | can wait past it |
 
-So 398 rules stand between the text and a first release, and 313 can wait
+So 398 rules stand between the text and a first release, and 311 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -95,12 +95,14 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 418 results dated 2026-12-30
-and 2026-12-31: 36 met, 65 checked in part, and 317 not met. The 317 are
+that keeps this document. The register holds 427 results dated 2026-12-30
+and 2026-12-31: 37 met, 65 checked in part, and 325 not met. The 325 are
 paragraphs read against the tree, and three readings found that their
-paragraph no longer did: [18.10-14], [18.10-16] and [18.10.1-6] are met, and
-what a paragraph said beside each is gone or now names what the tree
-declares. One rule was added, [7.1-4], because section 7.1 listed four
+paragraph no longer did: [18.10-14], [18.10-16], [18.10.1-6] and [8.2-1] are met,
+and what a paragraph said beside each is gone or now names what the tree
+declares. The fifth was wrong about the system rather than by omission:
+[7.3-1] said no firewall command existed, and `saxum-network` does,
+though no service starts it. One rule was added, [7.1-4], because section 7.1 listed four
 components and no rule required any of them to work. Every rule whose cause
 is a package or a service this project writes and gets wrong now carries a
 reading; none of them rests on its paragraph alone. Earlier in the pass five
@@ -148,7 +150,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Three hundred seventeen further paragraphs were read against the tree.
+Three hundred twenty-five further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two

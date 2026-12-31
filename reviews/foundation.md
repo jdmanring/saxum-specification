@@ -1,6 +1,6 @@
 # The foundation
 
-`foundation.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`foundation.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -247,7 +247,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[3.2-14]** (not met) a description taken from another project MUST name that project, the revision, and its license
 - **[3.2.2-1]** (met) the definition of this system MUST NOT use options defined by `nixos/modules`
 - **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers it on this system
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the memory in use then, how often an idle machine wakes its processor, how many services always run, and the space an edition takes on the disk
 - **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the numbers of services that run as root and of those that accept connections from a network
 - **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in the release notes

@@ -230,7 +230,7 @@ None.
 - **[0.3-12]** (not met) each entry of ACTIVATION_HISTORY MUST carry the time at which it was made and the kernel's identifier for that boot (§3.8). Otherwise nobody can say later which system ran at a given hour
 - **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[9-15]** (checked in part) the system MUST be able to report, for each service, whether the permission in force is the declared one, reading the same declaration that the applying step reads. If it cannot tell, it MUST say that
 - **[9.2-6]** (met) `generation` MUST come from the running system. Reading it from the manifest would compare the manifest with itself
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done

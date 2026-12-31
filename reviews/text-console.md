@@ -1,6 +1,6 @@
 # The text console
 
-`text-console.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`text-console.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -218,7 +218,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[6.5-14]** (not met) its font MUST have the letters of the chosen language, as far as a font for the console has them, and a size that can be read on this screen. A person MUST be able to choose a larger one. The kernel's own font lacks letters of French, Polish, Russian, and many other languages
 - **[6.5-15]** (not met) before anyone logs in, the console MUST say which system and generation this is, and which commands show what failed, go back to the previous generation, and restart the machine. Most people see it only when something is broken
 - **[6.5-16]** (not met) a person MUST be able to choose colors with high contrast for it, and the choice MUST hold after a restart
-- **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[9.2-14]** (not met) one command MUST write a report that a person can attach to a request for help: the generation, the hardware, the session, the graphics driver, the text console with its font and keyboard layout, the faults, and the last lines of the logs that belong to them. What it cannot find out it MUST show as unknown
 - **[9.2-15]** (not met) it MUST NOT contain a password, a key, or the contents of a person's files. The person MUST be able to read it before it goes anywhere
 - **[9.2-16]** (not met) a report that was started in a terminal MUST also name that terminal, its size, its number of colors, and whether it shows letters outside ASCII

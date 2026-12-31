@@ -3582,8 +3582,10 @@ join. Nobody needs an account, and no company stands in between.
 - [7.3-7] where a game announces itself on the network, the desktop MUST say so
   before the game is opened for others
 
-Not met ([7.3-1] to [7.3-7]): no game is packaged in this way, and no firewall
-runs (§18.2).
+Not met ([7.3-1] to [7.3-7]): the only game software is Steam's client, which has
+no server program, and no surface on the desktop says that a game has announced
+itself. A firewall command exists, `saxum-network`, but no service starts it, so
+nothing would report what a game opened.
 
 ### 7.4 Television, films, and recordings
 
@@ -3717,9 +3719,11 @@ everything else in it. A person changes it later in the store (§22.7) or on the
 - [8.2-9] a preset MUST be one of the collections of the store (§22.7), so that
   the installer and the store show the same programs
 
-Not met ([8.2-1], [8.2-9], §8.2): the KDE edition has no browser. The installer
-has no software page, and an installed machine has no command that updates it
-(§19.3).
+Not met ([8.2-9], §8.2): the installer has no software page, so no preset exists
+for the store's collections to be shown on. A machine is updated, by
+`saxum-update`, which says it knows no place to update from until releases are
+published (§19.3). [8.2-1] is met: both editions carry a browser and the
+everyday programs without a preset at all.
 
 #### Declared settings
 
