@@ -7345,8 +7345,9 @@ applications.
   drivers ask only once
 
 Not met ([20.4-5], [20.4-6], [20.4-8]): the status report shows the version of
-the microcode, and the report of §18.10 does not exist. No edition has `fwupd`,
-the usual program for the firmware of the maker. No build compares the names.
+the microcode and what the kernel says about each known flaw of the processor,
+and the report of §18.10 does not exist. No edition has `fwupd`, the usual
+program for the firmware of the maker. No build compares the names.
 
 ### 20.5 Fallback graphics model
 

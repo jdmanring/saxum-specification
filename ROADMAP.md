@@ -74,9 +74,9 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 234 results dated 2026-12-30:
-33 met, 65 checked in part, and 136 not met. The 136 are paragraphs read
-against the tree and found to hold. Earlier in the pass five rules were
+that keeps this document. The register holds 251 results dated 2026-12-30
+and 2026-12-31: 33 met, 65 checked in part, and 153 not met. The 153 are
+paragraphs read against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
 82 rules left not checked, 57 are reviews held at each change or release, and
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-One hundred thirty-six further paragraphs were read against the tree and stand.
+One hundred fifty-three further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -214,7 +214,17 @@ change does for a session is a script rather than a unit of the per-user
 tree, the bus forks `Exec=` outside the service graph with no bridge built,
 the check for a name both the bus and s6 can start is a hand-kept list read
 at runtime, neither desktop offers to show, erase or turn off a remembered session,
-and four of the ten settings of §8.2 are not tags at all. One rule left the
+and four of the ten settings of §8.2 are not tags at all. The boot trial and
+the graphics rules stand too: the trial counts only a login and never the root
+filesystem or an essential service, it keeps no count of failures, nothing
+opens a hardware watchdog or restarts a machine after a declared time, and
+neither the status report nor the user guide says whether the machine has one.
+The early driver list in the initrd is five hand-written modules and the
+installer records no disk or controller for a generation to follow.
+`scripts/test-store-paths.nix` realizes every path the overlay declares, but
+no build runs it and it reads that list rather than the paths written inside
+the driver's own file. No edition has `fwupd`, and the control center and its
+panel applet ask on a timer without subscribing to anything. One rule left the
 gate: [8.2-8] is met, because the `is-virtual-guest` setting no longer exists
 and the initrd adds `ssd` only to a `/dev/vd*` disk.
 
