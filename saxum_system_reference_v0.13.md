@@ -8189,6 +8189,10 @@ databases and the disk images of virtual machines.
 - [24.4-5] a filesystem that could not be read completely MUST be reported as
   such and never as healthy
 
+Not met ([24.4-3]): the period is a constant in the check's script, thirty
+days, and nothing exercises it. The test has no case that moves the marker or
+crosses the period, so the schedule is trusted rather than measured.
+
 #### Running out of space
 
 Btrfs keeps data and metadata apart, and metadata can grow only into space that
