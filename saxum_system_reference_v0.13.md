@@ -1096,12 +1096,12 @@ are built.
 | gaming, AI workstation | one stable NVIDIA stack | §6, §20 |
 | content creation | recording and streaming with hardware encoding | §7 |
 
-Not met ([1-9], [1-11], [1-12]):
-
-- Secure Boot and measured boot, identity from a directory service, and
-  several people using one machine at once. §18.10 collects these. An
-  enterprise does not create local accounts on every machine, and an AI server
-  with many users is a class named above
+The needs in the table above are the rules of the sections it names, and each
+of those stands or falls there. What the table does not name is also missing:
+measured boot, identity from a directory service, and several people using one
+machine at once. §18.10 collects these. An enterprise does not create local
+accounts on every machine, and an AI server with many users is a class named
+above.
 
 ### C libraries
 
@@ -1129,11 +1129,10 @@ Not met ([1-9], [1-11], [1-12]):
   layout of its own. It MUST NOT be a structure from a C library's header,
   because the two libraries may lay it out differently
 
-Not met ([1-9], [1-11], [1-12]): a script checks the finished programs, and no
-build runs it. It does not look for two C libraries in one process. It searches
-for the x86-64 names, and skips a check where it finds none. The scripts that
-start and stop the machine run with the dynamic `bash`, and the `s6-linux-init`
-programs are dynamic.
+Not met ([1-9], [1-12]): a script reads the finished programs and no build runs
+it. It reads one program at a time, so two C libraries in one process is
+something it cannot see. The scripts that start and stop the machine run with
+the dynamic `bash`, and the `s6-linux-init` programs are dynamic.
 
 The boot and supervision programs are static because a static program cannot
 load the wrong copy of a library, which matters most in the layer that

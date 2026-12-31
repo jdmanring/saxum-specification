@@ -24,14 +24,14 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 309 are met, 715 are
-  not, 153 have been checked in part, and 82 have not been checked.
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 309 are met, 714 are
+  not, 154 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 715, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 714, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -42,12 +42,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 269 | waits for it |
+| a package or service this project writes and gets wrong | 268 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 403 rules stand between the text and a first release, and 312 can wait
+So 402 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 151 results dated 2026-12-30:
-32 met, 63 checked in part, and 56 not met. The 56 are paragraphs read
+that keeps this document. The register holds 154 results dated 2026-12-30:
+32 met, 64 checked in part, and 58 not met. The 58 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the 82 rules left
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Fifty further paragraphs were read against the tree and stand.
+Fifty-eight further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -142,9 +142,22 @@ overrides none of it, so the disturbed set, the refusal when the two databases
 disagree, the report of configuration that changed with no service, and the
 list of parts that cannot be exchanged are all absent. The one thing kept
 across an activation is the escalation program, and it reads its policy
-through a link into the new generation rather than a copy. A blank result
-beside a not-met rule therefore means its paragraph has not been read against
-the tree yet.
+through a link into the new generation rather than a copy. The C-library
+rules were read last: one script reads a built system's closure and no build
+runs it, it reads one program at a time so two libraries in one process is
+invisible to it, and the boot and shutdown scripts run with the dynamic
+`bash` and `s6-linux-init`. Its negative control now fails with the reason
+written out where a closure carries none of the x86-64 names, instead of
+skipping, so [1-11] moved to checked in part: the check obeys the rule, and
+the 75 patches have no field in which an architecture they hold for could be
+declared.
+
+Two paragraphs were also wrong in the text rather than in the system. One
+blamed [1-9], [1-11] and [1-12] for what the class table beside it does not
+name, and those three have a paragraph of their own; it now says what the
+table omits, which is measured boot, directory identity and several people
+on one machine. A blank result beside a not-met rule therefore means its
+paragraph has not been read against the tree yet.
 
 ### The faults in what exists
 
@@ -177,7 +190,7 @@ what they were called with. No fault found by reading is open.
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 269 rules, is cleared with it, as are the
+or service this project writes, 268 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 94 rules

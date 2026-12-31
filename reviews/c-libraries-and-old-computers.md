@@ -277,7 +277,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-3]** (not checked) the application side MUST stay dynamic. A static build would turn each security fix in a library into a rebuild of everything that contains it
 - **[1-9]** (not met) one process MUST NOT load two C libraries, and a program of the application side MUST NOT become static because a build found a static library. The build MUST check the finished programs for both
-- **[1-11]** (not met) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets another processor MUST fail with that reason
+- **[1-11]** (checked in part) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets another processor MUST fail with that reason
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[1-13]** (not checked) a file or a message that programs of both sides read MUST have a layout of its own. It MUST NOT be a structure from a C library's header, because the two libraries may lay it out differently
 - **[2.1-15]** (not met) a graphical program MUST follow the interface guidelines of the desktop it is made for
