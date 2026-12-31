@@ -34,7 +34,10 @@ not take it:
   and no wide element, table, drawing or code block, is left to widen the
   page: each sits in a container of its own that scrolls. Both palettes,
   light and dark, carry every pair of colors at or above the ratio the
-  standard asks for, the lowest at 5.59 to 1.
+  standard asks for. The lowest is 5.59 to 1, at the muted gray of the
+  contents rail on the rail's own background, and at the same gray in a
+  box that marks a rule not met. A pair that never meets on the page,
+  such as that gray on a code block at 5.39 to 1, is not counted.
 
   None of the four trials has been run. Nobody has yet used the page with a
   keyboard alone, listened to it with a screen reader, opened it on a

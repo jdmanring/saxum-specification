@@ -609,6 +609,31 @@ def roadmap_findings(root):
     if found and int(found.group(1)) != waiting:
         out.append(f"ROADMAP    the page says {found.group(1)} rules stand between the text and a first "
                    f"release, and rule_gate.tsv holds {waiting}")
+    # THE FOUR STATE COUNTS ARE QUOTED FROM THE REGISTER, and they move every time a review records a
+    # result. Nothing compared them, so the page's own account of the register went stale in silence
+    # while every other number on it was checked.
+    reg = root / REGISTER
+    if reg.exists():
+        held = {"all": 0}
+        for row in reg.read_text(encoding="utf-8").split("\n")[1:]:
+            cells = row.split("\t")
+            if len(cells) == 6:
+                held["all"] += 1
+                held[cells[2]] = held.get(cells[2], 0) + 1
+        # THE SENTENCE WRAPS, so a line-anchored pattern matched nothing and reported clean. The
+        # arm in the selftest wrote it on one line, which is a control built the same wrong way as
+        # the subject: it agreed with the matcher instead of testing it.
+        said = re.search(r"Of ([\d,]+) rules, (\d+) are met, (\d+) are not, (\d+) have been checked in "
+                         r"part, and (\d+) have not been checked", re.sub(r"\s+", " ", text))
+        if not said:
+            out.append("ROADMAP    the page states no count of the register's four states, so this "
+                       "check compared nothing")
+        else:
+            for name, n in zip(("all", "met", "not met", "checked in part", "not checked"),
+                               (int(x.replace(",", "")) for x in said.groups())):
+                if n != held.get(name, 0):
+                    out.append(f"ROADMAP    the page says {n} for {name}, and rule_register.tsv holds "
+                               f"{held.get(name, 0)}")
     return out
 
 
@@ -744,11 +769,29 @@ def selftest():
         gate.write_text(good, encoding="utf-8")
         # The roadmap's arithmetic is the register's, or the page is wrong.
         roadmap = root / "ROADMAP.md"
-        roadmap.write_text("| " + GATE_CAUSES[0] + " | 1 | waits for it |\n\n"
-                           "So 1 rules stand between the text and a first release\n", encoding="utf-8")
+        # The four state counts are the register's too, and they move whenever a review records a
+        # result. A wrong one is a page that reads as current about a list it no longer describes.
+        rows = [r.split("\t") for r in (root / REGISTER).read_text(encoding="utf-8").split("\n")[1:]
+                if len(r.split("\t")) == 6]
+        held = {}
+        for r in rows:
+            held[r[2]] = held.get(r[2], 0) + 1
+        state = ("Of %d rules, %d are met, %d are not, %d have been checked in part, and %d have not "
+                 "been checked" % (len(rows), held.get("met", 0), held.get("not met", 0),
+                                   held.get("checked in part", 0), held.get("not checked", 0)))
+        page = ("| " + GATE_CAUSES[0] + " | 1 | waits for it |\n\n"
+                "So 1 rules stand between the text and a first release\n\n" + state + "\n")
+        roadmap.write_text(page, encoding="utf-8")
         assert roadmap_findings(root) == [], roadmap_findings(root)
-        roadmap.write_text(roadmap.read_text(encoding="utf-8").replace("| 1 |", "| 2 |"), encoding="utf-8")
+        roadmap.write_text(page.replace("| 1 |", "| 2 |"), encoding="utf-8")
         assert "holds 1" in " ".join(roadmap_findings(root)), roadmap_findings(root)
+        roadmap.write_text(page.replace(
+            "Of %d rules" % len(rows), "Of %d rules" % (len(rows) + 1)), encoding="utf-8")
+        assert "for all" in " ".join(roadmap_findings(root)), roadmap_findings(root)
+        # A page that states none of the four is a page this check compared nothing in, and silence
+        # reads as agreement with it.
+        roadmap.write_text(page.split("\n\n")[0] + "\n", encoding="utf-8")
+        assert "compared nothing" in " ".join(roadmap_findings(root)), roadmap_findings(root)
         roadmap.write_text("| a machine that never was | 1 | can wait past it |\n", encoding="utf-8")
         assert "does not hold" in " ".join(roadmap_findings(root)), roadmap_findings(root)
         roadmap.unlink()
