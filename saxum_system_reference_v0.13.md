@@ -3914,7 +3914,7 @@ MUST say which:
   own services, which no database defines
 
 Not met ([9-19]): fifteen statements say "every service" and three name which
-population they mean. Seven are about the compiled graph and six about the
+population they mean. Eight are about the compiled graph and four about the
 supervised set, and each of the twelve leaves the reader to work it out.
 
 **Rule:**
