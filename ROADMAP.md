@@ -24,14 +24,14 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 309 are met, 713 are
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 310 are met, 712 are
   not, 155 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 713, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 712, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -42,12 +42,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 267 | waits for it |
+| a package or service this project writes and gets wrong | 266 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 401 rules stand between the text and a first release, and 312 can wait
+So 400 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 179 results dated 2026-12-30:
-32 met, 65 checked in part, and 82 not met. The 82 are paragraphs read
+that keeps this document. The register holds 189 results dated 2026-12-30:
+33 met, 65 checked in part, and 91 not met. The 91 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Eighty-two further paragraphs were read against the tree and stand.
+Ninety-one further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -170,7 +170,15 @@ invisible to it, and the boot and shutdown scripts run with the dynamic
 written out where a closure carries none of the x86-64 names, instead of
 skipping, so [1-11] moved to checked in part: the check obeys the rule, and
 the 75 patches have no field in which an architecture they hold for could be
-declared.
+declared. The session and settings rules stand too: the script that starts a
+session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
+change does for a session is a script rather than a unit of the per-user
+tree, the bus forks `Exec=` outside the service graph with no bridge built,
+the check for a name both the bus and s6 can start is a hand-kept list read
+at runtime, neither desktop offers to show, erase or turn off a remembered session,
+and four of the ten settings of §8.2 are not tags at all. One rule left the
+gate: [8.2-8] is met, because the `is-virtual-guest` setting no longer exists
+and the initrd adds `ssd` only to a `/dev/vd*` disk.
 
 Two paragraphs were also wrong in the text rather than in the system. One
 blamed [1-9], [1-11] and [1-12] for what the class table beside it does not
@@ -210,7 +218,7 @@ what they were called with. No fault found by reading is open.
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 267 rules, is cleared with it, as are the
+or service this project writes, 266 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 94 rules

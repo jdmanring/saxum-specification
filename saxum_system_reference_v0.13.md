@@ -3748,10 +3748,12 @@ change what is built. Each is a tag of the build layer, true or false:
 These settings express what the workload classes of §1 need. An AI server, for
 example, declares GPU compute and a remote shell and has no desktop.
 
-Not met ([8.2-5], [8.2-8]): of these settings, only `has-gpu-display`,
-`has-gpu-compute`, `is-build-host`, and `is-virtual-guest` are tags. The first
-two have the same effect, which is the NVIDIA driver with a display path. The
-shared base sets `is-virtual-guest` for every edition.
+Not met ([8.2-5]): of the ten settings the table names, four are not tags at
+all, and the build layer records that nothing reads the workload ones yet. The
+two GPU axes are read only through the `has-nvidia` they imply, and
+`is-build-host` is the one setting a service reads directly. `has-concurrent-users`
+and `has-measured-boot` are recorded as deliberately not declared, which this
+rule allows where the setting says there is nothing yet.
 
 ### 8.3 Behavior
 
