@@ -228,10 +228,10 @@ None.
 ### The rules in full
 
 - **[0.3-12]** (not met) each entry of ACTIVATION_HISTORY MUST carry the time at which it was made and the kernel's identifier for that boot (§3.8). Otherwise nobody can say later which system ran at a given hour
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-15]** (not checked) the system MUST be able to report, for each service, whether the permission in force is the declared one, reading the same declaration that the applying step reads. If it cannot tell, it MUST say that
+- **[9-15]** (checked in part) the system MUST be able to report, for each service, whether the permission in force is the declared one, reading the same declaration that the applying step reads. If it cannot tell, it MUST say that
 - **[9.2-6]** (met) `generation` MUST come from the running system. Reading it from the manifest would compare the manifest with itself
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
 - **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same result, built twice with a difference whose cause is known, built twice with one that is not, or built once
@@ -265,8 +265,8 @@ None.
 - **[18.10.1-18]** (not met) a deployment MUST be able to send its trail to another machine of its owner while the events happen. It is off unless the owner turns it on ([18.11-1]). The way MUST be encrypted, and each side MUST prove who it is
 - **[18.10.1-19]** (not met) what was sent MUST NOT be changeable from the machine that sent it. Whoever is root there can delete the trail that stayed
 - **[18.10.1-20]** (not met) while the other machine cannot be reached, records MUST be kept and sent later, and the status report MUST say so
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 

@@ -206,7 +206,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[2.1-18]** (not met) one that runs in a terminal MUST be usable with 80 columns and 24 lines
 - **[2.1-25]** (not met) it MUST NOT say anything by color alone. A word, a sign, or a shape says the same, for whoever cannot tell the colors apart
@@ -232,8 +232,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.4-3]** (not met) nothing that a terminal program of an edition shows MAY read or change the clipboard, or start a program, unless the person has turned that on. Whoever can change the clipboard can choose what the person pastes next
 - **[18.10-3]** (not met) a deployment that does not control who can reach the machine MUST be able to refuse the open console, and MUST be told what it gives up: the only local way in when no service starts. The refusal is checked on the running system, because the service that opens the shell is not in the compiled database (§9)
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 

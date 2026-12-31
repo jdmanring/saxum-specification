@@ -272,9 +272,9 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.1-1]** (not checked) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
+- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
 - **[0.9-18]** (not checked) the capability MUST be kept. Giving it up is not a remedy, and this binds accessibility without exception. Where no remedy has succeeded yet, the case stays open
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-3]** (not checked) the application side MUST stay dynamic. A static build would turn each security fix in a library into a rebuild of everything that contains it
 - **[1-9]** (not met) one process MUST NOT load two C libraries, and a program of the application side MUST NOT become static because a build found a static library. The build MUST check the finished programs for both
 - **[1-11]** (not met) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets another processor MUST fail with that reason
@@ -307,7 +307,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[14-29]** (not checked) an exception MUST NOT cover a failure that loses a person's data, that keeps a supported machine from starting or from going back, or that makes a protection weaker than in the release before. That a machine is old is no reason for one
 - **[17.4-4]** (not met) the live medium MUST offer the same aids as the installed desktop: a screen reader, magnification, and high contrast (§2.1)
 - **[17.6-1]** (not met) The installer MUST determine, about the machine it installs on: the graphics processor (NVIDIA, AMD, or Intel); the audio hardware; the network interfaces; the storage devices; the processor and the memory
-- **[18.3-16]** (not checked) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a Zen 4 can run this system
+- **[18.3-16]** (checked in part) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a Zen 4 can run this system
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
 - **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
@@ -315,18 +315,18 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.3-26]** (not checked) what it built MUST be kept in a cache of its own, and no installed system MAY be configured to use that one
 - **[18.3-27]** (not met) a path that it built MUST NOT be signed for a release unless a machine of this project built the same path with the same result
 - **[18.3-28]** (not met) trust in a source, in a recipe, in a machine that builds, and in a finished package are four decisions. The record of each MUST say which of the four it is. A trusted machine does not make an unread source good
-- **[18.8-1]** (not checked) every program in a generation MUST be built with address randomization and stack protection, and without memory that is both writable and executable. An exception MUST be listed with its reason
+- **[18.8-1]** (checked in part) every program in a generation MUST be built with address randomization and stack protection, and without memory that is both writable and executable. An exception MUST be listed with its reason
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[20.3-2]** (met) the search path for drivers names a directory for 64-bit and one for 32-bit programs. The generation MUST create both. Without the second, Steam does not start
-- **[20.5-1]** (not checked) a desktop edition and its live medium MUST still show a desktop. The processor draws it then, on the simple framebuffer, and it is slower
-- **[20.5-2]** (not checked) such a session MUST tell the person that the card is not in use, and why
-- **[20.5-3]** (not checked) the boot menu of a desktop edition and of its live medium MUST have an entry that starts the same system without the driver of the graphics card. Its name MUST say in plain words what it is for. Most black screens come from a driver that loads and then fails, and not from one that is absent
+- **[20.5-1]** (checked in part) a desktop edition and its live medium MUST still show a desktop. The processor draws it then, on the simple framebuffer, and it is slower
+- **[20.5-2]** (checked in part) such a session MUST tell the person that the card is not in use, and why
+- **[20.5-3]** (checked in part) the boot menu of a desktop edition and of its live medium MUST have an entry that starts the same system without the driver of the graphics card. Its name MUST say in plain words what it is for. Most black screens come from a driver that loads and then fails, and not from one that is absent
 - **[20.5-4]** (not met) before each release that entry MUST be started on hardware, once for each maker of graphics cards that the edition supports
-- **[20.5-5]** (not checked) a start through this entry MUST NOT make a generation CONFIRMED (§19.7). The driver was not tried, and a new system whose screen stays black would become the one that starts by default
+- **[20.5-5]** (checked in part) a start through this entry MUST NOT make a generation CONFIRMED (§19.7). The driver was not tried, and a new system whose screen stays black would become the one that starts by default
 - **[21.7-1]** (not met) a program or a service that this project adds MUST wait to be told of a change, wherever the kernel, the supervisor, or the message bus can tell it. It MUST NOT ask on a timer
 - **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An exception MUST be recorded with its reason
 - **[21.7-3]** (not checked) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion

@@ -398,17 +398,17 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[11.4-1]** (not met) A program MUST NOT learn a fact by reading output meant for people (§9). An interface for people and an interface for programs are two interfaces. Appendix B records the case against this.
 - **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
 - **[14-16]** (not met) every criterion MUST also be tested on a machine with the least memory and storage that the edition states ([17.7-2]). Where one fails there and passes with more memory or storage, the stated number is wrong
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-8]** (met) an operator MAY confirm a generation by hand, and MAY withdraw that
 - **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one

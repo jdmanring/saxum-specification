@@ -263,7 +263,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 ### The rules in full
 
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[7.3-1]** (not met) where a game has a server program, it MUST be a LATENT service (§0.7) that comes with the package of the game, with an account of its own and without privileges. Starting it is then an ordinary action of §9
 - **[7.3-2]** (not met) while others can join, a game MUST be reachable from the local network and from no other, and it MUST NOT be reachable any more when the game or its server has stopped. The system MUST NOT ask a router to open a port by itself
@@ -281,8 +281,8 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[18.12-1]** (not met) a limit MUST be shown to the person whose account it is, in plain words, with who set it and since when
 - **[18.12-2]** (not met) the system MUST NOT report to whoever set a limit what the person does, reads, or writes. It MAY count the time that the limit is about, and both MUST see that number
 - **[18.12-5]** (not met) a limit MUST NOT be set, changed, or removed without the privilege of §18.6. More than one person MAY have it
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-23]** (not met) a service whose stored data changes its form with its version MUST declare where the data lies, and which versions can read it
 - **[19.7-24]** (not met) while [19.7-21] names a service, the system MUST offer to bring back the copy that [19.7-16] asks for. It MUST first say when the copy was made, and that everything written since then is lost. A person starts this. Where no copy was kept, it MUST say so before the older generation starts
@@ -312,7 +312,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[22.7-37]** (not met) an entry MUST NOT say that a program teaches something without saying what that rests on: a study that can be read, or the words of its makers
 - **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is not thinking of the documents written since
 - **[25.3-2]** (met) game controllers and security keys MUST therefore have a group of their own
-- **[25.3-18]** (not checked) a group does not end at logout and does not know who sits at the screen. A machine with accounts for more than one person MUST NOT grant cameras and microphones by group. The group `audio` opens the microphone together with the loudspeakers, and `video` a phone together with the cameras, so this holds for all four
+- **[25.3-18]** (checked in part) a group does not end at logout and does not know who sits at the screen. A machine with accounts for more than one person MUST NOT grant cameras and microphones by group. The group `audio` opens the microphone together with the loudspeakers, and `video` a phone together with the cameras, so this holds for all four
 
 ### Ideas of other files that are named here
 

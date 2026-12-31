@@ -307,7 +307,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 - **[0.7-16]** (not met) where two services provide one capability, exactly one MUST be selected during evaluation
 - **[0.7-18]** (not met) a role MUST be held by exactly one service in a generation. Two holders, or none where the role is required, is a build failure
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-10]** (not checked) an edition MUST be a complete system, however small it is: it starts, it is updated, it goes back, and it says what is wrong
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[3.3-1]** (not met) a machine MUST NOT offer its finished packages to others before a person turns that on. It announces nothing (§25.8), and the other machine is given its address by hand
@@ -335,7 +335,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[8.2-6]** (met) a tag that nobody sets MUST be false. A service that exists only under a tag is therefore missing wherever the tag was forgotten
 - **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
 - **[9-8]** (met) every surface MUST use the names and the model of the command-line tools
-- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[9.2-8]** (met) the status report MUST list what is wrong, each fault with a fixed code, and its command MUST return failure when there is one
 - **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where the person can take each one back
 - **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it (§3.6) then have no network, and MUST reach other programs only through this interface
@@ -346,16 +346,16 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[14-34]** (not met) a published comparison of models MUST name the runtime and its version, the form in which the numbers of the model are stored, the hardware, the memory that the model had, and whether something else used the card meanwhile
 - **[14-35]** (not met) the user guide MUST NOT call any part of this system an emergency stop. Where a machine can hurt somebody, it MUST say that the stop is a switch outside the computer, and how to try it while the computer is off
 - **[14-36]** (not met) a page that compares Saxum Linux with other systems MUST take what it says about Saxum Linux from the rules of this document and their "Not met". Each statement about another system MUST have its source and the date on which it was read. The page MUST say how many people maintain Saxum Linux, and what remains if they stop
-- **[17.7-2]** (not checked) each edition MUST state the least memory and storage it needs, and the installer MUST refuse a machine that has less
-- **[17.9-1]** (not checked) A machine declaration MUST NOT define any field another section owns. It carries values. What a value means, what limits it, and what its default is stay with the owner. A tool that changes one of these on the installed system MUST change this file, or one that §25.6 puts before it. Otherwise the next start undoes the change.
-- **[17.9-5]** (not checked) on an installed machine the file MUST NOT hold a password or its hash. A rebuild copies the file into the store, where every account can read it ([18.2-10])
+- **[17.7-2]** (checked in part) each edition MUST state the least memory and storage it needs, and the installer MUST refuse a machine that has less
+- **[17.9-1]** (checked in part) A machine declaration MUST NOT define any field another section owns. It carries values. What a value means, what limits it, and what its default is stay with the owner. A tool that changes one of these on the installed system MUST change this file, or one that §25.6 puts before it. Otherwise the next start undoes the change.
+- **[17.9-5]** (checked in part) on an installed machine the file MUST NOT hold a password or its hash. A rebuild copies the file into the store, where every account can read it ([18.2-10])
 - **[18.2-5]** (not met) the system MUST declare a default-deny position at the network interface for each posture, and MUST name what each posture opens. A machine that opens nothing declares that too. Otherwise nobody can tell a decision from an omission, and a component added later opens a port unnoticed
-- **[18.2-10]** (not checked) a password hash MUST NOT be readable by ordinary accounts. Whoever can read one can guess at it without being slowed down
+- **[18.2-10]** (checked in part) a password hash MUST NOT be readable by ordinary accounts. Whoever can read one can guess at it without being slowed down
 - **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard, if there is one. That one can answer while the system is off
 - **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
-- **[18.3-2]** (not checked) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
+- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
 - **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the image where the license asks for that
-- **[18.3-4]** (not checked) an image or a package cache MUST NOT be published with a package whose license does not permit redistribution, or does not permit it in the form that the build gives the package. The installed system MAY fetch such a package from its maker
+- **[18.3-4]** (checked in part) an image or a package cache MUST NOT be published with a package whose license does not permit redistribution, or does not permit it in the form that the build gives the package. The installed system MAY fetch such a package from its maker
 - **[18.3-13]** (not met) the system MUST remain buildable with no such source configured. Fetching saves time and MUST NOT become a requirement for making a generation
 - **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
@@ -380,8 +380,8 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
 - **[18.11-4]** (not checked) installing, using, and updating the system MUST NOT need an account with any company
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[21.4-2]** (not checked) A text of this project MUST NOT call this system real-time. A statement that a program waits no longer than some time MUST name the kernel, the machine, the work that ran beside it, and the longest time that was measured.

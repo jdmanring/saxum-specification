@@ -1,6 +1,6 @@
 # Secure Boot
 
-`secure-boot.md`, made on 2026-12-28 from draft 0.13 of the specification.
+`secure-boot.md`, made on 2026-12-30 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -246,7 +246,7 @@ None.
 
 ### The rules in full
 
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[5-8]** (not met) a live medium MUST compare its system image with a digest that its boot menu carries, before or while it reads the image. When they differ it MUST stop and say so. This finds a medium that was written badly. Where the menu is signed (§18.10), it also finds an image that somebody exchanged
 - **[5-10]** (not met) with Secure Boot (§18.10), a live medium MUST be able to put back a boot file that the owner's key has signed before. For a new one it MUST ask the person for the key. It MUST NOT use a key that it finds on the disk without asking. It MUST NOT put back a file whose menu can start a generation that was stopped ([18.10-7]), unless it names that generation and the person confirms it
@@ -300,8 +300,8 @@ None.
 - **[18.10-48]** (not met) a kernel MUST NOT be signed by itself, neither by the project nor on the owner's machine. Whoever can change the menu can give a signed kernel an initramfs of their own, which then runs as root. With a bootloader that checks the kernel, the kernel even reports that Secure Boot is on
 - **[18.10-49]** (not met) Where the firmware checks one joined file ([18.10-42]), the key of the disk MUST also depend on the record of that file. No other record says which generation started, so the chip would open the disk for a stopped one too, which has a valid signature.
 - **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a change of a key that the system trusts, and a change of the state of Secure Boot
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation

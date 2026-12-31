@@ -259,13 +259,13 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.1-1]** (not checked) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
+- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
 - **[0.3-12]** (not met) each entry of ACTIVATION_HISTORY MUST carry the time at which it was made and the kernel's identifier for that boot (§3.8). Otherwise nobody can say later which system ran at a given hour
 - **[0.6-7]** (met) A generation MUST NOT be created unless the Nix evaluation, every derivation, and the compilation by s6-rc have succeeded. A partial result MUST NOT be kept as a generation.
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-11]** (not met) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets another processor MUST fail with that reason
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[3.2-3]** (not checked) a build that is interrupted MUST keep what it finished. Nix resumes only between derivations, so an expensive package is split until each compiled file is a derivation of its own. A build of such a package that cannot be resumed MUST be refused
+- **[3.2-3]** (checked in part) a build that is interrupted MUST keep what it finished. Nix resumes only between derivations, so an expensive package is split until each compiled file is a derivation of its own. A build of such a package that cannot be resumed MUST be refused
 - **[3.4.2-1]** (not met) each generation MUST contain a list of its packages, made when it is built: name, version, description, license, size, files, which other packages of the generation it needs, and whether the machine declaration names it. The step that makes the record of [18.5-5] MUST make it too, so that the two cannot differ
 - **[3.4.2-2]** (not met) about the machine, the command MUST answer from that list and from the machine declaration. About the programs of the person who runs it, it MUST ask that person's profile and Flatpak, and MUST mark them as theirs. It MUST NOT keep a record of its own
 - **[3.4.2-3]** (not met) before it changes something, the command MUST say what is added, replaced, and removed, how much is downloaded, what has to be compiled here, and whether a restart is needed. Then it asks
@@ -276,10 +276,10 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[3.4.2-8]** (not met) before it removes a program, the command MUST say what goes with it and what needs it, and that the person's own files stay
 - **[5.1-3]** (met) an entry MUST be a complete system: a kernel, an initramfs, and a command line. The command line MUST name the generation by the path of its init program
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[17.7-9]** (met) an installer MUST lay down a closure that is already present in the environment it is running from, and MUST NOT build or fetch during an install
-- **[17.9-4]** (not checked) A medium MUST carry every closure it can install, because §17.7 forbids acquiring one during an install.
-- **[18.3-2]** (not checked) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
+- **[17.9-4]** (checked in part) A medium MUST carry every closure it can install, because §17.7 forbids acquiring one during an install.
+- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
 - **[18.3-9]** (met) every source of built packages MUST be named in §18.2, with its purpose and the public key that its contents are verified against. Adding one is a trust decision, like adding a package repository
 - **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
@@ -297,8 +297,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.5-6]** (not met) the list MUST name the revision of the definition that the image was made from
 - **[18.5-7]** (not met) what came without source, such as firmware and the NVIDIA driver, MUST be in the list and marked
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.3-2]** (not met) a machine whose owner has not changed its definition MUST take the system exactly as it was published. The command MUST NOT evaluate or build anything there. What belongs to one machine is read when it starts (§17.9). A published system therefore carries the early drivers for every machine, like a medium ([5-3])
 - **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one

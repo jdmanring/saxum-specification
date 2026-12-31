@@ -276,7 +276,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 ### The rules in full
 
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[2.1-11]** (not met) An edition MUST provide all of these, or say in its release notes which it does not. A settings page MUST NOT be shown for something that is not there.
 - **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read, such as codes and names of fields, the same in every language
@@ -291,20 +291,20 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[3.4.3-6]** (not met) a folder that holds a result of research, if this project publishes it, MUST name the hardware, the drivers, and the starting values of its random numbers. It MUST say how far it can be repeated: to the last bit, within a stated difference, or only by the same method
 - **[3.4.3-7]** (not met) a program that checks a pupil's work, if this project publishes it, MUST run that work without a network and with a limit of time, and MUST say in plain words what differs from what was asked. It MUST NOT keep or send a score
 - **[6.5-14]** (not met) its font MUST have the letters of the chosen language, as far as a font for the console has them, and a size that can be read on this screen. A person MUST be able to choose a larger one. The kernel's own font lacks letters of French, Polish, Russian, and many other languages
-- **[6.5-18]** (not checked) where no font for the console has the letters of the chosen language, as with Chinese or Arabic, the console MUST show its messages in English and MUST say why. It holds 512 characters at most and does not join letters
+- **[6.5-18]** (checked in part) where no font for the console has the letters of the chosen language, as with Chinese or Arabic, the console MUST show its messages in English and MUST say why. It holds 512 characters at most and does not join letters
 - **[6.5-19]** (not met) where a password is typed, on the console, at the login screen, and when a disk is unlocked, the screen MUST show which keyboard layout is in force
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
 - **[9.3-17]** (not met) a program that lets somebody on another machine see or use the desktop MUST ask the person who sits at it, each time. While it lasts, the desktop MUST show who is connected, and the person MUST be able to end it with one action. For a machine where nobody sits, the operator MUST be able to allow it in the definition
 - **[11.1-1]** (not checked) Where a rule depends on the audience, it MUST serve the strictest case and not the most common one. On a personal computer, a user who overrides a default MUST win. In a managed deployment the operator is not the user, and a value or a control MUST reach every account. §24.5 separates a default from a policy for this reason, and §9 requires a surface to be where every account can find it.
-- **[17.4-2]** (not checked) the chosen language MUST be the language of the text console, the login screen, and the desktop. [6.5-18] has the exception for a console without its letters
+- **[17.4-2]** (checked in part) the chosen language MUST be the language of the text console, the login screen, and the desktop. [6.5-18] has the exception for a console without its letters
 - **[17.4-3]** (not met) the chosen keyboard layout MUST hold in the installer, when a disk is unlocked, on the console, at the login screen, and in the desktop. A layout that cannot type a password in ASCII is installed second, behind `us`
-- **[17.7-2]** (not checked) each edition MUST state the least memory and storage it needs, and the installer MUST refuse a machine that has less
+- **[17.7-2]** (checked in part) each edition MUST state the least memory and storage it needs, and the installer MUST refuse a machine that has less
 - **[17.7-7]** (met) an unattended installation MUST be given a machine declaration. Without one the installer MUST refuse, because the accounts built into an edition have no password (§18.2)
 - **[17.7-15]** (not met) a live medium MUST offer to erase a disk for good, as an action of its own and behind the gate of [17.7-12]
 - **[17.7-16]** (not met) it MUST use the disk's own command for this where there is one. On an encrypted disk it MUST also destroy every copy of the key, and check that neither the passphrase nor the recovery key opens the disk
 - **[18.2-9]** (met) a home directory MUST NOT be readable by another ordinary account
-- **[18.3-2]** (not checked) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
+- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
 - **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source, digest, and license, in SPDX or CycloneDX
 - **[18.6-13]** (not met) an administrator MUST be able to remove an account together with everything that belongs to it, and MUST be offered beforehand to put its files into one ordinary archive. The system MUST then say which checkpoints and which backups still contain them
@@ -320,8 +320,8 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[18.12-3]** (not met) a limit that ends a session MUST say so at least five minutes before, and MUST let the person save
 - **[18.12-4]** (not met) setting, changing, or removing a limit MUST NOT change or remove a file of the account
 - **[18.12-5]** (not met) a limit MUST NOT be set, changed, or removed without the privilege of §18.6. More than one person MAY have it
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.11-1]** (not met) a person MUST be able to start any kept generation so that nothing which is written during that session is there after the next start

@@ -231,13 +231,13 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.1-1]** (not checked) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
+- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
 - **[0.8-18]** (not met) a generation MUST name the parts that cannot be exchanged while the system runs, with the version of each: the first program, the service manager, the message bus, and the device manager at least. Where one of them differs, an activation MUST refuse to act on the running system, name the part, and offer the next start. A person MAY override this. An update that waits for the next start anyway ([19.3-6]) is installed as usual
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-1]** (met) a section MUST NOT specialize its content for one workload. A difference between workloads that cannot be expressed as a declaration is a defect in this specification
 - **[1-10]** (not checked) an edition MUST be a complete system, however small it is: it starts, it is updated, it goes back, and it says what is wrong
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[3-2]** (not checked) each command on the default PATH MUST have one implementation. Two of them differ in flags and edge cases, search order picks one, and the resulting fault is silent and gets blamed on the script
+- **[3-2]** (checked in part) each command on the default PATH MUST have one implementation. Two of them differ in flags and edge cases, search order picks one, and the resulting fault is silent and gets blamed on the script
 - **[3.2-8]** (not met) a service MUST be described in a form that this project defines, with the module system of nixpkgs. That system is used for the services by themselves, and the modules of NixOS are not loaded. An error in a description MUST name the service and the field. The form MUST NOT contain a construct of SixOS. What only one service manager understands MUST be marked as written for it
 - **[3.2-9]** (not met) that form MUST have a field for everything that §0.7 lets a service declare
 - **[3.2-10]** (not met) one component MUST turn the descriptions into the input of s6-rc. A field that it cannot express MUST stop the build and MUST NOT be left out silently
@@ -261,8 +261,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.3-38]** (not met) when a program is updated, the record of each of its patches MUST say whether the patch still applies, and whether the program's authors have made the same change by now
 - **[18.3-40]** (not met) the build tools of this project, such as nix-ninja, MUST be kept in the same way as the sources of the packages
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[21-1]** (not checked) Work on performance MUST NOT change what the system does.

@@ -306,7 +306,7 @@ None.
 
 ### The rules in full
 
-- **[0.9-19]** (not checked) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
 - **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
 - **[2.1-11]** (not met) An edition MUST provide all of these, or say in its release notes which it does not. A settings page MUST NOT be shown for something that is not there.
 - **[2.1-15]** (not met) a graphical program MUST follow the interface guidelines of the desktop it is made for
@@ -328,7 +328,7 @@ None.
 - **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory each has
 - **[5-5]** (not met) a live medium MUST be able to open the disk of an installed system, encrypted or not, list its generations, write its boot entries again, and copy a person's files to another disk. It MUST NOT run or trust anything from that system to do so
 - **[5-6]** (not met) each of these MUST be an action that a person starts, and MUST say beforehand what it will write
-- **[6.3-3]** (not checked) The failure model holds only while the per-user supervisor is absent from the authentication path. A per-user supervision failure MUST NOT be able to: block authentication for any user; block the administrative session required to repair it
+- **[6.3-3]** (checked in part) The failure model holds only while the per-user supervisor is absent from the authentication path. A per-user supervision failure MUST NOT be able to: block authentication for any user; block the administrative session required to repair it
 - **[6.5-13]** (not met) A panel, a file manager, or another part of the desktop that crashes MUST be started again, and everything else goes on. What runs inside such a part, as an extension of the panel can, ends and starts with it. The compositor is the exception: the session ends with it.
 - **[6.5-17]** (not met) where a part of the desktop ends again and again because of an extension that a person added, it MUST be started without that extension, and the person MUST be told which one it is. An extension that a person added is not updated with the system, and can stop fitting.
 - **[6.6-1]** (not met) a desktop that remembers a session, such as the windows to open again at the next login, MUST let a person see where that is kept, erase it, and turn it off
@@ -337,7 +337,7 @@ None.
 - **[7.1-3]** (not met) notices that are not urgent MUST wait until it no longer fills the screen, and MUST be shown then
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
 - **[9-17]** (met) the two MUST NOT be mixed, and neither is read from output meant for people
-- **[9-21]** (not checked) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
 - **[9.2-13]** (not met) A fault that is shown to a person MUST say what does not work, the cause as far as it is known, and what the person can do. It MUST NOT be only a code.
 - **[9.2-14]** (not met) one command MUST write a report that a person can attach to a request for help: the generation, the hardware, the session, the graphics driver, the text console with its font and keyboard layout, the faults, and the last lines of the logs that belong to them. What it cannot find out it MUST show as unknown
 - **[9.2-15]** (not met) it MUST NOT contain a password, a key, or the contents of a person's files. The person MUST be able to read it before it goes anywhere
@@ -366,8 +366,8 @@ None.
 - **[18.11-3]** (met) the record of a crash (§26) MUST stay on the machine until a person sends it
 - **[18.11-4]** (not checked) installing, using, and updating the system MUST NOT need an account with any company
 - **[18.11-5]** (not met) the user guide (§14) MUST list every place that a machine contacts by itself, such as the time server and the package cache, with what each one learns from it
-- **[18.12-8]** (not checked) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (not checked) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[21.7-3]** (not checked) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion

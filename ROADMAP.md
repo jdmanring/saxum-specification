@@ -23,12 +23,12 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 277 are met, 713 are
-  not, and 269 have not been checked.
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 277 are met, 715 are
+  not, 118 have been checked in part, and 149 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
-## Why the 713 are not met
+## Why the 715 are not met
 
 Each rule the register marks not met stands under a paragraph of the
 specification that says what is missing. Read that way, they fall into

@@ -244,8 +244,11 @@ def register(text, old=""):
                     "SHOULD" if words & {"SHOULD", "RECOMMENDED"} else "MAY")
         check, result = kept.get(num, ["", ""])
         # An empty state would read as "met", which is how two broken rules went unnoticed.
+        # "not checked" is a claim that nobody has looked, so a row that carries a part
+        # result says "checked in part" instead: the reading ran and did not settle it.
         state = ("not met" if num in open_ else
-                 "met" if check and result.startswith("passed") else "not checked")
+                 "met" if check and result.startswith("passed") else
+                 "checked in part" if result.startswith("part") else "not checked")
         out.append("\t".join([num or sec + "-?", strength, state, check, result, body.replace("\t", " ")]))
     return "\n".join(out) + "\n"
 
@@ -517,6 +520,11 @@ def selftest():
     assert mine != reg and register(shown, mine) == mine
     seen = register(shown, reg.replace("not checked\t\t", "not checked\trun it\tpassed 2026-01-01"))
     assert "0-2\tMAY\tmet\trun it\tpassed" in seen and "not checked" not in seen.split("\n")[2]
+    seen = register(shown, reg.replace("not checked\t\t", "not checked\trun it\tpart 2026-01-01"))
+    assert "0-2\tMAY\tchecked in part\trun it\tpart" in seen
+    # A rule the text marks not met keeps that state whatever its result says: the
+    # paragraph beside it is the reason, and the reading is what got that far.
+    assert "0-1\tMUST\tnot met\trun it\tfailed" in mine.split("\n")[1]
     # What a result cites, and the word it starts with, both have to hold up.
     known = "1234567890abcdef1234567890abcdef12345678"
     with tempfile.TemporaryDirectory() as tmp:

@@ -38,6 +38,8 @@ Every requirement is a rule with a number that never changes, such as [9.1-2]. A
 leaves no choice. One marked SHOULD can be set aside for a stated reason, and one marked MAY permits.
 
 - **Not met**: required, and not true of the system today
+- **Checked in part**: a check ran and did not settle the rule. It is not a
+  claim that nobody looked, and it is not a pass
 - **Not checked**: required, and nobody has yet shown whether the system does it
 - **Not decided**, in the text, marks an open question
 - **Not chosen**, in the text, marks an idea that was considered and turned down, with the reason given
