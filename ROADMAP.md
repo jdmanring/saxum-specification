@@ -95,8 +95,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session that
-keeps this document. The register holds 458 results dated 2026-12-30 and
-2026-12-31: 38 met, 66 checked in part, and 354 not met. The 354 are
+keeps this document. The register holds 546 results dated 2026-12-30 and
+2026-12-31: 38 met, 66 checked in part, and 442 not met. The 442 are
 paragraphs read against the tree, and six readings found that their paragraph
 no longer did: [18.10-14], [18.10-16], [18.10.1-6], [8.2-1] and [18.7-1] are
 met, [18.7-2] is checked in part, and what a paragraph said beside each is
@@ -109,8 +109,8 @@ the disk and removes them from the firmware only once the copy is made. The
 rule stays unmet, because a machine that starts with BIOS has no such store
 and loses them without a word. One rule was added, [7.1-4], because section
 7.1 listed four components and no rule required any of them to work. What
-remains of the reading is 268 rules marked not met that rest on the paragraph
-beside them with no reading of their own, 31 of them in the fault cause. The
+remains of the reading is 191 rules marked not met that rest on the paragraph
+beside them with no reading of their own, 7 of them in the fault cause. The
 sweep's own script read that as zero, because it counted only the paragraphs
 it could match; the register is what counts. Earlier in the pass five rules
 were moved to not met because a reading found the system wrong, and all five
