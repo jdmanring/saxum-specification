@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 224 results dated 2026-12-30:
-33 met, 65 checked in part, and 126 not met. The 126 are paragraphs read
+that keeps this document. The register holds 234 results dated 2026-12-30:
+33 met, 65 checked in part, and 136 not met. The 136 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-One hundred twenty-six further paragraphs were read against the tree and stand.
+One hundred thirty-six further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -201,7 +201,14 @@ refuses eight patterns and loads every other name it is asked for, recording it.
 The account numbers are per-group constants rather than declared ranges, nothing
 takes an account from a directory service, nothing strips a control character
 from a log line before printing it, and konsole's clipboard is left at its own
-default. The session and settings rules stand too: the script that starts a
+default. The assurance rules stand too, and one sentence of theirs had gone
+stale: the CMMC page now says in its own words that a company is certified and
+never an operating system, while two other pages still speak of CMMC compliance
+without saying it. The user guide still says only how to switch Secure Boot off
+and nothing about a key that is lost or a security chip that fails, no key case
+has been carried out in a virtual machine, the posture table has no value in any
+row, the one AppArmor profile carries no list of the requests its program
+accepts, and no edition has a limit that a person could be shown. The session and settings rules stand too: the script that starts a
 session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
 change does for a session is a script rather than a unit of the per-user
 tree, the bus forks `Exec=` outside the service graph with no bridge built,
