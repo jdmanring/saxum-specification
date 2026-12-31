@@ -112,6 +112,7 @@ nearly everything; a full build has not been timed here.
 | [`reference/`](reference/README.md) | measurements, readings, and a comparison with the specifications of other systems. Its [README.md](reference/README.md) names each page |
 | [`scripts/`](scripts/README.md) | two programs: one checks the text, and one makes the web page and the book. Its [README.md](scripts/README.md) says what each flag does |
 | [`figures/`](figures/README.md) | the drawings, as text for Graphviz, and the section each one belongs under |
+| [`docs/`](docs/README.md) | records of reading this documentation with no knowledge of it: what was asked, what failed, and what was changed for it |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
 
 ## License
