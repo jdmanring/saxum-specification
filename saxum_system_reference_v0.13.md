@@ -6473,10 +6473,13 @@ loaded is not evidence that it sees anything.
 The open console (§18.1) asks for no login and is there before the rules are
 loaded.
 
-Not met ([18.10.1-5], [18.10.1-6], [18.10.1-14], [18.10.1-18] to [18.10.1-20],
-[18.10.1-22]): the rules watch mounts only. Nothing is sent to another machine.
-Nothing declares how long the trail is kept, so the daemon's built-in limits
-apply.
+Not met ([18.10.1-5], [18.10.1-14], [18.10.1-18] to [18.10.1-20],
+[18.10.1-22]): the rules watch mounts only, so a login, a use of `doas`, a
+change of generation and a restore are not recorded. Nothing is sent to
+another machine, so nothing is kept while one cannot be reached. No
+deployment can declare a text that every way of logging in shows before it
+asks for a password. How long the trail is kept, and what happens when its
+space is full, is declared.
 
 ##### Mandatory access control
 

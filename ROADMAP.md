@@ -45,14 +45,14 @@ not take it:
   that the printed pages carry their running heads, their page numbers and
   a contents list with a page number for each part. Whoever runs one writes
   what was used and what happened here.
-- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 312 are met, 711 are
+- Stage 5, by `rule_register.tsv`. Of 1,260 rules, 313 are met, 710 are
   not, 155 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 711, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 710, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -63,12 +63,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 265 | waits for it |
+| a package or service this project writes and gets wrong | 264 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 399 rules stand between the text and a first release, and 312 can wait
+So 398 rules stand between the text and a first release, and 313 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -96,17 +96,19 @@ one without, has it. Both left the gate with the edit.
 
 Needs the tree and this document, and no machine. The act is the session
 that keeps this document. The register holds 417 results dated 2026-12-30
-and 2026-12-31: 35 met, 65 checked in part, and 317 not met. The 317 are
-paragraphs read against the tree, and two readings found that their paragraph
-no longer did: [18.10-14] and [18.10-16] are met, and the paragraph beside them
-is gone. One rule was added, [7.1-4], because section 7.1 listed four components
-and no rule required any of them to work. Every rule whose cause is a package or a service
-this project writes and gets wrong now carries a reading; none of them rests on
-its paragraph alone. Earlier in the pass five rules were
-moved to not met because a reading found the system wrong, and all five are
-met or back in part now that the implementation tree has fixed them. Of the
-82 rules left not checked, 57 are reviews held at each change or release, and
-25 are checks not yet run, each of which needs a built or running machine.
+and 2026-12-31: 36 met, 65 checked in part, and 316 not met. The 316 are
+paragraphs read against the tree, and three readings found that their
+paragraph no longer did: [18.10-14], [18.10-16] and [18.10.1-6] are met, and
+what a paragraph said beside each is gone or now names what the tree
+declares. One rule was added, [7.1-4], because section 7.1 listed four
+components and no rule required any of them to work. Every rule whose cause
+is a package or a service this project writes and gets wrong now carries a
+reading; none of them rests on its paragraph alone. Earlier in the pass five
+rules were moved to not met because a reading found the system wrong, and
+all five are met or back in part now that the implementation tree has fixed
+them. Of the 82 rules left not checked, 57 are reviews held at each
+change or release, and 25 are checks not yet run, each of which needs a
+built or running machine.
 
 Each rule of the desk work ends in one of three ways: as passed, as
 checked in part with what the run did not cover, or as not met with a
@@ -146,7 +148,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Three hundred seventeen further paragraphs were read against the tree.
+Three hundred sixteen further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -307,8 +309,18 @@ question, the recovery key, encrypted swap and the signature on the boot
 filesystem have no subject; no service declares a confinement or a recovery
 disposition, and `/dev/mqueue` is not mounted; no disk is asked for its health;
 and the installer still fixes Btrfs in the code while offering both filesystems,
-with no edition naming a workload class for it to choose by. One rule left the
-gate: [8.2-8] is met, because the
+with no edition naming a workload class for it to choose by. The audit
+rules stand: nothing records a login, the use of `doas`, a change of a
+generation or a restore, nothing sends the trail to another
+machine, and no deployment can declare a text that every way of logging in
+shows before it asks for a password. What the trail keeps is declared
+instead, in one file that the oneshot writes and the gate reads, at 50 MiB
+with ten files kept, an alert at 500 MiB free and a stop at 250 MiB rather
+than a full disk; its test was run here and passed. That declaration
+refuses the two actions that would change the runlevel, because both exec
+`/sbin/init` and the first process of this machine is s6.
+
+One rule left the gate: [8.2-8] is met, because the
 `is-virtual-guest` setting no longer exists
 and the initrd adds `ssd` only to a `/dev/vd*` disk.
 
@@ -318,6 +330,15 @@ name, and those three have a paragraph of their own; it now says what the
 table omits, which is measured boot, directory identity and several people
 on one machine. A blank result beside a not-met rule therefore means its
 paragraph has not been read against the tree yet.
+
+Six readings of the audit rules were wrong in a way that says something
+about the method. Each answered the prose of the paragraph rather than the
+words of its own rule, so the sending of the trail, its retention and the
+consent banner had their answers in each other's places, and one rule was
+recorded as unmet for a fact that its neighbor's rule asked about. All six
+were read again one at a time, against the words of the rule each belongs
+to. A paragraph that turns five rules into three sentences invites that
+mistake, and reading a batch as a paragraph is how it went unnoticed.
 
 ### The faults in what exists
 
@@ -350,7 +371,7 @@ what they were called with. No fault found by reading is open.
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 266 rules, is cleared with it, as are the
+or service this project writes, 264 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 94 rules
