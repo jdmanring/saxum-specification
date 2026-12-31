@@ -33,10 +33,11 @@ documents here are judgments, measurements, and notes.
 | what is planned | `ROADMAP.md` |
 | what a file here is for | `README.md`, "What is here" |
 
-`rule_register.tsv` has one row for each rule: its strength, its state,
-how it was checked, and the result. A result that begins with "part" is
-not a pass; it says how far the reading got. `reviews/` is a
-conversation about proposals, and nothing in it is a requirement.
+`rule_register.tsv` has one row for each rule: its strength, its state, how it
+was checked, and the result. A result that begins with "part" is not a pass;
+it says how far the reading got. A row that names neither a check nor a result
+is refused, so "not checked" always says how somebody would look. `reviews/`
+is a conversation about proposals, and nothing in it is a requirement.
 
 The specification has more than 10,000 lines. Search it, and read one
 section at a time. Name the number of the rule in your answer, so that
