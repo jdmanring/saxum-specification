@@ -3809,9 +3809,11 @@ displays the description.
 and activation programs with the privilege that §18.6 grants to a person. The
 message bus MUST NOT be able to cause either.
 
-Not met ([9-7]): the graphical surface does not show which generation is
-running or which one boots next. No surface has anything listed after reading a
-log, except that a desktop says so when an update did not start.
+Not met ([9-7]): neither surface shows the running generation, or the one that
+boots next, as a fact; both show the report's fault when the next start would
+not bring the running system. The page reads a service's log and the applet
+does not, and that difference is recorded nowhere, with neither its reason nor
+the condition under which the applet lacks it.
 
 ### What a surface may do
 

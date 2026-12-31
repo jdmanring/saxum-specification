@@ -95,8 +95,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 328 results dated 2026-12-30
-and 2026-12-31: 35 met, 65 checked in part, and 228 not met. The 228 are
+that keeps this document. The register holds 335 results dated 2026-12-30
+and 2026-12-31: 35 met, 65 checked in part, and 235 not met. The 235 are
 paragraphs read against the tree, and two readings found that their paragraph
 no longer did: [18.10-14] and [18.10-16] are met, and the paragraph beside them
 is gone. Every rule whose cause is a package or a service
@@ -145,11 +145,15 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Two hundred twenty-eight further paragraphs were read against the tree.
+Two hundred thirty-five further paragraphs were read against the tree.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
-services s6-rc adds, a report that emits none of the fields §9.2 names, the
+services s6-rc adds, a report that emits none of the fields §9.2 names and
+carries none of the five signs of tampering, no surface that shows its
+generation or records why the page reads a log and the applet cannot, no
+command that describes the desktop, no way for anyone to be let in with the
+reason the package is left out, the
 three overlay sets built without the systemd substitution, both rules about
 the terminal programs, the root file system mounted with its access time
 being written, and the NetworkManager build that leaves the ConsoleKit
