@@ -324,7 +324,7 @@ None.
 - **[3.1-15]** (met) the edition MUST come with an image viewer, an archive tool, a calculator, and a document viewer, each from XFCE or made with GTK as XFCE is
 - **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers it on this system
 - **[3.5-2]** (not checked) where nothing answers, a program that this project writes or changes MUST say which interface is missing. It MUST NOT go on with a made-up value
-- **[3.5-3]** (not checked) a part of a desktop that this project writes MUST ask for an interface and never for the name of the distribution or of its init system. It then works on every system that has the interface
+- **[3.5-3]** (checked in part) a part of a desktop that this project writes MUST ask for an interface and never for the name of the distribution or of its init system. It then works on every system that has the interface
 - **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory each has
 - **[5-5]** (not met) a live medium MUST be able to open the disk of an installed system, encrypted or not, list its generations, write its boot entries again, and copy a person's files to another disk. It MUST NOT run or trust anything from that system to do so
 - **[5-6]** (not met) each of these MUST be an action that a person starts, and MUST say beforehand what it will write

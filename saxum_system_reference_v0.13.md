@@ -2773,6 +2773,10 @@ Secure Boot starts.
 bootloader, MAY know the form of its files. Another bootloader can then take
 its place without a change anywhere else.
 
+Not met ([5.1-7]): three files outside the bootloader tag write a menu of
+their own, the live medium's image, the installer, and the test machine's
+image. Each carries the heredoc that the form is written into.
+
 §27.10 owns what each selection resolves to on disk.
 
 ### 5.2 Init model
