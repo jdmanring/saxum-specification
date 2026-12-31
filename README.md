@@ -69,7 +69,7 @@ compiles nearly everything and takes many hours.
 |---|---|
 | `saxum_system_reference_v0.13.md` | the specification. Nothing else here binds anybody |
 | `rule_register.tsv` | all rules: how strongly each binds, whether it is met, and how that was checked |
-| `rule_gate.tsv` | each rule that is not met, and the one act that clears it. 411 wait for the first release, 312 can wait past it |
+| `rule_gate.tsv` | each rule that is not met, and the one act that clears it. `python3 scripts/docform.py --gate` prints the count |
 | [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
