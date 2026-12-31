@@ -1114,7 +1114,7 @@ rule	strength	state	check	result	text
 25.16-1	MUST	not met			a row MUST have every one of these fields. One without counts as no disposition
 25.16-2	MUST	not met			a search for store paths MUST also cover the encodings that Nix does not search
 25.16-3	MUST	not met			a generation that was read and has no such path MUST have a row that says so. An empty record means that nobody looked
-25.16-4	MUST	not checked	read what checks the record		a check MUST NOT write the record. Otherwise it could make itself pass
+25.16-4	MUST	not met	read what checks the record	Not met: there is no record to check, so nothing can write one. Section 25.16 is marked REQUIRED, NOT BUILT, and the file it names, docs/closure-disposition.md, does not exist in the implementation. The one program that dispositions a closure path, scripts/test-closure-purity.sh, keeps its verdict in its own output and writes no file. The rule holds vacuously and the section it belongs to is the gap	a check MUST NOT write the record. Otherwise it could make itself pass
 26.1-1	MUST	not met			anything that decides whether the system is healthy MUST read fault objects and not log text
 26.1-2	MUST	not met			each of these MUST become a fault object: a service that reached its restart limit (§0.7), a program that crashed, and an error of the storage or the hardware. A foreign program need not know the schema. Its error becomes a fault object where this system first records it
 26.1-3	MUST	met	read scripts/crash-record.sh and targets.pstore in site/base/default.nix	passed 2026-12-25: read at 3cad6014: they write files under /var/log and nothing else	a fault object MUST NOT change anything about the system. It can be the reason to build a new generation, and never alters the current one (§0.8)

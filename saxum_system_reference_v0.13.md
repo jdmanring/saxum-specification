@@ -10018,8 +10018,10 @@ consists of, and this one what a built system contains.
 - [25.16-4] a check MUST NOT write the record. Otherwise it could make itself
   pass
 
-Not met ([25.16-1] to [25.16-3]): the file does not exist. A server that was
-built earlier has no such path, and nothing records that.
+Not met ([25.16-1] to [25.16-4]): the file does not exist. A server that was
+built earlier has no such path, and nothing records that. The one program that
+dispositions a closure path keeps its verdict in its own output and writes no
+file, so there is no record for a check to write to.
 
 ## 26. Fault management model
 
