@@ -11,8 +11,7 @@ goes wrong is undone by starting one of them (section 19.7).
 This repository says what the system has to be, and why. **There is no release yet**, and nothing has run on real
 hardware; this is draft 0.13 of the text. The system is developed by one person, James Manring, with the assistance of
 AI tools. The first release of the system will be an alpha for developers. The goal is a desktop that would replace
-Windows
-or macOS without asking its owner to adapt (section 22.9).
+Windows or macOS without asking the person to adapt (section 22.9).
 
 ## Age and identity checks
 
@@ -36,12 +35,11 @@ refuses; section 18.12 has the rules.
 | have an AI agent help you with it | [`AGENTS.md`](AGENTS.md) |
 | argue with a judgment about a proposal | [`reviews/`](reviews/README.md) |
 
-The text is long. GitHub shows it as one page, and a reference such as [9.1-2] does not lead to the rule it
-names; search the page for it, brackets included. The
-[Releases page](https://github.com/jdmanring/saxum-specification/releases) has the same text as a web page,
-with a table of contents, a link on every reference, and an index, and as a book in PDF. Both describe this
-draft, and neither is a release of the system. `python3 scripts/publish.py --pdf` makes both in
-`build/`.
+GitHub shows the whole specification as one page, and a reference such as [9.1-2] does not lead to the rule it names;
+search the page for it, brackets included. The [Releases
+page](https://github.com/jdmanring/saxum-specification/releases) has the same text as a web page, with a table of
+contents, a link on every reference, and an index, and as a book in PDF. Both describe this draft, and neither is a
+release of the system. `python3 scripts/publish.py --pdf` makes both in `build/`.
 
 ## How to read it
 
@@ -80,9 +78,9 @@ is private while its public copy is prepared. That copy will have the instructio
 will lead to them. The commits, scripts, and paths that the register cites belong to it, and its commit numbers
 are those of the public copy's cleaned history.
 
-A build waits on [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the packages
-file by file, so that a build that was stopped can go on. No public cache has the finished packages either, so
-a build compiles nearly everything and takes many hours.
+A build waits on [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the packages file by
+file, so that a build that was stopped can go on. No public cache has the finished packages either, so a build compiles
+nearly everything; a full build has not been timed here.
 
 ## What is here
 
@@ -90,7 +88,7 @@ a build compiles nearly everything and takes many hours.
 |---|---|
 | `saxum_system_reference_v0.13.md` | the specification. Nothing else here binds anybody |
 | `rule_register.tsv` | all rules: how strongly each binds, whether it is met, and how that was checked |
-| `rule_gate.tsv` | each rule that is not met, and the one act that clears it. `python3 scripts/docform.py --gate` prints the count |
+| `rule_gate.tsv` | each rule that is not met, the kind of act that clears it, and the line of the text that describes it. `python3 scripts/docform.py --gate` prints the count |
 | [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |

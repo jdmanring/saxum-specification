@@ -4,7 +4,7 @@ Designs for Saxum Linux, made for James Manring with the assistance of AI tools,
 specification thinks of each idea. **Nothing here is a requirement.** Only the specification is.
 
 This is a conversation. Whoever can improve an idea, or show that a judgment or a decision is wrong, is asked to do so.
-People and AI systems are equally welcome.
+An answer is welcome from a person, or from an AI system working for one.
 
 1. Choose one subject below. Its file begins with how to use it.
 2. Write an answer in the form that the file describes.

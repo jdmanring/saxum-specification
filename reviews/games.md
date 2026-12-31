@@ -142,7 +142,7 @@ Games that may be passed on, how each is checked, how they are kept for later, a
 - A game is offered with the evidence for its license ([22.7-10]). Four people who sign each game do not exist,
   so a program checks what a program can, and the evidence is public.
 - The list that counts is `games.tsv`, which comes with this file. It was joined from two lists. `games-README.md`
-  explains it. 
+  explains it.
 
 **What the editor thinks:**
 

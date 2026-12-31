@@ -1,9 +1,8 @@
 # Programs of this repository
 
-Two programs, both written in Python and needing no Python package. Each one checks itself with `--selftest`,
-which plants a fault and requires the program to catch it. Each prints its own usage with `--help`. A flag that is not
-here is refused with a usage line,
-and the program exits 2.
+Two programs, both written in Python and needing no Python package. Each checks itself with `--selftest`, which plants a
+fault and requires the program to catch it, and prints its own usage with `--help`. A flag that is not here is refused
+with a usage line, and the program exits 2.
 
 ## `docform.py`: the specification and its two lists
 
