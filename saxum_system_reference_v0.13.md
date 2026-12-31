@@ -5734,7 +5734,13 @@ built, so no application is confined.
   MUST say that such an addition can do whatever the program can do
 
 Not met ([18.4-4], [18.4-5], [18.4-6]): the desktops start every program with
-all rights of the person.
+all rights of the person. `no_new_privs` is set on `rtkit`
+(site/base/default.nix:12724) and refused on `seatd` (:13007), and on
+nothing a person starts from a menu, and no list declares the programs that
+could not work that way. The previewers, XFCE's `tumbler` and KDE's
+`kdegraphics-thumbnailers`, run with the person's rights and reach the
+network. Nothing in the store's Steam entry says that an addition can do
+what the program can, and no addition is switched off.
 
 **What a terminal shows can come from a stranger**, by a file or from another
 machine.
@@ -5988,9 +5994,13 @@ to connect the two.
   keeps the login screen from appearing MUST be answered by §19.7. Any other
   is for a person to notice, and to answer with a rollback
 
-Not met ([18.7-1], [18.7-2], [18.7-3]): no edition includes the NVIDIA driver,
-and it has not run on hardware. What the system does about a mismatch is
-decided on the first machine that has the card.
+Not met ([18.7-3]): the trial of §19.7 answers a fault that keeps the login
+screen from appearing, and it cannot tell a repeated failure from a single
+one, because it keeps no count of failures ([19.7-29], [19.7-32]). The
+other two carry readings: a driver is a store path of the pinned inputs,
+and a module is built by the kernel's own package set, which no edition
+exercises because none sets `has-nvidia`, and no machine with the card
+has run it.
 
 ### 18.8 Attack surface reduction
 
