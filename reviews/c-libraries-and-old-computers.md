@@ -288,7 +288,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
 - **[3-10]** (met) it MUST be named here, apart from the desktop's compositor. It runs before any user has a session, and the login layer starts it
 - **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private to XFCE. labwc, the other candidate, is not shipped
-- **[3.1-6]** (not checked) the display protocol is a property of the session and MUST follow the same rules. A Wayland session and an X11 session of one desktop can be in one generation
+- **[3.1-6]** (met) the display protocol is a property of the session and MUST follow the same rules. A Wayland session and an X11 session of one desktop can be in one generation
 - **[3.1-10]** (not met) the standalone X server MUST belong to the generation together with its input and video drivers, and §6 governs its access to consoles and devices
 - **[3.2.2-3]** (not met) a setting whose correct value depends on the machine MUST be worked out by the machine itself when it starts, or be part of the machine declaration (§17.9). How many programs are built at once is such a setting. It follows from the processors and the free memory
 - **[8.2-1]** (not met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
@@ -329,7 +329,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[20.5-5]** (checked in part) a start through this entry MUST NOT make a generation CONFIRMED (§19.7). The driver was not tried, and a new system whose screen stays black would become the one that starts by default
 - **[21.7-1]** (not met) a program or a service that this project adds MUST wait to be told of a change, wherever the kernel, the supervisor, or the message bus can tell it. It MUST NOT ask on a timer
 - **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An exception MUST be recorded with its reason
-- **[21.7-3]** (not checked) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
+- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
 - **[21.7-4]** (not met) an index of what is in a person's files MUST be off until the person turns it on. Finding a program, a setting, or a file by its name MUST work without it
 - **[21.7-5]** (met) a service that the desktop can be used without MUST NOT delay the login screen or the desktop. It starts beside them or after them. The audit rules are the one exception, because [18.10.1-2] orders them first
 - **[22.7-8]** (not met) a program that cannot run on this machine's processor MUST NOT be offered, and a person who looks for it MUST be told why

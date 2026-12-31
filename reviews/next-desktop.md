@@ -316,7 +316,7 @@ None.
 - **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read, such as codes and names of fields, the same in every language
 - **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
 - **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
-- **[2.1-24]** (not checked) a person MUST be able to hold back all notices that are not urgent, or those of one program, and to read afterward what was held back
+- **[2.1-24]** (checked in part) a person MUST be able to hold back all notices that are not urgent, or those of one program, and to read afterward what was held back
 - **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private to XFCE. labwc, the other candidate, is not shipped
 - **[3.1-12]** (not met) The system MUST provide all three, by decision of the system owner.
 - **[3.1-13]** (not met) it MUST be recorded which Wayland protocols each part of the edition needs, and which compositors offer them. For one that only xfwl4 offers, the record MUST say what would replace it. Nobody can otherwise say what a different compositor would break
@@ -370,7 +370,7 @@ None.
 - **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
 - **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[21.7-3]** (not checked) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
+- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
 - **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is not thinking of the documents written since
 - **[24.5-14]** (not met) a person MUST be able to return the desktop to the settings of the edition, all of them or one part, without losing a document. The settings that are replaced MUST be kept as a copy
 - **[24.5-15]** (not met) before a program of the desktop replaces a whole arrangement, such as the panel, the keyboard shortcuts, or the screens, the earlier one MUST be kept as a copy. It MUST be possible to bring that back from the text console, because the change can be what made the desktop unusable

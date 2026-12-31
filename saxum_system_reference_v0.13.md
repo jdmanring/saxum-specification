@@ -887,6 +887,13 @@ edition without one does not contain it.
 repaired MUST NOT depend on the session tracker. Such a component MUST NOT
 refuse an action because the tracker is absent.
 
+Not met ([0.9-5]): the runlevel of both desktop editions waits for the session
+tracker. `consolekit2` is ordered before `default`, and `consolekit2-ready`
+fails the boot when the name is never owned, so a ConsoleKit2 that does not
+start leaves the machine with its console and none of its services. The
+console itself is independent: s6-linux-init gives a loginless shell on `tty0`
+before `s6-rc` runs, and the server edition carries no tracker at all.
+
 #### An answer that is only likely
 
 A program that learned from examples gives its answer with a probability. It
