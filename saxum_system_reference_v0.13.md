@@ -9530,7 +9530,7 @@ are still found.
   what happens to the network while this machine restarts
 
 Not met ([25.8-1] to [25.8-4], [25.8-6], [25.8-7]): nothing notices that a
-network network wants a sign-in, and nothing opens its page. The user guide names who
+network wants a sign-in, and nothing opens its page. The user guide names who
 is asked for names and for the time, and how to change both. Nobody has tried
 that on a built system. A real VPN, IPv6, and WPA3 have not been tested.
 Answers are not verified (DNSSEC), and questions are not encrypted.
