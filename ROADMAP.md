@@ -338,8 +338,11 @@ Two paragraphs were also wrong in the text rather than in the system. One
 blamed [1-9], [1-11] and [1-12] for what the class table beside it does not
 name, and those three have a paragraph of their own; it now says what the
 table omits, which is measured boot, directory identity and several people
-on one machine. A blank result beside a not-met rule therefore means its
-paragraph has not been read against the tree yet.
+on one machine. A blank result beside a not-met rule used to mean that its
+paragraph had not been read against the tree yet, and the sweep that began
+with those paragraphs read every one of them: `docform.py` now refuses a row
+that names neither a check nor a reading, so the state that sentence
+described cannot be written down again.
 
 Six readings of the audit rules were wrong in a way that says something
 about the method. Each answered the prose of the paragraph rather than the
