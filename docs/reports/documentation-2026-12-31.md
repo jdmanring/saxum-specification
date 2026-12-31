@@ -66,7 +66,12 @@ what it writes, `scripts/README.md` as the place a failure is explained, and the
 ## What these tests do not cover
 
 - **The four trials of the published page.** A keyboard alone, a screen reader, a telephone, and paper. They are stage
-  4 of [ROADMAP.md](../../ROADMAP.md), and none has been run.
+  4 of [ROADMAP.md](../../ROADMAP.md), and none has been run by a person. Since this record was written, the parts of
+  them a program can see are checked: the skip link is the first thing in the body and shows itself on focus, every
+  drawing and code block scrolls in a container of its own, the book's page numbers and contents are read back after
+  it is written, its tagging is read back too, and the stylesheet may not fit a width to a desktop. What remains is
+  what only a person meets: whether the reading order makes sense, whether a table's headers are read with the cells
+  of a row, whether the type is comfortable at the width of a hand, and whether it prints well.
 - **Whether a page is true.** A reader is given files and asked whether they answer, not whether their claims hold.
   `rule_register.tsv` and the checks in `scripts/` are what judge a claim.
 - **A page that is stale.** The reader cannot see an earlier version, so a page that was right in 0.13 and is wrong now

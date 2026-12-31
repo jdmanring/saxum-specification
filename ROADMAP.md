@@ -7,7 +7,7 @@ This is about the document. The system is built elsewhere and has versions of it
 | 1. One correct text | each requirement is stated once, in the present tense, with a permanent number | finished with 0.9 |
 | 2. Nothing left out | every idea that reached the project, and everything that other specifications do better, is in the text, planned, or turned down with a reason | written, under review |
 | 3. Everything can be found | a register has all rules, a list has all terms, and every document says what it is for | nearly finished |
-| 4. The published form | the web page and the book have been used with a keyboard alone, with a screen reader, on a telephone, and on paper | both are made. A program settles what a program can; no person has run any of the four trials |
+| 4. The published form | the web page and the book have been used with a keyboard alone, with a screen reader, on a telephone, and on paper | both are made. A program settles what a program can, and now reads the book back: its page numbers, its contents, its tagging, and the width the page holds at. No person has run any of the four trials |
 | 5. Checked against the system | every rule has a check that was seen to fail when the rule is broken, and its last result is recorded | begun. The rules the first release waits for come first |
 | 6. Final | reviewers who did not work on the text have read all of it, and no open question is left by accident | not started |
 
@@ -49,6 +49,15 @@ not take it:
   that the printed pages carry their running heads, their page numbers and
   a contents list with a page number for each part. Whoever runs one writes
   what was used and what happened here.
+
+  What a program can settle of these, it now settles: `python3 scripts/publish.py --pdf`
+  reads the book back and reports a page without its number, a contents line
+  leading to a page that does not carry that part, and a book that announces
+  neither its title nor its language. It also refuses a stylesheet that fits a
+  width to a desktop, which is the one thing a stylesheet can say about a
+  telephone. What it cannot say is whether the reading order makes sense, or
+  whether the type is comfortable on paper. Those are a person's, and none has
+  been run.
 - Stage 5, by [rule_register.tsv](rule_register.tsv). Of 1,260 rules, 315 are met, 706 are
   not, 157 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and

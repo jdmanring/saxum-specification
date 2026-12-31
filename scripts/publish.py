@@ -455,9 +455,34 @@ def shape(out):
             for i in (m.start() for m in re.finditer(r"<table\b", out)) if not scroll.search(out[:i][-60:])]
     # A code block and a drawing carry their own overflow on screen; in print they must not, and that is the
     # one place the rule is allowed to say otherwise.
+    bad += narrow(css)
     on_screen = css.partition("@media print")[0]
     bad += [f"a {sel} element has no rule of its own that scrolls" for sel in ("pre", "figure")
             if not re.search(r"(?<![\w.-])%s\{[^}]*overflow" % sel, on_screen)]
+    return bad
+
+
+def narrow(css):
+    """-> findings. The page holds at the width of a hand, so far as a stylesheet can say.
+
+    THE TELEPHONE TRIAL IS A PERSON'S, and no program here replaces it: nobody has opened this page at the width of
+    a hand and read it. What a program can see is the class of defect that makes that reading impossible, which is
+    a width fitted to a desktop. A layout that only narrows because its container is allowed to shrink holds; a
+    width in pixels does not, and it is invisible until somebody opens the page on a telephone.
+    """
+    bad = []
+    for rule in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
+        selector = rule.group(1).strip().rsplit(chr(10), 1)[-1].strip()
+        for value in re.findall(r"(?:^|;)\s*(?:min-)?width:\s*([\d.]+)(px|pt|rem|em|cm|in)", rule.group(2)):
+            amount, unit = float(value[0]), value[1]
+            rem = {"px": amount / 16, "pt": amount / 12, "rem": amount, "em": amount,
+                   "cm": amount / 0.423, "in": amount * 6.25}[unit]
+            if rem > 24:
+                bad.append("the rule for %s fits its width at %s%s, which no hand-width screen can show"
+                           % (selector or "the page", value[0], unit))
+    # The two-column layout is the only thing that cannot narrow, so it must be the one that a media query adds.
+    if re.search(r"(?<![\w.-])body\{[^{}]*grid-template-columns", css.split("@media")[0]):
+        bad.append("the two-column layout is declared outside a media query, so a narrow screen gets it too")
     return bad
 
 
@@ -603,6 +628,17 @@ def selftest():
             (good_info, good_cat, "Document\n  Div\n    P (block)\n", "no heading of the book is marked")):
         got = " ".join(metadata_findings(info, cat, struct))
         assert wanted in got, (wanted, metadata_findings(info, cat, struct))
+    # The page must hold at the width of a hand. A width fitted to a desktop is what breaks that, and it is the
+    # one part of the telephone trial a program can see.
+    assert narrow(out.split("</style>")[0]) == [], narrow(out.split("</style>")[0])
+    # Each arm names the number it planted. An earlier version accepted any finding at all, so it would have passed
+    # while the check was firing for some other reason.
+    for plant, with_this, number in (("max-width:52rem", "width:900px", "900px"),
+                                     ("min-width:0", "min-width:60rem", "60rem")):
+        broken = out.split("</style>")[0].replace(plant, with_this, 1)
+        assert broken != out.split("</style>")[0], "the arm planted nothing: " + plant
+        said = " ".join(narrow(broken))
+        assert number in said and "no hand-width" in said, (plant, narrow(broken))
     print("publish: selftest passed")
 
 
