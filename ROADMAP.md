@@ -24,14 +24,14 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 306 are met, 718 are
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 309 are met, 715 are
   not, 153 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 718, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 715, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -42,12 +42,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 272 | waits for it |
+| a package or service this project writes and gets wrong | 269 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 406 rules stand between the text and a first release, and 312 can wait
+So 403 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 95 results dated 2026-12-30:
-29 met, 63 checked in part, and 3 not met. Five rules moved to not met
+that keeps this document. The register holds 98 results dated 2026-12-30:
+32 met, 63 checked in part, and 3 not met. Five rules moved to not met
 because a reading found the system wrong, and all five are met or back in
 part now that the implementation tree has fixed them. Of the 82 rules left
 not checked, 57 are reviews held at each change or release, and 25 are
@@ -100,6 +100,14 @@ adds, `saxum-status` still emits none of the fields §9.2 names, no logger
 keeps more than its rotations, `saxum-update` still reads Nix's English in
 three places, and LATENT is a state nothing shows.
 
+The per-user tree was re-read for the same reason, and three more rules
+left the gate with it: [6.3-1], [6.3-4] and [6.3-7]. The tree is one
+template made at build time whose only argument is the account number,
+each person's directory is made and given to them before their tree
+starts, the entries are reconciled against the list of accounts, and no
+session script starts the audio daemons itself. The paragraphs that said
+one tree was written by hand for the first person are gone.
+
 ### The faults in what exists
 
 Five faults were found by reading the tree against the rules and filed with
@@ -107,9 +115,9 @@ the implementation session on 2026-12-30. All five are repaired there, and
 each was checked here before its rule was recorded:
 
 - a clock jump is written to `/var/log/clock-jumps`, and `saxum-logs`
-  merges the logs across it ([3.8-10]). One defect remains: the wrapper of
-  that command passes a literal `$` to the merge in place of its arguments,
-  so the per-service form its own page documents prints nothing
+  merges the logs across it ([3.8-10]). Its wrapper hands the merge the
+  names it was given, and a named service with no log is reported rather
+  than read as one that logged nothing
 - `-4` stays off the chronyd line with its reason written where the line
   is, because the time source also answers with an IPv6 address ([23.2-13],
   checked in part: the comparison with each author's unit file is not done)
@@ -125,14 +133,13 @@ Three of the repairs ship a test that needs no machine, and each was run
 here with its selftest arm: the merge over a log tree with eleven readings,
 the readiness check and the login screen against a bus that never answers,
 at once or late, and the sleep hooks over a directory of hooks that record
-what they were called with. No fault found by reading is open, except the argument
-forwarding of that one command.
+what they were called with. No fault found by reading is open.
 
 ### One machine, built and started
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 272 rules, is cleared with it, as are the
+or service this project writes, 269 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 94 rules

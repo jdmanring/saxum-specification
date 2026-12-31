@@ -3218,17 +3218,11 @@ Not chosen: a node for each of the first numbers of the range, made with
 folder that was left behind, so no count of first numbers is sure to reach it.
 Each number without an account would also be a service that is down on purpose.
 
-Not met ([6.3-1], [6.3-7]): one tree is written by hand, for the first person.
-A second one can log in and has no audio.
-
 Many sound cards can be opened by one program at a time. Where two people have a
 tree, both start at boot and try the card. When they do so at the same moment,
 one of them can be left without sound, and while one person plays, the other
 cannot open the card. [25.3-19] decides whose it is, so the tree of a second
 person needs that rule first.
-
-Not met ([6.3-4]): there is one directory, for account 1000. A second person,
-or a first one with another number, has none.
 
 #### Discovery contract
 
