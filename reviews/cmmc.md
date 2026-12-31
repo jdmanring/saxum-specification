@@ -254,7 +254,7 @@ None.
 - **[18.10-22]** (not met) a program that a person starts MUST NOT be able to become root, or to act as a trusted user of the Nix daemon (§18.2), without that person giving a password or a second factor. A deployment that allows it MUST declare it, and the report below MUST show it. While a password is remembered, a program in the same terminal can use it
 - **[18.10-23]** (not met) in that form each requirement MUST carry the number that NIST gives it, with the revision, and each result the time at which it was read
 - **[18.10-29]** (not met) it MUST be able to require it for unlocking the screen and for `doas` too
-- **[18.10-33]** (not checked) it MUST NOT be possible to turn this on before a second key, or a recovery code, has opened a login on this machine once. Whoever loses the only key is locked out
+- **[18.10-33]** (met) it MUST NOT be possible to turn this on before a second key, or a recovery code, has opened a login on this machine once. Whoever loses the only key is locked out
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[18.10.1-2]** (met) the audit rules MUST be loaded at boot, before anyone can log in. Some of what they watch happens before the first session
 - **[18.10.1-5]** (not met) these events MUST be recorded: a login and a failed one, the use of `doas`, a change of an account or a group, a mount, and the start and stop of auditing itself. Each record says what, when, where, from which source, with what outcome, and by whom

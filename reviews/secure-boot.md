@@ -269,7 +269,7 @@ None.
 - **[18.3-43]** (not met) the private half of the emergency key MUST NOT be on a machine that is ever connected to a network
 - **[18.3-44]** (not met) a system that reads such a message MUST stop accepting what the withdrawn key signed, and MUST accept the key that the message names in its place. It MUST tell the person, and MUST name the installed packages that only the withdrawn key vouches for
 - **[18.3-45]** (not met) before each release a withdrawal MUST be carried out with test keys, and then an update that only the new key has signed. One of the machines in this test MUST receive only the second of two messages
-- **[18.10-6]** (not checked) the project's build machines MUST NOT hold an owner's key
+- **[18.10-6]** (checked in part) the project's build machines MUST NOT hold an owner's key
 - **[18.10-7]** (not met) it MUST be possible to stop an older generation with a known flaw from booting, even while its files are still in the store
 - **[18.10-9]** (not met) one command MUST report every row of the table of postures above and of the table in §18.10.1 for the running machine: what is declared, what is in force, and where the two differ. A value that was not read MUST be shown as unknown and never as good
 - **[18.10-10]** (not met) it MUST say what the machine started: the generation, the signed boot file with its digest and who signed it, whether the signature is valid now and the stored hash is right now, the kernel, and the initramfs
