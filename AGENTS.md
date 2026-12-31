@@ -25,6 +25,7 @@ documents here are judgments, measurements, and notes.
 | whether it is met | the same number in `rule_register.tsv` |
 | what is known not to work yet | `python3 scripts/docform.py --unmet` |
 | what nobody has checked yet | "not checked" in the third column of `rule_register.tsv`. Do not call it working |
+| what the first release waits for | `python3 scripts/docform.py --gate`, read from `rule_gate.tsv` |
 | an idea, such as IBP-2 | search `reviews/` for the number; its part says what became of it |
 | why something was turned down | "Not chosen" in the section, and `reviews/` |
 | where a claim comes from | `reference/sources.md` |

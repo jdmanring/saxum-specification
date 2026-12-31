@@ -8,50 +8,54 @@ This is about the document. The system is built elsewhere and has versions of it
 | 2. Nothing left out | every idea that reached the project, and everything that other specifications do better, is in the text, planned, or turned down with a reason | written, under review |
 | 3. Everything can be found | a register has all rules, a list has all terms, and every document says what it is for | nearly finished |
 | 4. The published form | the web page and the book have been used with a keyboard alone, with a screen reader, on a telephone, and on paper | both are made. The trials are open |
-| 5. Checked against the system | every rule has a check that was seen to fail when the rule is broken, and its last result is recorded | begun. The rules that the first release needs come first |
+| 5. Checked against the system | every rule has a check that was seen to fail when the rule is broken, and its last result is recorded | begun. The rules the first release waits for come first |
 | 6. Final | reviewers who did not work on the text have read all of it, and no open question is left by accident | not started |
 
 What each stage rests on today, so that a reader can test the claim and
 not take it:
 
 - Stages 1 and 3, by `scripts/docform.py`. It reports a rule with no
-  number, a number used twice, a term defined in two places, and a
-  register that no longer matches the text.
+  number, a number used twice, a term defined in two places, a register
+  that no longer matches the text, and a gate that no longer covers every
+  rule not met.
 - Stage 2, by `scripts/docform.py --unmet` for what is required and not
   true yet, and by hand for what was turned down, which `reviews/` holds.
 - Stage 4, by `python3 scripts/publish.py`, which writes the page and
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 277 are met, 723 are
-  not, 130 have been checked in part, and 129 have not been checked.
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 278 are met, 723 are
+  not, 130 have been checked in part, and 128 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
-## Why the 723 are not met
+## What the first release waits for
 
-Each rule the register marks not met stands under a paragraph of the
-specification that says what is missing. Read that way, they fall into
-eight causes, and each cause is a piece of work rather than a rule:
+`rule_gate.tsv` stands every rule the text marks not met, all 723, in the
+one act that clears it. `python3 scripts/docform.py --gate` prints them,
+by act. Each row cites the line of the paragraph its act was read from, so
+a reader can check it.
 
-| what clears it | rules |
-|---|---|
-| one machine built and started | 274 |
-| the first release, built twice and signed | 76 |
-| a second machine, a graphics card, and what only hardware shows | 64 |
-| a package this project writes and gets wrong | 64 |
-| the earlier inner life that a step carries forward | 47 |
-| what another project decides or builds | 32 |
-| nothing started yet | 164 |
-| the words of the text itself | 2 |
+| the act that clears it | rules | the release |
+|---|---|---|
+| one machine built and started | 16 | waits for it |
+| the first release, built twice and signed | 94 | waits for it |
+| what only the maintainer's own machine shows | 24 | waits for it |
+| a package or service this project writes and gets wrong | 275 | waits for it |
+| the words of the text itself | 2 | waits for it |
+| a second machine, or a card the maintainer does not have | 7 | can wait past it |
+| what another project decides or builds | 12 | can wait past it |
+| nothing started yet | 293 | can wait past it |
 
-The first two are the same work: a machine that starts is what a release
-is signed from. A rule in the fourth row is not a missing feature but a
-fault in what exists, and it is the only row that a reader who is not
-building this can act on now.
+So 411 rules stand between the text and a first release, and 312 can wait
+past it without holding it back. The first two rows are one work: a machine
+that starts is what a release is signed from. The fourth row is not a
+missing feature but a fault in what exists, and it is the one row a reader
+who is not building this can act on now.
 
-This is a reading of the text, not a measurement, and no program keeps it
-current: a new rule with no paragraph of its own would go into no row.
+The acts are a reading of the text. A program checks that every rule not
+met stands in exactly one act and that the line it cites names it; it cannot
+check that the reading is the right one.
 
 ## What is left, in the order it is done
 
@@ -59,17 +63,13 @@ Each piece below names the work, what it needs, and whose act it is. The
 order is not the order of importance but the order in which one piece
 makes the next smaller.
 
-### The set that 1.0 needs
+### The words of the text: 2 rules
 
-723 rules are not met and most of them do not stand in the way of a first
-release. Stage 5 says the rules that the first release needs come first,
-and that set has never been written down. Until it is, every list of what
-is left is unbounded, and a reader cannot tell a rule that waits for the
-machine from one that waits for nothing.
-
-This is the one decision in the plan that is not technical. It ends as a
-list of rule numbers in this file. Every rule not on that list stands
-deferred with a reason, and stops being counted as work in progress.
+Two rules became not met in the last pass and are wrong in the words rather
+than in the system. [9-19] rests on fifteen statements that say "every
+service" where the population differs, and [18.1-2] on a row of the first
+table that has no counterpart in the second. The act is an edit to the
+specification, and the row leaves the gate with it.
 
 ### The desk work: 52 rules
 
@@ -86,14 +86,6 @@ Each ends in one of three ways: as passed, as checked in part with what
 the run did not cover, or as not met with a paragraph beside the rule. A
 reading that finds the system wrong does not clear a row. It moves the
 row to not met and files the fault under the next heading.
-
-### The words of the text: 2 rules
-
-Two rules that became not met in the last pass are wrong in the words
-rather than in the system. [9-19] rests on fifteen statements that say
-"every service" where the population differs, and [18.1-2] on a row of
-the first table that has no counterpart in the second. The act is an edit
-to the specification, and the row closes with it.
 
 ### The faults in what exists
 
@@ -112,13 +104,14 @@ They are the ones a reader can act on without building anything:
   `substituters`; only the deferral beside it says the cache has no
   address
 
-### One machine, built and started: 274 rules
+### One machine, built and started
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
-act is the implementation session. This is the largest single cause, and
-everything after it depends on it.
+act is the implementation session. Everything that is a fault in a package
+or service this project writes, 275 rules, is cleared with it, as are the
+16 that only a started machine can show.
 
-### The first release, built twice and signed: 76 rules
+### The first release, built twice and signed: 94 rules
 
 Needs the machine above, and a second build of the same paths for
 [18.3-27]. It is the same work as the machine, seen from the other end.

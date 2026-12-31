@@ -9,6 +9,7 @@
     docform.py --unmet       print what the system does not fulfill, with the rule
     docform.py --terms       write Appendix E, the list of terms, from the text
     docform.py --register    write rule_register.tsv, the list of rules, from the text
+    docform.py --gate        print what the first release waits for, by cause
     docform.py --selftest    check this script
 
 A RULE is a list item or a paragraph that stands under **Rule:** or **Rules:**, or
@@ -25,6 +26,12 @@ THE REGISTER has four columns that this script writes and two that people write,
 rule that is not marked "not met" a result is empty, starts with "passed", or
 starts with "part". A commit hash that a result cites must be an ancestor of
 the published history, unless the name of another project stands before it.
+
+THE GATE, rule_gate.tsv, stands every rule the text marks not met in one cause,
+the act that clears it. A cause is "gate" when the first release waits for the
+rule and "deferred" when it can wait past it. A row cites the line of the
+paragraph the cause was read from, so a reader can check it, and the claim of
+the gate is that no rule is met without it.
 
 WHAT THIS DOES NOT SEE. It cannot tell that a rule was changed so much that it
 is another rule and needs a new number. A key word in a table row has no number
@@ -282,6 +289,92 @@ def register_findings(text, path, history=None):
     return out
 
 
+# rule_gate.tsv sorts every rule the text marks not met into the act that clears it.
+# A cause of the first kind the release waits for; of the second it can wait past.
+GATE_CAUSES = ("one machine built and started", "the first release, built twice and signed",
+               "what only the maintainer's own machine shows", "a package or service this project "
+               "writes and gets wrong", "the words of the text itself")
+DEFERRED_CAUSES = ("a second machine, or a card the maintainer does not have",
+                   "what another project decides or builds", "nothing started yet")
+GATE_COLUMNS = ["rule", "scope", "cause", "where"]
+
+
+def gate_findings(text, root):
+    """Every rule the text marks not met stands in one act, and cites the line it was read from."""
+    path = root / "rule_gate.tsv"
+    if not path.exists():
+        return ["GATE       rule_gate.tsv is not here, so no rule stands in an act"]
+    rows = path.read_text(encoding="utf-8").split("\n")
+    if rows[0].split("\t") != GATE_COLUMNS:
+        return ["GATE       rule_gate.tsv must begin with " + " and ".join(GATE_COLUMNS)]
+    reg = (root / REGISTER).read_text(encoding="utf-8").split("\n")[1:]
+    every = [r for r in (x.split("\t") for x in reg) if len(r) == 6]
+    known = {r[0] for r in every}
+    open_ = {r[0] for r in every if r[2] == "not met"}
+    # A "Not met (...)" list wraps past one line, so the rules come from the parser.
+    named_at = {line: named(where) for where, _, line in unmet(text)}
+    out, seen = [], set()
+    for row in rows[1:]:
+        if not row.strip():
+            continue
+        parts = row.split("\t")
+        if len(parts) != 4:
+            out.append(f"GATE       {parts[0]}: a row with {len(parts)} places, not 4")
+            continue
+        num, scope, cause, where = parts
+        if num in seen:
+            out.append(f"GATE       [{num}] stands in an act twice")
+        seen.add(num)
+        if num not in known:
+            out.append(f"GATE       [{num}] is no rule of the register")
+        elif num not in open_:
+            out.append(f"GATE       [{num}] is not met, so it stands in no act: "
+                       f"run docform.py --register")
+        if cause not in GATE_CAUSES + DEFERRED_CAUSES:
+            out.append(f"GATE       [{num}] waits for something that is not one of the eight: {cause}")
+        elif scope != ("gate" if cause in GATE_CAUSES else "deferred"):
+            out.append(f"GATE       [{num}] is {scope} where its cause is "
+                       f"{'gate' if cause in GATE_CAUSES else 'deferred'}")
+        if not where.isdigit() or num not in named_at.get(int(where), []):
+            out.append(f"GATE       [{num}] says it was read at line {where}, which does not name it")
+    for num in sorted(open_ - seen):
+        out.append(f"GATE       [{num}] is not met and stands in no act")
+    return out
+
+
+def prune_gate(root):
+    """A rule that is no longer not met drops out of the act it stood in."""
+    path, reg = root / "rule_gate.tsv", root / REGISTER
+    if not path.exists() or not reg.exists():
+        return
+    open_ = {r[0] for r in (x.split("\t") for x in reg.read_text(encoding="utf-8").split("\n")[1:])
+             if len(r) == 6 and r[2] == "not met"}
+    keep = [row for row in path.read_text(encoding="utf-8").split("\n")[1:]
+            if row.strip() and row.split("\t")[0] in open_]
+    path.write_text("\t".join(GATE_COLUMNS) + "\n" + "".join(r + "\n" for r in keep), encoding="utf-8")
+
+
+def gate_report(root):
+    """What the release waits for, and what can wait past it, by act."""
+    gate = {}
+    for row in (root / "rule_gate.tsv").read_text(encoding="utf-8").split("\n")[1:]:
+        if row.strip():
+            num, scope, cause, where = row.split("\t")
+            gate[num] = (scope, cause, where)
+    reg = (root / REGISTER).read_text(encoding="utf-8").split("\n")[1:]
+    left = {r[0]: r[2] for r in (x.split("\t") for x in reg) if len(r) == 6}
+    for scope, title in (("gate", "The release waits for these"),
+                         ("deferred", "These can wait past the release")):
+        rows = [n for n, (s, _, _) in gate.items() if s == scope and left.get(n) != "met"]
+        print(f"\n{title}: {len(rows)} rules")
+        for cause in (GATE_CAUSES if scope == "gate" else DEFERRED_CAUSES):
+            nums = sorted(n for n in rows if gate[n][1] == cause)
+            if nums:
+                print(f"\n  {cause} ({len(nums)})")
+                for n in nums:
+                    print(f"    [{n}] {left.get(n, '?')}, line {gate[n][2]}")
+
+
 def number_findings(text, before=""):
     """Rules without a number, with a wrong, doubled, retired or lost one."""
     out, live, gone = [], set(), retired(text)
@@ -476,7 +569,7 @@ def form(root):
     text = doc.read_text(encoding="utf-8")
     return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
             + register_findings(text, root / REGISTER, in_history) + example_findings(text)
-            + component_findings(text))
+            + component_findings(text) + gate_findings(text, root))
 
 
 def selftest():
@@ -556,14 +649,43 @@ def selftest():
     assert component_names(part + "Text.\n") == ["a", "b", "c"]
     assert component_rows(part + "| a | OMITTED |\n| b | OMITTED |\n| b | N/A |\n") == [
         "PARTS     `b` has 2 rows in the table of §25.1", "PARTS     `c` has 0 rows in the table of §25.1"]
+    # The gate stands every not-met rule in one act, and a row must cite a paragraph
+    # that names it: a wrong line, a wrong scope and a stale row are each caught.
+    small = ("## 0. Kernel\n\n**Rules:**\n\n- [0-1] a system MUST have one thing\n\n"
+             "Not met ([0-1]): it MUST have a third.\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        root.joinpath(REGISTER).write_text(register(small), encoding="utf-8")
+        gate = root / "rule_gate.tsv"
+        good = "\t".join(GATE_COLUMNS) + "\n0-1\tgate\t" + GATE_CAUSES[0] + "\t7\n"
+        gate.write_text(good, encoding="utf-8")
+        assert gate_findings(small, root) == [], gate_findings(small, root)
+        gate.write_text(good.replace("\t7\n", "\t1\n"), encoding="utf-8")
+        assert "line 1, which does not name it" in " ".join(gate_findings(small, root))
+        gate.write_text(good.replace("gate", "deferred"), encoding="utf-8")
+        assert "is deferred where its cause is gate" in " ".join(gate_findings(small, root))
+        gate.write_text(good.replace(GATE_CAUSES[0], "a new machine"), encoding="utf-8")
+        assert "not one of the eight" in " ".join(gate_findings(small, root))
+        gate.write_text(good.replace("0-1\tgate", "9-9\tgate"), encoding="utf-8")
+        assert "is no rule of the register" in " ".join(gate_findings(small, root))
+        gate.write_text(good + good.split("\n", 1)[1], encoding="utf-8")
+        assert "stands in an act twice" in " ".join(gate_findings(small, root))
+        gate.write_text("\t".join(GATE_COLUMNS) + "\n", encoding="utf-8")
+        assert "is not met and stands in no act" in " ".join(gate_findings(small, root))
+        gate.unlink()
+        assert "is not here" in gate_findings(small, root)[0]
+        # A rule that stops being not met leaves the act, and --register does that.
+        gate.write_text(good, encoding="utf-8")
+        prune_gate(root)
+        assert gate.read_text(encoding="utf-8").count("0-1") == 1
     print("docform: selftest passed")
 
 
 def main():
     unknown = [a for a in sys.argv[1:] if a not in ("--selftest", "--rules", "--unmet", "--number",
-                                                "--terms", "--register")]
+                                                "--terms", "--register", "--gate")]
     if unknown or len(sys.argv) > 2:
-        print("usage: docform.py [--selftest | --rules | --unmet | --number | --terms | --register]\n"
+        print("usage: docform.py [--selftest | --rules | --unmet | --number | --terms | --register | --gate]\n"
               f"unrecognised argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
         return 2
     if "--selftest" in sys.argv:
@@ -585,9 +707,13 @@ def main():
         path = ROOT / REGISTER
         path.write_text(register(text, path.read_text(encoding="utf-8") if path.exists() else ""),
                         encoding="utf-8")
+        prune_gate(ROOT)
         return 0
     if "--number" in sys.argv:
         doc.write_text(number(text, committed(ROOT)), encoding="utf-8")
+        return 0
+    if "--gate" in sys.argv:
+        gate_report(ROOT)
         return 0
     found = form(ROOT)
     if not PARTS.exists():
