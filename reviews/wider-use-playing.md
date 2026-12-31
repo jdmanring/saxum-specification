@@ -1,6 +1,6 @@
 # The wider use of Saxum: games, and playing together
 
-`wider-use-playing.md`, made on 2026-12-31 from draft 0.13 of the specification.
+`wider-use-playing.md`, made on 2026-12-31 from draft 0.14 of the specification.
 
 ## How to use this file
 

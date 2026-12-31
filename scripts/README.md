@@ -37,5 +37,5 @@ Nix fetches it from its cache, and the program says so. The figures it draws, an
 belongs under, are in `figures/README.md`.
 
 `build/` holds the page and the book as they were last made here. Neither is
-the text: the text is `saxum_system_reference_v0.13.md`, and a copy in `build/` that
+the text: the text is `saxum_system_reference_v0.14.md`, and a copy in `build/` that
 disagrees with it is stale.

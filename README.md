@@ -9,7 +9,7 @@ goes wrong is undone by starting one of them (section 19.7).
 [![License: CC BY-SA 4.0](https://img.shields.io/github/license/jdmanring/saxum-specification.svg)](LICENSING.md)
 
 This repository says what the system has to be, and why. **There is no release yet**, and nothing has run on real
-hardware; this is draft 0.13 of the text. The system is developed by one person, James Manring, with the assistance of
+hardware; this is draft 0.14 of the text. The system is developed by one person, James Manring, with the assistance of
 AI tools. The first release of the system will be an alpha for developers. The goal is a desktop that would replace
 Windows or macOS without asking the person to adapt (section 22.9).
 
@@ -24,7 +24,7 @@ refuses; section 18.12 has the rules.
 
 | you want to | read |
 |---|---|
-| know what the system is | the opening of [`saxum_system_reference_v0.13.md`](saxum_system_reference_v0.13.md), then sections 1 to 3 |
+| know what the system is | the opening of [`saxum_system_reference_v0.14.md`](saxum_system_reference_v0.14.md), then sections 1 to 3 |
 | know whether it is for you | sections 1, 11, and 14 |
 | see where the checks stand | stage 5 in [`ROADMAP.md`](ROADMAP.md), then [`rule_register.tsv`](rule_register.tsv) |
 | get the source of the system | not yet, see [The source](#the-source) |
@@ -86,7 +86,7 @@ nearly everything; a full build has not been timed here.
 
 | file or directory | what it is |
 |---|---|
-| `saxum_system_reference_v0.13.md` | the specification. Nothing else here binds anybody |
+| `saxum_system_reference_v0.14.md` | the specification. Nothing else here binds anybody |
 | `rule_register.tsv` | all rules: how strongly each binds, whether it is met, and how that was checked |
 | `rule_gate.tsv` | each rule that is not met, the kind of act that clears it, and the line of the text that describes it. `python3 scripts/docform.py --gate` prints the count |
 | [`SECTIONS.md`](SECTIONS.md) | which subject belongs in which section, and where each fixed list of names is defined |

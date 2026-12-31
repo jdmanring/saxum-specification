@@ -2,9 +2,9 @@
 
 ## Version
 
-Draft 0.13
+Draft 0.14
 
-- **replaces**: version 0.12
+- **replaces**: version 0.13
 - **editor**: James Manring
 - **source**: <https://github.com/jdmanring/saxum-specification>
 - **license**: the text is under CC BY-SA 4.0
@@ -206,6 +206,25 @@ This block is the only place in the document that lists them. The versions the
 system is built from are set by the implementation's flake, and that is the
 authority: when it moves one of them, the statements that depend on it are
 checked against the new release and this block follows.
+
+## Changes in 0.14
+
+Five rules are new. [6.3-7] makes the per-user tree one definition, made at
+build time and the same for every person. [7.1-4] holds a component this text
+lists to what the list says it does, on the edition that carries it. [18.7-1]
+to [18.7-3] pin a driver for a generation, build a module against one named
+kernel, and say what answers a driver that fails once the system has started.
+[6.3-6] is retired into [6.3-7]: it asked for a tree for each of the first
+account numbers, and the number of a new person can lie above any such count.
+
+Seven rules left a population to the reader and now say which they mean, as
+[9-19] requires: [0.7-6], [0.7-25], [0.7-36], [0.7-37], [6.5-7], [23.8-4] and
+[25.6-9].
+
+The rules that are not met now stand in the act that clears each of them, in
+`rule_gate.tsv`, and every one was read against the implementation with the
+result recorded in `rule_register.tsv`. `ROADMAP.md` counts them and says
+which hold the first release.
 
 ## Changes in 0.13
 

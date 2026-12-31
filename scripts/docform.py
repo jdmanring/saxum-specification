@@ -45,7 +45,7 @@ import sys
 import tempfile
 
 # The one place a new version is named. Every script takes it from here.
-VERSION = "0.13"
+VERSION = "0.14"
 DEFAULT = f"saxum_system_reference_v{VERSION}.md"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

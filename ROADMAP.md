@@ -427,12 +427,16 @@ the next version.
 
 ## The version numbers
 
-A version number names one text. `draft-0.13` is commit 9113d88, which the tag and the release of that name
-carry: the page and the book on the release are the two files that commit builds.
+A version number names one text. `draft-0.13` is commit 9113d88, and the tag
+and the release of that name carry the page and the book that commit builds.
+0.13 is closed: it is not edited again, and a reader who cites it cites that
+commit.
 
-The text here is past it. 153 commits and 465 changed lines of the specification stand between that commit and
-the tree this file is in, so a reader who cites 0.13 is citing the tag, and what is here is the next edition.
+The text here is 0.14, and what it changes was measured rather than promised.
+It is a correction edition: five rules are new, one is retired, and seven now
+say which population they mean. `saxum_system_reference_v0.14.md` lists them
+under "Changes in 0.14", and `rule_register.tsv` holds the state of each.
 
-That edition is 0.14, and it is published under its own number rather than added to this one. What it changes is
-chosen before the text moves: `python3 scripts/docform.py --unmet` prints the 706 rules that are not met, and
-an edition that promised all of them would be the unbounded work that stalled before.
+An edition that promised all 706 rules that are not met would be the unbounded
+work that stalled before. `python3 scripts/docform.py --unmet` prints them;
+`--gate` prints the subset that holds a first release.

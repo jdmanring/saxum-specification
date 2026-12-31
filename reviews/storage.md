@@ -1,6 +1,6 @@
 # Storage
 
-`storage.md`, made on 2026-12-31 from draft 0.13 of the specification.
+`storage.md`, made on 2026-12-31 from draft 0.14 of the specification.
 
 ## How to use this file
 

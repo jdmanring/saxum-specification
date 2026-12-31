@@ -1,7 +1,7 @@
 # For an AI agent that helps somebody with this repository
 
 This is the specification of Saxum Linux: text in one file,
-`saxum_system_reference_v0.13.md`, and two small programs that check it.
+`saxum_system_reference_v0.14.md`, and two small programs that check it.
 The system itself is not here. Only the specification binds; the other
 documents here are judgments, measurements, and notes.
 
