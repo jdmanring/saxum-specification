@@ -732,7 +732,7 @@ service therefore needs no readiness declaration from it.
   whole system
 - [0.7-35] the report MUST be a fault object (§26). Who may act on a running
   service is decided by §9, not by this field
-- [0.7-37] the system MUST declare a number of deaths and a time. A service
+- [0.7-37] the system MUST declare several deaths and a time. A service
   that dies more than that within that time MUST be reported as a fault,
   also when it has no restart policy and is started again each time
 

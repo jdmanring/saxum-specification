@@ -59,7 +59,7 @@ rule	strength	state	check	result	text
 0.7-33	MUST	not met			every service of the compiled graph ([9-19]) MUST have a recovery disposition. A service that declares none gets the system's, which is itself declared
 0.7-34	MUST	not met			the action is one of two: remain down, or pass the failure to a wider scope, which acts on it under its own disposition. The failure record MUST go with it. A wider scope is a named set of services that is declared when the system is built, such as everything that serves a session, or the whole system
 0.7-35	MUST	not met			the report MUST be a fault object (§26). Who may act on a running service is decided by §9, not by this field
-0.7-37	MUST	not met			the system MUST declare a number of deaths and a time. A service that dies more than that within that time MUST be reported as a fault, also when it has no restart policy and is started again each time
+0.7-37	MUST	not met			the system MUST declare several deaths and a time. A service that dies more than that within that time MUST be reported as a fault, also when it has no restart policy and is started again each time
 0.8-1	MUST	not checked	compare a running system with its definition		configuration MUST NOT be changed in place
 0.8-2	MUST	met	read bin/activate in SixOS 26c564b4b	passed 2026-12-26: read at 320e0fc3: it takes a whole generation	a part of a system MUST NOT be updated alone
 0.8-3	MUST	not checked	read bin/activate in SixOS 26c564b4b		its structure MUST NOT change at runtime
