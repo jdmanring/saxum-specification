@@ -3913,6 +3913,10 @@ MUST say which:
 - **the supervised set**: what has a supervisor. It includes the init system's
   own services, which no database defines
 
+Not met ([9-19]): fifteen statements say "every service" and three name which
+population they mean. Seven are about the compiled graph and six about the
+supervised set, and each of the twelve leaves the reader to work it out.
+
 **Rule:**
 
 [9-20] At least one route MUST list the whole supervised set and mark the
