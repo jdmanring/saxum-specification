@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 154 results dated 2026-12-30:
-32 met, 64 checked in part, and 58 not met. The 58 are paragraphs read
+that keeps this document. The register holds 157 results dated 2026-12-30:
+32 met, 64 checked in part, and 61 not met. The 61 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the 82 rules left
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Fifty-eight further paragraphs were read against the tree and stand.
+Sixty-one further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -142,8 +142,13 @@ overrides none of it, so the disturbed set, the refusal when the two databases
 disagree, the report of configuration that changed with no service, and the
 list of parts that cannot be exchanged are all absent. The one thing kept
 across an activation is the escalation program, and it reads its policy
-through a link into the new generation rather than a copy. The C-library
-rules were read last: one script reads a built system's closure and no build
+through a link into the new generation rather than a copy. The service model
+stands too: one service is marked essential, and it is the device manager,
+whose own definition by SixOS marks it while its after list names the two
+mounts and the oneshot that makes the paths for foreign programs rather than
+being named by it; no capability is declared, so four services name ConsoleKit
+rather than what they need from it; and no role field exists at all. The
+C-library rules were read last: one script reads a built system's closure and no build
 runs it, it reads one program at a time so two libraries in one process is
 invisible to it, and the boot and shutdown scripts run with the dynamic
 `bash` and `s6-linux-init`. Its negative control now fails with the reason
