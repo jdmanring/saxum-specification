@@ -113,12 +113,21 @@ or service this project writes, 277 rules, is cleared with it, as are the
 Needs the machine above, and a second build of the same paths for
 [18.3-27]. It is the same work as the machine, seen from the other end.
 
-### The reviews that a run cannot close: 57 rules
+### The reviews that a run cannot close: 63 rules
 
-Their check is a review at each change or release. These are not backlog
-and cannot be finished: they hold for as long as the project makes
-releases. The only task the plan has for them is to say where the review
-is recorded, so that a reader can find the last one.
+Their check is a review, at each change or at each release: 48 read the
+document when it changes and 15 read what is published when a release is
+made. These are not backlog and cannot be finished, because they hold for
+as long as the project makes releases. Six of them are not met, and the
+paragraph that names each says what the review found.
+
+The last review of each is kept where every other result is kept, in the
+result column of `rule_register.tsv`, with the day it ran and what it
+read. A review writes its row and leaves it there: `docform.py --register`
+writes every row again from the document and carries `check` and `result`
+across from the file it is replacing.
+Nothing gates these rows, because a check that demanded a dated review
+for a rule nobody has reviewed yet could only be red.
 
 ### Not in this plan
 
