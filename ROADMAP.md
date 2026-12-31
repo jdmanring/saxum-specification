@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 215 results dated 2026-12-30:
-33 met, 65 checked in part, and 117 not met. The 117 are paragraphs read
+that keeps this document. The register holds 224 results dated 2026-12-30:
+33 met, 65 checked in part, and 126 not met. The 126 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-One hundred seventeen further paragraphs were read against the tree and stand.
+One hundred twenty-six further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -192,7 +192,16 @@ small-step build is reached through the two mounts `/nn-driver` and `/nn-task`,
 which only the workstation provides. The patch page is one sentence for the
 whole page rather than a field per patch, so 76 rows stand for 75 files with a
 drop condition named in two of them, and its own summary still says no patch
-has been sent to anyone. The session and settings rules stand too: the script that starts a
+has been sent to anyone. The postures and confinement rules stand as well: there
+is no posture in the tree for the table to have rows against, no file selects
+the console shell or refuses it, the development desktops still give `wheel`
+`permit nopass` with nothing reporting it, and the boot menu's editor is on by
+every edition, with the note beside the menu saying so. `scripts/module-request.sh`
+refuses eight patterns and loads every other name it is asked for, recording it.
+The account numbers are per-group constants rather than declared ranges, nothing
+takes an account from a directory service, nothing strips a control character
+from a log line before printing it, and konsole's clipboard is left at its own
+default. The session and settings rules stand too: the script that starts a
 session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
 change does for a session is a script rather than a unit of the per-user
 tree, the bus forks `Exec=` outside the service graph with no bridge built,
