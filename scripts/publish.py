@@ -22,6 +22,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -402,11 +403,85 @@ def faults(text, out, p):
     return bad
 
 
+# THE ROADMAP'S STAGE 4 STATES NUMBERS ABOUT THE PAGE THIS PROGRAM MAKES: how many tables it has, how many
+# header cells, how many figures, how many heading levels, and its lowest contrast. Nothing compared them, so
+# a page that grew a table made the paragraph wrong in silence, which is exactly how the register's four
+# counts went stale before docform.py was taught to read them.
+COUNTED = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten".split())}
+
+
+def ratio(a, b):
+    """The contrast between two colours, as WCAG defines it. A three-digit hex is doubled first."""
+    def lum(c):
+        c = c.lstrip("#")
+        c = "".join(x * 2 for x in c) if len(c) == 3 else c
+        v = [int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        v = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def claims(out, root):
+    """-> findings. What ROADMAP.md states about this page is true of the page just made."""
+    page_file = root / "ROADMAP.md"
+    if not page_file.exists():
+        return []
+    said = re.sub(r"\s+", " ", page_file.read_text(encoding="utf-8"))
+    tables = re.findall(r"<table\b.*?</table>", out, re.S)
+    heads = sum(len(re.findall(r"<th\b", t)) for t in tables)
+    levels = sorted({int(x) for x in re.findall(r"<h([1-6])[ >]", out)})
+    bad = []
+    for what, n, pattern in (
+            ("tables", len(tables), r"All (\d+) tables carry a header row"),
+            ("header cells", heads, r"all (\d+) header cells say whether"),
+            ("figures", len(re.findall(r"<figure\b", out)), r"The (\w+) figures each carry a caption"),
+            ("heading levels", len(levels), r"Its headings use (\w+) levels")):
+        found = re.search(pattern, said)
+        if not found:
+            bad.append(f"ROADMAP states no count of the {what}")
+            continue
+        want = int(found.group(1)) if found.group(1).isdigit() else COUNTED.get(found.group(1), -1)
+        if want != n:
+            bad.append(f"ROADMAP says {found.group(1)} {what}, and the page has {n}")
+    bad += [f"the headings skip a level, at {b}: {a} then {b}" for a, b in zip(levels, levels[1:]) if b > a + 1]
+    for t in tables:
+        first = re.search(r"<tr\b.*?</tr>", t, re.S)
+        if not first or "<th" not in first.group():
+            bad.append("a table's first row is not a header row")
+    bad += [f"an image has no text: {m[:50]}" for m in re.findall(r"<img\b[^>]*>", out) if "alt=" not in m]
+    bad += [f"an empty link: {m[:50]}" for m in re.findall(r"<a\b[^>]*>\s*</a>", out)]
+    # EACH CONTRAST NUMBER IS NAMED BY ITS TWO COLOURS, so it can be recomputed instead of believed. Both
+    # are read from the light palette, which is the one that holds them.
+    css = out.split("</style>")[0]
+    i = css.index(":root{")
+    palette = dict(re.findall(r"(--[\w-]+):(#[0-9a-fA-F]{3,6})", css[i:css.index("}", i)]))
+
+    def pair(n, tok_a, tok_b):
+        a, b = palette.get(tok_a), palette.get(tok_b)
+        if not a or not b:
+            return [f"ROADMAP compares {tok_a} with {tok_b}, and one is no colour of the page"]
+        if abs(ratio(a, b) - n) > 0.005:
+            return [f"ROADMAP says {n} to 1 for {tok_a} on {tok_b}, and the page makes {ratio(a, b):.2f}"]
+        return []
+
+    lowest = re.search(r"The lowest is ([\d.]+) to 1, at `(--[\w-]+)` on `(--[\w-]+)`", said)
+    if not lowest:
+        bad.append("ROADMAP names no lowest contrast pair by its two colours")
+    else:
+        bad += pair(float(lowest.group(1)), lowest.group(2), lowest.group(3))
+    # The pair the page never puts together is stated too, so a reader who recomputes it finds the same number.
+    never = re.search(r"such as `(--[\w-]+)` on `(--[\w-]+)` at ([\d.]+) to 1", said)
+    if never:
+        bad += pair(float(never.group(3)), never.group(1), never.group(2))
+    return bad
+
+
 def selftest():
     assert cells("| a | `b \\| c` | |") == ["a", "`b | c`", ""]
     doc = ("# Title\n\n## Scope\n\nWhat it covers.\n\n## 0. Kernel\n\nSTATUS: REQUIRED\n\nSee §0 and the end.\n\n**Rules:**\n\n"
            "- [0-1] a `thing` MUST be, as [0-1] says:\n  - one\n    more\n  - two\n- **last**: x\n\nNot met: it is not.\n\n"
-           "| a | b |\n|---|---|\n| c | d |\n\n```text\n| no | <table>\n```\n\n#### Not numbered\n\nEnd.\n")
+           "| a | b |\n|---|---|\n| c | d |\n\n```text\n| no | <table>\n```\n\n### Not numbered\n\nEnd.\n")
     out, p = page(doc)
     assert not faults(doc, out, p), faults(doc, out, p)
     assert 'id="0-1"' in out and '<a href="#0">§0</a>' in out
@@ -435,6 +510,25 @@ def selftest():
         raise AssertionError("a figure without its section was accepted")
     except SystemExit:
         pass
+    # The roadmap's claims about the page are the page's, or one of the two is wrong.
+    with tempfile.TemporaryDirectory() as td:
+        room = pathlib.Path(td)
+        said = ("All 1 tables carry a header row, and all 2 header cells say whether they head a "
+                "column. The zero figures each carry a caption. Its headings use three levels. "
+                "The lowest is 16.39 to 1, at `--ink` on `--page`.")
+        (room / "ROADMAP.md").write_text(said, encoding="utf-8")
+        assert claims(out, room) == [], claims(out, room)
+        for plant, with_this, wanted in (
+                ("all 2 header cells", "all 3 header cells", "the page has 2"),
+                ("The zero figures", "The two figures", "the page has 0"),
+                ("Its headings use three levels", "Its headings use four levels", "the page has 3"),
+                ("16.39 to 1", "17.39 to 1", "the page makes")):
+            (room / "ROADMAP.md").write_text(said.replace(plant, with_this), encoding="utf-8")
+            assert wanted in " ".join(claims(out, room)), (plant, claims(out, room))
+        (room / "ROADMAP.md").write_text(said.replace("at `--ink` on `--page`", ""), encoding="utf-8")
+        assert "names no lowest contrast pair" in " ".join(claims(out, room)), claims(out, room)
+        (room / "ROADMAP.md").write_text("", encoding="utf-8")
+        assert "no count of the tables" in " ".join(claims(out, room)), claims(out, room)
     print("publish: selftest passed")
 
 
@@ -470,7 +564,7 @@ def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     text = (root / DEFAULT).read_text(encoding="utf-8")
     out, p = page(text, root / "figures")
-    bad = faults(text, out, p)
+    bad = faults(text, out, p) + claims(out, root)
     if bad:
         print("\n".join("publish: " + x for x in bad), file=sys.stderr)
         return 1
