@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,49 +129,43 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-What Saxum should take over from SixOS, the work of Adam Joseph that joins Nix with s6, what it should
-only learn from its relatives, and one page of principles.
+What Saxum should take over from SixOS, the work of Adam Joseph that joins Nix with s6, what it should only learn from
+its relatives, and one page of principles.
 
 **Decided for this subject:**
 
 - SixOS is used at a fixed revision with a short list of patches, and not as a fork (SIX-12 in the list of ideas).
-- - Its license is GPL-3.0-only. A patch to it has the same license. What this project writes itself is MPL-2.0.
-  `infuse` is MIT.
+- Its license is GPL-3.0-only. A patch to it has the same license. What this project writes itself is MPL-2.0. `infuse`
+  is MIT.
 - There are three editions: KDE, XFCE, and server. A further profile, such as "Core" or "Minimal", is not wanted (§2.1).
 - The principles are part of the specification where they can be checked. The rest is taste.
 
 **What the editor thinks:**
 
-- - **SixOS is the right base today and the largest dependence on one person.** Nearly all of its changes come from one
-  author.
-  I turned down a fork because one person cannot maintain it. But a list of patches that grows is a fork with another
-  name. It grew from 10 patches to 15 between September and December 2026. I propose 20 as the number at which the
-  question is opened again. Say whether a number is the right measure.
-- - **Finix is the way out that I would try first.** It has more people, the MIT license, 84 folders of service modules,
-  and
-  the module system that every user of NixOS knows. It starts services with finit, and I would keep s6. Its
-  service descriptions can be translated for s6-rc, as a trial showed (`reference/service-managers-compared.md`,
-  2026-12-26).
-  So a layer of our own above s6 is planned, with these descriptions as one source ([3.2-8] to [3.2-14]).
-- - **I would not replace s6.** dinit and finit describe a service better, and each depends on one person as s6 does.
-  What is
-  missing in Saxum is in its own layer: limits, capabilities, restarts that stop, and a view of what failed.
-- - **The best use of a reviewer:** the form in which a service is described ([3.2-8]). I chose the module system of
-  nixpkgs for
-  the services alone, against the lineage proposal, because the plain form lost dependencies without a word when an
-  edition added one. Name a service that cannot be described this way.
-- - **Many of the principles are taste.** I kept those that a program or a reader can check. If you think that I dropped
-  one
-  that decides something, name the decision.
+- **SixOS is the right base today and the largest dependence on one person.** Nearly all of its changes come from one
+  author. I turned down a fork because one person cannot maintain it. But a list of patches that grows is a fork with
+  another name. It grew from 10 patches to 15 between September and December 2026. I propose 20 as the number at which
+  the question is opened again. Say whether a number is the right measure.
+- **Finix is the way out that I would try first.** It has more people, the MIT license, 84 folders of service modules,
+  and the module system that every user of NixOS knows. It starts services with finit, and I would keep s6. Its service
+  descriptions can be translated for s6-rc, as a trial showed (`reference/service-managers-compared.md`, 2026-12-26). So
+  a layer of our own above s6 is planned, with these descriptions as one source ([3.2-8] to [3.2-14]).
+- **I would not replace s6.** dinit and finit describe a service better, and each depends on one person as s6 does. What
+  is missing in Saxum is in its own layer: limits, capabilities, restarts that stop, and a view of what failed.
+- **The best use of a reviewer:** the form in which a service is described ([3.2-8]). I chose the module system of
+  nixpkgs for the services alone, against the lineage proposal, because the plain form lost dependencies without a word
+  when an edition added one. Name a service that cannot be described this way.
+- **Many of the principles are taste.** I kept those that a program or a reader can check. If you think that I dropped
+  one that decides something, name the decision.
 
 ## Part 2: questions of the project
 
-- **Relatives.** Finix, NixNG, and Liminix have moved since the document was written. Which problem has one of
-  them solved that SixOS has not? One idea is waiting already: the same definition that also makes a container.
-- **The service modules of nixpkgs** do not depend on systemd any more. What do they still lack compared with
-  §0.7, and is somebody working on it?
-- **The principles**: name a decision in the specification that breaks one of them. A principle that nothing
-  can break is not worth a line.
+- **Relatives.** Finix, NixNG, and Liminix have moved since the document was written. Which problem has one of them
+  solved that SixOS has not? One idea is waiting already: the same definition that also makes a container.
+- **The service modules of nixpkgs** do not depend on systemd any more. What do they still lack compared with §0.7, and
+  is somebody working on it?
+- **The principles**: name a decision in the specification that breaks one of them. A principle that nothing can break
+  is not worth a line.
 
 ## Part 3: open ideas
 

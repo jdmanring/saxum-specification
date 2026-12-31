@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,35 +129,31 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-A model that runs on the computer itself, understands pictures of the screen, notices changes, finds a past
-screen again, and tells an assistant about them.
+A model that runs on the computer itself, understands pictures of the screen, notices changes, finds a past screen
+again, and tells an assistant about them.
 
 **Decided for this subject:**
 
-- An assistant on the computer is wanted. A person can start it sealed: it then has no network, and keeps only
-  what the person tells it to remember ([9.3-11] to [9.3-16]). None of this is built.
-- Seeing the screen and acting on it are two permissions. The person gives each to each program, once, and can
-  take it back ([9.3-4] to [9.3-10]).
-- The service that an AI agent would call belongs to another project of the owner, and training new models
-  to a third one. Here belongs what the system itself does: permissions, the seal, the runtime, tests, and help for a
-  person.
-- Small models that only choose between given answers were tried in December 2026, on one computer. Asked what a
-  picture of a desktop shows, two of three models missed all three pictures of a real fault. Asked with
-  yes or no whether there is a panel with a clock at the bottom edge, all three were right in 18 of 18 cases. The
-  other narrow questions went between 13 of 16 and all right.
-  The questions were written after the first answers were known. On 13 other pictures one model was asked again, and
-  was right about the panel in 13 of 13.
+- An assistant on the computer is wanted. A person can start it sealed: it then has no network, and keeps only what the
+  person tells it to remember ([9.3-11] to [9.3-16]). None of this is built.
+- Seeing the screen and acting on it are two permissions. The person gives each to each program, once, and can take it
+  back ([9.3-4] to [9.3-10]).
+- The service that an AI agent would call belongs to another project of the owner, and training new models to a third
+  one. Here belongs what the system itself does: permissions, the seal, the runtime, tests, and help for a person.
+- Small models that only choose between given answers were tried in December 2026, on one computer. Asked what a picture
+  of a desktop shows, two of three models missed all three pictures of a real fault. Asked with yes or no whether there
+  is a panel with a clock at the bottom edge, all three were right in 18 of 18 cases. The other narrow questions went
+  between 13 of 16 and all right. The questions were written after the first answers were known. On 13 other pictures
+  one model was asked again, and was right about the panel in 13 of 13.
 - What such a model answers never decides by itself ([0.9-20]).
 - No edition has a screen reader yet, and none has a runtime for models ([2.1-22], [3.6-4]).
 
 **What the editor thinks:**
 
-- - **The seal is worth more than the model.** An assistant that sees everything and can send nothing is something that
-  people
-  cannot easily get elsewhere. I would build that first, with whatever model is good that month.
-- - **I doubt the main claim of the document**, that a model which understands the screen helps an assistant. The
-  programs of
-  a desktop can already describe themselves to a screen reader. That is exact, costs little memory, and helps blind
+- **The seal is worth more than the model.** An assistant that sees everything and can send nothing is something that
+  people cannot easily get elsewhere. I would build that first, with whatever model is good that month.
+- **I doubt the main claim of the document**, that a model which understands the screen helps an assistant. The programs
+  of a desktop can already describe themselves to a screen reader. That is exact, costs little memory, and helps blind
   people too. Show a task where pictures win.
 - **My own measurement is weak.** It had few pictures from one computer, and the narrow questions were written after the
   first answers were known. Do not build on "18 of 18".
@@ -171,12 +162,12 @@ screen again, and tells an assistant about them.
 
 ## Part 2: questions of the project
 
-- **Proof that it helps.** The same tasks with pictures sent to an assistant, with descriptions from the local
-  model, and with neither: time, success, and wrong actions. This question decides everything else.
-- **The models** of the document (V-JEPA 2 and its relatives) are from early 2026. What has replaced them,
-  under which license, and how much memory does each need?
-- **A screen shows secrets.** What does the model see, how long is it in memory, and how does a person notice
-  that it is looking? A design that answers this first will be read first.
+- **Proof that it helps.** The same tasks with pictures sent to an assistant, with descriptions from the local model,
+  and with neither: time, success, and wrong actions. This question decides everything else.
+- **The models** of the document (V-JEPA 2 and its relatives) are from early 2026. What has replaced them, under which
+  license, and how much memory does each need?
+- **A screen shows secrets.** What does the model see, how long is it in memory, and how does a person notice that it is
+  looking? A design that answers this first will be read first.
 - **One use for everybody**, not only for programmers: reading the screen aloud to somebody who cannot see it.
 
 ## Part 3: open ideas

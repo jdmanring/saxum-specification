@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,33 +129,29 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-A strategy for systems that must keep working under attack, without a network, or with broken parts: from a
-ground station to a spacecraft. It is version 6, the newest.
+A strategy for systems that must keep working under attack, without a network, or with broken parts: from a ground
+station to a spacecraft. It is version 6, the newest.
 
 **Decided for this subject:**
 
-- What helps an ordinary computer is in the specification: recovery without a person, a second opinion on
-  what was built, keys that can be withdrawn, tests that ask what a person can still do.
+- What helps an ordinary computer is in the specification: recovery without a person, a second opinion on what was
+  built, keys that can be withdrawn, tests that ask what a person can still do.
 - Flying with Linux in place of a real-time system is not planned. Those systems are small enough to be proven.
 - Secret work is not planned. It needs a company and cleared people.
-- - A closed server, without everything that nobody needs while it runs, is the only goal for outside work. Whether and
+- A closed server, without everything that nobody needs while it runs, is the only goal for outside work. Whether and
   when it is published is for the owner to decide.
 
 **What the editor thinks:**
 
-- - **The closed server is the useful half**, also for people who never think of space. The spacecraft is a different
+- **The closed server is the useful half**, also for people who never think of space. The spacecraft is a different
   trade.
-- - **I turned down flying with Linux** (space-52), because the systems that do it are small enough to be proven. That
-  reason
-  is narrower than it sounds. Linux flies already where failure is accepted, as in small satellites. If you can name
-  such
-  a use that one person could test on a desk, I would look again.
-- - **The model of the transaction (space-72) is the best first step in the whole package.** It needs no hardware, and
-  it can
-  find a mistake in my rules before anybody has written the program.
-- - **Where I may be wrong:** I dropped whole chapters because nobody here has the machine. A chapter may hold a rule
-  that an
-  ordinary computer needs. Name one that I missed.
+- **I turned down flying with Linux** (space-52), because the systems that do it are small enough to be proven. That
+  reason is narrower than it sounds. Linux flies already where failure is accepted, as in small satellites. If you can
+  name such a use that one person could test on a desk, I would look again.
+- **The model of the transaction (space-72) is the best first step in the whole package.** It needs no hardware, and it
+  can find a mistake in my rules before anybody has written the program.
+- **Where I may be wrong:** I dropped whole chapters because nobody here has the machine. A chapter may hold a rule that
+  an ordinary computer needs. Name one that I missed.
 
 ## Part 2: questions of the project
 
@@ -168,35 +159,35 @@ ground station to a spacecraft. It is version 6, the newest.
 "closed", and never "secure" or "high assurance". One person can answer each question below in a day or two. An answer
 names its evidence.
 
-- - **What can go?** From its source, our server contains these parts that no service there uses. Accounts and login
-  files of the desktop. Font settings, and a directory for X11. The Nix daemon with eight build accounts, and git. Tools
-  for a person: vim, less, man, htop, strace, readelf, patchelf. The languages of the whole world. Wi-Fi programs, and
+- **What can go?** From its source, our server contains these parts that no service there uses. Accounts and login files
+  of the desktop. Font settings, and a directory for X11. The Nix daemon with eight build accounts, and git. Tools for a
+  person: vim, less, man, htop, strace, readelf, patchelf. The languages of the whole world. Wi-Fi programs, and
   firmware for sound, television, and old Wi-Fi cards. The guest agent of a virtual machine, and a self-test at each
   start. A kernel made for desktops. For each: what breaks without it, and who would miss it on the day something fails?
-- - **How is a server without Nix updated?** Today the machine fetches a release with Nix, checks the signatures, and
+- **How is a server without Nix updated?** Today the machine fetches a release with Nix, checks the signatures, and
   starts the new system once on trial. If it does not reach a working login, the next start is the old system. NixOS has
   a profile for appliances that switches Nix off and says "The system cannot be rebuilt". Compare at least three ways:
   Nix without its daemon, a whole image beside the old one, and a store that another machine writes. For each: what
   checks the signature, what happens when the power fails, and how does one go back?
-- - **How small can the network part be?** Remote login needs only an address. Our server gets it from NetworkManager,
+- **How small can the network part be?** Remote login needs only an address. Our server gets it from NetworkManager,
   which brings D-Bus, polkit, and a watchdog with it. What is the smallest replacement for a server on a cable, with a
   fixed address and with DHCP, on a system with s6 and without systemd?
-- - **The transaction of §27.4 as a small model.** The rules are [27.4-1] to [27.4-25]. Those about space are [27.5-1]
-  to [27.5-10], and those about checkpoints are [27.8-1] to [27.8-17]. What a return may change is in [27.2-1]. A
-  program tries every order of the steps, with a loss of power at each. Show that [27.4-5] holds, or the shortest
-  sequence that breaks it. Then try two faults at once ([27.4-22]). Any free modeling language will do. Send the model,
-  the command that runs it, and what it leaves out. This is the most useful first step in the package.
-- - **Failures that hit two parts at once.** We know these. Every way back uses the same boot partition, bootloader, and
+- **The transaction of §27.4 as a small model.** The rules are [27.4-1] to [27.4-25]. Those about space are [27.5-1] to
+  [27.5-10], and those about checkpoints are [27.8-1] to [27.8-17]. What a return may change is in [27.2-1]. A program
+  tries every order of the steps, with a loss of power at each. Show that [27.4-5] holds, or the shortest sequence that
+  breaks it. Then try two faults at once ([27.4-22]). Any free modeling language will do. Send the model, the command
+  that runs it, and what it leaves out. This is the most useful first step in the package.
+- **Failures that hit two parts at once.** We know these. Every way back uses the same boot partition, bootloader, and
   menu ([19.7-18] to [19.7-20]). The system, its older versions, and the logs that explain a failure lie in one
   filesystem on one disk. Remote login stops when the network service or D-Bus does. One computer builds everything.
   Which pairs are missing? For which of them is there a repair that a small server can afford?
-- - **Which programs read data from strangers?** On our server: the SSH server, NetworkManager with its DHCP client,
+- **Which programs read data from strangers?** On our server: the SSH server, NetworkManager with its DHCP client,
   dnsmasq, chrony, Nix with curl, and the drivers for filesystems and USB. For which of them does a program in a
   language with safe memory do the same work, is maintained, and runs without systemd?
-- - **What can a person still do?** Design one test each for a virtual machine without a network, with a full disk, and
+- **What can a person still do?** Design one test each for a virtual machine without a network, with a full disk, and
   with a dead network service. The only ways in are remote login and the console. What must still work, and how does the
   test see it?
-- - **Which ways in for testing remain open?** Our server always writes to a serial line, and its emergency shell opens
+- **Which ways in for testing remain open?** Our server always writes to a serial line, and its emergency shell opens
   there. [6.5-12] wants such a line only as a setting, for a machine without a screen. Which such ways does a small
   Linux server have, which can be closed, and what does a person lose with each?
 
@@ -776,7 +767,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### Ideas of other files that are named here
 
-- - **IBP-2**, in `build-and-packages.md`: The words and the checks of Void Linux's package tools (XBPS), with Nix doing
+- **IBP-2**, in `build-and-packages.md`: The words and the checks of Void Linux's package tools (XBPS), with Nix doing
   the work
 - **CM-11**, in `cmmc.md`: A second factor at the login, and validated cryptography
 - **SB-3**, in `secure-boot.md`: Each key has a job, a replacement, and a way to withdraw it

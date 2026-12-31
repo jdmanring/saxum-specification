@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,43 +129,42 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-A computer that starts only software that somebody trusted has signed, that measures what it started, and
-that can still be repaired.
+A computer that starts only software that somebody trusted has signed, that measures what it started, and that can still
+be repaired.
 
 **Decided for this subject:**
 
 - The rules are in §18.10 and §25.11. Nothing of it is built, and Secure Boot has to be off today.
-- The owner of a computer uses their own keys. Having our own programs signed with Microsoft's key is not
-  planned: the review asks for an organization and an expensive certificate.
+- The owner of a computer uses their own keys. Having our own programs signed with Microsoft's key is not planned: the
+  review asks for an organization and an expensive certificate.
 - A published generation is one signed file with kernel, early system, and command line. Limine shows the menu and
-  starts these files, and the firmware checks them. Nobody who takes the system as published needs a private key
-  on the computer ([18.10-42] to [18.10-49]).
+  starts these files, and the firmware checks them. Nobody who takes the system as published needs a private key on the
+  computer ([18.10-42] to [18.10-49]).
 
 **What the editor thinks:**
 
-- **I was wrong about SB-5**, one signed file with kernel, early system, and command line. I had put it aside because
-  I thought that Limine would then lose its menu, the one trial start, and old computers. It loses none of them: it can
+- **I was wrong about SB-5**, one signed file with kernel, early system, and command line. I had put it aside because I
+  thought that Limine would then lose its menu, the one trial start, and old computers. It loses none of them: it can
   start such a file like any other entry. The proposal was right.
 - **It works with Limine as it is**, with a menu that never changes: it names fixed places, and the firmware checks the
   file that lies there. Such a menu cannot show the version of a system. The next Limine, 13, refuses unchecked files by
   itself, so its menu can change and show versions. Both were tried in a virtual machine with real signatures.
-- - **A kernel must never be signed alone** ([18.10-48]). With either Limine, a signed kernel started with an initramfs
-  that
-  nobody had signed. With the newer one it even reported that Secure Boot was on. What else do we sign, or trust, that
-  opens such a door?
-- **Microsoft's key (SB-2):** the review and the certificate are too much for a project of one person. Without it,
-  the hardest step is left to the person who knows the least. I have no good answer to that.
+- **A kernel must never be signed alone** ([18.10-48]). With either Limine, a signed kernel started with an initramfs
+  that nobody had signed. With the newer one it even reported that Secure Boot was on. What else do we sign, or trust,
+  that opens such a door?
+- **Microsoft's key (SB-2):** the review and the certificate are too much for a project of one person. Without it, the
+  hardest step is left to the person who knows the least. I have no good answer to that.
 - **None of this is built.** So the most useful rebuttal is one that makes the first step smaller.
 - **What would change my mind:** a small distribution that does this with one or two people, and how.
 
 ## Part 2: questions of the project
 
-- **The first visit to the menus of the firmware** is the hardest step for a person. How do other systems make
-  it bearable without Microsoft's key, and how many makers support "setup mode" properly?
-- **Going back to an old system with a known flaw**: how can the bootloader refuse it without a second copy of
-  the list of systems? [18.10-44] asks for it, and the list in the firmware is short.
-  Shim and GRUB use generation numbers inside each program for this (SBAT). Can Limine or the firmware compare such a
-  number without shim? Would a counter in the security chip do?
+- **The first visit to the menus of the firmware** is the hardest step for a person. How do other systems make it
+  bearable without Microsoft's key, and how many makers support "setup mode" properly?
+- **Going back to an old system with a known flaw**: how can the bootloader refuse it without a second copy of the list
+  of systems? [18.10-44] asks for it, and the list in the firmware is short. Shim and GRUB use generation numbers inside
+  each program for this (SBAT). Can Limine or the firmware compare such a number without shim? Would a counter in the
+  security chip do?
 - **Signatures that a quantum computer cannot forge**: which firmware can check one today?
 - **Which measurements to rely on**, and what happens to a disk key when the firmware is updated.
 

@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,33 +129,31 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-A modern desktop that grows out of XFCE: as capable as KDE Plasma, as light as XFCE, on Wayland and X11, and
-made of parts that can be replaced one by one.
+A modern desktop that grows out of XFCE: as capable as KDE Plasma, as light as XFCE, on Wayland and X11, and made of
+parts that can be replaced one by one.
 
 **Decided for this subject:**
 
-- This is the direction of the XFCE edition (§2.1). None of it is built. The edition of today is XFCE's
-  development series 4.21 on Wayland, with small corrections of our own. XFCE 4.22 is expected early in 2027
-  (phoronix.com, 2026-11-18).
+- This is the direction of the XFCE edition (§2.1). None of it is built. The edition of today is XFCE's development
+  series 4.21 on Wayland, with small corrections of our own. XFCE 4.22 is expected early in 2027 (phoronix.com,
+  2026-11-18).
 - Research comes first, and the owner reads it before a new part is written.
-- The compositor is xfwl4, the one that the XFCE project makes ([3.1-1]). Arranging windows belongs into it. Its
-  authors take only what makes it equal to XFCE on X11 for now, and they want no issue text written by an AI system.
+- The compositor is xfwl4, the one that the XFCE project makes ([3.1-1]). Arranging windows belongs into it. Its authors
+  take only what makes it equal to XFCE on X11 for now, and they want no issue text written by an AI system.
 - The programs that come with the edition are from XFCE or made with GTK ([3.1-15]). Everybody can add others.
 - Send nothing to the XFCE project yourself. What belongs there goes to James, and he files it.
-- A part that this project writes asks for an interface, and never for the name of the system. So it works on
-  other systems too ([3.5-3]).
+- A part that this project writes asks for an interface, and never for the name of the system. So it works on other
+  systems too ([3.5-3]).
 
 **What the editor thinks:**
 
-- - **This is the plan that I doubt most as a whole.** "As capable as Plasma and as light as XFCE" is a wish until
-  somebody says
-  which abilities cost the memory. In our measurement the whole system used 850 MiB with Plasma and 570 MiB with XFCE.
-  The room for a third desktop between them is 280 MiB.
+- **This is the plan that I doubt most as a whole.** "As capable as Plasma and as light as XFCE" is a wish until
+  somebody says which abilities cost the memory. In our measurement the whole system used 850 MiB with Plasma and 570
+  MiB with XFCE. The room for a third desktop between them is 280 MiB.
 - **I would begin with repairs to XFCE as it is**, and give them to its authors. A new part should be written only where
   they decline, or where XFCE cannot do it.
-- - **Research before code is decided, and I think that it has lasted long enough.** Several first steps in part 3 take
-  a day
-  and repair something that people notice now.
+- **Research before code is decided, and I think that it has lasted long enough.** Several first steps in part 3 take a
+  day and repair something that people notice now.
 - **Arranging windows belongs into the compositor.** I am sure of that. That we therefore wait for its authors is a
   consequence that I do not like. A better way that needs no fork would be welcome.
 - **What would change my mind:** one new part, small and finished, that is measurably better than the one it replaces.
@@ -168,11 +161,11 @@ made of parts that can be replaced one by one.
 ## Part 2: questions of the project
 
 - **Qt or GTK**, for the first new part: which one, and why, for exactly that part?
-- **Plugins of the panel** that crash take the panel with them. Which of them already run as programs of their
-  own, and what does it cost to move the others?
+- **Plugins of the panel** that crash take the panel with them. Which of them already run as programs of their own, and
+  what does it cost to move the others?
 - **Look at what exists now**: XFCE 4.22 in development, xfwl4, labwc, COSMIC. What of it could be used as it is?
-- **A table of features** against Plasma, GNOME, and COSMIC, each field with a source and a date. Empty fields
-  are fine, and points are not wanted.
+- **A table of features** against Plasma, GNOME, and COSMIC, each field with a source and a date. Empty fields are fine,
+  and points are not wanted.
 
 ## Part 3: open ideas
 

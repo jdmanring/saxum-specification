@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,41 +129,40 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-One storage model for several filesystems. An update of the system and the copy of its files from before
-become one step that either happens or does not. HAMMER2, the filesystem of DragonFly BSD, is the goal.
+One storage model for several filesystems. An update of the system and the copy of its files from before become one step
+that either happens or does not. HAMMER2, the filesystem of DragonFly BSD, is the goal.
 
 **Decided for this subject:**
 
-- §27 has the model. It is smaller than the proposed one: a checkpoint says what it is for, and has one
-  of four grades for how consistent it is. The nine kinds of snapshot in the proposal are not told apart.
-- OpenZFS is the root filesystem until HAMMER2 has passed the list in §27.9. Btrfs is the second one. The
-  installer still selects Btrfs, which is an open point ([27.9-3]).
-- The port to Linux is a public project of its own: <https://github.com/jdmanring/linux_hammer2>. It may
-  extend HAMMER2 as long as DragonFly BSD can still use the volume.
-  It has checked the ideas that were given to it. Its [roadmap](https://github.com/jdmanring/linux_hammer2/blob/main/doc/README.roadmap.md) has them as steps, for example a
-  snapshot that can be proved genuine (P14). [IO_MODEL.md](https://github.com/jdmanring/linux_hammer2/blob/main/doc/IO_MODEL.md) answers the fifteen questions
+- §27 has the model. It is smaller than the proposed one: a checkpoint says what it is for, and has one of four grades
+  for how consistent it is. The nine kinds of snapshot in the proposal are not told apart.
+- OpenZFS is the root filesystem until HAMMER2 has passed the list in §27.9. Btrfs is the second one. The installer
+  still selects Btrfs, which is an open point ([27.9-3]).
+- The port to Linux is a public project of its own: <https://github.com/jdmanring/linux_hammer2>. It may extend HAMMER2
+  as long as DragonFly BSD can still use the volume. It has checked the ideas that were given to it. Its
+  [roadmap](https://github.com/jdmanring/linux_hammer2/blob/main/doc/README.roadmap.md) has them as steps, for example a
+  snapshot that can be proved genuine (P14).
+  [IO_MODEL.md](https://github.com/jdmanring/linux_hammer2/blob/main/doc/IO_MODEL.md) answers the fifteen questions
   about reading and writing, and says which one is still open.
 - The program that joins an update with its checkpoint has not been started.
 
 **What the editor thinks:**
 
-- - **I made the model smaller than you proposed**: four grades of checkpoint in place of nine kinds, and no states for
-  a snapshot.
-  I would defend the names. I am less sure about the states (11-4): I claim that two records tell everything after
-  a crash, and nobody has shown it. A sequence of steps that these records cannot tell apart would prove me wrong.
-- - **HAMMER2 is decided, and I have a doubt about the word "flagship".** It has snapshots, compression, and checks of
-  each
-  block. OpenZFS has these too. What it has beyond them is a license that fits the kernel, and copies that several
+- **I made the model smaller than you proposed**: four grades of checkpoint in place of nine kinds, and no states for a
+  snapshot. I would defend the names. I am less sure about the states (11-4): I claim that two records tell everything
+  after a crash, and nobody has shown it. A sequence of steps that these records cannot tell apart would prove me wrong.
+- **HAMMER2 is decided, and I have a doubt about the word "flagship".** It has snapshots, compression, and checks of
+  each block. OpenZFS has these too. What it has beyond them is a license that fits the kernel, and copies that several
   computers keep in step. It does not keep extended attributes yet. Say what a person at home would notice.
 - **An update across two filesystems** is where I expect my rules to break. They were written with one in mind.
 - **What would change my mind:** measurements on a slow disk with little memory, for all three filesystems.
 
 ## Part 2: questions of the project
 
-- **Compare with today's port of HAMMER2.** The proposals were written before it could write to a volume. Read
-  the documents of the port first.
-- **Several filesystems in one update**, such as a system on ZFS and data on Btrfs: which steps in which order,
-  and what happens when the power fails between them?
+- **Compare with today's port of HAMMER2.** The proposals were written before it could write to a volume. Read the
+  documents of the port first.
+- **Several filesystems in one update**, such as a system on ZFS and data on Btrfs: which steps in which order, and what
+  happens when the power fails between them?
 - **What bcachefs teaches.** Nine subjects are named and none was read.
 - **Copies on a second computer**: when is a whole checkpoint better than a backup of files, in numbers?
 

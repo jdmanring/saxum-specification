@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -139,58 +134,50 @@ Games that may be passed on, how each is checked, how they are kept for later, a
 **Decided for this subject:**
 
 - Five kinds of entry tell a person what they get: from a complete game to a link ([22.7-9]).
-- A game is offered with the evidence for its license ([22.7-10]). Four people who sign each game do not exist,
-  so a program checks what a program can, and the evidence is public.
+- A game is offered with the evidence for its license ([22.7-10]). Four people who sign each game do not exist, so a
+  program checks what a program can, and the evidence is public.
 - The list that counts is `games.tsv`, which comes with this file. It was joined from two lists. `games-README.md`
   explains it.
 
 **What the editor thinks:**
 
-- - **Proof of the license for each game is the heart of this**, and the part that I would defend longest. A free
-  program with
-  pictures of unknown origin is not a free game.
-- - **I turned down points for quality** (G-13). I am less sure about this one: a list of 415 entries without any order
-  helps
-  nobody choose. One honest sentence is better than a number, and it does not sort a list. A way of sorting that nobody
-  has to invent would change my mind.
-- - **I turned down the formats of archives** (G-14), because Nix records digest and origin. Nix does not say who may
-  still
-  read the data in thirty years. Somebody who knows archives may see a loss that I do not.
-- - **Doubt about the whole:** the list is large, and I have seen no record of a game that went through all the checks.
-  One
-  finished game would teach more than a hundred further entries.
+- **Proof of the license for each game is the heart of this**, and the part that I would defend longest. A free program
+  with pictures of unknown origin is not a free game.
+- **I turned down points for quality** (G-13). I am less sure about this one: a list of 415 entries without any order
+  helps nobody choose. One honest sentence is better than a number, and it does not sort a list. A way of sorting that
+  nobody has to invent would change my mind.
+- **I turned down the formats of archives** (G-14), because Nix records digest and origin. Nix does not say who may
+  still read the data in thirty years. Somebody who knows archives may see a loss that I do not.
+- **Doubt about the whole:** the list is large, and I have seen no record of a game that went through all the checks.
+  One finished game would teach more than a hundred further entries.
 
 ## Part 2: questions of the project
 
-- **Licenses that rest on a hint.** In `games.tsv`, take the entries of the kind COMPLETE whose `license_data`
-  only names Debian. For each: the sentence that covers pictures, sounds, and levels, the address of the file,
-  and the day. Known: the entry names Debian's free part and no more. Ten entries are a good answer.
-- **Fields that nobody has tried.** Take the entries with FLAGSHIP or CATALOG where `players` or `input` has a
-  `?` or "verify". Start the game, or read its handbook or source, and say how many people can play on one
-  screen and with what. Known: SuperTux has a local mode for several players since 0.7.0. For how many is not
-  known.
-- **Two people on one sofa.** Which of these work with two game controllers and no keyboard, from the start of
-  the game to the next round: SuperTuxKart, SuperTux, C-Dogs SDL, Blobby Volley 2, Jump 'n Bump, Hedgewars,
-  Frozen Bubble? Known: the list has more than forty entries for one screen, and `input` does not say whether
-  the menus need a mouse.
-- **Small children who cannot read.** For GCompris, KTuberling, Gamine, Tux Paint, Blinken, and KLettres: can a
-  child of three start it, play, and not leave it by accident, without reading a word? In which languages does
-  it speak? What is missing between the ages of two and five?
-- **People who cannot see.** Play one hour with the screen reader Orca on any Linux: NetHack with the settings
-  of its own guidebook, a text adventure in Frotz, and one more from the list. Write down where it stops.
-  Known: NetHack's guidebook has a part for blind players, and Frotz can be built so that it prints line by
-  line. Which other game was made for the ear, has a free license for its sounds too, and runs on Linux?
-  Known: SoundRTS is no answer yet, because its README says that the license of everything but the program
-  "is unclear at the moment".
-- **People who use one hand, or one button.** Which entries can be played with a mouse alone, with one hand on
-  the keyboard, or with one button, and do any need a quick reaction or a key held down? Known: 24 of the
-  entries with CATALOG name only the mouse, Pax Britannica needs one button for each player, and Tux Paint has
-  settings for this.
+- **Licenses that rest on a hint.** In `games.tsv`, take the entries of the kind COMPLETE whose `license_data` only
+  names Debian. For each: the sentence that covers pictures, sounds, and levels, the address of the file, and the day.
+  Known: the entry names Debian's free part and no more. Ten entries are a good answer.
+- **Fields that nobody has tried.** Take the entries with FLAGSHIP or CATALOG where `players` or `input` has a `?` or
+  "verify". Start the game, or read its handbook or source, and say how many people can play on one screen and with
+  what. Known: SuperTux has a local mode for several players since 0.7.0. For how many is not known.
+- **Two people on one sofa.** Which of these work with two game controllers and no keyboard, from the start of the game
+  to the next round: SuperTuxKart, SuperTux, C-Dogs SDL, Blobby Volley 2, Jump 'n Bump, Hedgewars, Frozen Bubble? Known:
+  the list has more than forty entries for one screen, and `input` does not say whether the menus need a mouse.
+- **Small children who cannot read.** For GCompris, KTuberling, Gamine, Tux Paint, Blinken, and KLettres: can a child of
+  three start it, play, and not leave it by accident, without reading a word? In which languages does it speak? What is
+  missing between the ages of two and five?
+- **People who cannot see.** Play one hour with the screen reader Orca on any Linux: NetHack with the settings of its
+  own guidebook, a text adventure in Frotz, and one more from the list. Write down where it stops. Known: NetHack's
+  guidebook has a part for blind players, and Frotz can be built so that it prints line by line. Which other game was
+  made for the ear, has a free license for its sounds too, and runs on Linux? Known: SoundRTS is no answer yet, because
+  its README says that the license of everything but the program "is unclear at the moment".
+- **People who use one hand, or one button.** Which entries can be played with a mouse alone, with one hand on the
+  keyboard, or with one button, and do any need a quick reaction or a key held down? Known: 24 of the entries with
+  CATALOG name only the mouse, Pax Britannica needs one button for each player, and Tux Paint has settings for this.
 
 `games-README.md` also describes three other lists. They are not part of this hand-out.
 
-Send corrections in the form that `games-README.md` describes: one row for each changed field, and a whole
-line only for a new game.
+Send corrections in the form that `games-README.md` describes: one row for each changed field, and a whole line only for
+a new game.
 
 ## Part 3: open ideas
 

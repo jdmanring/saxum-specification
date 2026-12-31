@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,47 +129,43 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-Two proposals about the lowest layer. One wants a small C library (musl) for the system and glibc only for
-applications. The other wants Saxum on 32-bit computers, with LLVM's C library, Qt 6, and a desktop that also
-runs without a graphics driver.
+Two proposals about the lowest layer. One wants a small C library (musl) for the system and glibc only for applications.
+The other wants Saxum on 32-bit computers, with LLVM's C library, Qt 6, and a desktop that also runs without a graphics
+driver.
 
 **Decided for this subject:**
 
-- glibc is used everywhere. The desktops, the graphics driver, and Steam need it, so it would be in memory
-  anyway. The programs that run before the services are to be static, with musl ([1-12], not built).
-- Other processors, 32-bit ones among them, wait until the present platform is finished. What holds only for
-  64-bit x86 is marked ([1-11]).
+- glibc is used everywhere. The desktops, the graphics driver, and Steam need it, so it would be in memory anyway. The
+  programs that run before the services are to be static, with musl ([1-12], not built).
+- Other processors, 32-bit ones among them, wait until the present platform is finished. What holds only for 64-bit x86
+  is marked ([1-11]).
 - There is no third desktop. The small one is neXtFCE.
 
 **What the editor thinks:**
 
-- - **LLVM's C library is not ready for s6.** I looked on 2026-12-26: 58 of 136 programs find every function that they
-  need,
-  and the ones that start the system do not. A small program took more memory with it than with musl
+- **LLVM's C library is not ready for s6.** I looked on 2026-12-26: 58 of 136 programs find every function that they
+  need, and the ones that start the system do not. A small program took more memory with it than with musl
   (`reference/c-library-trial.md`). What would it give us that musl does not?
 - **NVIDIA's driver decides the library of the desktops.** The part that programs load needs glibc. The new nvdriver, in
   Rust, keeps that part. Only an open one, such as NVK, could change this (`reference/nvidia-drivers-compared.md`).
-- - **I turned down a shared musl for the system services** (duallibc-1, duallibc-7). The saving was put at about 96 KB
-  for
-  each of a dozen programs in a decision note of 2026-08-17, and that is an estimate: no command and no output stand
+- **I turned down a shared musl for the system services** (duallibc-1, duallibc-7). The saving was put at about 96 KB
+  for each of a dozen programs in a decision note of 2026-08-17, and that is an estimate: no command and no output stand
   behind it, and the programs it concerns are small already. D-Bus and polkit would have to move as well. A measurement
   on a whole server, with memory and start time, could change my mind.
-- - **The argument for glibc on the server is about people and not about technology:** they install the same packages as
-  on a
-  desktop. A server on which nobody installs anything does not have that reason. Attack it there.
+- **The argument for glibc on the server is about people and not about technology:** they install the same packages as
+  on a desktop. A server on which nobody installs anything does not have that reason. Attack it there.
 - **32-bit computers wait**, because each further processor doubles the building and the testing. I think that is right
   until one release exists.
 - **I turned down a third desktop** (32bit-8). Two are too many for one person already.
 
 ## Part 2: questions of the project
 
-- **Drawing without a graphics driver** helps every edition when a driver fails ([20.5-1]). It deserves a short
-  document of its own: which settings of Qt, GTK, and the compositors make it bearable?
+- **Drawing without a graphics driver** helps every edition when a driver fails ([20.5-1]). It deserves a short document
+  of its own: which settings of Qt, GTK, and the compositors make it bearable?
 - **A desktop that fails after the login**: how does the system tell it from a person who logs out quickly?
-- - **LLVM's C library.** An experiment is wanted. Which functions that s6, s6-rc, execline, and busybox use are missing
-  in it
-  today? How large is each program with it and with musl, and how much memory does it take? Is there a distribution that
-  already uses it, or another C library besides glibc and musl, and what did they learn?
+- **LLVM's C library.** An experiment is wanted. Which functions that s6, s6-rc, execline, and busybox use are missing
+  in it today? How large is each program with it and with musl, and how much memory does it take? Is there a
+  distribution that already uses it, or another C library besides glibc and musl, and what did they learn?
 
 A rebuttal about the second C library for services is welcome. Designs for 32-bit computers wait until the present
 platform is finished.

@@ -5,24 +5,20 @@
 ## How to use this file
 
 For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
-file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
-that count.
+file has what you need about one subject. The original documents behind it are not public, and part 8 quotes the
+chapters that count.
 
 **A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
-with
-`saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
-that is named here. Look into the specification for what stands around a rule.
+with `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of
+each rule that is named here. Look into the specification for what stands around a rule.
 
 **This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
-This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
-wrong.
-Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
+This file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong. Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
 **Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
-idea by
-its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
+idea by its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes
+first.
 
 | part | what is in it | what you do with it |
 |---|---|---|
@@ -42,8 +38,8 @@ Some words in the tables:
 - `neXtFCE` at the beginning of a line means that the idea belongs to the desktop that is to grow out of XFCE.
 - A *store path* is the folder in which Nix keeps one built package. A *closure* is a package with everything that it
   needs.
-- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT
-  the one to return to, and CONFIRMED means that it started and a person could log in.
+- A *generation* is one complete version of the installed system. NEXTBOOT is the one that starts next, FALLBACKBOOT the
+  one to return to, and CONFIRMED means that it started and a person could log in.
 - "implementation" is the project that builds the system, in contrast to this one, which writes down what it has to be.
 - "James decides" in a table means that only the owner of the project can settle it.
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
@@ -79,8 +75,8 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where
-nobody has looked.
+Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
+has looked.
 
 ### What helps, and what does not
 
@@ -94,10 +90,9 @@ nobody has looked.
 
 ### What to send back
 
-Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
-written
-answer.
+Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name
+of this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written answer.
 
 One Markdown file in English that begins like this:
 
@@ -123,7 +118,7 @@ Then:
    - what is true instead, with a source or a measurement
    - what the project should do now, and what would change your own mind
 
-   "It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
+"It would still be good to have" is no rebuttal, because the reasons in favor are written down already.
 4. **Decisions** that you would change: which one, what it costs to keep, what it costs to change, and the evidence.
 5. **Ideas of part 3 to drop**, with the reason.
 6. **Questions** that you have, for the editor or for somebody else.
@@ -134,17 +129,17 @@ divide the work, a summary at the end, and praise.
 
 ## Part 1: the subject
 
-One design for how Saxum is built, packed, delivered, and taken back, and a plan for using computers that
-cost nothing to build it. The idea that carries both: one description of all packages, from which the system,
-its boot entry, and its list of contents follow.
+One design for how Saxum is built, packed, delivered, and taken back, and a plan for using computers that cost nothing
+to build it. The idea that carries both: one description of all packages, from which the system, its boot entry, and its
+list of contents follow.
 
 **Decided for this subject:**
 
 - Nix does the building, and large programs are split into small steps by nix-ninja (§3.2).
 - A person gets one command in plain words over Nix (§3.4.2). Its words come from the package tools of Void Linux
   (XBPS). Nix stays the only thing that builds packages and knows what each one needs.
-- A computer of somebody else that builds for us never holds a key that an installed system trusts
-  ([18.3-25] to [18.3-28]).
+- A computer of somebody else that builds for us never holds a key that an installed system trusts ([18.3-25] to
+  [18.3-28]).
 
 **What the editor thinks:**
 
@@ -155,45 +150,34 @@ its boot entry, and its list of contents follow.
   on the machine. If that is what you meant, show how it would work.
 - **Free building services are the weakest part.** What a stranger builds has to be compared with a build of our own, so
   the help is smaller than it looks. A package that builds the same twice would change that.
-- - **Where I may be wrong:** I trust nix-ninja to keep large builds resumable. It is this project's own fork, so it is
-  one
-  more thing that one person maintains. I have no number for what it saves over a whole release.
+- **Where I may be wrong:** I trust nix-ninja to keep large builds resumable. It is this project's own fork, so it is
+  one more thing that one person maintains. I have no number for what it saves over a whole release.
 
 ## Part 2: questions of the project
 
 - **The index of packages (IBP-2).** XBPS has a list of finished packages that a machine reads without computing
   anything. Nix evaluates recipes on the machine instead. Known: Nix can fetch a package by its store path. FlakeHub
-  offers
-  the same idea ("Nix doesn't need to evaluate the flake reference"). nixpkgs publishes a list of packages (10.7 MB) and
-  a
-  list of store paths (5.5 MB) with each version of its channel. **What has to be in each line of our index, and how
-  large
-  is it for all of nixpkgs?** Show it with 20 programs.
-- - **One added program and the update.** [19.3-2] lets a machine take a published system without evaluating, but only
-  while
-  its owner has added nothing. **How can a machine join a published system with ten added programs from the index, so
-  that
-  it is one generation, goes back as one, and evaluates nothing?** Name the rule that has to change, [0.6-7] for
+  offers the same idea ("Nix doesn't need to evaluate the flake reference"). nixpkgs publishes a list of packages (10.7
+  MB) and a list of store paths (5.5 MB) with each version of its channel. **What has to be in each line of our index,
+  and how large is it for all of nixpkgs?** Show it with 20 programs.
+- **One added program and the update.** [19.3-2] lets a machine take a published system without evaluating, but only
+  while its owner has added nothing. **How can a machine join a published system with ten added programs from the index,
+  so that it is one generation, goes back as one, and evaluates nothing?** Name the rule that has to change, [0.6-7] for
   example.
-- - **One program newer or older than the system.** A person wants a security fix for one program before the next
-  release, or
-  wants to keep an old version. Known: the graphics driver is loaded into the program, and different versions of the C
-  library or of libwayland can make that fail (nixpkgs issue 31189). **How far apart may the two be, and how can a
-  machine
-  find out beforehand that it will not work?**
-- **systemd in ordinary packages.** No systemd code may run here ([0.9-19]). nixpkgs has D-Bus built with it.
-  **Of 100 well-known desktop programs, how many bring a systemd path from the public cache?** The answer decides how
-  useful the public cache is to us.
+- **One program newer or older than the system.** A person wants a security fix for one program before the next release,
+  or wants to keep an old version. Known: the graphics driver is loaded into the program, and different versions of the
+  C library or of libwayland can make that fail (nixpkgs issue 31189). **How far apart may the two be, and how can a
+  machine find out beforehand that it will not work?**
+- **systemd in ordinary packages.** No systemd code may run here ([0.9-19]). nixpkgs has D-Bus built with it. **Of 100
+  well-known desktop programs, how many bring a systemd path from the public cache?** The answer decides how useful the
+  public cache is to us.
 - **A second build of the most important parts ([18.3-49]).** Known: `nix build --rebuild` builds a package again and
   compares. For a package that came from the public cache this already is a second builder. It cannot help where we
-  changed
-  the package. **Which of the parts in [18.3-49] can be compared with the public cache, and what is the cheapest second
-  computer for the rest?**
-- - **Free building time.** Only for the question above. Offers are in chapter 1 of `remote-build-farm.md` in part 8,
-  and that
-  list is from August. **Which of them can build gcc once a month, without a public repository and without a bill?**
-  Give
-  the address, the limits, and the day on which you read them.
+  changed the package. **Which of the parts in [18.3-49] can be compared with the public cache, and what is the cheapest
+  second computer for the rest?**
+- **Free building time.** Only for the question above. Offers are in chapter 1 of `remote-build-farm.md` in part 8, and
+  that list is from August. **Which of them can build gcc once a month, without a public repository and without a
+  bill?** Give the address, the limits, and the day on which you read them.
 
 ## Part 3: open ideas
 

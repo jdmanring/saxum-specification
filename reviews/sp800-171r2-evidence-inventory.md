@@ -1,66 +1,48 @@
 # The 320 assessment objectives, each classified and given its evidence artifact
 
-The words of the objectives are those of NIST: Ross R, Dempsey K, Pillitteri V (2018), *Assessing Security
-Requirements for Controlled Unclassified Information*, NIST Special Publication 800-171A, National Institute of
-Standards and Technology, <https://doi.org/10.6028/NIST.SP.800-171A>. Republished courtesy of the National
-Institute of Standards and Technology. They were compared with that document on 2026-12-27. Without "Determine if",
-each is quoted whole. The classes, the evidence, and what is marked "Our remark" are ours, and NIST has not
-reviewed them.
+The words of the objectives are those of NIST: Ross R, Dempsey K, Pillitteri V (2018), *Assessing Security Requirements
+for Controlled Unclassified Information*, NIST Special Publication 800-171A, National Institute of Standards and
+Technology, <https://doi.org/10.6028/NIST.SP.800-171A>. Republished courtesy of the National Institute of Standards and
+Technology. They were compared with that document on 2026-12-27. Without "Determine if", each is quoted whole. The
+classes, the evidence, and what is marked "Our remark" are ours, and NIST has not reviewed them.
 
 MECH means that a system could do it, and not that this one does. `cmmc.md` says in part 7 what is met.
 
 ## Method: how an objective's class was derived
 
-800-171A splits nearly every requirement into definition objectives ("X is
-defined / identified / specified") and implementation objectives ("X is
-enforced / implemented / controlled"). The verb decides the KIND column:
-DEF for the definition half (105 objectives), IMPL for the rest (215).
+800-171A splits nearly every requirement into definition objectives ("X is defined / identified / specified") and
+implementation objectives ("X is enforced / implemented / controlled"). The verb decides the KIND column: DEF for the
+definition half (105 objectives), IMPL for the rest (215).
 
-Classes carry the same semantics as the requirement-level reading: MECH
-(an OS mechanism implements or enforces it, and the evidence is generated),
-ASSIST (the OS materially eases or evidences it; the content or the action
-is the organization's), ORG (people, paper, or premises; the OS at most
-records).
+Classes carry the same semantics as the requirement-level reading: MECH (an OS mechanism implements or enforces it, and
+the evidence is generated), ASSIST (the OS materially eases or evidences it; the content or the action is the
+organization's), ORG (people, paper, or premises; the OS at most records).
 
 The audited cells, and the discriminator each audit produced:
 
-- **MECH-requirement DEF objectives (81, all read).** These split on
-  whether the defined subject is a PARAMETER or a POPULATION. A parameter -
-  a lockout threshold, a session-lock period, an audit-record content spec,
-  the essential-ports set, a password rule - is carried and enforced by the
-  same configuration field, so the definition artifact is generated and the
-  objective stays MECH (45 of the 81). A population - authorized users,
-  privileged accounts, mobile devices, external connections, system
-  boundaries, duties requiring separation - exists outside the system; the
-  declarative configuration is where the organization's decision is
-  RECORDED, provably, but the content is theirs, so the objective is ASSIST
-  (36 of the 81). This is the single largest correction to the
-  requirement-level view and it does not change scoring, which attaches to
-  requirements: it locates which objectives inside a MECH requirement need
-  organizational input, which is exactly what an SSP generator must prompt
-  for.
-- **ORG-requirement IMPL objectives (44, all read).** Seven move to ASSIST
-  because a named OS mechanism materially eases them: media sanitization
-  (3.8.3[a][b] - the sanitize tooling ships with the OS), cryptographic
-  protection of media in transport (3.8.6 - full-disk encryption is an OS
-  capability), removable-media control (3.8.7, 3.8.8 - a device-policy
-  rule in the udev/mdevd layer can enforce both, and these two are
-  MECH-capable if that rule is ever built), access termination on
-  personnel action (3.9.2[b] - one configuration change with a provable
-  closure), and periodic control assessment (3.12.1[b] - phase2-verify is
-  an automated control assessment running at every boot). The other 37
-  stay ORG: physical protection, escorts, screening, paper media.
-- **ASSIST-requirement DEF objectives (13, all read) plus the scan
-  objectives.** Three move to MECH: 3.11.2[d][e] and 3.11.3[a], because
-  the closure manifest names every package at exact version, so a CVE
-  scanner over it mechanizes vulnerability identification. The mechanism
-  is named and unbuilt; the class follows the reading's convention that
-  MECH states capability, not current state.
-- **Everything else (182 objectives) inherits its requirement's class
-  unaudited.** MECH-requirement IMPL objectives (132) and
-  ASSIST-requirement IMPL objectives (39) and ORG DEF objectives (11) were
-  spot-checked, not read row by row. A later pass that reads one and
-  disagrees corrects the row and dates it.
+- **MECH-requirement DEF objectives (81, all read).** These split on whether the defined subject is a PARAMETER or a
+  POPULATION. A parameter - a lockout threshold, a session-lock period, an audit-record content spec, the
+  essential-ports set, a password rule - is carried and enforced by the same configuration field, so the definition
+  artifact is generated and the objective stays MECH (45 of the 81). A population - authorized users, privileged
+  accounts, mobile devices, external connections, system boundaries, duties requiring separation - exists outside the
+  system; the declarative configuration is where the organization's decision is RECORDED, provably, but the content is
+  theirs, so the objective is ASSIST (36 of the 81). This is the single largest correction to the requirement-level view
+  and it does not change scoring, which attaches to requirements: it locates which objectives inside a MECH requirement
+  need organizational input, which is exactly what an SSP generator must prompt for.
+- **ORG-requirement IMPL objectives (44, all read).** Seven move to ASSIST because a named OS mechanism materially eases
+  them: media sanitization (3.8.3[a][b] - the sanitize tooling ships with the OS), cryptographic protection of media in
+  transport (3.8.6 - full-disk encryption is an OS capability), removable-media control (3.8.7, 3.8.8 - a device-policy
+  rule in the udev/mdevd layer can enforce both, and these two are MECH-capable if that rule is ever built), access
+  termination on personnel action (3.9.2[b] - one configuration change with a provable closure), and periodic control
+  assessment (3.12.1[b] - phase2-verify is an automated control assessment running at every boot). The other 37 stay
+  ORG: physical protection, escorts, screening, paper media.
+- **ASSIST-requirement DEF objectives (13, all read) plus the scan objectives.** Three move to MECH: 3.11.2[d][e] and
+  3.11.3[a], because the closure manifest names every package at exact version, so a CVE scanner over it mechanizes
+  vulnerability identification. The mechanism is named and unbuilt; the class follows the reading's convention that MECH
+  states capability, not current state.
+- **Everything else (182 objectives) inherits its requirement's class unaudited.** MECH-requirement IMPL objectives
+  (132) and ASSIST-requirement IMPL objectives (39) and ORG DEF objectives (11) were spot-checked, not read row by row.
+  A later pass that reads one and disagrees corrects the row and dates it.
 
 ## The result
 
@@ -71,14 +53,11 @@ The audited cells, and the discriminator each audit produced:
 | ORG | 51 | 16% |
 | total | 320 | |
 
-Moves against the requirement-level inheritance: 36 MECH to ASSIST (the
-population definitions), 7 ORG to ASSIST (the named mechanisms above), 3
-ASSIST to MECH (the closure scan). Net: the objective-level view is less
-mechanized than the requirement-level headline (56% of objectives against
-64% of point mass) and the difference is precisely the organizational
-content an SSP generator must collect. That is the second finding in favor
-of the generator being first among equals: its prompt list is the 97 ASSIST
-objectives (36 of them the population definitions living inside MECH
+Moves against the requirement-level inheritance: 36 MECH to ASSIST (the population definitions), 7 ORG to ASSIST (the
+named mechanisms above), 3 ASSIST to MECH (the closure scan). Net: the objective-level view is less mechanized than the
+requirement-level headline (56% of objectives against 64% of point mass) and the difference is precisely the
+organizational content an SSP generator must collect. That is the second finding in favor of the generator being first
+among equals: its prompt list is the 97 ASSIST objectives (36 of them the population definitions living inside MECH
 requirements), and this table is that list.
 
 ## Evidence artifact vocabulary
@@ -92,10 +71,9 @@ requirements), and this table is that list.
 | E-SSP | generated SSP section carrying org-supplied content beside system facts | queued, first among equals |
 | E-ORG | organizational record outside the system | not ours |
 
-Assignment below is by rule (MECH DEF gets E-CFG; MECH IMPL gets E-CFG+E-VER,
-or E-LOG in the audit family, or E-PKG in risk assessment; ASSIST gets
-E-SSP; ORG gets E-ORG), so the column is derivable and any row can be
-re-checked against the rule.
+Assignment below is by rule (MECH DEF gets E-CFG; MECH IMPL gets E-CFG+E-VER, or E-LOG in the audit family, or E-PKG in
+risk assessment; ASSIST gets E-SSP; ORG gets E-ORG), so the column is derivable and any row can be re-checked against
+the rule.
 
 ## The table
 
