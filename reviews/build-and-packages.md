@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -147,32 +155,44 @@ its boot entry, and its list of contents follow.
   on the machine. If that is what you meant, show how it would work.
 - **Free building services are the weakest part.** What a stranger builds has to be compared with a build of our own, so
   the help is smaller than it looks. A package that builds the same twice would change that.
-- **Where I may be wrong:** I trust nix-ninja to keep large builds resumable. It is this project's own fork, so it is one
+- - **Where I may be wrong:** I trust nix-ninja to keep large builds resumable. It is this project's own fork, so it is
+  one
   more thing that one person maintains. I have no number for what it saves over a whole release.
 
 ## Part 2: questions of the project
 
 - **The index of packages (IBP-2).** XBPS has a list of finished packages that a machine reads without computing
-  anything. Nix evaluates recipes on the machine instead. Known: Nix can fetch a package by its store path. FlakeHub offers
-  the same idea ("Nix doesn't need to evaluate the flake reference"). nixpkgs publishes a list of packages (10.7 MB) and a
-  list of store paths (5.5 MB) with each version of its channel. **What has to be in each line of our index, and how large
+  anything. Nix evaluates recipes on the machine instead. Known: Nix can fetch a package by its store path. FlakeHub
+  offers
+  the same idea ("Nix doesn't need to evaluate the flake reference"). nixpkgs publishes a list of packages (10.7 MB) and
+  a
+  list of store paths (5.5 MB) with each version of its channel. **What has to be in each line of our index, and how
+  large
   is it for all of nixpkgs?** Show it with 20 programs.
-- **One added program and the update.** [19.3-2] lets a machine take a published system without evaluating, but only while
-  its owner has added nothing. **How can a machine join a published system with ten added programs from the index, so that
-  it is one generation, goes back as one, and evaluates nothing?** Name the rule that has to change, [0.6-7] for example.
-- **One program newer or older than the system.** A person wants a security fix for one program before the next release, or
+- - **One added program and the update.** [19.3-2] lets a machine take a published system without evaluating, but only
+  while
+  its owner has added nothing. **How can a machine join a published system with ten added programs from the index, so
+  that
+  it is one generation, goes back as one, and evaluates nothing?** Name the rule that has to change, [0.6-7] for
+  example.
+- - **One program newer or older than the system.** A person wants a security fix for one program before the next
+  release, or
   wants to keep an old version. Known: the graphics driver is loaded into the program, and different versions of the C
-  library or of libwayland can make that fail (nixpkgs issue 31189). **How far apart may the two be, and how can a machine
+  library or of libwayland can make that fail (nixpkgs issue 31189). **How far apart may the two be, and how can a
+  machine
   find out beforehand that it will not work?**
 - **systemd in ordinary packages.** No systemd code may run here ([0.9-19]). nixpkgs has D-Bus built with it.
   **Of 100 well-known desktop programs, how many bring a systemd path from the public cache?** The answer decides how
   useful the public cache is to us.
 - **A second build of the most important parts ([18.3-49]).** Known: `nix build --rebuild` builds a package again and
-  compares. For a package that came from the public cache this already is a second builder. It cannot help where we changed
+  compares. For a package that came from the public cache this already is a second builder. It cannot help where we
+  changed
   the package. **Which of the parts in [18.3-49] can be compared with the public cache, and what is the cheapest second
   computer for the rest?**
-- **Free building time.** Only for the question above. Offers are in chapter 1 of `remote-build-farm.md` in part 8, and that
-  list is from August. **Which of them can build gcc once a month, without a public repository and without a bill?** Give
+- - **Free building time.** Only for the question above. Offers are in chapter 1 of `remote-build-farm.md` in part 8,
+  and that
+  list is from August. **Which of them can build gcc once a month, without a public repository and without a bill?**
+  Give
   the address, the limits, and the day on which you read them.
 
 ## Part 3: open ideas
@@ -259,84 +279,173 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
-- **[0.3-12]** (not met) each entry of ACTIVATION_HISTORY MUST carry the time at which it was made and the kernel's identifier for that boot (§3.8). Otherwise nobody can say later which system ran at a given hour
-- **[0.6-7]** (met) A generation MUST NOT be created unless the Nix evaluation, every derivation, and the compilation by s6-rc have succeeded. A partial result MUST NOT be kept as a generation.
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-11]** (checked in part) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets another processor MUST fail with that reason
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[3.2-3]** (checked in part) a build that is interrupted MUST keep what it finished. Nix resumes only between derivations, so an expensive package is split until each compiled file is a derivation of its own. A build of such a package that cannot be resumed MUST be refused
-- **[3.4.2-1]** (not met) each generation MUST contain a list of its packages, made when it is built: name, version, description, license, size, files, which other packages of the generation it needs, and whether the machine declaration names it. The step that makes the record of [18.5-5] MUST make it too, so that the two cannot differ
-- **[3.4.2-2]** (not met) about the machine, the command MUST answer from that list and from the machine declaration. About the programs of the person who runs it, it MUST ask that person's profile and Flatpak, and MUST mark them as theirs. It MUST NOT keep a record of its own
-- **[3.4.2-3]** (not met) before it changes something, the command MUST say what is added, replaced, and removed, how much is downloaded, what has to be compiled here, and whether a restart is needed. Then it asks
-- **[3.4.2-4]** (not met) a program for the machine MUST be added to the machine declaration. One for a single person goes into that person's profile or comes as a Flatpak. The command MUST say which of the two it is doing. An account that may not use the Nix daemon (§18.10) can only have the Flatpak, and the command MUST say so
-- **[3.4.2-5]** (not met) a question about the running system MUST be answered without a network, and in less than a second
-- **[3.4.2-6]** (not met) in its own texts the command MUST NOT use the words that [22.7-7] forbids, or show a store path that nobody asked for. It shows the name of a package as it is
-- **[3.4.2-7]** (not met) asked why a program is here, the command MUST answer in one sentence: a person asked for it, it belongs to the edition, or another program needs it. For the last it MUST name the whole way back to what a person or the edition named. The list of [3.4.2-1] MUST therefore also say which packages the edition names
-- **[3.4.2-8]** (not met) before it removes a program, the command MUST say what goes with it and what needs it, and that the person's own files stay
-- **[5.1-3]** (met) an entry MUST be a complete system: a kernel, an initramfs, and a command line. The command line MUST name the generation by the path of its init program
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
-- **[17.7-9]** (met) an installer MUST lay down a closure that is already present in the environment it is running from, and MUST NOT build or fetch during an install
-- **[17.9-4]** (checked in part) A medium MUST carry every closure it can install, because §17.7 forbids acquiring one during an install.
-- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
-- **[18.3-9]** (met) every source of built packages MUST be named in §18.2, with its purpose and the public key that its contents are verified against. Adding one is a trust decision, like adding a package repository
-- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
+- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST
+  NOT redefine or override it.
+- **[0.3-12]** (not met) each entry of ACTIVATION_HISTORY MUST carry the time at which it was made and the kernel's
+  identifier for that boot (§3.8). Otherwise nobody can say later which system ran at a given hour
+- **[0.6-7]** (met) A generation MUST NOT be created unless the Nix evaluation, every derivation, and the compilation by
+  s6-rc have succeeded. A partial result MUST NOT be kept as a generation.
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-11]** (checked in part) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets
+  another processor MUST fail with that reason
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[3.2-3]** (checked in part) a build that is interrupted MUST keep what it finished. Nix resumes only between
+  derivations, so an expensive package is split until each compiled file is a derivation of its own. A build of such a
+  package that cannot be resumed MUST be refused
+- **[3.4.2-1]** (not met) each generation MUST contain a list of its packages, made when it is built: name, version,
+  description, license, size, files, which other packages of the generation it needs, and whether the machine
+  declaration names it. The step that makes the record of [18.5-5] MUST make it too, so that the two cannot differ
+- **[3.4.2-2]** (not met) about the machine, the command MUST answer from that list and from the machine declaration.
+  About the programs of the person who runs it, it MUST ask that person's profile and Flatpak, and MUST mark them as
+  theirs. It MUST NOT keep a record of its own
+- **[3.4.2-3]** (not met) before it changes something, the command MUST say what is added, replaced, and removed, how
+  much is downloaded, what has to be compiled here, and whether a restart is needed. Then it asks
+- **[3.4.2-4]** (not met) a program for the machine MUST be added to the machine declaration. One for a single person
+  goes into that person's profile or comes as a Flatpak. The command MUST say which of the two it is doing. An account
+  that may not use the Nix daemon (§18.10) can only have the Flatpak, and the command MUST say so
+- **[3.4.2-5]** (not met) a question about the running system MUST be answered without a network, and in less than a
+  second
+- **[3.4.2-6]** (not met) in its own texts the command MUST NOT use the words that [22.7-7] forbids, or show a store
+  path that nobody asked for. It shows the name of a package as it is
+- **[3.4.2-7]** (not met) asked why a program is here, the command MUST answer in one sentence: a person asked for it,
+  it belongs to the edition, or another program needs it. For the last it MUST name the whole way back to what a person
+  or the edition named. The list of [3.4.2-1] MUST therefore also say which packages the edition names
+- **[3.4.2-8]** (not met) before it removes a program, the command MUST say what goes with it and what needs it, and
+  that the person's own files stay
+- **[5.1-3]** (met) an entry MUST be a complete system: a kernel, an initramfs, and a command line. The command line
+  MUST name the generation by the path of its init program
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave
+  a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[17.7-9]** (met) an installer MUST lay down a closure that is already present in the environment it is running from,
+  and MUST NOT build or fetch during an install
+- **[17.9-4]** (checked in part) A medium MUST carry every closure it can install, because §17.7 forbids acquiring one
+  during an install.
+- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the
+  same rules. Where its source comes from MUST be recorded.
+- **[18.3-9]** (met) every source of built packages MUST be named in §18.2, with its purpose and the public key that its
+  contents are verified against. Adding one is a trust decision, like adding a package repository
+- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where
+  the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is
+  not that.
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
 - **[18.3-25]** (not met) such a machine MUST NOT hold a key that an installed system trusts
-- **[18.3-26]** (checked in part) what it built MUST be kept in a cache of its own, and no installed system MAY be configured to use that one
-- **[18.3-27]** (not met) a path that it built MUST NOT be signed for a release unless a machine of this project built the same path with the same result
-- **[18.3-28]** (not met) trust in a source, in a recipe, in a machine that builds, and in a finished package are four decisions. The record of each MUST say which of the four it is. A trusted machine does not make an unread source good
-- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same result, built twice with a difference whose cause is known, built twice with one that is not, or built once
+- **[18.3-26]** (checked in part) what it built MUST be kept in a cache of its own, and no installed system MAY be
+  configured to use that one
+- **[18.3-27]** (not met) a path that it built MUST NOT be signed for a release unless a machine of this project built
+  the same path with the same result
+- **[18.3-28]** (not met) trust in a source, in a recipe, in a machine that builds, and in a finished package are four
+  decisions. The record of each MUST say which of the four it is. A trusted machine does not make an unread source good
+- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same
+  result, built twice with a difference whose cause is known, built twice with one that is not, or built once
 - **[18.3-30]** (not checked) a package that was built once MUST NOT be called reproducible
-- **[18.3-39]** (not met) a package that was built twice with a difference whose cause is not known MUST NOT be signed for a release
-- **[18.3-41]** (not met) before a cache is offered to other people, a machine that did not fill it MUST have fetched a package from it, started with that package in a new generation, and gone back. The record of the release MUST say which machine that was. Nobody else would notice a cache that only its writer can read
-- **[18.3-48]** (not met) for each package of a release it MUST be recorded which machine built it, with which version of Nix and which of its experimental features, and whether it was split (§3.2). It MUST be possible to list everything that one machine built. When somebody has broken into a machine, that list is what has to be built again
-- **[18.3-49]** (not met) the compiler, the linker, the C libraries, the kernel, the first program, the bootloader, Nix, and the filesystem that holds the root SHOULD be built twice for each release. A fault in one of these is in everything. The release notes MUST name those that were built once
-- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source, digest, and license, in SPDX or CycloneDX
+- **[18.3-39]** (not met) a package that was built twice with a difference whose cause is not known MUST NOT be signed
+  for a release
+- **[18.3-41]** (not met) before a cache is offered to other people, a machine that did not fill it MUST have fetched a
+  package from it, started with that package in a new generation, and gone back. The record of the release MUST say
+  which machine that was. Nobody else would notice a cache that only its writer can read
+- **[18.3-48]** (not met) for each package of a release it MUST be recorded which machine built it, with which version
+  of Nix and which of its experimental features, and whether it was split (§3.2). It MUST be possible to list everything
+  that one machine built. When somebody has broken into a machine, that list is what has to be built again
+- **[18.3-49]** (not met) the compiler, the linker, the C libraries, the kernel, the first program, the bootloader, Nix,
+  and the filesystem that holds the root SHOULD be built twice for each release. A fault in one of these is in
+  everything. The release notes MUST name those that were built once
+- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source,
+  digest, and license, in SPDX or CycloneDX
 - **[18.5-6]** (not met) the list MUST name the revision of the definition that the image was made from
-- **[18.5-7]** (not met) what came without source, such as firmware and the NVIDIA driver, MUST be in the list and marked
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.3-2]** (not met) a machine whose owner has not changed its definition MUST take the system exactly as it was published. The command MUST NOT evaluate or build anything there. What belongs to one machine is read when it starts (§17.9). A published system therefore carries the early drivers for every machine, like a medium ([5-3])
-- **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one
-- **[19.7-16]** (not met) Where a new version of a service changes its stored data so that the older version cannot read it, the update MUST say so before it is activated, and a copy of that data SHOULD be kept until the generation is CONFIRMED. The menu that performs a rollback cannot warn anybody.
-- **[19.7-21]** (not met) After a rollback the status report (§9.2) MUST name each service whose data its older version cannot read. While there is one, the rollback MUST NOT be called complete.
-- **[19.7-23]** (not met) a service whose stored data changes its form with its version MUST declare where the data lies, and which versions can read it
-- **[19.7-24]** (not met) while [19.7-21] names a service, the system MUST offer to bring back the copy that [19.7-16] asks for. It MUST first say when the copy was made, and that everything written since then is lost. A person starts this. Where no copy was kept, it MUST say so before the older generation starts
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation
-- **[19.8-13]** (not met) a removal MUST take the entry in the boot menu away first, then the checkpoints, and last what keeps the closure in the store. An interruption then leaves something to clean up, and never an entry that cannot start
-- **[19.10-1]** (not met) a generation MUST contain the revision of the system definition that it was built from, and those of its inputs. Where it was built from changes that were not recorded, it MUST say that instead
-- **[19.10-2]** (not met) the list of generations (§19.8) MUST show for each one when it was built, its revision, when it last ran (§0.3) or that this is no longer known, and whether it is CONFIRMED
-- **[19.10-3]** (not met) the system MUST be able to show what differs between two kept generations: which programs were added, removed, and changed, with their versions
-- **[22.7-7]** (not met) the catalog MUST say what is known to work here. The words "Nix", "generation" and "AUR" MUST NOT appear in it (§17.8)
-- **[23.2-16]** (not met) each library that a program of the generation names MUST be found where the program looks for it. The build MUST name the program and the missing library. A program that comes ready-made MAY be excepted, with the reason
-- **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is not thinking of the documents written since
-- **[27.1-1]** (met) a backend's own term (subvolume, dataset, pseudo-filesystem) MUST NOT appear in the model, except to say how that backend provides something the model names
-- **[27.2-1]** (met) rollback restores state that belongs to a generation. It MUST NOT touch persistent state unless a person asks for that explicitly (§19.7)
-- **[27.4-7]** (not met) These operations touch the same records and MUST NOT overlap: a commit, a rollback, the deletion of a generation, a change to what the store must keep, the deletion of a checkpoint, a repair or scrub that changes checkpoints, and the publication of a boot target. A build outside the reserved domains MAY continue.
-- **[27.8-3]** (not met) a checkpoint MUST carry a purpose and a retention class. It MUST be deleted only when nothing needs it any more: it is not current, no generation policy requires it, it is not the oldest state recovery needs, no person holds it, and no transaction is using it
+- **[18.5-7]** (not met) what came without source, such as firmware and the NVIDIA driver, MUST be in the list and
+  marked
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.3-2]** (not met) a machine whose owner has not changed its definition MUST take the system exactly as it was
+  published. The command MUST NOT evaluate or build anything there. What belongs to one machine is read when it starts
+  (§17.9). A published system therefore carries the early drivers for every machine, like a medium ([5-3])
+- **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does
+  not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one
+- **[19.7-16]** (not met) Where a new version of a service changes its stored data so that the older version cannot read
+  it, the update MUST say so before it is activated, and a copy of that data SHOULD be kept until the generation is
+  CONFIRMED. The menu that performs a rollback cannot warn anybody.
+- **[19.7-21]** (not met) After a rollback the status report (§9.2) MUST name each service whose data its older version
+  cannot read. While there is one, the rollback MUST NOT be called complete.
+- **[19.7-23]** (not met) a service whose stored data changes its form with its version MUST declare where the data
+  lies, and which versions can read it
+- **[19.7-24]** (not met) while [19.7-21] names a service, the system MUST offer to bring back the copy that [19.7-16]
+  asks for. It MUST first say when the copy was made, and that everything written since then is lost. A person starts
+  this. Where no copy was kept, it MUST say so before the older generation starts
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can
+  all be one generation
+- **[19.8-13]** (not met) a removal MUST take the entry in the boot menu away first, then the checkpoints, and last what
+  keeps the closure in the store. An interruption then leaves something to clean up, and never an entry that cannot
+  start
+- **[19.10-1]** (not met) a generation MUST contain the revision of the system definition that it was built from, and
+  those of its inputs. Where it was built from changes that were not recorded, it MUST say that instead
+- **[19.10-2]** (not met) the list of generations (§19.8) MUST show for each one when it was built, its revision, when
+  it last ran (§0.3) or that this is no longer known, and whether it is CONFIRMED
+- **[19.10-3]** (not met) the system MUST be able to show what differs between two kept generations: which programs were
+  added, removed, and changed, with their versions
+- **[22.7-7]** (not met) the catalog MUST say what is known to work here. The words "Nix", "generation" and "AUR" MUST
+  NOT appear in it (§17.8)
+- **[23.2-16]** (not met) each library that a program of the generation names MUST be found where the program looks for
+  it. The build MUST name the program and the missing library. A program that comes ready-made MAY be excepted, with the
+  reason
+- **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen
+  separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is
+  not thinking of the documents written since
+- **[27.1-1]** (met) a backend's own term (subvolume, dataset, pseudo-filesystem) MUST NOT appear in the model, except
+  to say how that backend provides something the model names
+- **[27.2-1]** (met) rollback restores state that belongs to a generation. It MUST NOT touch persistent state unless a
+  person asks for that explicitly (§19.7)
+- **[27.4-7]** (not met) These operations touch the same records and MUST NOT overlap: a commit, a rollback, the
+  deletion of a generation, a change to what the store must keep, the deletion of a checkpoint, a repair or scrub that
+  changes checkpoints, and the publication of a boot target. A build outside the reserved domains MAY continue.
+- **[27.8-3]** (not met) a checkpoint MUST carry a purpose and a retention class. It MUST be deleted only when nothing
+  needs it any more: it is not current, no generation policy requires it, it is not the oldest state recovery needs, no
+  person holds it, and no transaction is using it
 - **[27.8-4]** (not met) age alone MUST NOT decide a deletion
 - **[27.9-4]** (not met) the tests of §27.4 MUST pass
-- **[27.9-5]** (not met) the common test suite for Linux filesystems (fstests) MUST pass, or each failure MUST be on a published list with its consequence
+- **[27.9-5]** (not met) the common test suite for Linux filesystems (fstests) MUST pass, or each failure MUST be on a
+  published list with its consequence
 - **[27.9-6]** (not met) a damaged or invented disk MUST be refused without stopping the kernel
 - **[27.9-7]** (not met) a tool MUST be able to check a filesystem without writing to it, and to name what is damaged
-- **[27.9-8]** (not met) a tool that repairs MUST be started by a person. It MUST first offer to copy the files that can still be read, and show what it would change without writing. It MUST NOT invent data where the disk is ambiguous. It MUST name each file that was lost, and end with one of three results: repaired, repaired with losses, or not repaired
-- **[27.9-9]** (not met) the filesystem MUST have held the store of a machine that built this system, for a declared time
+- **[27.9-8]** (not met) a tool that repairs MUST be started by a person. It MUST first offer to copy the files that can
+  still be read, and show what it would change without writing. It MUST NOT invent data where the disk is ambiguous. It
+  MUST name each file that was lost, and end with one of three results: repaired, repaired with losses, or not repaired
+- **[27.9-9]** (not met) the filesystem MUST have held the store of a machine that built this system, for a declared
+  time
 - **[27.9-10]** (not met) a disk that the previous release wrote MUST be readable by the next one
-- **[27.9-11]** (not met) where the filesystem exists in another system too, as HAMMER2 does, a disk from there MUST be readable here, and one from here MUST pass the check of the other system
-- **[27.9-12]** (not met) its speed MUST have been measured beside that of the root it replaces, also on a machine with the least memory that an edition allows and with a slow disk
+- **[27.9-11]** (not met) where the filesystem exists in another system too, as HAMMER2 does, a disk from there MUST be
+  readable here, and one from here MUST pass the check of the other system
+- **[27.9-12]** (not met) its speed MUST have been measured beside that of the root it replaces, also on a machine with
+  the least memory that an edition allows and with a slow disk
 - **[27.9-13]** (not met) it MUST be written down who maintains it, and what happens when a new kernel breaks it
 - **[27.9-14]** (not met) no flaw is known in it that loses data. One that is found later MUST be published (§18.5)
 - **[27.9-15]** (not met) what OpenZFS has not shown of this list MUST be published too
-- **[27.10-2]** (not met) the bootloader does not read the root filesystem (§5.1). The selected generation MUST be resolved to its checkpoints in early boot, from the records of §27.4
+- **[27.10-2]** (not met) the bootloader does not read the root filesystem (§5.1). The selected generation MUST be
+  resolved to its checkpoints in early boot, from the records of §27.4
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### integrated-build-and-packages.md, chapter 4: XBPS strategy
 

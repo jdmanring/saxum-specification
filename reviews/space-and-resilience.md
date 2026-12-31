@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -135,31 +143,62 @@ ground station to a spacecraft. It is version 6, the newest.
   what was built, keys that can be withdrawn, tests that ask what a person can still do.
 - Flying with Linux in place of a real-time system is not planned. Those systems are small enough to be proven.
 - Secret work is not planned. It needs a company and cleared people.
-- A closed server, without everything that nobody needs while it runs, is the only goal for outside work. Whether and when it is published is for the owner to decide.
+- - A closed server, without everything that nobody needs while it runs, is the only goal for outside work. Whether and
+  when it is published is for the owner to decide.
 
 **What the editor thinks:**
 
-- **The closed server is the useful half**, also for people who never think of space. The spacecraft is a different trade.
-- **I turned down flying with Linux** (space-52), because the systems that do it are small enough to be proven. That reason
-  is narrower than it sounds. Linux flies already where failure is accepted, as in small satellites. If you can name such
+- - **The closed server is the useful half**, also for people who never think of space. The spacecraft is a different
+  trade.
+- - **I turned down flying with Linux** (space-52), because the systems that do it are small enough to be proven. That
+  reason
+  is narrower than it sounds. Linux flies already where failure is accepted, as in small satellites. If you can name
+  such
   a use that one person could test on a desk, I would look again.
-- **The model of the transaction (space-72) is the best first step in the whole package.** It needs no hardware, and it can
+- - **The model of the transaction (space-72) is the best first step in the whole package.** It needs no hardware, and
+  it can
   find a mistake in my rules before anybody has written the program.
-- **Where I may be wrong:** I dropped whole chapters because nobody here has the machine. A chapter may hold a rule that an
+- - **Where I may be wrong:** I dropped whole chapters because nobody here has the machine. A chapter may hold a rule
+  that an
   ordinary computer needs. Name one that I missed.
 
 ## Part 2: questions of the project
 
-**The closed server** is the only goal: a small server without everything that nobody needs while it runs. It is called "closed", and never "secure" or "high assurance". One person can answer each question below in a day or two. An answer names its evidence.
+**The closed server** is the only goal: a small server without everything that nobody needs while it runs. It is called
+"closed", and never "secure" or "high assurance". One person can answer each question below in a day or two. An answer
+names its evidence.
 
-- **What can go?** From its source, our server contains these parts that no service there uses. Accounts and login files of the desktop. Font settings, and a directory for X11. The Nix daemon with eight build accounts, and git. Tools for a person: vim, less, man, htop, strace, readelf, patchelf. The languages of the whole world. Wi-Fi programs, and firmware for sound, television, and old Wi-Fi cards. The guest agent of a virtual machine, and a self-test at each start. A kernel made for desktops. For each: what breaks without it, and who would miss it on the day something fails?
-- **How is a server without Nix updated?** Today the machine fetches a release with Nix, checks the signatures, and starts the new system once on trial. If it does not reach a working login, the next start is the old system. NixOS has a profile for appliances that switches Nix off and says "The system cannot be rebuilt". Compare at least three ways: Nix without its daemon, a whole image beside the old one, and a store that another machine writes. For each: what checks the signature, what happens when the power fails, and how does one go back?
-- **How small can the network part be?** Remote login needs only an address. Our server gets it from NetworkManager, which brings D-Bus, polkit, and a watchdog with it. What is the smallest replacement for a server on a cable, with a fixed address and with DHCP, on a system with s6 and without systemd?
-- **The transaction of §27.4 as a small model.** The rules are [27.4-1] to [27.4-25]. Those about space are [27.5-1] to [27.5-10], and those about checkpoints are [27.8-1] to [27.8-17]. What a return may change is in [27.2-1]. A program tries every order of the steps, with a loss of power at each. Show that [27.4-5] holds, or the shortest sequence that breaks it. Then try two faults at once ([27.4-22]). Any free modeling language will do. Send the model, the command that runs it, and what it leaves out. This is the most useful first step in the package.
-- **Failures that hit two parts at once.** We know these. Every way back uses the same boot partition, bootloader, and menu ([19.7-18] to [19.7-20]). The system, its older versions, and the logs that explain a failure lie in one filesystem on one disk. Remote login stops when the network service or D-Bus does. One computer builds everything. Which pairs are missing? For which of them is there a repair that a small server can afford?
-- **Which programs read data from strangers?** On our server: the SSH server, NetworkManager with its DHCP client, dnsmasq, chrony, Nix with curl, and the drivers for filesystems and USB. For which of them does a program in a language with safe memory do the same work, is maintained, and runs without systemd?
-- **What can a person still do?** Design one test each for a virtual machine without a network, with a full disk, and with a dead network service. The only ways in are remote login and the console. What must still work, and how does the test see it?
-- **Which ways in for testing remain open?** Our server always writes to a serial line, and its emergency shell opens there. [6.5-12] wants such a line only as a setting, for a machine without a screen. Which such ways does a small Linux server have, which can be closed, and what does a person lose with each?
+- - **What can go?** From its source, our server contains these parts that no service there uses. Accounts and login
+  files of the desktop. Font settings, and a directory for X11. The Nix daemon with eight build accounts, and git. Tools
+  for a person: vim, less, man, htop, strace, readelf, patchelf. The languages of the whole world. Wi-Fi programs, and
+  firmware for sound, television, and old Wi-Fi cards. The guest agent of a virtual machine, and a self-test at each
+  start. A kernel made for desktops. For each: what breaks without it, and who would miss it on the day something fails?
+- - **How is a server without Nix updated?** Today the machine fetches a release with Nix, checks the signatures, and
+  starts the new system once on trial. If it does not reach a working login, the next start is the old system. NixOS has
+  a profile for appliances that switches Nix off and says "The system cannot be rebuilt". Compare at least three ways:
+  Nix without its daemon, a whole image beside the old one, and a store that another machine writes. For each: what
+  checks the signature, what happens when the power fails, and how does one go back?
+- - **How small can the network part be?** Remote login needs only an address. Our server gets it from NetworkManager,
+  which brings D-Bus, polkit, and a watchdog with it. What is the smallest replacement for a server on a cable, with a
+  fixed address and with DHCP, on a system with s6 and without systemd?
+- - **The transaction of §27.4 as a small model.** The rules are [27.4-1] to [27.4-25]. Those about space are [27.5-1]
+  to [27.5-10], and those about checkpoints are [27.8-1] to [27.8-17]. What a return may change is in [27.2-1]. A
+  program tries every order of the steps, with a loss of power at each. Show that [27.4-5] holds, or the shortest
+  sequence that breaks it. Then try two faults at once ([27.4-22]). Any free modeling language will do. Send the model,
+  the command that runs it, and what it leaves out. This is the most useful first step in the package.
+- - **Failures that hit two parts at once.** We know these. Every way back uses the same boot partition, bootloader, and
+  menu ([19.7-18] to [19.7-20]). The system, its older versions, and the logs that explain a failure lie in one
+  filesystem on one disk. Remote login stops when the network service or D-Bus does. One computer builds everything.
+  Which pairs are missing? For which of them is there a repair that a small server can afford?
+- - **Which programs read data from strangers?** On our server: the SSH server, NetworkManager with its DHCP client,
+  dnsmasq, chrony, Nix with curl, and the drivers for filesystems and USB. For which of them does a program in a
+  language with safe memory do the same work, is maintained, and runs without systemd?
+- - **What can a person still do?** Design one test each for a virtual machine without a network, with a full disk, and
+  with a dead network service. The only ways in are remote login and the console. What must still work, and how does the
+  test see it?
+- - **Which ways in for testing remain open?** Our server always writes to a serial line, and its emergency shell opens
+  there. [6.5-12] wants such a line only as a setting, for a machine without a screen. Which such ways does a small
+  Linux server have, which can be closed, and what does a person lose with each?
 
 ## Part 3: open ideas
 
@@ -321,195 +360,432 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.7-36]** (met) every supervised service ([9-19]) MUST declare the account that it starts as, or why it starts as root. The build MUST fail for one that declares neither. A oneshot runs as root and declares no reason
-- **[0.7-37]** (not met) the system MUST declare a death count and a time. A service that dies more often than that count within that time MUST be reported as a fault, also when it has no restart policy and is started again each time
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-6]** (met) a result MUST name the generation, the kernel, the C library, the version of the suite, and whether the tests ran with privilege. A number without them is not a result
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
+- **[0.7-36]** (met) every supervised service ([9-19]) MUST declare the account that it starts as, or why it starts as
+  root. The build MUST fail for one that declares neither. A oneshot runs as root and declares no reason
+- **[0.7-37]** (not met) the system MUST declare a death count and a time. A service that dies more often than that
+  count within that time MUST be reported as a fault, also when it has no restart policy and is started again each time
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-6]** (met) a result MUST name the generation, the kernel, the C library, the version of the suite, and whether
+  the tests ran with privilege. A number without them is not a result
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
 - **[2.1-15]** (not met) a graphical program MUST follow the interface guidelines of the desktop it is made for
 - **[2.1-16]** (not met) it MUST be usable with the keyboard alone and with a screen reader
-- **[2.1-17]** (not checked) it MUST use a standard Wayland protocol where one exists, and not one that a single compositor has
+- **[2.1-17]** (not checked) it MUST use a standard Wayland protocol where one exists, and not one that a single
+  compositor has
 - **[2.1-18]** (not met) one that runs in a terminal MUST be usable with 80 columns and 24 lines
-- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read, such as codes and names of fields, the same in every language
-- **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
-- **[2.1-23]** (not met) a program of this project that reads what strangers wrote MUST be tested with random input, whatever its language
-- **[3-6]** (checked in part) a greeter failure MUST NOT leave the system without a way to log in. §6.5 requires a text console that does not depend on the graphical layer
-- **[3-11]** (met) it MUST NOT be the compositor of the edition's desktop. A login screen that fails with the desktop cannot be used to repair the desktop. The reason is independent failure, not size
-- **[3.2-3]** (checked in part) a build that is interrupted MUST keep what it finished. Nix resumes only between derivations, so an expensive package is split until each compiled file is a derivation of its own. A build of such a package that cannot be resumed MUST be refused
-- **[3.2-5]** (not met) a tool that is used only for building, such as a compiler or a linker, MUST NOT be part of a generation, unless the edition offers it to a person
-- **[3.2-7]** (checked in part) the build MUST search the finished system for such tools and MUST fail when it finds one. An exception MUST name who needs it
-- **[3.4.2-1]** (not met) each generation MUST contain a list of its packages, made when it is built: name, version, description, license, size, files, which other packages of the generation it needs, and whether the machine declaration names it. The step that makes the record of [18.5-5] MUST make it too, so that the two cannot differ
-- **[3.8-24]** (checked in part) the clock MAY jump at the points that the table in §25.7 names and at no other. The size of each jump MUST be recorded. Between two of them the clock MUST be corrected gradually. A jump destroys the order of the records. A gradual correction leaves early records wrong by a bounded amount in a known direction
-- **[5-5]** (not met) a live medium MUST be able to open the disk of an installed system, encrypted or not, list its generations, write its boot entries again, and copy a person's files to another disk. It MUST NOT run or trust anything from that system to do so
+- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read,
+  such as codes and names of fields, the same in every language
+- **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a
+  language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
+- **[2.1-23]** (not met) a program of this project that reads what strangers wrote MUST be tested with random input,
+  whatever its language
+- **[3-6]** (checked in part) a greeter failure MUST NOT leave the system without a way to log in. §6.5 requires a text
+  console that does not depend on the graphical layer
+- **[3-11]** (met) it MUST NOT be the compositor of the edition's desktop. A login screen that fails with the desktop
+  cannot be used to repair the desktop. The reason is independent failure, not size
+- **[3.2-3]** (checked in part) a build that is interrupted MUST keep what it finished. Nix resumes only between
+  derivations, so an expensive package is split until each compiled file is a derivation of its own. A build of such a
+  package that cannot be resumed MUST be refused
+- **[3.2-5]** (not met) a tool that is used only for building, such as a compiler or a linker, MUST NOT be part of a
+  generation, unless the edition offers it to a person
+- **[3.2-7]** (checked in part) the build MUST search the finished system for such tools and MUST fail when it finds
+  one. An exception MUST name who needs it
+- **[3.4.2-1]** (not met) each generation MUST contain a list of its packages, made when it is built: name, version,
+  description, license, size, files, which other packages of the generation it needs, and whether the machine
+  declaration names it. The step that makes the record of [18.5-5] MUST make it too, so that the two cannot differ
+- **[3.8-24]** (checked in part) the clock MAY jump at the points that the table in §25.7 names and at no other. The
+  size of each jump MUST be recorded. Between two of them the clock MUST be corrected gradually. A jump destroys the
+  order of the records. A gradual correction leaves early records wrong by a bounded amount in a known direction
+- **[5-5]** (not met) a live medium MUST be able to open the disk of an installed system, encrypted or not, list its
+  generations, write its boot entries again, and copy a person's files to another disk. It MUST NOT run or trust
+  anything from that system to do so
 - **[5-6]** (not met) each of these MUST be an action that a person starts, and MUST say beforehand what it will write
-- **[5-7]** (not met) each of these MUST be tested on a disk whose root filesystem cannot be mounted, on one whose boot filesystem is damaged, and on one whose machine declaration is invalid. Where the damage makes one impossible, it MUST say so
-- **[5-9]** (not met) the medium of the release before the newest MUST stay available, and the user guide (§14) MUST name it as the way when the newest does not start. It has another kernel and another bootloader
-- **[5-12]** (checked in part) the user guide MUST also say how a person opens the disk and copies the files with the live medium of another distribution. These steps MUST be tried before each release, with one that is named. A fault that this project made is not on that one
-- **[6.5-4]** (not met) At least one text console login MUST be reachable and visible without any component of the graphical session layer. It MUST NOT depend on the display manager, the compositor, the seat manager, or the per-user tree. F2 and F5 both need a shell, and a recovery model whose only entry point is the component that failed is not one. §18.10 decides whether the console asks for a password.
-- **[6.5-12]** (not met) the definition MUST be able to name a serial line, for a machine without a screen. The boot menu, the kernel's messages, the shell of §16, and a login MUST then appear there too
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-1]** (met) A rebuild and a rollback are not service operations. They run the build and activation programs with the privilege that §18.6 grants to a person. The message bus MUST NOT be able to cause either.
-- **[9.2-17]** (not met) the status report MUST list each sign that somebody may have changed the machine: what was seen, when, and what the person can do. Such signs are a file that differs from what was published, a boot file whose signature or digest is wrong, a machine that went back by itself, auditing that was stopped, and more failed logins than a declared number within a declared time. Each MUST be a fact that a rule can check, and not a guess. A person who may become root can mark one as explained, and that mark MUST be recorded
-- **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
-- **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the memory in use then, how often an idle machine wakes its processor, how many services always run, and the space an edition takes on the disk
-- **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the numbers of services that run as root and of those that accept connections from a network
-- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in the release notes
-- **[14-14]** (not met) a criterion about hardware MUST be tested on hardware of that kind. A virtual machine does not count for it
-- **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
-- **[14-25]** (not met) the checks of a release MUST be a published list with a version, and the number of a check MUST NOT change. Two releases can then be compared
-- **[14-26]** (not met) where a check is about a protection, the record MUST have its result with the protection on and with it off ([18.1-1]). A check that nobody has seen fail MUST be marked as unproven
-- **[14-27]** (not met) the record MUST name the generation, the revision it was built from, the board with the version of its firmware, and the corrections that the processor runs ([20.4-5])
-- **[14-28]** (not met) the record MUST be signed with the key that signs releases. The machine that was tested MUST NOT hold that key
-- **[14-31]** (not met) the longest time that a program which plays sound waits for the processor while all of them are busy MUST be measured in the same way
-- **[16-1]** (not met) A shell that opens because something failed MUST appear on the screen of a computer that has one. §18.10 says which deployments refuse such a shell.
-- **[17.7-15]** (not met) a live medium MUST offer to erase a disk for good, as an action of its own and behind the gate of [17.7-12]
-- **[17.7-16]** (not met) it MUST use the disk's own command for this where there is one. On an encrypted disk it MUST also destroy every copy of the key, and check that neither the passphrase nor the recovery key opens the disk
-- **[17.7-17]** (not met) where the disk was not encrypted and has no such command, or the command failed, it MUST say that data may remain. Writing over a solid-state disk MUST NOT be called complete
+- **[5-7]** (not met) each of these MUST be tested on a disk whose root filesystem cannot be mounted, on one whose boot
+  filesystem is damaged, and on one whose machine declaration is invalid. Where the damage makes one impossible, it MUST
+  say so
+- **[5-9]** (not met) the medium of the release before the newest MUST stay available, and the user guide (§14) MUST
+  name it as the way when the newest does not start. It has another kernel and another bootloader
+- **[5-12]** (checked in part) the user guide MUST also say how a person opens the disk and copies the files with the
+  live medium of another distribution. These steps MUST be tried before each release, with one that is named. A fault
+  that this project made is not on that one
+- **[6.5-4]** (not met) At least one text console login MUST be reachable and visible without any component of the
+  graphical session layer. It MUST NOT depend on the display manager, the compositor, the seat manager, or the per-user
+  tree. F2 and F5 both need a shell, and a recovery model whose only entry point is the component that failed is not
+  one. §18.10 decides whether the console asks for a password.
+- **[6.5-12]** (not met) the definition MUST be able to name a serial line, for a machine without a screen. The boot
+  menu, the kernel's messages, the shell of §16, and a login MUST then appear there too
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[9-1]** (met) A rebuild and a rollback are not service operations. They run the build and activation programs with
+  the privilege that §18.6 grants to a person. The message bus MUST NOT be able to cause either.
+- **[9.2-17]** (not met) the status report MUST list each sign that somebody may have changed the machine: what was
+  seen, when, and what the person can do. Such signs are a file that differs from what was published, a boot file whose
+  signature or digest is wrong, a machine that went back by itself, auditing that was stopped, and more failed logins
+  than a declared number within a declared time. Each MUST be a fact that a rule can check, and not a guess. A person
+  who may become root can mark one as explained, and that mark MUST be recorded
+- **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name
+  the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
+- **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the
+  memory in use then, how often an idle machine wakes its processor, how many services always run, and the space an
+  edition takes on the disk
+- **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the
+  numbers of services that run as root and of those that accept connections from a network
+- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single
+  measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in
+  the release notes
+- **[14-14]** (not met) a criterion about hardware MUST be tested on hardware of that kind. A virtual machine does not
+  count for it
+- **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and
+  machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
+- **[14-25]** (not met) the checks of a release MUST be a published list with a version, and the number of a check MUST
+  NOT change. Two releases can then be compared
+- **[14-26]** (not met) where a check is about a protection, the record MUST have its result with the protection on and
+  with it off ([18.1-1]). A check that nobody has seen fail MUST be marked as unproven
+- **[14-27]** (not met) the record MUST name the generation, the revision it was built from, the board with the version
+  of its firmware, and the corrections that the processor runs ([20.4-5])
+- **[14-28]** (not met) the record MUST be signed with the key that signs releases. The machine that was tested MUST NOT
+  hold that key
+- **[14-31]** (not met) the longest time that a program which plays sound waits for the processor while all of them are
+  busy MUST be measured in the same way
+- **[16-1]** (not met) A shell that opens because something failed MUST appear on the screen of a computer that has one.
+  §18.10 says which deployments refuse such a shell.
+- **[17.7-15]** (not met) a live medium MUST offer to erase a disk for good, as an action of its own and behind the gate
+  of [17.7-12]
+- **[17.7-16]** (not met) it MUST use the disk's own command for this where there is one. On an encrypted disk it MUST
+  also destroy every copy of the key, and check that neither the passphrase nor the recovery key opens the disk
+- **[17.7-17]** (not met) where the disk was not encrypted and has no such command, or the command failed, it MUST say
+  that data may remain. Writing over a solid-state disk MUST NOT be called complete
 - **[17.7-18]** (not met) it MUST say that copies on other disks are not affected
-- **[18.1-1]** (not met) A row MUST NOT say "in use" before a test has made the attack and seen it refused, for example with a path whose signature is wrong. The same test with the protection switched off MUST succeed. Otherwise it shows nothing.
-- **[18.1-3]** (not met) where something is said to protect still, a test MUST switch the answer off, make the attack, and show what held
-- **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard, if there is one. That one can answer while the system is off
-- **[18.2-15]** (not met) where the machine has an IOMMU, the kernel MUST use it to limit which memory a device can reach, for the devices inside the computer too. A device that the kernel exempts MUST be listed with the reason
-- **[18.2-20]** (not met) a USB device that is connected for the first time while the screen is locked MUST NOT be used before somebody has unlocked the screen. A device that was in use before MUST keep working, also after it was unplugged, on the same port and as what it was before. A stick can say that it is a keyboard, and type. A device can also lie about which one it is, so this does not stop somebody who knows the keyboard on the desk. The status report MUST name a device that came back while the screen was locked
-- **[18.2-21]** (not met) one action, in the control center and on the text console, MUST cut every network connection and keep it cut after a restart, until a person ends it. The session and its programs MUST go on. Somebody who suspects an intruder otherwise pulls the plug, and loses their work and the evidence
-- **[18.2-22]** (not met) a device on a port that gives access to the memory, such as Thunderbolt, MUST NOT be connected before a person who is logged in has allowed it once, unless the kernel says that the IOMMU protects this port. Where it does, no question is needed, since a dock can hold the only screen and keyboard. In both cases a new device MUST wait while the screen is locked, since it still reaches its driver. A deployment MUST be able to demand the question on every machine
-- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the image where the license asks for that
-- **[18.3-12]** (checked in part) the system MUST provide a certificate bundle, and MUST point every program that fetches at it explicitly. For the build daemon that is `ssl-cert-file`, because the daemon does not see the environment of the person who calls it. Without the bundle a fetch does not fail: everything is compiled instead
-- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same result, built twice with a difference whose cause is known, built twice with one that is not, or built once
+- **[18.1-1]** (not met) A row MUST NOT say "in use" before a test has made the attack and seen it refused, for example
+  with a path whose signature is wrong. The same test with the protection switched off MUST succeed. Otherwise it shows
+  nothing.
+- **[18.1-3]** (not met) where something is said to protect still, a test MUST switch the answer off, make the attack,
+  and show what held
+- **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with
+  the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard,
+  if there is one. That one can answer while the system is off
+- **[18.2-15]** (not met) where the machine has an IOMMU, the kernel MUST use it to limit which memory a device can
+  reach, for the devices inside the computer too. A device that the kernel exempts MUST be listed with the reason
+- **[18.2-20]** (not met) a USB device that is connected for the first time while the screen is locked MUST NOT be used
+  before somebody has unlocked the screen. A device that was in use before MUST keep working, also after it was
+  unplugged, on the same port and as what it was before. A stick can say that it is a keyboard, and type. A device can
+  also lie about which one it is, so this does not stop somebody who knows the keyboard on the desk. The status report
+  MUST name a device that came back while the screen was locked
+- **[18.2-21]** (not met) one action, in the control center and on the text console, MUST cut every network connection
+  and keep it cut after a restart, until a person ends it. The session and its programs MUST go on. Somebody who
+  suspects an intruder otherwise pulls the plug, and loses their work and the evidence
+- **[18.2-22]** (not met) a device on a port that gives access to the memory, such as Thunderbolt, MUST NOT be connected
+  before a person who is logged in has allowed it once, unless the kernel says that the IOMMU protects this port. Where
+  it does, no question is needed, since a dock can hold the only screen and keyboard. In both cases a new device MUST
+  wait while the screen is locked, since it still reaches its driver. A deployment MUST be able to demand the question
+  on every machine
+- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the
+  image where the license asks for that
+- **[18.3-12]** (checked in part) the system MUST provide a certificate bundle, and MUST point every program that
+  fetches at it explicitly. For the build daemon that is `ssl-cert-file`, because the daemon does not see the
+  environment of the person who calls it. Without the bundle a fetch does not fail: everything is compiled instead
+- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where
+  the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is
+  not that.
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same
+  result, built twice with a difference whose cause is known, built twice with one that is not, or built once
 - **[18.3-30]** (not checked) a package that was built once MUST NOT be called reproducible
-- **[18.3-31]** (not met) the project MUST keep the source of every package of a supported release that has one, the package itself where it came without source, the ready-made compiler and tools that the very first build step uses, and nixpkgs, SixOS, and infuse at the revisions that it uses, so that it can be built when the original place is gone
-- **[18.3-32]** (not met) it MUST be possible to build a release from those sources on a machine without a network, and the steps MUST be written down
-- **[18.3-33]** (not met) where a source or a ready-made package was checked with a signature, the public key for it MUST be kept with it
-- **[18.3-34]** (not met) before a key that others trust is used for the first time, it MUST be written down what happens when it is lost and what happens when it is stolen: who is told, how installed systems learn the next key, and what they do with what the old one signed
+- **[18.3-31]** (not met) the project MUST keep the source of every package of a supported release that has one, the
+  package itself where it came without source, the ready-made compiler and tools that the very first build step uses,
+  and nixpkgs, SixOS, and infuse at the revisions that it uses, so that it can be built when the original place is gone
+- **[18.3-32]** (not met) it MUST be possible to build a release from those sources on a machine without a network, and
+  the steps MUST be written down
+- **[18.3-33]** (not met) where a source or a ready-made package was checked with a signature, the public key for it
+  MUST be kept with it
+- **[18.3-34]** (not met) before a key that others trust is used for the first time, it MUST be written down what
+  happens when it is lost and what happens when it is stolen: who is told, how installed systems learn the next key, and
+  what they do with what the old one signed
 - **[18.3-35]** (met) an installed system MUST be able to trust two keys at once, so that one can replace the other
-- **[18.3-36]** (checked in part) the key of the package cache and the key that signs releases MUST be two keys. The loss of one then does not affect the other
-- **[18.3-42]** (not met) every installed system MUST carry the public half of an *emergency key*. That key signs only one kind of message: do not trust this key any more, and trust that one. A key that is added afterward comes in an update, and the thief can sign updates
-- **[18.3-43]** (not met) the private half of the emergency key MUST NOT be on a machine that is ever connected to a network
-- **[18.3-44]** (not met) a system that reads such a message MUST stop accepting what the withdrawn key signed, and MUST accept the key that the message names in its place. It MUST tell the person, and MUST name the installed packages that only the withdrawn key vouches for
-- **[18.3-45]** (not met) before each release a withdrawal MUST be carried out with test keys, and then an update that only the new key has signed. One of the machines in this test MUST receive only the second of two messages
-- **[18.3-46]** (not met) a release and the messages of the emergency key MUST be signed with a method that joins a usual signature with one that a quantum computer cannot forge. A second signature of the usual kind MUST stand beside that of a release, for people with an older program
-- **[18.3-47]** (not met) the sources of a published release MUST be kept until a day that its release notes name, and not only as long as the release is supported
-- **[18.3-50]** (not met) at least once a year this MUST be done with a supported release, on a machine that has no network and only the stored sources. The result MUST be compared with the published one, and what was missing MUST be recorded
-- **[18.4-4]** (not met) a program that is started from the menu, or by opening a file, SHOULD be started so that neither it nor anything it starts can gain privilege. The kernel has a switch for that, `no_new_privs`. The programs that cannot work that way MUST be on a declared list, such as a terminal, in which people use `doas`, and an AppImage, which mounts itself with `fusermount3`
-- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source, digest, and license, in SPDX or CycloneDX
+- **[18.3-36]** (checked in part) the key of the package cache and the key that signs releases MUST be two keys. The
+  loss of one then does not affect the other
+- **[18.3-42]** (not met) every installed system MUST carry the public half of an *emergency key*. That key signs only
+  one kind of message: do not trust this key any more, and trust that one. A key that is added afterward comes in an
+  update, and the thief can sign updates
+- **[18.3-43]** (not met) the private half of the emergency key MUST NOT be on a machine that is ever connected to a
+  network
+- **[18.3-44]** (not met) a system that reads such a message MUST stop accepting what the withdrawn key signed, and MUST
+  accept the key that the message names in its place. It MUST tell the person, and MUST name the installed packages that
+  only the withdrawn key vouches for
+- **[18.3-45]** (not met) before each release a withdrawal MUST be carried out with test keys, and then an update that
+  only the new key has signed. One of the machines in this test MUST receive only the second of two messages
+- **[18.3-46]** (not met) a release and the messages of the emergency key MUST be signed with a method that joins a
+  usual signature with one that a quantum computer cannot forge. A second signature of the usual kind MUST stand beside
+  that of a release, for people with an older program
+- **[18.3-47]** (not met) the sources of a published release MUST be kept until a day that its release notes name, and
+  not only as long as the release is supported
+- **[18.3-50]** (not met) at least once a year this MUST be done with a supported release, on a machine that has no
+  network and only the stored sources. The result MUST be compared with the published one, and what was missing MUST be
+  recorded
+- **[18.4-4]** (not met) a program that is started from the menu, or by opening a file, SHOULD be started so that
+  neither it nor anything it starts can gain privilege. The kernel has a switch for that, `no_new_privs`. The programs
+  that cannot work that way MUST be on a declared list, such as a terminal, in which people use `doas`, and an AppImage,
+  which mounts itself with `fusermount3`
+- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source,
+  digest, and license, in SPDX or CycloneDX
 - **[18.5-6]** (not met) the list MUST name the revision of the definition that the image was made from
-- **[18.5-7]** (not met) what came without source, such as firmware and the NVIDIA driver, MUST be in the list and marked
-- **[18.6-1]** (met) A change to the system MUST go through a new generation (§0.8). A person starts one from the control center or from a shell. The control center is a path and not an authority. It runs without privilege and asks for what it cannot do itself (§9).
-- **[18.8-4]** (met) the protections of the kernel against flaws of the processor MUST NOT be switched off by an edition. A deployment that does so MUST declare it
-- **[18.8-5]** (not met) a program that this project writes and that runs with more rights than whoever calls it MUST be written in a language that prevents errors of memory. Where it is not, the reason MUST be recorded, and it MUST be tested with random input
-- **[18.8-7]** (not met) the kernel MUST NOT load a module on request unless the edition or the machine declares it. An ordinary account causes such a request when it opens a socket of a rare kind, asks the kernel for a cipher, or makes a network device in a namespace of its own. In 2026, three flaws in modules that load this way each let every account become root (CVE-2026-31431, CVE-2026-43284 with CVE-2026-43500, and CVE-2026-145930). The module for a device that is present comes from the device manager and not from a request, and still loads
-- **[18.8-8]** (checked in part) a request that was refused MUST be recorded with the name that was asked for, so that a person who misses something can see what to declare
-- **[18.10-3]** (not met) a deployment that does not control who can reach the machine MUST be able to refuse the open console, and MUST be told what it gives up: the only local way in when no service starts. The refusal is checked on the running system, because the service that opens the shell is not in the compiled database (§9)
-- **[18.10-7]** (not met) it MUST be possible to stop an older generation with a known flaw from booting, even while its files are still in the store
-- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
+- **[18.5-7]** (not met) what came without source, such as firmware and the NVIDIA driver, MUST be in the list and
+  marked
+- **[18.6-1]** (met) A change to the system MUST go through a new generation (§0.8). A person starts one from the
+  control center or from a shell. The control center is a path and not an authority. It runs without privilege and asks
+  for what it cannot do itself (§9).
+- **[18.8-4]** (met) the protections of the kernel against flaws of the processor MUST NOT be switched off by an
+  edition. A deployment that does so MUST declare it
+- **[18.8-5]** (not met) a program that this project writes and that runs with more rights than whoever calls it MUST be
+  written in a language that prevents errors of memory. Where it is not, the reason MUST be recorded, and it MUST be
+  tested with random input
+- **[18.8-7]** (not met) the kernel MUST NOT load a module on request unless the edition or the machine declares it. An
+  ordinary account causes such a request when it opens a socket of a rare kind, asks the kernel for a cipher, or makes a
+  network device in a namespace of its own. In 2026, three flaws in modules that load this way each let every account
+  become root (CVE-2026-31431, CVE-2026-43284 with CVE-2026-43500, and CVE-2026-145930). The module for a device that is
+  present comes from the device manager and not from a request, and still loads
+- **[18.8-8]** (checked in part) a request that was refused MUST be recorded with the name that was asked for, so that a
+  person who misses something can see what to declare
+- **[18.10-3]** (not met) a deployment that does not control who can reach the machine MUST be able to refuse the open
+  console, and MUST be told what it gives up: the only local way in when no service starts. The refusal is checked on
+  the running system, because the service that opens the shell is not in the compiled database (§9)
+- **[18.10-7]** (not met) it MUST be possible to stop an older generation with a known flaw from booting, even while its
+  files are still in the store
+- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming
+  what was tested, by whom, and against which revision of which standard
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of
+  support for one MUST say that
 - **[18.10-15]** (not checked) evidence for one standard MUST NOT be presented as evidence for another
-- **[18.10-17]** (not met) a deployment MUST be able to require a second factor, such as a security key, at every way of logging in: the login screen, the text console, and remote login. One that requires it MUST also refuse the open console
-- **[18.10-18]** (checked in part) the last generation that can be returned to MUST NOT be stopped before another one is CONFIRMED
-- **[18.10-22]** (not met) a program that a person starts MUST NOT be able to become root, or to act as a trusted user of the Nix daemon (§18.2), without that person giving a password or a second factor. A deployment that allows it MUST declare it, and the report below MUST show it. While a password is remembered, a program in the same terminal can use it
-- **[18.10-23]** (not met) in that form each requirement MUST carry the number that NIST gives it, with the revision, and each result the time at which it was read
-- **[18.10-35]** (not met) a deployment that refuses the open console MUST also switch off the editor of the boot menu, with Secure Boot and without. Whoever can change the command line can start a root shell. The user guide MUST say what a person does instead when a start needs another setting
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.10.1-15]** (not met) a deployment MUST be able to select such a module. It MUST be built from the unchanged source of its certificate, by the steps that its security policy gives, and MUST pass its own test on each machine
-- **[18.10.1-18]** (not met) a deployment MUST be able to send its trail to another machine of its owner while the events happen. It is off unless the owner turns it on ([18.11-1]). The way MUST be encrypted, and each side MUST prove who it is
-- **[18.10.1-21]** (met) where a model sorts these records (§3.6), it MUST NOT hide one, and its order MUST be marked as a guess. An attacker can write into what the model reads
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.2-1]** (not met) a person MUST be able to update a machine that has no network from a removable disk that another machine wrote. The signatures MUST be checked in the same way as those from the network. The disk is never trusted for itself
-- **[19.2-2]** (not met) before it installs, it MUST show the version and the date of the release on the disk, from a statement that the release key has signed. The signatures of the packages do not contain a date. Where there is no such statement, it MUST say that the age is unknown. Where the release is older than what the machine runs, a person MUST confirm that they want the older one
-- **[19.7-18]** (checked in part) on a UEFI machine an update MUST also replace the bootloader with the one of its generation. On every machine the status report (§9.2) MUST say when the one on the disk is older
-- **[19.7-19]** (checked in part) an update MUST replace the bootloader and its menu so that at every instant a matching pair can start the machine. Under Secure Boot the bootloader refuses a menu that does not match (§18.10). This MUST be tested by stopping the machine between the writes
+- **[18.10-17]** (not met) a deployment MUST be able to require a second factor, such as a security key, at every way of
+  logging in: the login screen, the text console, and remote login. One that requires it MUST also refuse the open
+  console
+- **[18.10-18]** (checked in part) the last generation that can be returned to MUST NOT be stopped before another one is
+  CONFIRMED
+- **[18.10-22]** (not met) a program that a person starts MUST NOT be able to become root, or to act as a trusted user
+  of the Nix daemon (§18.2), without that person giving a password or a second factor. A deployment that allows it MUST
+  declare it, and the report below MUST show it. While a password is remembered, a program in the same terminal can use
+  it
+- **[18.10-23]** (not met) in that form each requirement MUST carry the number that NIST gives it, with the revision,
+  and each result the time at which it was read
+- **[18.10-35]** (not met) a deployment that refuses the open console MUST also switch off the editor of the boot menu,
+  with Secure Boot and without. Whoever can change the command line can start a root shell. The user guide MUST say what
+  a person does instead when a start needs another setting
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.10.1-15]** (not met) a deployment MUST be able to select such a module. It MUST be built from the unchanged
+  source of its certificate, by the steps that its security policy gives, and MUST pass its own test on each machine
+- **[18.10.1-18]** (not met) a deployment MUST be able to send its trail to another machine of its owner while the
+  events happen. It is off unless the owner turns it on ([18.11-1]). The way MUST be encrypted, and each side MUST prove
+  who it is
+- **[18.10.1-21]** (met) where a model sorts these records (§3.6), it MUST NOT hide one, and its order MUST be marked as
+  a guess. An attacker can write into what the model reads
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.2-1]** (not met) a person MUST be able to update a machine that has no network from a removable disk that
+  another machine wrote. The signatures MUST be checked in the same way as those from the network. The disk is never
+  trusted for itself
+- **[19.2-2]** (not met) before it installs, it MUST show the version and the date of the release on the disk, from a
+  statement that the release key has signed. The signatures of the packages do not contain a date. Where there is no
+  such statement, it MUST say that the age is unknown. Where the release is older than what the machine runs, a person
+  MUST confirm that they want the older one
+- **[19.7-18]** (checked in part) on a UEFI machine an update MUST also replace the bootloader with the one of its
+  generation. On every machine the status report (§9.2) MUST say when the one on the disk is older
+- **[19.7-19]** (checked in part) an update MUST replace the bootloader and its menu so that at every instant a matching
+  pair can start the machine. Under Secure Boot the bootloader refuses a menu that does not match (§18.10). This MUST be
+  tested by stopping the machine between the writes
 - **[19.7-20]** (met) the previous pair MUST stay until the new one has started the machine once
-- **[19.7-28]** (not met) after a return to an older generation, the status report MUST name the published flaws ([18.5-3]) that it has and that the newer one had corrected
-- **[19.7-29]** (not met) when a generation has failed three times in a row to reach the login, CONFIRMED or not, the machine MUST start FALLBACKBOOT once, if that is another generation and the firmware can hold the selection for one start. In every other case, and when that one fails too, the boot menu MUST wait without a time limit and say why. A disk that begins to fail can break a system that worked. A start that ends before the initramfs runs is not counted, since the bootloader keeps no count. There a person selects FALLBACKBOOT in the menu
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[19.8-14]** (not met) while the status report lists a fault of the store or of a disk, or a boot file that somebody changed, the system MUST NOT delete a generation or a checkpoint by itself. The oldest one may be the last good one. When the disk is too full for that, builds and updates MUST stop, the report MUST say so, and a person decides what goes. A person who may become root MUST be able to mark a fault as seen. The mark MUST be recorded, as in [9.2-17], and the fault then holds nothing back
-- **[19.8-15]** (not met) when such a fault is first listed, the logs that exist MUST be copied once to a place where they are not replaced, within a declared size. They may be the only explanation. The limits of [3.8-16] stay in force
-- **[20.4-4]** (met) a generation MUST carry the corrections (microcode) for every processor that its package set runs on, and the kernel MUST load them before any service starts. Many machines never get them from the maker of the mainboard
-- **[20.4-5]** (not met) the status report (§9.2) MUST show which version the processor runs, and what the kernel says about each known flaw. The report of §18.10 MUST have the same
-- **[20.4-6]** (not met) a desktop edition MUST be able to show whether the maker of the machine has published newer firmware for it, and to install that. A person starts both, because the question tells a company which machine this is ([18.11-1]). It MUST say beforehand that a loss of power can damage the machine for good, and MUST NOT install on battery. It MUST refuse a file whose signature by the maker is missing or wrong, because forged firmware survives a new installation. The next start can ask for the passphrase of the disk ([25.9-10]), and it MUST say that too
-- **[23.2-1]** (met) Anything that reports on the service graph MUST NOT depend on the services it reports on. Otherwise the boot that hangs is also the one without a report.
-- **[23.8-5]** (not checked) "Conforms to Saxum 0.11" is a claim about one generation of one edition. It means that every REQUIRED section holds, except the points that the claim lists as not met. A claim without that list MUST NOT be made. A system that adds something of its own MAY claim conformance if no rule here is broken by it.
-- **[24.5-12]** (not met) a restore MUST keep the logs, the audit trail, and the fault records of the state that it replaces. They say why it was needed
-- **[24.7.1-4]** (checked in part) a key or an identifier MUST be made only after the kernel reports that its random numbers are ready
-- **[24.7.1-5]** (checked in part) an image MUST NOT contain a key, an identifier, or a stored random seed. Every machine installed from it would have the same one
-- **[25.7-2]** (met) a generation MUST carry the date of the newest source that its lock file names. That date is the same each time it is built
-- **[25.7-3]** (checked in part) a clock that is earlier than that date is wrong. It MUST be set to it before anything checks a certificate
+- **[19.7-28]** (not met) after a return to an older generation, the status report MUST name the published flaws
+  ([18.5-3]) that it has and that the newer one had corrected
+- **[19.7-29]** (not met) when a generation has failed three times in a row to reach the login, CONFIRMED or not, the
+  machine MUST start FALLBACKBOOT once, if that is another generation and the firmware can hold the selection for one
+  start. In every other case, and when that one fails too, the boot menu MUST wait without a time limit and say why. A
+  disk that begins to fail can break a system that worked. A start that ends before the initramfs runs is not counted,
+  since the bootloader keeps no count. There a person selects FALLBACKBOOT in the menu
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[19.8-14]** (not met) while the status report lists a fault of the store or of a disk, or a boot file that somebody
+  changed, the system MUST NOT delete a generation or a checkpoint by itself. The oldest one may be the last good one.
+  When the disk is too full for that, builds and updates MUST stop, the report MUST say so, and a person decides what
+  goes. A person who may become root MUST be able to mark a fault as seen. The mark MUST be recorded, as in [9.2-17],
+  and the fault then holds nothing back
+- **[19.8-15]** (not met) when such a fault is first listed, the logs that exist MUST be copied once to a place where
+  they are not replaced, within a declared size. They may be the only explanation. The limits of [3.8-16] stay in force
+- **[20.4-4]** (met) a generation MUST carry the corrections (microcode) for every processor that its package set runs
+  on, and the kernel MUST load them before any service starts. Many machines never get them from the maker of the
+  mainboard
+- **[20.4-5]** (not met) the status report (§9.2) MUST show which version the processor runs, and what the kernel says
+  about each known flaw. The report of §18.10 MUST have the same
+- **[20.4-6]** (not met) a desktop edition MUST be able to show whether the maker of the machine has published newer
+  firmware for it, and to install that. A person starts both, because the question tells a company which machine this is
+  ([18.11-1]). It MUST say beforehand that a loss of power can damage the machine for good, and MUST NOT install on
+  battery. It MUST refuse a file whose signature by the maker is missing or wrong, because forged firmware survives a
+  new installation. The next start can ask for the passphrase of the disk ([25.9-10]), and it MUST say that too
+- **[23.2-1]** (met) Anything that reports on the service graph MUST NOT depend on the services it reports on. Otherwise
+  the boot that hangs is also the one without a report.
+- **[23.8-5]** (not checked) "Conforms to Saxum 0.11" is a claim about one generation of one edition. It means that
+  every REQUIRED section holds, except the points that the claim lists as not met. A claim without that list MUST NOT be
+  made. A system that adds something of its own MAY claim conformance if no rule here is broken by it.
+- **[24.5-12]** (not met) a restore MUST keep the logs, the audit trail, and the fault records of the state that it
+  replaces. They say why it was needed
+- **[24.7.1-4]** (checked in part) a key or an identifier MUST be made only after the kernel reports that its random
+  numbers are ready
+- **[24.7.1-5]** (checked in part) an image MUST NOT contain a key, an identifier, or a stored random seed. Every
+  machine installed from it would have the same one
+- **[25.7-2]** (met) a generation MUST carry the date of the newest source that its lock file names. That date is the
+  same each time it is built
+- **[25.7-3]** (checked in part) a clock that is earlier than that date is wrong. It MUST be set to it before anything
+  checks a certificate
 - **[25.7-4]** (checked in part) the machine MUST start and offer a login whatever the clock says
-- **[25.7-5]** (met) the clock MUST NOT be moved on the word of one server. At least two that belong to different operators MUST agree
-- **[25.7-6]** (not met) when they do not agree, or too few of them answer, the clock runs on, and the status report (§9.2) MUST say since when
-- **[25.7-7]** (not met) a deployment MUST be able to declare a receiver for the time of satellites as a source. It counts like one server. A deployment MAY declare that the machine has no network. The receiver is then enough alone, as an exception to [25.7-5], for as long as no network is connected, and the report MUST say so
-- **[26.1-9]** (not met) each such error that the hardware reports MUST become a fault object. It names the part as it is printed on the board, where the firmware tells it, and says whether the error was corrected
-- **[26.1-10]** (not met) one that was not corrected, and a corrected one that comes back from the same part, MUST be shown to the person on a desktop edition, with what to do next
+- **[25.7-5]** (met) the clock MUST NOT be moved on the word of one server. At least two that belong to different
+  operators MUST agree
+- **[25.7-6]** (not met) when they do not agree, or too few of them answer, the clock runs on, and the status report
+  (§9.2) MUST say since when
+- **[25.7-7]** (not met) a deployment MUST be able to declare a receiver for the time of satellites as a source. It
+  counts like one server. A deployment MAY declare that the machine has no network. The receiver is then enough alone,
+  as an exception to [25.7-5], for as long as no network is connected, and the report MUST say so
+- **[26.1-9]** (not met) each such error that the hardware reports MUST become a fault object. It names the part as it
+  is printed on the board, where the firmware tells it, and says whether the error was corrected
+- **[26.1-10]** (not met) one that was not corrected, and a corrected one that comes back from the same part, MUST be
+  shown to the person on a desktop edition, with what to do next
 - **[26.1-11]** (met) the kernel MUST stop using a page of memory that keeps failing, where it can
-- **[26.1-12]** (not met) a machine whose memory cannot report errors MUST be shown as one that cannot tell, and never as free of errors
+- **[26.1-12]** (not met) a machine whose memory cannot report errors MUST be shown as one that cannot tell, and never
+  as free of errors
 - **[26.1-13]** (not met) a live medium MUST offer a test of the memory in its boot menu
-- **[27.2-1]** (met) rollback restores state that belongs to a generation. It MUST NOT touch persistent state unless a person asks for that explicitly (§19.7)
-- **[27.4-1]** (not met) a generation MUST count as committed only when its commit record is durable. That a command returned success does not show this. Only the flush that the backend declares as durable does
+- **[27.2-1]** (met) rollback restores state that belongs to a generation. It MUST NOT touch persistent state unless a
+  person asks for that explicitly (§19.7)
+- **[27.4-1]** (not met) a generation MUST count as committed only when its commit record is durable. That a command
+  returned success does not show this. Only the flush that the backend declares as durable does
 - **[27.4-2]** (not met) a record that was only partly written MUST be detectable
 - **[27.4-3]** (not met) the records MUST be readable in early boot, where only basic tools exist (§27.10)
-- **[27.4-4]** (not met) the transaction MUST make its checkpoints itself. It MUST NOT rely on something that is supposed to run before it
-- **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
-- **[27.4-6]** (not met) A generation can be a rollback target only while it is committed, its closure is in the store, and its checkpoints can be resolved. If the store no longer has the closure, the system MUST report the generation as unavailable.
-- **[27.4-7]** (not met) These operations touch the same records and MUST NOT overlap: a commit, a rollback, the deletion of a generation, a change to what the store must keep, the deletion of a checkpoint, a repair or scrub that changes checkpoints, and the publication of a boot target. A build outside the reserved domains MAY continue.
-- **[27.4-8]** (not met) A rollback MUST be such a transaction itself and leave the same records. Changing a pointer without a record is not a rollback.
-- **[27.4-9]** (not met) the prepared record MUST hold the levels (§27.3) that the backend declared then. A later declaration MUST NOT change what an older generation promised
-- **[27.4-10]** (not met) a new feature of the root filesystem's format MUST NOT be switched on while a generation is kept that cannot read it. The system MUST name those generations. The installer MUST create the filesystem with a declared list of features
-- **[27.4-11]** (not met) these tests MUST be run for every filesystem that can hold a root. They MUST also be run with writes that fail, and with a full disk
-- **[27.4-12]** (not met) they MUST be run in the same way for a rollback, for the deletion of a checkpoint and of a generation, and for a collection of the store. After each, everything that §19.8 and [27.8-3] protect still exists
-- **[27.4-13]** (not met) before that, the program that carries out a transaction MUST be tested with an invented filesystem that fails on command, and with long random sequences of operations whose result is compared with a simple model
-- **[27.4-14]** (not met) whatever reads one of these records MUST be tested with damaged and random input, and MUST refuse it
-- **[27.4-15]** (not met) the exact form of the records MUST be written down before the first one is made, so that a reader can be written by somebody who has not seen the writer
+- **[27.4-4]** (not met) the transaction MUST make its checkpoints itself. It MUST NOT rely on something that is
+  supposed to run before it
+- **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at
+  the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as
+  the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
+- **[27.4-6]** (not met) A generation can be a rollback target only while it is committed, its closure is in the store,
+  and its checkpoints can be resolved. If the store no longer has the closure, the system MUST report the generation as
+  unavailable.
+- **[27.4-7]** (not met) These operations touch the same records and MUST NOT overlap: a commit, a rollback, the
+  deletion of a generation, a change to what the store must keep, the deletion of a checkpoint, a repair or scrub that
+  changes checkpoints, and the publication of a boot target. A build outside the reserved domains MAY continue.
+- **[27.4-8]** (not met) A rollback MUST be such a transaction itself and leave the same records. Changing a pointer
+  without a record is not a rollback.
+- **[27.4-9]** (not met) the prepared record MUST hold the levels (§27.3) that the backend declared then. A later
+  declaration MUST NOT change what an older generation promised
+- **[27.4-10]** (not met) a new feature of the root filesystem's format MUST NOT be switched on while a generation is
+  kept that cannot read it. The system MUST name those generations. The installer MUST create the filesystem with a
+  declared list of features
+- **[27.4-11]** (not met) these tests MUST be run for every filesystem that can hold a root. They MUST also be run with
+  writes that fail, and with a full disk
+- **[27.4-12]** (not met) they MUST be run in the same way for a rollback, for the deletion of a checkpoint and of a
+  generation, and for a collection of the store. After each, everything that §19.8 and [27.8-3] protect still exists
+- **[27.4-13]** (not met) before that, the program that carries out a transaction MUST be tested with an invented
+  filesystem that fails on command, and with long random sequences of operations whose result is compared with a simple
+  model
+- **[27.4-14]** (not met) whatever reads one of these records MUST be tested with damaged and random input, and MUST
+  refuse it
+- **[27.4-15]** (not met) the exact form of the records MUST be written down before the first one is made, so that a
+  reader can be written by somebody who has not seen the writer
 - **[27.4-16]** (not met) a record MUST begin with the version of its form and with its length
-- **[27.4-17]** (not met) a reader that meets a version it does not know MUST pass over that record. It MUST NOT start the generation, and MUST NOT delete the record or anything that could belong to it
-- **[27.4-18]** (not met) the records of a generation MUST stay readable for the initramfs of that generation as long as it is kept, also after a new form was introduced
-- **[27.4-19]** (not met) every record MUST be stored twice, in different blocks of the disk, so that one damaged block does not take both copies. Two files with the same content are not enough where a filesystem stores equal blocks once, as HAMMER2 does. There every block of a copy MUST contain the number of that copy
+- **[27.4-17]** (not met) a reader that meets a version it does not know MUST pass over that record. It MUST NOT start
+  the generation, and MUST NOT delete the record or anything that could belong to it
+- **[27.4-18]** (not met) the records of a generation MUST stay readable for the initramfs of that generation as long as
+  it is kept, also after a new form was introduced
+- **[27.4-19]** (not met) every record MUST be stored twice, in different blocks of the disk, so that one damaged block
+  does not take both copies. Two files with the same content are not enough where a filesystem stores equal blocks once,
+  as HAMMER2 does. There every block of a copy MUST contain the number of that copy
 - **[27.4-20]** (not met) every name in a record MUST say what kind of thing it names, and in which filesystem that lies
-- **[27.4-21]** (not met) the tests with a full disk MUST be run one by one: without room for data, without room for metadata, and with the reserve in use, as far as the filesystem lets these be told apart
-- **[27.4-22]** (not met) the tests of an interruption MUST also be run with two faults at once: a loss of power with a full disk, with an encrypted disk, and during a rollback
-- **[27.4-23]** (met) a package MUST NOT count as present in the store before its contents are durable. Otherwise a loss of power leaves empty files that count as finished, and a committed generation can name one of them
-- **[27.4-24]** (not met) a record counts when one copy of it is valid. The damaged copy MUST be reported and written again. This MUST be tested by overwriting a block of one copy on the disk
-- **[27.4-25]** (not met) the test of a rollback MUST first write, change, and delete files in the persistent domain (§27.2) after the update. After the rollback every one of these files MUST be as it was just before it
-- **[27.5-1]** (not met) before work that uses space recovery depends on, a transaction MUST verify that there is room for its metadata, its checkpoints, its commit record, and its boot files
-- **[27.5-2]** (not met) space for data and space for metadata MUST be measured separately. Either can run out while the other has room
-- **[27.5-3]** (not met) the reserve MUST be derived from the largest measured need of the deployment. No fixed percentage is right for all
+- **[27.4-21]** (not met) the tests with a full disk MUST be run one by one: without room for data, without room for
+  metadata, and with the reserve in use, as far as the filesystem lets these be told apart
+- **[27.4-22]** (not met) the tests of an interruption MUST also be run with two faults at once: a loss of power with a
+  full disk, with an encrypted disk, and during a rollback
+- **[27.4-23]** (met) a package MUST NOT count as present in the store before its contents are durable. Otherwise a loss
+  of power leaves empty files that count as finished, and a committed generation can name one of them
+- **[27.4-24]** (not met) a record counts when one copy of it is valid. The damaged copy MUST be reported and written
+  again. This MUST be tested by overwriting a block of one copy on the disk
+- **[27.4-25]** (not met) the test of a rollback MUST first write, change, and delete files in the persistent domain
+  (§27.2) after the update. After the rollback every one of these files MUST be as it was just before it
+- **[27.5-1]** (not met) before work that uses space recovery depends on, a transaction MUST verify that there is room
+  for its metadata, its checkpoints, its commit record, and its boot files
+- **[27.5-2]** (not met) space for data and space for metadata MUST be measured separately. Either can run out while the
+  other has room
+- **[27.5-3]** (not met) the reserve MUST be derived from the largest measured need of the deployment. No fixed
+  percentage is right for all
 - **[27.5-4]** (not met) a refusal MUST state its reason
 - **[27.5-5]** (not met) a transaction that fails at any point MUST leave the last committed generation in authority
 - **[27.5-6]** (not met) a build MUST NOT be able to use up the reserve
-- **[27.5-7]** (not met) the status report (§9.2) MUST show what is total, what is free for data and for metadata, how many more files fit where that is limited, the reserve and whether it is complete, what kept checkpoints hold, and what the next transaction needs. A value that the filesystem cannot give MUST be shown as unknown
-- **[27.5-8]** (not met) it MUST also name one of four states: enough; warning, when the next transaction fits and the one after it does not; no new generation, when the next one would touch the reserve; and recovery only, when the reserve is in use and nothing but a deletion or a rollback is allowed
-- **[27.5-9]** (not met) it MUST also say for each filesystem whether damage was found and when all of it was last read, or that this is not known
-- **[27.5-10]** (not met) from the state "warning" on, it MUST name the generations and checkpoints that may be deleted, those first that free the most space. An estimate MUST be marked as one, and an unknown value as unknown. What is protected MUST NOT be on this list
+- **[27.5-7]** (not met) the status report (§9.2) MUST show what is total, what is free for data and for metadata, how
+  many more files fit where that is limited, the reserve and whether it is complete, what kept checkpoints hold, and
+  what the next transaction needs. A value that the filesystem cannot give MUST be shown as unknown
+- **[27.5-8]** (not met) it MUST also name one of four states: enough; warning, when the next transaction fits and the
+  one after it does not; no new generation, when the next one would touch the reserve; and recovery only, when the
+  reserve is in use and nothing but a deletion or a rollback is allowed
+- **[27.5-9]** (not met) it MUST also say for each filesystem whether damage was found and when all of it was last read,
+  or that this is not known
+- **[27.5-10]** (not met) from the state "warning" on, it MUST name the generations and checkpoints that may be deleted,
+  those first that free the most space. An estimate MUST be marked as one, and an unknown value as unknown. What is
+  protected MUST NOT be on this list
 - **[27.8-1]** (not met) a commit that boot needs MUST NOT rest on best effort
-- **[27.8-2]** (not met) a set across several domains MUST NOT claim to be one instant unless the stack can prove it. That it belongs to one committed transaction is the honest claim, and it is enough
-- **[27.8-3]** (not met) a checkpoint MUST carry a purpose and a retention class. It MUST be deleted only when nothing needs it any more: it is not current, no generation policy requires it, it is not the oldest state recovery needs, no person holds it, and no transaction is using it
+- **[27.8-2]** (not met) a set across several domains MUST NOT claim to be one instant unless the stack can prove it.
+  That it belongs to one committed transaction is the honest claim, and it is enough
+- **[27.8-3]** (not met) a checkpoint MUST carry a purpose and a retention class. It MUST be deleted only when nothing
+  needs it any more: it is not current, no generation policy requires it, it is not the oldest state recovery needs, no
+  person holds it, and no transaction is using it
 - **[27.8-4]** (not met) age alone MUST NOT decide a deletion
 - **[27.8-5]** (not met) the system MUST be able to say why a checkpoint is kept, naming each reason
-- **[27.8-6]** (not met) a deletion is a transaction with the same durable records as a creation. The catalog MUST NOT forget a checkpoint before the backend has finished
-- **[27.8-7]** (not met) an object on the backend that the catalog does not know MUST be set aside for review. It MUST NOT be destroyed because it was found
+- **[27.8-6]** (not met) a deletion is a transaction with the same durable records as a creation. The catalog MUST NOT
+  forget a checkpoint before the backend has finished
+- **[27.8-7]** (not met) an object on the backend that the catalog does not know MUST be set aside for review. It MUST
+  NOT be destroyed because it was found
 - **[27.8-8]** (not met) recovery SHOULD preserve rather than destroy
-- **[27.8-9]** (not met) the catalog MUST be kept where recovery can reach it. It MUST be possible to rebuild it, at least partly, from the generation records, the backend, and the boot data. Losing it MUST NOT make valid checkpoints unusable
-- **[27.8-10]** (not met) a checkpoint costs little when it is made and more as the live state moves away from it. A report of the cost MUST separate what is known from what is estimated. A backend that cannot estimate reports "unknown" and never zero
-- **[27.8-11]** (not met) a restore MUST NOT delete a checkpoint that is newer than the one it restores. The command of a filesystem can do that: `zfs rollback -r` destroys every snapshot in between. The restore MUST then use another way, such as a copy that can be written
+- **[27.8-9]** (not met) the catalog MUST be kept where recovery can reach it. It MUST be possible to rebuild it, at
+  least partly, from the generation records, the backend, and the boot data. Losing it MUST NOT make valid checkpoints
+  unusable
+- **[27.8-10]** (not met) a checkpoint costs little when it is made and more as the live state moves away from it. A
+  report of the cost MUST separate what is known from what is estimated. A backend that cannot estimate reports
+  "unknown" and never zero
+- **[27.8-11]** (not met) a restore MUST NOT delete a checkpoint that is newer than the one it restores. The command of
+  a filesystem can do that: `zfs rollback -r` destroys every snapshot in between. The restore MUST then use another way,
+  such as a copy that can be written
 - **[27.8-12]** (not met) before a restore changes a domain, it MUST make a checkpoint of the state that it replaces
 - **[27.8-13]** (not met) a checkpoint that something else on the backend is built on MUST NOT be deleted
-- **[27.8-14]** (not met) a checkpoint from which a copy is being made MUST NOT be deleted. One that the next copy to a named target compares itself with MUST NOT be deleted by the system itself. A person MAY give up that target, and MUST be told that the next copy will be a full one
-- **[27.8-15]** (not met) the comparison MUST be made after each start and before each deletion. Its result goes into the status report (§9.2)
-- **[27.8-16]** (not met) where it cannot be found out whether something still needs a checkpoint, the checkpoint MUST be kept
-- **[27.8-17]** (not met) while there is a record that the program cannot read ([27.4-17]), it MUST NOT end or remove anything for the findings "storage without a commit record" and "boot files without a generation". It MUST report them with the number of such records. A person MAY remove them after being told. A program that is older than the record would otherwise delete what it cannot explain
+- **[27.8-14]** (not met) a checkpoint from which a copy is being made MUST NOT be deleted. One that the next copy to a
+  named target compares itself with MUST NOT be deleted by the system itself. A person MAY give up that target, and MUST
+  be told that the next copy will be a full one
+- **[27.8-15]** (not met) the comparison MUST be made after each start and before each deletion. Its result goes into
+  the status report (§9.2)
+- **[27.8-16]** (not met) where it cannot be found out whether something still needs a checkpoint, the checkpoint MUST
+  be kept
+- **[27.8-17]** (not met) while there is a record that the program cannot read ([27.4-17]), it MUST NOT end or remove
+  anything for the findings "storage without a commit record" and "boot files without a generation". It MUST report them
+  with the number of such records. A person MAY remove them after being told. A program that is older than the record
+  would otherwise delete what it cannot explain
 
 ### Ideas of other files that are named here
 
-- **IBP-2**, in `build-and-packages.md`: The words and the checks of Void Linux's package tools (XBPS), with Nix doing the work
+- - **IBP-2**, in `build-and-packages.md`: The words and the checks of Void Linux's package tools (XBPS), with Nix doing
+  the work
 - **CM-11**, in `cmmc.md`: A second factor at the login, and validated cryptography
 - **SB-3**, in `secure-boot.md`: Each key has a job, a replacement, and a way to withdraw it
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### strategy.md, chapter 6: Ground First, Flight Second
 
@@ -722,7 +998,8 @@ Examples:
 
 ### strategy.md, chapter 16: RTOS Displacement
 
-About space-39, space-52. Turned down, whole or in part: space-39, space-52. From a proposal, and not checked by this project.
+About space-39, space-52. Turned down, whole or in part: space-39, space-52. From a proposal, and not checked by this
+project.
 
 ~~~~markdown
 # 16. RTOS Displacement Strategy
@@ -1551,7 +1828,8 @@ Prototype the data model on one formally analyzed component and one ordinary com
 
 About space-30. Turned down, whole or in part: space-30. From a proposal, and not checked by this project.
 
-Given to the studio. What is kept of it is a note the project keeps for other projects, and no chapter of the documents carries it.
+Given to the studio. What is kept of it is a note the project keeps for other projects, and no chapter of the documents
+carries it.
 
 ### space-66, no chapter of its own
 

@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -138,14 +146,18 @@ Games that may be passed on, how each is checked, how they are kept for later, a
 
 **What the editor thinks:**
 
-- **Proof of the license for each game is the heart of this**, and the part that I would defend longest. A free program with
+- - **Proof of the license for each game is the heart of this**, and the part that I would defend longest. A free
+  program with
   pictures of unknown origin is not a free game.
-- **I turned down points for quality** (G-13). I am less sure about this one: a list of 415 entries without any order helps
+- - **I turned down points for quality** (G-13). I am less sure about this one: a list of 415 entries without any order
+  helps
   nobody choose. One honest sentence is better than a number, and it does not sort a list. A way of sorting that nobody
   has to invent would change my mind.
-- **I turned down the formats of archives** (G-14), because Nix records digest and origin. Nix does not say who may still
+- - **I turned down the formats of archives** (G-14), because Nix records digest and origin. Nix does not say who may
+  still
   read the data in thirty years. Somebody who knows archives may see a loss that I do not.
-- **Doubt about the whole:** the list is large, and I have seen no record of a game that went through all the checks. One
+- - **Doubt about the whole:** the list is large, and I have seen no record of a game that went through all the checks.
+  One
   finished game would teach more than a hundred further entries.
 
 ## Part 2: questions of the project
@@ -199,7 +211,8 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
-An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file, so no earlier verdict exists to check its reason against.
+An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file,
+so no earlier verdict exists to check its reason against.
 
 | idea | what it is | why |
 |---|---|---|
@@ -238,42 +251,93 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 ### The rules in full
 
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[7.3-1]** (not met) where a game has a server program, it MUST be a LATENT service (§0.7) that comes with the package of the game, with an account of its own and without privileges. Starting it is then an ordinary action of §9
-- **[7.3-2]** (not met) while others can join, a game MUST be reachable from the local network and from no other, and it MUST NOT be reachable any more when the game or its server has stopped. The system MUST NOT ask a router to open a port by itself
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[7.3-1]** (not met) where a game has a server program, it MUST be a LATENT service (§0.7) that comes with the
+  package of the game, with an account of its own and without privileges. Starting it is then an ordinary action of §9
+- **[7.3-2]** (not met) while others can join, a game MUST be reachable from the local network and from no other, and it
+  MUST NOT be reachable any more when the game or its server has stopped. The system MUST NOT ask a router to open a
+  port by itself
 - **[7.3-3]** (not met) the desktop MUST show the address that the others need, and how to join
-- **[7.3-4]** (not met) a game that the store recommends for this MUST have been played by two machines on a network without the internet and without an account
-- **[7.3-5]** (not met) where the game of the host is the server, as in most games that are played at home, [7.3-2] and [7.3-3] MUST hold for the program that the host started, for as long as others can join. It needs no service
-- **[7.3-6]** (not met) the desktop MUST have one place where a person picks a game, starts it for the others, sees the address, and ends it. A keyboard alone MUST be enough to use it, and so MUST one game controller. Where the game tells who has joined, that place shows it
-- **[7.3-7]** (not met) where a game announces itself on the network, the desktop MUST say so before the game is opened for others
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.4-6]** (not met) where a game or another program can load additions from strangers that contain programs, the store MUST offer it with these switched off, and MUST say that such an addition can do whatever the program can do
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[7.3-4]** (not met) a game that the store recommends for this MUST have been played by two machines on a network
+  without the internet and without an account
+- **[7.3-5]** (not met) where the game of the host is the server, as in most games that are played at home, [7.3-2] and
+  [7.3-3] MUST hold for the program that the host started, for as long as others can join. It needs no service
+- **[7.3-6]** (not met) the desktop MUST have one place where a person picks a game, starts it for the others, sees the
+  address, and ends it. A keyboard alone MUST be enough to use it, and so MUST one game controller. Where the game tells
+  who has joined, that place shows it
+- **[7.3-7]** (not met) where a game announces itself on the network, the desktop MUST say so before the game is opened
+  for others
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.4-6]** (not met) where a game or another program can load additions from strangers that contain programs, the
+  store MUST offer it with these switched off, and MUST say that such an addition can do whatever the program can do
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[22.7-9]** (not met) the page of a program MUST say its kind in plain words before anything else
-- **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be replaced or left out, or the program is not offered as complete
-- **[22.7-12]** (not met) the machine MUST fetch such a file while it installs the program, and MUST compare it with a recorded digest. When its makers have changed it, the store MUST say so and stop. A program that this project packages MUST NOT fetch a part that it needs at its first start. Where a program of other makers does that and cannot be changed, as with a client that updates itself (§7.1), the page MUST say so, and how much it fetches
-- **[22.7-13]** (not met) a game MUST NOT be called complete before a new account on a machine without a network has started it and played a round, in the session that the edition starts by itself. The page MUST name the release on which that was done. Where the game needs another session, the page MUST say which. A game of another kind MUST have been tried in the same way after its files were fetched or brought
-- **[22.7-14]** (not met) the page MUST say whether a program needs an account somewhere, also one that it asks for by itself, and whether a person's progress is kept only there. It MUST say what is left when the servers of its makers are gone: playing alone, on one screen, on a local network, or with a server of one's own
-- **[22.7-15]** (not met) it MUST be possible to take an entry back without a new release. Whoever has the program MUST be told why, and their saved files stay
-- **[22.7-16]** (not met) the store MUST say which version of the game is needed. It MUST compare the files with known digests, and MUST say what is missing. A file that it does not know MUST be named, and the person MAY go on
-- **[22.7-17]** (not met) the files that the person brought MUST NOT be changed. A translation or another change goes beside them
-- **[22.7-18]** (not met) the program that takes the files in MUST NOT ask for a password of a shop, and MUST NOT copy them to another place than the one that the person chose
-- **[22.7-19]** (not met) the page MUST say where a program keeps saved games, as far as that is known. Removing the program MUST NOT delete them, and the backup (§27.13) MUST find them. Where it is known that a new release cannot read the old ones, the person MUST be told before the update
-- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The line has one honest sentence that says why it is there, and the date on which somebody looked at it
-- **[22.7-23]** (not met) the page MUST say whether a program shows advertising, sells something, reports what a person does, or lets strangers talk to them. Where an entry is offered for children, by a collection or by its own words, the page MUST also say for which age it is made and how much a child has to read. It MUST name who says so: a rating body, the makers, or the person who chose the entry
-- **[22.7-24]** (not met) the page MUST say whether a program runs in a plain terminal, and, as a separate fact, whether it can be used with a screen reader. A terminal game that paints its screen anew at each step can be unreadable for one. Each of the two MUST have been tried: in a terminal of 80 columns and 24 lines, and with the screen reader on
-- **[22.7-31]** (not met) the page of a game MUST say how many people can play on one screen and on a local network, which controllers it takes, whether its keys and the size of its text can be changed, and in which languages its text and its voices are. What nobody has tried MUST be marked as not known
-- **[22.7-34]** (not met) a person MUST be able to search the entries by name, kind, number of players, controller, and language, and by whether a network or an account is needed. This MUST work without a network
+- **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such
+  as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be
+  replaced or left out, or the program is not offered as complete
+- **[22.7-12]** (not met) the machine MUST fetch such a file while it installs the program, and MUST compare it with a
+  recorded digest. When its makers have changed it, the store MUST say so and stop. A program that this project packages
+  MUST NOT fetch a part that it needs at its first start. Where a program of other makers does that and cannot be
+  changed, as with a client that updates itself (§7.1), the page MUST say so, and how much it fetches
+- **[22.7-13]** (not met) a game MUST NOT be called complete before a new account on a machine without a network has
+  started it and played a round, in the session that the edition starts by itself. The page MUST name the release on
+  which that was done. Where the game needs another session, the page MUST say which. A game of another kind MUST have
+  been tried in the same way after its files were fetched or brought
+- **[22.7-14]** (not met) the page MUST say whether a program needs an account somewhere, also one that it asks for by
+  itself, and whether a person's progress is kept only there. It MUST say what is left when the servers of its makers
+  are gone: playing alone, on one screen, on a local network, or with a server of one's own
+- **[22.7-15]** (not met) it MUST be possible to take an entry back without a new release. Whoever has the program MUST
+  be told why, and their saved files stay
+- **[22.7-16]** (not met) the store MUST say which version of the game is needed. It MUST compare the files with known
+  digests, and MUST say what is missing. A file that it does not know MUST be named, and the person MAY go on
+- **[22.7-17]** (not met) the files that the person brought MUST NOT be changed. A translation or another change goes
+  beside them
+- **[22.7-18]** (not met) the program that takes the files in MUST NOT ask for a password of a shop, and MUST NOT copy
+  them to another place than the one that the person chose
+- **[22.7-19]** (not met) the page MUST say where a program keeps saved games, as far as that is known. Removing the
+  program MUST NOT delete them, and the backup (§27.13) MUST find them. Where it is known that a new release cannot read
+  the old ones, the person MUST be told before the update
+- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The
+  line has one honest sentence that says why it is there, and the date on which somebody looked at it
+- **[22.7-23]** (not met) the page MUST say whether a program shows advertising, sells something, reports what a person
+  does, or lets strangers talk to them. Where an entry is offered for children, by a collection or by its own words, the
+  page MUST also say for which age it is made and how much a child has to read. It MUST name who says so: a rating body,
+  the makers, or the person who chose the entry
+- **[22.7-24]** (not met) the page MUST say whether a program runs in a plain terminal, and, as a separate fact, whether
+  it can be used with a screen reader. A terminal game that paints its screen anew at each step can be unreadable for
+  one. Each of the two MUST have been tried: in a terminal of 80 columns and 24 lines, and with the screen reader on
+- **[22.7-31]** (not met) the page of a game MUST say how many people can play on one screen and on a local network,
+  which controllers it takes, whether its keys and the size of its text can be changed, and in which languages its text
+  and its voices are. What nobody has tried MUST be marked as not known
+- **[22.7-34]** (not met) a person MUST be able to search the entries by name, kind, number of players, controller, and
+  language, and by whether a network or an account is needed. This MUST work without a network
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### founding-specification.md, chapter 3: Distribution classes and admission gates
 

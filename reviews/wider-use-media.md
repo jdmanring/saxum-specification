@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -139,7 +147,8 @@ television, make music and films, program, run a company.
 
 **What the editor thinks:**
 
-- **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to do than
+- - **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to
+  do than
   how to improve all of them.
 - **Learning:** I turned down the claim that this system meets the standards of school platforms (B11-1). A school may
   still ask for one before it looks at anything else. What does a teacher need in the first week?
@@ -149,7 +158,8 @@ television, make music and films, program, run a company.
 - **Companies:** I turned down an edition for routers (B31-2) and a promise of time for repairs (B34-6). The second is
   James's decision. A company that wants a contract for support will not find it here. One that repairs by itself
   can use the system. What would it need from us for that?
-- **Marks and points (B06-5, B39-3):** I turned them down because they are easily made up. If you know a measure that is not,
+- - **Marks and points (B06-5, B39-3):** I turned them down because they are easily made up. If you know a measure that
+  is not,
   I will take it.
 
 ## Part 2: questions of the project
@@ -193,7 +203,8 @@ Not in this form. Only an answer to what stands behind **To remove** helps:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
-An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file, so no earlier verdict exists to check its reason against.
+An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file,
+so no earlier verdict exists to check its reason against.
 
 | idea | what it is | why |
 |---|---|---|
@@ -253,47 +264,98 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 ### The rules in full
 
 - **[0.8-1]** (not checked) configuration MUST NOT be changed in place
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
-- **[3.4.3-1]** (not met) the folder MUST name its programs, with their versions fixed in a lock file. Using it MUST NOT change the generation or the machine declaration. Fetching its programs needs an account that may use the Nix daemon (§18.10). Once they are on the machine, every account MUST be able to use the folder without a privilege and without the daemon
-- **[3.7-3]** (not met) PipeWire MUST also serve programs that use JACK or PulseAudio, and the servers of those two MUST NOT run in an edition
-- **[3.7-4]** (not met) for recording music, a person MUST be able to fix the sampling rate and the block size in the settings, to see the delay that follows from them, and to go back
-- **[7.1-2]** (not met) Every desktop edition MUST install both. A portal backend can arrive as another package's dependency while nothing brings the frontend. That state reports no error. KDE's own capture interface is no substitute, because it does not exist outside Plasma. Where several portal backends are installed, the edition's portal configuration MUST name the one that serves ScreenCast. Without that, capture fails and does not say why.
-- **[7.4-1]** (not met) everything that the collection offers MUST be usable with arrows, one key to choose, and one to go back. Nearly every remote control has these
-- **[7.4-2]** (not met) a person whose remote control is lost or empty MUST be able to go on with a keyboard, or with a telephone on the same network that was paired by a number on the screen
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the
+  edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
+- **[3.4.3-1]** (not met) the folder MUST name its programs, with their versions fixed in a lock file. Using it MUST NOT
+  change the generation or the machine declaration. Fetching its programs needs an account that may use the Nix daemon
+  (§18.10). Once they are on the machine, every account MUST be able to use the folder without a privilege and without
+  the daemon
+- **[3.7-3]** (not met) PipeWire MUST also serve programs that use JACK or PulseAudio, and the servers of those two MUST
+  NOT run in an edition
+- **[3.7-4]** (not met) for recording music, a person MUST be able to fix the sampling rate and the block size in the
+  settings, to see the delay that follows from them, and to go back
+- **[7.1-2]** (not met) Every desktop edition MUST install both. A portal backend can arrive as another package's
+  dependency while nothing brings the frontend. That state reports no error. KDE's own capture interface is no
+  substitute, because it does not exist outside Plasma. Where several portal backends are installed, the edition's
+  portal configuration MUST name the one that serves ScreenCast. Without that, capture fails and does not say why.
+- **[7.4-1]** (not met) everything that the collection offers MUST be usable with arrows, one key to choose, and one to
+  go back. Nearly every remote control has these
+- **[7.4-2]** (not met) a person whose remote control is lost or empty MUST be able to go on with a keyboard, or with a
+  telephone on the same network that was paired by a number on the screen
 - **[7.4-3]** (not met) live television MUST work without the internet, also when no list of programs can be loaded
-- **[7.4-4]** (not met) the user guide MUST say, with the date on which it was checked, which film services show how good a picture on Linux, and which broadcasts are encrypted so that no computer can show them. A person needs to know that before buying a receiver
+- **[7.4-4]** (not met) the user guide MUST say, with the date on which it was checked, which film services show how
+  good a picture on Linux, and which broadcasts are encrypted so that no computer can show them. A person needs to know
+  that before buying a receiver
 - **[7.4-5]** (not met) a power cut MUST NOT cost more than the last ten seconds of a recording. The rest MUST play
-- **[7.4-6]** (not met) a recording MUST stop before the space that is declared as a reserve is used up. It MUST NOT delete another recording to make room, unless a person allowed that for the other one
-- **[7.4-7]** (not met) a recording that did not begin or that stopped early MUST say why, in the place where the person looks for it: the disk, the receiver, the signal, or two programs at one time
-- **[7.4-8]** (not met) a recording MUST play in an ordinary player, without the program that made it. A text file beside it MUST say the station, the region, the time with its zone, and the device. It MUST also say that recording something gives no right to pass it on
-- **[7.5-1]** (not met) a radio that can transmit on a frequency that a person or a program chooses MUST have its transmitter off after each start of the machine. A person turns it on, and the desktop MUST show the frequency and the device for as long as it is on. Wi-Fi, Bluetooth, and a modem for mobile networks are not meant
+- **[7.4-6]** (not met) a recording MUST stop before the space that is declared as a reserve is used up. It MUST NOT
+  delete another recording to make room, unless a person allowed that for the other one
+- **[7.4-7]** (not met) a recording that did not begin or that stopped early MUST say why, in the place where the person
+  looks for it: the disk, the receiver, the signal, or two programs at one time
+- **[7.4-8]** (not met) a recording MUST play in an ordinary player, without the program that made it. A text file
+  beside it MUST say the station, the region, the time with its zone, and the device. It MUST also say that recording
+  something gives no right to pass it on
+- **[7.5-1]** (not met) a radio that can transmit on a frequency that a person or a program chooses MUST have its
+  transmitter off after each start of the machine. A person turns it on, and the desktop MUST show the frequency and the
+  device for as long as it is on. Wi-Fi, Bluetooth, and a modem for mobile networks are not meant
 - **[7.5-2]** (not met) the user guide MUST say that transmitting needs a license in most countries, and where to ask
-- **[7.5-3]** (not met) a warning MUST come from a source that the authority itself names. A social network is no such source
-- **[7.5-4]** (not met) each warning MUST show who sent it, for which area, when, until when, and whether it is a test. One that has ended MUST NOT be shown as current, and one that was shown MUST NOT appear again unless it has changed
-- **[7.5-5]** (not met) a warning for the area that the person chose, if it is no test, MUST be sent with the highest urgency that the desktop's interface for notices has. It MUST appear over a film or a game, and while notices are held back ([2.1-24], [7.1-3]). A test MUST wait
+- **[7.5-3]** (not met) a warning MUST come from a source that the authority itself names. A social network is no such
+  source
+- **[7.5-4]** (not met) each warning MUST show who sent it, for which area, when, until when, and whether it is a test.
+  One that has ended MUST NOT be shown as current, and one that was shown MUST NOT appear again unless it has changed
+- **[7.5-5]** (not met) a warning for the area that the person chose, if it is no test, MUST be sent with the highest
+  urgency that the desktop's interface for notices has. It MUST appear over a film or a game, and while notices are held
+  back ([2.1-24], [7.1-3]). A test MUST wait
 - **[7.5-6]** (not met) where a radio receiver is connected, warnings MUST work without the internet
-- **[7.5-7]** (not met) the program MUST show when it last heard from each source, and MUST say when one has been silent for longer than usual. An empty list would otherwise look like safety
-- **[7.5-9]** (not met) where it is turned on it MUST say that it does not replace a siren, a telephone, or a radio with a battery, since this machine can be off
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
-- **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it (§3.6) then have no network, and MUST reach other programs only through this interface
-- **[14-30]** (not met) the project MUST publish a list of the machines on which the system was tried: the model, the version of its firmware, and the release. For the start, Secure Boot, the security chip, graphics, network, sound, and sleep it says whether each worked, failed, or was not tried. The reports of [9.2-14] and [18.10-30] name the machine and its firmware, so that others can add theirs. What worked, a person adds
-- **[14-31]** (not met) the longest time that a program which plays sound waits for the processor while all of them are busy MUST be measured in the same way
-- **[14-33]** (not met) it MUST also be measured with a program that records sixteen tracks in blocks of 256 samples. Playing hides a delay that a musician hears
+- **[7.5-7]** (not met) the program MUST show when it last heard from each source, and MUST say when one has been silent
+  for longer than usual. An empty list would otherwise look like safety
+- **[7.5-9]** (not met) where it is turned on it MUST say that it does not replace a siren, a telephone, or a radio with
+  a battery, since this machine can be off
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the
+  store show the same programs
+- **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it
+  (§3.6) then have no network, and MUST reach other programs only through this interface
+- **[14-30]** (not met) the project MUST publish a list of the machines on which the system was tried: the model, the
+  version of its firmware, and the release. For the start, Secure Boot, the security chip, graphics, network, sound, and
+  sleep it says whether each worked, failed, or was not tried. The reports of [9.2-14] and [18.10-30] name the machine
+  and its firmware, so that others can add theirs. What worked, a person adds
+- **[14-31]** (not met) the longest time that a program which plays sound waits for the processor while all of them are
+  busy MUST be measured in the same way
+- **[14-33]** (not met) it MUST also be measured with a program that records sixteen tracks in blocks of 256 samples.
+  Playing hides a delay that a musician hears
 - **[18.2-9]** (met) a home directory MUST NOT be readable by another ordinary account
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless
+  a person switched that on after being told what is sent and to whom. A request for the time or for a package is not
+  such a report
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[22.7-9]** (not met) the page of a program MUST say its kind in plain words before anything else
-- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The line has one honest sentence that says why it is there, and the date on which somebody looked at it
+- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The
+  line has one honest sentence that says why it is there, and the date on which somebody looked at it
 - **[22.7-21]** (not met) a collection MUST NOT be sorted by who paid, and MUST NOT show a score
-- **[25.3-13]** (not met) a receiver for television or radio MUST NOT be in the group `video`. Whoever may listen to the radio would otherwise see the room
+- **[25.3-13]** (not met) a receiver for television or radio MUST NOT be in the group `video`. Whoever may listen to the
+  radio would otherwise see the room
 - **[25.3-14]** (not met) an account MUST NOT be in `radio-tx` or `actuator` before an administrator has added it
 
 ### Ideas of other files that are named here
@@ -306,11 +368,14 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### 21-streaming-services.md
 
-About B21-3, B21-4, B21-5, B21-6. Turned down, whole or in part: B21-4. From a proposal, and not checked by this project.
+About B21-3, B21-4, B21-5, B21-6. Turned down, whole or in part: B21-4. From a proposal, and not checked by this
+project.
 
 ~~~~markdown
 ## 1. Mandate

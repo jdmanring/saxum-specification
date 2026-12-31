@@ -44,6 +44,25 @@ section at a time. Name the number of the rule in your answer, so that
 the user can look it up. When the text does not answer a question, say
 so.
 
+## The two tables
+
+`rule_register.tsv` has a column for each of `rule`, `strength`, `state`, `check`, `result`, and the text of
+the rule. `rule_gate.tsv` has `rule`, `scope` (`gate` or `defer`, which says whether it holds the first
+release), `cause`, and `where`, the one act that clears it. Both are written by
+`python3 scripts/docform.py --register`, so an edit made by hand is lost.
+
+## Check the repository before you call it sound
+
+```sh
+python3 scripts/docform.py               # the form of the text, the gate, and the commits it cites
+python3 scripts/docform.py --selftest    # the checker still catches a planted fault
+python3 scripts/publish.py --selftest    # the publisher still does too
+```
+
+`python3 scripts/publish.py` without `--selftest` writes the web page and the book into `build/`. It needs
+Graphviz, and WeasyPrint for the book. Say which of these you ran, and quote what it printed. A claim that
+the text is in good form, made without running the first command, is a guess.
+
 ## Change something
 
 `CONTRIBUTING.md` has the rules for the text, and the commands to run.

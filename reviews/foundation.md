@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -132,26 +140,33 @@ only learn from its relatives, and one page of principles.
 **Decided for this subject:**
 
 - SixOS is used at a fixed revision with a short list of patches, and not as a fork (SIX-12 in the list of ideas).
-- Its license is GPL-3.0-only. A patch to it has the same license. What this project writes itself is MPL-2.0. `infuse` is MIT.
+- - Its license is GPL-3.0-only. A patch to it has the same license. What this project writes itself is MPL-2.0.
+  `infuse` is MIT.
 - There are three editions: KDE, XFCE, and server. A further profile, such as "Core" or "Minimal", is not wanted (§2.1).
 - The principles are part of the specification where they can be checked. The rest is taste.
 
 **What the editor thinks:**
 
-- **SixOS is the right base today and the largest dependence on one person.** Nearly all of its changes come from one author.
+- - **SixOS is the right base today and the largest dependence on one person.** Nearly all of its changes come from one
+  author.
   I turned down a fork because one person cannot maintain it. But a list of patches that grows is a fork with another
   name. It grew from 10 patches to 15 between September and December 2026. I propose 20 as the number at which the
   question is opened again. Say whether a number is the right measure.
-- **Finix is the way out that I would try first.** It has more people, the MIT license, 84 folders of service modules, and
+- - **Finix is the way out that I would try first.** It has more people, the MIT license, 84 folders of service modules,
+  and
   the module system that every user of NixOS knows. It starts services with finit, and I would keep s6. Its
-  service descriptions can be translated for s6-rc, as a trial showed (`reference/service-managers-compared.md`, 2026-12-26).
+  service descriptions can be translated for s6-rc, as a trial showed (`reference/service-managers-compared.md`,
+  2026-12-26).
   So a layer of our own above s6 is planned, with these descriptions as one source ([3.2-8] to [3.2-14]).
-- **I would not replace s6.** dinit and finit describe a service better, and each depends on one person as s6 does. What is
+- - **I would not replace s6.** dinit and finit describe a service better, and each depends on one person as s6 does.
+  What is
   missing in Saxum is in its own layer: limits, capabilities, restarts that stop, and a view of what failed.
-- **The best use of a reviewer:** the form in which a service is described ([3.2-8]). I chose the module system of nixpkgs for
+- - **The best use of a reviewer:** the form in which a service is described ([3.2-8]). I chose the module system of
+  nixpkgs for
   the services alone, against the lineage proposal, because the plain form lost dependencies without a word when an
   edition added one. Name a service that cannot be described this way.
-- **Many of the principles are taste.** I kept those that a program or a reader can check. If you think that I dropped one
+- - **Many of the principles are taste.** I kept those that a program or a reader can check. If you think that I dropped
+  one
   that decides something, name the decision.
 
 ## Part 2: questions of the project
@@ -231,52 +246,109 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
-- **[0.8-18]** (not met) a generation MUST name the parts that cannot be exchanged while the system runs, with the version of each: the first program, the service manager, the message bus, and the device manager at least. Where one of them differs, an activation MUST refuse to act on the running system, name the part, and offer the next start. A person MAY override this. An update that waits for the next start anyway ([19.3-6]) is installed as usual
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-1]** (met) a section MUST NOT specialize its content for one workload. A difference between workloads that cannot be expressed as a declaration is a defect in this specification
-- **[1-10]** (not checked) an edition MUST be a complete system, however small it is: it starts, it is updated, it goes back, and it says what is wrong
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[3-2]** (checked in part) each command on the default PATH MUST have one implementation. Two of them differ in flags and edge cases, search order picks one, and the resulting fault is silent and gets blamed on the script
-- **[3.2-8]** (not met) a service MUST be described in a form that this project defines, with the module system of nixpkgs. That system is used for the services by themselves, and the modules of NixOS are not loaded. An error in a description MUST name the service and the field. The form MUST NOT contain a construct of SixOS. What only one service manager understands MUST be marked as written for it
+- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST
+  NOT redefine or override it.
+- **[0.8-18]** (not met) a generation MUST name the parts that cannot be exchanged while the system runs, with the
+  version of each: the first program, the service manager, the message bus, and the device manager at least. Where one
+  of them differs, an activation MUST refuse to act on the running system, name the part, and offer the next start. A
+  person MAY override this. An update that waits for the next start anyway ([19.3-6]) is installed as usual
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-1]** (met) a section MUST NOT specialize its content for one workload. A difference between workloads that cannot
+  be expressed as a declaration is a defect in this specification
+- **[1-10]** (not checked) an edition MUST be a complete system, however small it is: it starts, it is updated, it goes
+  back, and it says what is wrong
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[3-2]** (checked in part) each command on the default PATH MUST have one implementation. Two of them differ in flags
+  and edge cases, search order picks one, and the resulting fault is silent and gets blamed on the script
+- **[3.2-8]** (not met) a service MUST be described in a form that this project defines, with the module system of
+  nixpkgs. That system is used for the services by themselves, and the modules of NixOS are not loaded. An error in a
+  description MUST name the service and the field. The form MUST NOT contain a construct of SixOS. What only one service
+  manager understands MUST be marked as written for it
 - **[3.2-9]** (not met) that form MUST have a field for everything that §0.7 lets a service declare
-- **[3.2-10]** (not met) one component MUST turn the descriptions into the input of s6-rc. A field that it cannot express MUST stop the build and MUST NOT be left out silently
-- **[3.2-11]** (not met) a part of SixOS MUST be replaced by itself, and not together with others. The replacement is used only when a system built with it passes every test that the system built with SixOS passes, and every difference between the two generations is explained
-- **[3.2-12]** (not met) until a replacement has carried one release, it MUST be possible to build each edition with the part that it replaced
-- **[3.2-13]** (not met) whoever writes a replacement MUST NOT have read the part of SixOS that it replaces, and works from a description of what it does. The license of SixOS would otherwise apply to the new part. The record of the part MUST say who wrote it and from what
+- **[3.2-10]** (not met) one component MUST turn the descriptions into the input of s6-rc. A field that it cannot
+  express MUST stop the build and MUST NOT be left out silently
+- **[3.2-11]** (not met) a part of SixOS MUST be replaced by itself, and not together with others. The replacement is
+  used only when a system built with it passes every test that the system built with SixOS passes, and every difference
+  between the two generations is explained
+- **[3.2-12]** (not met) until a replacement has carried one release, it MUST be possible to build each edition with the
+  part that it replaced
+- **[3.2-13]** (not met) whoever writes a replacement MUST NOT have read the part of SixOS that it replaces, and works
+  from a description of what it does. The license of SixOS would otherwise apply to the new part. The record of the part
+  MUST say who wrote it and from what
 - **[3.2-14]** (not met) a description taken from another project MUST name that project, the revision, and its license
 - **[3.2.2-1]** (met) the definition of this system MUST NOT use options defined by `nixos/modules`
-- **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers it on this system
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the memory in use then, how often an idle machine wakes its processor, how many services always run, and the space an edition takes on the disk
-- **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the numbers of services that run as root and of those that accept connections from a network
-- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in the release notes
-- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the image where the license asks for that
-- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
-- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.3-31]** (not met) the project MUST keep the source of every package of a supported release that has one, the package itself where it came without source, the ready-made compiler and tools that the very first build step uses, and nixpkgs, SixOS, and infuse at the revisions that it uses, so that it can be built when the original place is gone
-- **[18.3-32]** (not met) it MUST be possible to build a release from those sources on a machine without a network, and the steps MUST be written down
+- **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers
+  it on this system
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the
+  memory in use then, how often an idle machine wakes its processor, how many services always run, and the space an
+  edition takes on the disk
+- **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the
+  numbers of services that run as root and of those that accept connections from a network
+- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single
+  measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in
+  the release notes
+- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the
+  image where the license asks for that
+- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version
+  it was made for, whether the program's authors were told, and what has to happen before it can be dropped
+- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the
+  original program. The second kind is offered to its authors
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.3-31]** (not met) the project MUST keep the source of every package of a supported release that has one, the
+  package itself where it came without source, the ready-made compiler and tools that the very first build step uses,
+  and nixpkgs, SixOS, and infuse at the revisions that it uses, so that it can be built when the original place is gone
+- **[18.3-32]** (not met) it MUST be possible to build a release from those sources on a machine without a network, and
+  the steps MUST be written down
 - **[18.3-37]** (not met) that record MUST name both revisions, the changes between them, and who read them
-- **[18.3-38]** (not met) when a program is updated, the record of each of its patches MUST say whether the patch still applies, and whether the program's authors have made the same change by now
-- **[18.3-40]** (not met) the build tools of this project, such as nix-ninja, MUST be kept in the same way as the sources of the packages
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[18.3-38]** (not met) when a program is updated, the record of each of its patches MUST say whether the patch still
+  applies, and whether the program's authors have made the same change by now
+- **[18.3-40]** (not met) the build tools of this project, such as nix-ninja, MUST be kept in the same way as the
+  sources of the packages
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[21-1]** (not checked) Work on performance MUST NOT change what the system does.
-- **[21.7-1]** (not met) a program or a service that this project adds MUST wait to be told of a change, wherever the kernel, the supervisor, or the message bus can tell it. It MUST NOT ask on a timer
-- **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An exception MUST be recorded with its reason
-- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
+- **[21.7-1]** (not met) a program or a service that this project adds MUST wait to be told of a change, wherever the
+  kernel, the supervisor, or the message bus can tell it. It MUST NOT ask on a timer
+- **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An
+  exception MUST be recorded with its reason
+- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its
+  window cannot be seen, and MUST follow a person's setting for less motion
 - **[23.2-4]** (not met) each capability MUST have exactly one selected provider
-- **[23.8-3]** (not met) a condition counts as tested only when it has been seen to pass and to fail. Where a failure cannot be produced on a real system, it MUST be produced from made-up input
-- **[27.2-4]** (not checked) everything in the cache domain MUST be safe to delete at any time. A program MUST NOT keep something there that exists nowhere else
-- **[27.2-5]** (checked in part) a cache that this system makes MUST have a limit, and MUST be ignored when another version of its program wrote it
-- **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
-- **[27.4-11]** (not met) these tests MUST be run for every filesystem that can hold a root. They MUST also be run with writes that fail, and with a full disk
-- **[27.4-13]** (not met) before that, the program that carries out a transaction MUST be tested with an invented filesystem that fails on command, and with long random sequences of operations whose result is compared with a simple model
-- **[27.4-14]** (not met) whatever reads one of these records MUST be tested with damaged and random input, and MUST refuse it
+- **[23.8-3]** (not met) a condition counts as tested only when it has been seen to pass and to fail. Where a failure
+  cannot be produced on a real system, it MUST be produced from made-up input
+- **[27.2-4]** (not checked) everything in the cache domain MUST be safe to delete at any time. A program MUST NOT keep
+  something there that exists nowhere else
+- **[27.2-5]** (checked in part) a cache that this system makes MUST have a limit, and MUST be ignored when another
+  version of its program wrote it
+- **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at
+  the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as
+  the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
+- **[27.4-11]** (not met) these tests MUST be run for every filesystem that can hold a root. They MUST also be run with
+  writes that fail, and with a full disk
+- **[27.4-13]** (not met) before that, the program that carries out a transaction MUST be tested with an invented
+  filesystem that fails on command, and with long random sequences of operations whose result is compared with a simple
+  model
+- **[27.4-14]** (not met) whatever reads one of these records MUST be tested with damaged and random input, and MUST
+  refuse it
 
 ### Ideas of other files that are named here
 
@@ -284,7 +356,9 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### sixos-lineage.md, chapter 7: modular services
 

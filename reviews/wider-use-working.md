@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -139,7 +147,8 @@ television, make music and films, program, run a company.
 
 **What the editor thinks:**
 
-- **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to do than
+- - **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to
+  do than
   how to improve all of them.
 - **Learning:** I turned down the claim that this system meets the standards of school platforms (B11-1). A school may
   still ask for one before it looks at anything else. What does a teacher need in the first week?
@@ -149,7 +158,8 @@ television, make music and films, program, run a company.
 - **Companies:** I turned down an edition for routers (B31-2) and a promise of time for repairs (B34-6). The second is
   James's decision. A company that wants a contract for support will not find it here. One that repairs by itself
   can use the system. What would it need from us for that?
-- **Marks and points (B06-5, B39-3):** I turned them down because they are easily made up. If you know a measure that is not,
+- - **Marks and points (B06-5, B39-3):** I turned them down because they are easily made up. If you know a measure that
+  is not,
   I will take it.
 
 ## Part 2: questions of the project
@@ -202,7 +212,8 @@ Not in this form. Only an answer to what stands behind **To remove** helps:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
-An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file, so no earlier verdict exists to check its reason against.
+An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file,
+so no earlier verdict exists to check its reason against.
 
 | idea | what it is | why |
 |---|---|---|
@@ -306,103 +317,232 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 ### The rules in full
 
 - **[0.7-16]** (not met) where two services provide one capability, exactly one MUST be selected during evaluation
-- **[0.7-18]** (not met) a role MUST be held by exactly one service in a generation. Two holders, or none where the role is required, is a build failure
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-10]** (not checked) an edition MUST be a complete system, however small it is: it starts, it is updated, it goes back, and it says what is wrong
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[3.3-1]** (not met) a machine MUST NOT offer its finished packages to others before a person turns that on. It announces nothing (§25.8), and the other machine is given its address by hand
-- **[3.3-2]** (not met) the other machine MUST accept packages only with the key of the first, which a person adds with the privilege of §18.6 after comparing it on both screens. The person MUST be told that whoever has this key decides what runs here
-- **[3.3-3]** (not met) a machine MUST NOT offer a path that was made from its machine declaration (§17.9), or one whose license does not permit passing it on
-- **[3.3-4]** (not met) when the first machine does not answer within a declared time, the other one MUST go on without it
-- **[3.4.2-3]** (not met) before it changes something, the command MUST say what is added, replaced, and removed, how much is downloaded, what has to be compiled here, and whether a restart is needed. Then it asks
-- **[3.4.2-7]** (not met) asked why a program is here, the command MUST answer in one sentence: a person asked for it, it belongs to the edition, or another program needs it. For the last it MUST name the whole way back to what a person or the edition named. The list of [3.4.2-1] MUST therefore also say which packages the edition names
-- **[3.4.2-8]** (not met) before it removes a program, the command MUST say what goes with it and what needs it, and that the person's own files stay
-- **[3.4.3-1]** (not met) the folder MUST name its programs, with their versions fixed in a lock file. Using it MUST NOT change the generation or the machine declaration. Fetching its programs needs an account that may use the Nix daemon (§18.10). Once they are on the machine, every account MUST be able to use the folder without a privilege and without the daemon
-- **[3.4.3-2]** (not met) a tool that runs commands because a person entered a folder MUST ask once for that folder, and again when the commands have changed. Until then it MUST NOT run any of them
-- **[3.4.3-3]** (not met) beside a folder that this project publishes it MUST say how much a new machine downloads for it, and how many packages it has to compile. A version that the public cache does not have can turn a lesson into a night of compiling
-- **[3.6-1]** (not met) the driver is a property of the hardware present, not of the system. A generation MUST NOT be specialized for one vendor. It contains the drivers of every vendor that its edition supports, and the hardware decides which is used, so nobody is asked
-- **[3.6-4]** (not met) an edition that offers such programs MUST provide one maintained runtime for them. Otherwise every program brings its own copy, and its own old driver
-- **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory each has
-- **[3.6-6]** (not checked) a program that this project writes and that computes on another part than the one asked for MUST say so, and why
-- **[3.6-7]** (not checked) a model MUST NOT be part of an edition unless its license permits passing it on, also in a product that is sold
-- **[3.6-8]** (not checked) such a program MUST compare what a model needs with the memory that is free before it loads it. When it does not fit, it MUST use a smaller one and say so, or refuse and say what is missing. A model that fills the memory of the graphics card takes the desktop with it
-- **[3.6-9]** (not met) a person MUST be able to keep a part of the graphics card's memory free for the desktop. A program that this project writes MUST count it as not free ([3.6-8])
-- **[3.6-10]** (not met) where a program of this project limits the memory that a program may take on the card, it MUST name what enforces the limit. Where nothing does, it MUST say that the limit is not enforced. For a container, [25.10-4] applies instead
-- **[3.6-11]** (not met) a model that a program of this project downloads MUST be compared with a recorded digest. Before the download the person MUST see its license, where it comes from, and its size
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[8.2-4]** (met) a separate image for each audience MUST NOT be made. One computer is often used for games, development, and audio work at once
-- **[8.2-5]** (not met) a setting MUST name something this system builds, or say that there is nothing yet, and something in the build MUST read it
-- **[8.2-6]** (met) a tag that nobody sets MUST be false. A service that exists only under a tag is therefore missing wherever the tag was forgotten
-- **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
+- **[0.7-18]** (not met) a role MUST be held by exactly one service in a generation. Two holders, or none where the role
+  is required, is a build failure
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-10]** (not checked) an edition MUST be a complete system, however small it is: it starts, it is updated, it goes
+  back, and it says what is wrong
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[3.3-1]** (not met) a machine MUST NOT offer its finished packages to others before a person turns that on. It
+  announces nothing (§25.8), and the other machine is given its address by hand
+- **[3.3-2]** (not met) the other machine MUST accept packages only with the key of the first, which a person adds with
+  the privilege of §18.6 after comparing it on both screens. The person MUST be told that whoever has this key decides
+  what runs here
+- **[3.3-3]** (not met) a machine MUST NOT offer a path that was made from its machine declaration (§17.9), or one whose
+  license does not permit passing it on
+- **[3.3-4]** (not met) when the first machine does not answer within a declared time, the other one MUST go on without
+  it
+- **[3.4.2-3]** (not met) before it changes something, the command MUST say what is added, replaced, and removed, how
+  much is downloaded, what has to be compiled here, and whether a restart is needed. Then it asks
+- **[3.4.2-7]** (not met) asked why a program is here, the command MUST answer in one sentence: a person asked for it,
+  it belongs to the edition, or another program needs it. For the last it MUST name the whole way back to what a person
+  or the edition named. The list of [3.4.2-1] MUST therefore also say which packages the edition names
+- **[3.4.2-8]** (not met) before it removes a program, the command MUST say what goes with it and what needs it, and
+  that the person's own files stay
+- **[3.4.3-1]** (not met) the folder MUST name its programs, with their versions fixed in a lock file. Using it MUST NOT
+  change the generation or the machine declaration. Fetching its programs needs an account that may use the Nix daemon
+  (§18.10). Once they are on the machine, every account MUST be able to use the folder without a privilege and without
+  the daemon
+- **[3.4.3-2]** (not met) a tool that runs commands because a person entered a folder MUST ask once for that folder, and
+  again when the commands have changed. Until then it MUST NOT run any of them
+- **[3.4.3-3]** (not met) beside a folder that this project publishes it MUST say how much a new machine downloads for
+  it, and how many packages it has to compile. A version that the public cache does not have can turn a lesson into a
+  night of compiling
+- **[3.6-1]** (not met) the driver is a property of the hardware present, not of the system. A generation MUST NOT be
+  specialized for one vendor. It contains the drivers of every vendor that its edition supports, and the hardware
+  decides which is used, so nobody is asked
+- **[3.6-4]** (not met) an edition that offers such programs MUST provide one maintained runtime for them. Otherwise
+  every program brings its own copy, and its own old driver
+- **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory
+  each has
+- **[3.6-6]** (not checked) a program that this project writes and that computes on another part than the one asked for
+  MUST say so, and why
+- **[3.6-7]** (not checked) a model MUST NOT be part of an edition unless its license permits passing it on, also in a
+  product that is sold
+- **[3.6-8]** (not checked) such a program MUST compare what a model needs with the memory that is free before it loads
+  it. When it does not fit, it MUST use a smaller one and say so, or refuse and say what is missing. A model that fills
+  the memory of the graphics card takes the desktop with it
+- **[3.6-9]** (not met) a person MUST be able to keep a part of the graphics card's memory free for the desktop. A
+  program that this project writes MUST count it as not free ([3.6-8])
+- **[3.6-10]** (not met) where a program of this project limits the memory that a program may take on the card, it MUST
+  name what enforces the limit. Where nothing does, it MUST say that the limit is not enforced. For a container,
+  [25.10-4] applies instead
+- **[3.6-11]** (not met) a model that a program of this project downloads MUST be compared with a recorded digest.
+  Before the download the person MUST see its license, where it comes from, and its size
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[8.2-4]** (met) a separate image for each audience MUST NOT be made. One computer is often used for games,
+  development, and audio work at once
+- **[8.2-5]** (not met) a setting MUST name something this system builds, or say that there is nothing yet, and
+  something in the build MUST read it
+- **[8.2-6]** (met) a tag that nobody sets MUST be false. A service that exists only under a tag is therefore missing
+  wherever the tag was forgotten
+- **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the
+  store show the same programs
 - **[9-8]** (met) every surface MUST use the names and the model of the command-line tools
-- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
-- **[9.2-8]** (met) the status report MUST list what is wrong, each fault with a fixed code, and its command MUST return failure when there is one
-- **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where the person can take each one back
-- **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it (§3.6) then have no network, and MUST reach other programs only through this interface
-- **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
-- **[14-2]** (not met) these figures MUST be measured for each release, on a named machine and by a stated method: the time from power-on to the login screen, the time an update takes to become active, and the share of late frames in a named game. A release that is worse than the one before MUST say so
-- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in the release notes
-- **[14-25]** (not met) the checks of a release MUST be a published list with a version, and the number of a check MUST NOT change. Two releases can then be compared
-- **[14-34]** (not met) a published comparison of models MUST name the runtime and its version, the form in which the numbers of the model are stored, the hardware, the memory that the model had, and whether something else used the card meanwhile
-- **[14-35]** (not met) the user guide MUST NOT call any part of this system an emergency stop. Where a machine can hurt somebody, it MUST say that the stop is a switch outside the computer, and how to try it while the computer is off
-- **[14-36]** (not met) a page that compares Saxum Linux with other systems MUST take what it says about Saxum Linux from the rules of this document and their "Not met". Each statement about another system MUST have its source and the date on which it was read. The page MUST say how many people maintain Saxum Linux, and what remains if they stop
-- **[17.7-2]** (checked in part) each edition MUST state the least memory and storage it needs, and the installer MUST refuse a machine that has less
-- **[17.9-1]** (checked in part) A machine declaration MUST NOT define any field another section owns. It carries values. What a value means, what limits it, and what its default is stay with the owner. A tool that changes one of these on the installed system MUST change this file, or one that §25.6 puts before it. Otherwise the next start undoes the change.
-- **[17.9-5]** (checked in part) on an installed machine the file MUST NOT hold a password or its hash. A rebuild copies the file into the store, where every account can read it ([18.2-10])
-- **[18.2-5]** (not met) the system MUST declare a default-deny position at the network interface for each posture, and MUST name what each posture opens. A machine that opens nothing declares that too. Otherwise nobody can tell a decision from an omission, and a component added later opens a port unnoticed
-- **[18.2-10]** (checked in part) a password hash MUST NOT be readable by ordinary accounts. Whoever can read one can guess at it without being slowed down
-- **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard, if there is one. That one can answer while the system is off
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave
+  a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9.2-8]** (met) the status report MUST list what is wrong, each fault with a fixed code, and its command MUST return
+  failure when there is one
+- **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where
+  the person can take each one back
+- **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it
+  (§3.6) then have no network, and MUST reach other programs only through this interface
+- **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name
+  the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
+- **[14-2]** (not met) these figures MUST be measured for each release, on a named machine and by a stated method: the
+  time from power-on to the login screen, the time an update takes to become active, and the share of late frames in a
+  named game. A release that is worse than the one before MUST say so
+- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single
+  measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in
+  the release notes
+- **[14-25]** (not met) the checks of a release MUST be a published list with a version, and the number of a check MUST
+  NOT change. Two releases can then be compared
+- **[14-34]** (not met) a published comparison of models MUST name the runtime and its version, the form in which the
+  numbers of the model are stored, the hardware, the memory that the model had, and whether something else used the card
+  meanwhile
+- **[14-35]** (not met) the user guide MUST NOT call any part of this system an emergency stop. Where a machine can hurt
+  somebody, it MUST say that the stop is a switch outside the computer, and how to try it while the computer is off
+- **[14-36]** (not met) a page that compares Saxum Linux with other systems MUST take what it says about Saxum Linux
+  from the rules of this document and their "Not met". Each statement about another system MUST have its source and the
+  date on which it was read. The page MUST say how many people maintain Saxum Linux, and what remains if they stop
+- **[17.7-2]** (checked in part) each edition MUST state the least memory and storage it needs, and the installer MUST
+  refuse a machine that has less
+- **[17.9-1]** (checked in part) A machine declaration MUST NOT define any field another section owns. It carries
+  values. What a value means, what limits it, and what its default is stay with the owner. A tool that changes one of
+  these on the installed system MUST change this file, or one that §25.6 puts before it. Otherwise the next start undoes
+  the change.
+- **[17.9-5]** (checked in part) on an installed machine the file MUST NOT hold a password or its hash. A rebuild copies
+  the file into the store, where every account can read it ([18.2-10])
+- **[18.2-5]** (not met) the system MUST declare a default-deny position at the network interface for each posture, and
+  MUST name what each posture opens. A machine that opens nothing declares that too. Otherwise nobody can tell a
+  decision from an omission, and a component added later opens a port unnoticed
+- **[18.2-10]** (checked in part) a password hash MUST NOT be readable by ordinary accounts. Whoever can read one can
+  guess at it without being slowed down
+- **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with
+  the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard,
+  if there is one. That one can answer while the system is off
 - **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
-- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
-- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the image where the license asks for that
-- **[18.3-4]** (checked in part) an image or a package cache MUST NOT be published with a package whose license does not permit redistribution, or does not permit it in the form that the build gives the package. The installed system MAY fetch such a package from its maker
-- **[18.3-13]** (not met) the system MUST remain buildable with no such source configured. Fetching saves time and MUST NOT become a requirement for making a generation
-- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
-- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
-- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.3-31]** (not met) the project MUST keep the source of every package of a supported release that has one, the package itself where it came without source, the ready-made compiler and tools that the very first build step uses, and nixpkgs, SixOS, and infuse at the revisions that it uses, so that it can be built when the original place is gone
-- **[18.3-32]** (not met) it MUST be possible to build a release from those sources on a machine without a network, and the steps MUST be written down
-- **[18.3-34]** (not met) before a key that others trust is used for the first time, it MUST be written down what happens when it is lost and what happens when it is stolen: who is told, how installed systems learn the next key, and what they do with what the old one signed
+- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the
+  same rules. Where its source comes from MUST be recorded.
+- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the
+  image where the license asks for that
+- **[18.3-4]** (checked in part) an image or a package cache MUST NOT be published with a package whose license does not
+  permit redistribution, or does not permit it in the form that the build gives the package. The installed system MAY
+  fetch such a package from its maker
+- **[18.3-13]** (not met) the system MUST remain buildable with no such source configured. Fetching saves time and MUST
+  NOT become a requirement for making a generation
+- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where
+  the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is
+  not that.
+- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version
+  it was made for, whether the program's authors were told, and what has to happen before it can be dropped
+- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the
+  original program. The second kind is offered to its authors
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.3-31]** (not met) the project MUST keep the source of every package of a supported release that has one, the
+  package itself where it came without source, the ready-made compiler and tools that the very first build step uses,
+  and nixpkgs, SixOS, and infuse at the revisions that it uses, so that it can be built when the original place is gone
+- **[18.3-32]** (not met) it MUST be possible to build a release from those sources on a machine without a network, and
+  the steps MUST be written down
+- **[18.3-34]** (not met) before a key that others trust is used for the first time, it MUST be written down what
+  happens when it is lost and what happens when it is stolen: who is told, how installed systems learn the next key, and
+  what they do with what the old one signed
 - **[18.3-37]** (not met) that record MUST name both revisions, the changes between them, and who read them
-- **[18.3-41]** (not met) before a cache is offered to other people, a machine that did not fill it MUST have fetched a package from it, started with that package in a new generation, and gone back. The record of the release MUST say which machine that was. Nobody else would notice a cache that only its writer can read
-- **[18.3-47]** (not met) the sources of a published release MUST be kept until a day that its release notes name, and not only as long as the release is supported
-- **[18.5-2]** (not met) it MUST publish which serious flaws are known and not yet fixed. That replaces the promise: a person can see where they stand
-- **[18.5-3]** (not met) for any supported generation the project MUST be able to list the published flaws that affect its packages. The build knows every package, so what is missing is the comparison with a public list
-- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source, digest, and license, in SPDX or CycloneDX
-- **[18.5-11]** (not met) the release notes MUST name each known flaw that the release fixes, with the day on which it became public and the day of the release. That shows afterward what is not promised beforehand
-- **[18.5-12]** (not met) the project MUST publish which parts of the system have had neither a release nor an answer from their authors for two years, and what depends on each. For one that reads data from strangers, the list MUST say what would replace it, or who repairs it here
-- **[18.6-14]** (not met) where accounts come from a directory service, the machine declaration MUST name it. A name that the service has MUST NOT be a local account too. Somebody who has logged in on this machine before MUST still be able to when the service does not answer
-- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
-- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
-- **[18.10-40]** (not met) a smart card MUST be able to serve as the second factor too. Companies and public offices give them to people who work there
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
+- **[18.3-41]** (not met) before a cache is offered to other people, a machine that did not fill it MUST have fetched a
+  package from it, started with that package in a new generation, and gone back. The record of the release MUST say
+  which machine that was. Nobody else would notice a cache that only its writer can read
+- **[18.3-47]** (not met) the sources of a published release MUST be kept until a day that its release notes name, and
+  not only as long as the release is supported
+- **[18.5-2]** (not met) it MUST publish which serious flaws are known and not yet fixed. That replaces the promise: a
+  person can see where they stand
+- **[18.5-3]** (not met) for any supported generation the project MUST be able to list the published flaws that affect
+  its packages. The build knows every package, so what is missing is the comparison with a public list
+- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source,
+  digest, and license, in SPDX or CycloneDX
+- **[18.5-11]** (not met) the release notes MUST name each known flaw that the release fixes, with the day on which it
+  became public and the day of the release. That shows afterward what is not promised beforehand
+- **[18.5-12]** (not met) the project MUST publish which parts of the system have had neither a release nor an answer
+  from their authors for two years, and what depends on each. For one that reads data from strangers, the list MUST say
+  what would replace it, or who repairs it here
+- **[18.6-14]** (not met) where accounts come from a directory service, the machine declaration MUST name it. A name
+  that the service has MUST NOT be a local account too. Somebody who has logged in on this machine before MUST still be
+  able to when the service does not answer
+- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming
+  what was tested, by whom, and against which revision of which standard
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of
+  support for one MUST say that
+- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not
+  measure
+- **[18.10-40]** (not met) a smart card MUST be able to serve as the second factor too. Companies and public offices
+  give them to people who work there
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless
+  a person switched that on after being told what is sent and to whom. A request for the time or for a package is not
+  such a report
 - **[18.11-4]** (not checked) installing, using, and updating the system MUST NOT need an account with any company
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[21.4-2]** (not checked) A text of this project MUST NOT call this system real-time. A statement that a program waits no longer than some time MUST name the kernel, the machine, the work that ran beside it, and the longest time that was measured.
-- **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be replaced or left out, or the program is not offered as complete
-- **[22.7-14]** (not met) the page MUST say whether a program needs an account somewhere, also one that it asks for by itself, and whether a person's progress is kept only there. It MUST say what is left when the servers of its makers are gone: playing alone, on one screen, on a local network, or with a server of one's own
-- **[22.7-16]** (not met) the store MUST say which version of the game is needed. It MUST compare the files with known digests, and MUST say what is missing. A file that it does not know MUST be named, and the person MAY go on
-- **[22.7-17]** (not met) the files that the person brought MUST NOT be changed. A translation or another change goes beside them
-- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The line has one honest sentence that says why it is there, and the date on which somebody looked at it
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[21.4-2]** (not checked) A text of this project MUST NOT call this system real-time. A statement that a program
+  waits no longer than some time MUST name the kernel, the machine, the work that ran beside it, and the longest time
+  that was measured.
+- **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such
+  as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be
+  replaced or left out, or the program is not offered as complete
+- **[22.7-14]** (not met) the page MUST say whether a program needs an account somewhere, also one that it asks for by
+  itself, and whether a person's progress is kept only there. It MUST say what is left when the servers of its makers
+  are gone: playing alone, on one screen, on a local network, or with a server of one's own
+- **[22.7-16]** (not met) the store MUST say which version of the game is needed. It MUST compare the files with known
+  digests, and MUST say what is missing. A file that it does not know MUST be named, and the person MAY go on
+- **[22.7-17]** (not met) the files that the person brought MUST NOT be changed. A translation or another change goes
+  beside them
+- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The
+  line has one honest sentence that says why it is there, and the date on which somebody looked at it
 - **[22.7-22]** (not met) it MUST be readable without a network
-- **[24.5-16]** (not met) an arrangement of the panel MUST exist as one file that can be applied, given to somebody else, and taken back. Where it names a part that is not installed, the person MUST be told
+- **[24.5-16]** (not met) an arrangement of the panel MUST exist as one file that can be applied, given to somebody
+  else, and taken back. Where it names a part that is not installed, the person MUST be told
 - **[25.3-14]** (not met) an account MUST NOT be in `radio-tx` or `actuator` before an administrator has added it
-- **[25.3-15]** (not met) the machine declaration (§17.9) MUST be able to name the device of a machine that can hurt somebody, by its serial number or its port. The device MUST then belong to `actuator` and MUST NOT belong to `dialout`, also not for the moment after it was plugged in. A printer that melts plastic looks like any other serial port
-- **[25.3-16]** (not met) a program or a course of this project that exists for a real machine and for a simulated one MUST show all the time which of the two it is. The simulated one MUST NOT need the group of the real one
-- **[25.8-1]** (not met) names inside the local network and inside a VPN MUST be found, and the sign-in page of a public Wi-Fi MUST open. The resolver MUST therefore ask the servers that a network offers for the names that belong to it
-- **[25.8-6]** (not met) a change of the connections that is made from another machine MUST go back by itself after a declared time, unless the person confirms it over the changed network. What it replaced MUST be on the disk, so that it also goes back when the machine restarts meanwhile. The status report MUST show that a change waits, and MUST show it as a fault when going back failed
-- **[25.8-7]** (not met) where the user guide shows how to use this machine as the gateway of a network, it MUST name the programs that forward and filter, and MUST say what happens to the network while this machine restarts
-- **[25.10-1]** (not met) a person MUST be able to run a container without becoming root, and the container MUST NOT have more rights than the person
-- **[25.10-2]** (not met) a container that a person starts belongs to that person's session or to the per-user tree (§6.3). A switch to a new generation MUST NOT stop it
-- **[25.10-3]** (not met) a container that the machine itself needs MUST be a service in the system definition like any other (§0.7), with its image named by digest
-- **[25.10-4]** (not met) a limit on a container that this system cannot enforce (§21.4) MUST be refused, and MUST NOT be accepted without effect
-- **[27.13-4]** (not met) it MUST be possible to restore it on another machine, and on another root filesystem than the one it came from. What the other filesystem cannot hold, such as extended attributes, MUST stay in the backup and MUST be named before the restore begins
+- **[25.3-15]** (not met) the machine declaration (§17.9) MUST be able to name the device of a machine that can hurt
+  somebody, by its serial number or its port. The device MUST then belong to `actuator` and MUST NOT belong to
+  `dialout`, also not for the moment after it was plugged in. A printer that melts plastic looks like any other serial
+  port
+- **[25.3-16]** (not met) a program or a course of this project that exists for a real machine and for a simulated one
+  MUST show all the time which of the two it is. The simulated one MUST NOT need the group of the real one
+- **[25.8-1]** (not met) names inside the local network and inside a VPN MUST be found, and the sign-in page of a public
+  Wi-Fi MUST open. The resolver MUST therefore ask the servers that a network offers for the names that belong to it
+- **[25.8-6]** (not met) a change of the connections that is made from another machine MUST go back by itself after a
+  declared time, unless the person confirms it over the changed network. What it replaced MUST be on the disk, so that
+  it also goes back when the machine restarts meanwhile. The status report MUST show that a change waits, and MUST show
+  it as a fault when going back failed
+- **[25.8-7]** (not met) where the user guide shows how to use this machine as the gateway of a network, it MUST name
+  the programs that forward and filter, and MUST say what happens to the network while this machine restarts
+- **[25.10-1]** (not met) a person MUST be able to run a container without becoming root, and the container MUST NOT
+  have more rights than the person
+- **[25.10-2]** (not met) a container that a person starts belongs to that person's session or to the per-user tree
+  (§6.3). A switch to a new generation MUST NOT stop it
+- **[25.10-3]** (not met) a container that the machine itself needs MUST be a service in the system definition like any
+  other (§0.7), with its image named by digest
+- **[25.10-4]** (not met) a limit on a container that this system cannot enforce (§21.4) MUST be refused, and MUST NOT
+  be accepted without effect
+- **[27.13-4]** (not met) it MUST be possible to restore it on another machine, and on another root filesystem than the
+  one it came from. What the other filesystem cannot hold, such as extended attributes, MUST stay in the backup and MUST
+  be named before the restore begins
 
 ### Ideas of other files that are named here
 
@@ -413,7 +553,9 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### 01-core-platform.md
 
@@ -587,7 +729,8 @@ The following are requirements or design constraints to validate and refine agai
 
 ### 34-companies.md
 
-About B34-1, B34-3, B34-5, B34-6. Turned down, whole or in part: B34-6. From a proposal, and not checked by this project.
+About B34-1, B34-3, B34-5, B34-6. Turned down, whole or in part: B34-6. From a proposal, and not checked by this
+project.
 
 ~~~~markdown
 ## 1. Mandate

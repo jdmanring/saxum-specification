@@ -17,7 +17,8 @@ compares the general part with the service model of Saxum (§0.7). It binds noth
 ## Can it be used without systemd?
 
 By its structure, yes. The file `lib/services/service.nix` lies outside `nixos/`. In September it still loaded one
-file from there, which declares the options for assertions and warnings. At the present revision it loads none. The manual says that a service
+file from there, which declares the options for assertions and warnings. At the present revision it loads none. The
+manual says that a service
 "can be loaded into a configuration manager that does not use systemd, and the `systemd` definitions will be
 ignored". Nobody has tried it with s6 here.
 

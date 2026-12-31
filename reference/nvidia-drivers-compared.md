@@ -30,19 +30,22 @@ processor.
 - **On a chip of the kind AD103**, one owner of an RTX 4080 SUPER measured the same speed as with NVIDIA's driver
   (issue 1423). Display and sleep were not tested. The card refused the switch that should make its tensor cores
   faster. A maintainer calls that a lock in the hardware. The same owner lifted it with another program, `gpu_unlock`,
-  which runs before the driver of NVIDIA loads and is experimental on this chip: 225 instead of 113 TFLOPS in FP16. For the RTX 4070 Ti SUPER, the build
+  which runs before the driver of NVIDIA loads and is experimental on this chip: 225 instead of 113 TFLOPS in FP16. For
+  the RTX 4070 Ti SUPER, the build
   and the tests that need no card pass, and nobody has reported in that issue that the driver ran on one (issue 533).
 - **The desktop** has run on an RTX 3080 Ti and an RTX 4060. One owner of an RTX 4060 Ti, whose monitors are
   connected to another graphics chip, reports a distorted picture (issue 2095). Without any module of NVIDIA, the X
   driver of NVIDIA does not work, and an X server has to use its general `modesetting` driver.
-- **It gains most on old and special cards**: Maxwell, Pascal, and Volta, which NVIDIA's open modules do not support, and
+- **It gains most on old and special cards**: Maxwell, Pascal, and Volta, which NVIDIA's open modules do not support,
+  and
   cards that were sold for mining.
 - **Its origin is a risk.** The project calls itself "clean-room". Its rules tell contributors to decompile NVIDIA's
   driver and to write the same logic again. In a clean room, those who read the original are not those who write the
   new code. Whether NVIDIA will object is not known. This is not legal advice.
 - A maintainer closed a request to work toward Linux itself and toward Mesa as out of scope (issue 2380), so it stays
   a module outside the kernel.
-- **Games were compared with NVIDIA's driver only on Windows**, on an RTX 5090. The new driver reached: Cyberpunk 2077 at 103
+- **Games were compared with NVIDIA's driver only on Windows**, on an RTX 5090. The new driver reached: Cyberpunk 2077
+  at 103
   percent, Black Myth: Wukong at 89, 3DMark Steel Nomad at 89, and Solar Bay Extreme with ray tracing at 86. DLSS does
   not work, games with a guard against cheating in the kernel often refuse it, and its installer does not accept the
   RTX 4070 Ti SUPER.

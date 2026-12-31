@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -136,7 +144,8 @@ screen again, and tells an assistant about them.
 - Seeing the screen and acting on it are two permissions. The person gives each to each program, once, and can
   take it back ([9.3-4] to [9.3-10]).
 - The service that an AI agent would call belongs to another project of the owner, and training new models
-  to a third one. Here belongs what the system itself does: permissions, the seal, the runtime, tests, and help for a person.
+  to a third one. Here belongs what the system itself does: permissions, the seal, the runtime, tests, and help for a
+  person.
 - Small models that only choose between given answers were tried in December 2026, on one computer. Asked what a
   picture of a desktop shows, two of three models missed all three pictures of a real fault. Asked with
   yes or no whether there is a panel with a clock at the bottom edge, all three were right in 18 of 18 cases. The
@@ -148,9 +157,11 @@ screen again, and tells an assistant about them.
 
 **What the editor thinks:**
 
-- **The seal is worth more than the model.** An assistant that sees everything and can send nothing is something that people
+- - **The seal is worth more than the model.** An assistant that sees everything and can send nothing is something that
+  people
   cannot easily get elsewhere. I would build that first, with whatever model is good that month.
-- **I doubt the main claim of the document**, that a model which understands the screen helps an assistant. The programs of
+- - **I doubt the main claim of the document**, that a model which understands the screen helps an assistant. The
+  programs of
   a desktop can already describe themselves to a screen reader. That is exact, costs little memory, and helps blind
   people too. Show a task where pictures win.
 - **My own measurement is weak.** It had few pictures from one computer, and the narrow questions were written after the
@@ -219,54 +230,116 @@ None.
 
 ### The rules in full
 
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[0.9-20]** (not checked) such an answer MUST NOT decide by itself whether a generation is CONFIRMED or returned from, whether a person or a program may do something, or whether something is deleted. It MAY sort, describe, and warn. A declared rule or a person decides
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[2.1-22]** (not met) a screen reader MUST NOT be listed as provided unless it says which window is active, which control has the focus, and what state the control is in, at the login screen and in the desktop
-- **[2.1-29]** (not met) a screen reader of an edition SHOULD also be able to drive a braille display, on the desktop and on the text console
-- **[3.4-2]** (met) a personal profile is outside the generation. The status report does not see it, and a report about the system MUST NOT read a person's profile
-- **[3.6-4]** (not met) an edition that offers such programs MUST provide one maintained runtime for them. Otherwise every program brings its own copy, and its own old driver
-- **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory each has
-- **[3.6-7]** (not checked) a model MUST NOT be part of an edition unless its license permits passing it on, also in a product that is sold
-- **[3.6-8]** (not checked) such a program MUST compare what a model needs with the memory that is free before it loads it. When it does not fit, it MUST use a smaller one and say so, or refuse and say what is missing. A model that fills the memory of the graphics card takes the desktop with it
-- **[3.6-9]** (not met) a person MUST be able to keep a part of the graphics card's memory free for the desktop. A program that this project writes MUST count it as not free ([3.6-8])
-- **[3.6-10]** (not met) where a program of this project limits the memory that a program may take on the card, it MUST name what enforces the limit. Where nothing does, it MUST say that the limit is not enforced. For a container, [25.10-4] applies instead
-- **[3.6-11]** (not met) a model that a program of this project downloads MUST be compared with a recorded digest. Before the download the person MUST see its license, where it comes from, and its size
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9.3-1]** (not met) one command MUST describe the desktop in a form for programs, with the version of that form: the windows and workspaces, the screens and how they are arranged, the settings in force, the parts of the desktop that run, and the portals that answer
-- **[9.3-2]** (not met) it MUST read each of these where the desktop itself keeps it, and MUST NOT keep a copy. What it cannot read MUST be shown as unknown
-- **[9.3-3]** (not met) it MUST be the same command on every desktop edition. What only one desktop has MUST be marked as such
-- **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where the person can take each one back
-- **[9.3-5]** (not met) one level MUST NOT include another. The permission to act does not bring the one to watch. A program can be given both
-- **[9.3-6]** (not met) what a program asks for MUST be an action that the desktop itself offers, and MUST pass the same checks
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[0.9-20]** (not checked) such an answer MUST NOT decide by itself whether a generation is CONFIRMED or returned
+  from, whether a person or a program may do something, or whether something is deleted. It MAY sort, describe, and
+  warn. A declared rule or a person decides
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[2.1-22]** (not met) a screen reader MUST NOT be listed as provided unless it says which window is active, which
+  control has the focus, and what state the control is in, at the login screen and in the desktop
+- **[2.1-29]** (not met) a screen reader of an edition SHOULD also be able to drive a braille display, on the desktop
+  and on the text console
+- **[3.4-2]** (met) a personal profile is outside the generation. The status report does not see it, and a report about
+  the system MUST NOT read a person's profile
+- **[3.6-4]** (not met) an edition that offers such programs MUST provide one maintained runtime for them. Otherwise
+  every program brings its own copy, and its own old driver
+- **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory
+  each has
+- **[3.6-7]** (not checked) a model MUST NOT be part of an edition unless its license permits passing it on, also in a
+  product that is sold
+- **[3.6-8]** (not checked) such a program MUST compare what a model needs with the memory that is free before it loads
+  it. When it does not fit, it MUST use a smaller one and say so, or refuse and say what is missing. A model that fills
+  the memory of the graphics card takes the desktop with it
+- **[3.6-9]** (not met) a person MUST be able to keep a part of the graphics card's memory free for the desktop. A
+  program that this project writes MUST count it as not free ([3.6-8])
+- **[3.6-10]** (not met) where a program of this project limits the memory that a program may take on the card, it MUST
+  name what enforces the limit. Where nothing does, it MUST say that the limit is not enforced. For a container,
+  [25.10-4] applies instead
+- **[3.6-11]** (not met) a model that a program of this project downloads MUST be compared with a recorded digest.
+  Before the download the person MUST see its license, where it comes from, and its size
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[9.3-1]** (not met) one command MUST describe the desktop in a form for programs, with the version of that form: the
+  windows and workspaces, the screens and how they are arranged, the settings in force, the parts of the desktop that
+  run, and the portals that answer
+- **[9.3-2]** (not met) it MUST read each of these where the desktop itself keeps it, and MUST NOT keep a copy. What it
+  cannot read MUST be shown as unknown
+- **[9.3-3]** (not met) it MUST be the same command on every desktop edition. What only one desktop has MUST be marked
+  as such
+- **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where
+  the person can take each one back
+- **[9.3-5]** (not met) one level MUST NOT include another. The permission to act does not bring the one to watch. A
+  program can be given both
+- **[9.3-6]** (not met) what a program asks for MUST be an action that the desktop itself offers, and MUST pass the same
+  checks
 - **[9.3-7]** (not met) each action MUST leave a record that the person can read: which program, what it did, and when
-- **[9.3-8]** (not met) where a program is not confined (§18.4), it can go around all this. The place that shows the permissions MUST say so
-- **[9.3-9]** (not met) a question that gives a right, such as the one for a password, a permission, or a device that can read the memory ([18.2-22]), MUST be asked in a window that no other program can cover, move, or answer
-- **[9.3-10]** (not met) pictures under `watch` MUST come through the portal ([18.2-18]). What a program shows that the person has marked ([18.2-19]) MUST NOT be given to `watch`, except to the screen reader that the person turned on, and to a sealed assistant (below) that the person allowed to see it
-- **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it (§3.6) then have no network, and MUST reach other programs only through this interface
-- **[9.3-12]** (not met) when a sealed assistant ends, everything that it wrote MUST be gone, and what it saw MUST NOT reach the swap space or a record of a crash. It MAY keep what the person tells it to remember. The desktop itself, and not the assistant, MUST show each such note and ask before it is kept, because an order can also stand in a text on the screen ([9.3-15]). The person MUST be able to read and erase every note
-- **[9.3-13]** (not met) a sealed assistant MAY be allowed to see all windows, the marked ones ([18.2-19]) included. The person decides that once
-- **[9.3-14]** (not met) the desktop MUST show whether an assistant is sealed, and MUST know it from the system and not from the assistant
-- **[9.3-15]** (not met) text on the screen can come from a stranger and can be written to give an assistant orders. Before a sealed assistant that may act hands text or a file to another program, which may have a network, the person MUST see it and agree. The same holds before it changes a setting, because a setting stays, and every program may read it
-- **[9.3-16]** (not met) the seal MUST be tested from the inside, by a program that tries to reach the network, to leave a file behind, and to leave text in a setting unasked. The same program outside the seal MUST succeed
-- **[14-21]** (not met) such a test MUST first ask the desktop (§9.3) and the interface for screen readers, and only then look at a picture. The result MUST say which of them answered
-- **[14-22]** (not met) a picture counts only when it is known to be new. It MUST show something that the test has just changed, or a clock with the present time
-- **[14-23]** (not met) an old picture, no picture, and an uncertain answer MUST be reported as "not tested" and never as passed
-- **[14-24]** (not met) where a model looks at the picture, it MUST be asked one narrow question at a time, such as whether the panel can be seen. It MUST have been tried on pictures of a broken desktop of the same edition
-- **[14-32]** (not met) for a named list of screens, such as the login, the empty desktop, the open menu, and the settings, the pictures of a release MUST be compared with those of the release before. Each difference that a person can see MUST be recorded as wanted or as a fault. A program can find the differences, and a person decides
-- **[18.2-18]** (not met) a program that records the screen and is not part of the desktop MUST go through the desktop portal (§3.7). There the person chooses the screen or the window, and can refuse. As long as a recording lasts, the desktop MUST show it
-- **[18.2-19]** (not met) a person MUST be able to mark a program, such as a store for passwords, whose windows never appear in a recording
-- **[18.2-24]** (not met) a program SHOULD be able to mark its own windows in this way. The person MUST be able to see that it did, and to lift the mark
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[9.3-8]** (not met) where a program is not confined (§18.4), it can go around all this. The place that shows the
+  permissions MUST say so
+- **[9.3-9]** (not met) a question that gives a right, such as the one for a password, a permission, or a device that
+  can read the memory ([18.2-22]), MUST be asked in a window that no other program can cover, move, or answer
+- **[9.3-10]** (not met) pictures under `watch` MUST come through the portal ([18.2-18]). What a program shows that the
+  person has marked ([18.2-19]) MUST NOT be given to `watch`, except to the screen reader that the person turned on, and
+  to a sealed assistant (below) that the person allowed to see it
+- **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it
+  (§3.6) then have no network, and MUST reach other programs only through this interface
+- **[9.3-12]** (not met) when a sealed assistant ends, everything that it wrote MUST be gone, and what it saw MUST NOT
+  reach the swap space or a record of a crash. It MAY keep what the person tells it to remember. The desktop itself, and
+  not the assistant, MUST show each such note and ask before it is kept, because an order can also stand in a text on
+  the screen ([9.3-15]). The person MUST be able to read and erase every note
+- **[9.3-13]** (not met) a sealed assistant MAY be allowed to see all windows, the marked ones ([18.2-19]) included. The
+  person decides that once
+- **[9.3-14]** (not met) the desktop MUST show whether an assistant is sealed, and MUST know it from the system and not
+  from the assistant
+- **[9.3-15]** (not met) text on the screen can come from a stranger and can be written to give an assistant orders.
+  Before a sealed assistant that may act hands text or a file to another program, which may have a network, the person
+  MUST see it and agree. The same holds before it changes a setting, because a setting stays, and every program may read
+  it
+- **[9.3-16]** (not met) the seal MUST be tested from the inside, by a program that tries to reach the network, to leave
+  a file behind, and to leave text in a setting unasked. The same program outside the seal MUST succeed
+- **[14-21]** (not met) such a test MUST first ask the desktop (§9.3) and the interface for screen readers, and only
+  then look at a picture. The result MUST say which of them answered
+- **[14-22]** (not met) a picture counts only when it is known to be new. It MUST show something that the test has just
+  changed, or a clock with the present time
+- **[14-23]** (not met) an old picture, no picture, and an uncertain answer MUST be reported as "not tested" and never
+  as passed
+- **[14-24]** (not met) where a model looks at the picture, it MUST be asked one narrow question at a time, such as
+  whether the panel can be seen. It MUST have been tried on pictures of a broken desktop of the same edition
+- **[14-32]** (not met) for a named list of screens, such as the login, the empty desktop, the open menu, and the
+  settings, the pictures of a release MUST be compared with those of the release before. Each difference that a person
+  can see MUST be recorded as wanted or as a fault. A program can find the differences, and a person decides
+- **[18.2-18]** (not met) a program that records the screen and is not part of the desktop MUST go through the desktop
+  portal (§3.7). There the person chooses the screen or the window, and can refuse. As long as a recording lasts, the
+  desktop MUST show it
+- **[18.2-19]** (not met) a person MUST be able to mark a program, such as a store for passwords, whose windows never
+  appear in a recording
+- **[18.2-24]** (not met) a program SHOULD be able to mark its own windows in this way. The person MUST be able to see
+  that it did, and to lift the mark
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### screen-model.md, chapter 9: Audio-JEPA
 
@@ -574,4 +647,5 @@ That is the intended architecture.
 
 About JP-11. From a proposal, and not checked by this project.
 
-A screen reader comes before the model, and may read marked windows. The proposal does not place it in a chapter: the one mention of accessibility is a bullet in chapter 10 about audio tools.
+A screen reader comes before the model, and may read marked windows. The proposal does not place it in a chapter: the
+one mention of accessibility is a bullet in chapter 10 about audio tools.

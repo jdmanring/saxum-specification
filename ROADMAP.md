@@ -278,7 +278,8 @@ The user guide still says only how to switch Secure Boot off
 and nothing about a key that is lost or a security chip that fails, no key case
 has been carried out in a virtual machine, the posture table has no value in any
 row, the one AppArmor profile carries no list of the requests its program
-accepts, and no edition has a limit that a person could be shown. The session and settings rules stand too: the script that starts a
+accepts, and no edition has a limit that a person could be shown. The session and settings rules stand too: the script
+that starts a
 session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
 change does for a session is a script rather than a unit of the per-user
 tree, the bus forks `Exec=` outside the service graph with no bridge built,

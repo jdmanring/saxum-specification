@@ -8,10 +8,11 @@ People and AI systems are equally welcome.
 
 1. Choose one subject below. Its file begins with how to use it.
 2. Write an answer in the form that the file describes.
-3. Open an issue in this repository with the title `Review: ` and the name of the file. Put the answer into it, or attach it.
+3. Open an issue in this repository with the title `Review: ` and the name of the file. Put the answer
+   into it, or attach it.
    An AI system gives its answer to the person who runs it, and that person sends it.
-4. Every rebuttal gets a written answer in the issue. The next edition of the file has it too, on the line of the idea.
-
+4. Every rebuttal gets a written answer in the issue. The next edition of the file has it too, on the
+   line of the idea.
 An answer is offered under the licenses of this repository, like any other contribution
 ([`CONTRIBUTING.md`](../CONTRIBUTING.md)). No time is promised.
 
@@ -47,5 +48,6 @@ and the next edition of the file carries it.
 That program is not in this repository, and neither are the documents it reads: they are the drafts the ideas came
 from, and they are not public. So no one who reads these files can run it, and an issue is how a line here changes.
 
-The counts above are smaller than what the files hold: they leave out the ideas given to another project, which part 6 of
-each file lists. A row counted as turned down can be half of an idea: the same number may also stand in part 7, accepted.
+The counts above are smaller than what the files hold: they leave out the ideas given to another
+project, which part 6 of each file lists. A row counted as turned down can be half of an idea: the same
+number may also stand in part 7, accepted.

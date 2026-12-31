@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -155,14 +163,18 @@ What the government of the United States publishes, and what counts:
 - **The deadlines are those of the company.** 3.14.1 asks the company to set the times for finding, reporting, and
   correcting flaws, and to keep them. I first called that a conflict with a project that promises no time. James
   corrected me on 2026-12-26: the system provides the tools, and compliance comes from what the company does.
-- **What the system owes, then,** is to say soon and honestly which flaws are open and which are fixed (§18.5), to make an
+- - **What the system owes, then,** is to say soon and honestly which flaws are open and which are fixed (§18.5), to
+  make an
   update and its proof little work, and to let the company replace a part when it cannot wait. The last is the
   weakest. Show the shortest way for a company to repair one package by itself.
-- **One requirement is about the product.** 3.13.11 asks for validated cryptography. No action of the company replaces the
+- - **One requirement is about the product.** 3.13.11 asks for validated cryptography. No action of the company replaces
+  the
   certificate of the module, and this system was not among those on which the module was tested.
-- **I turned down a setting with the name CMMC**, because a company would take it for a certificate. A setting with another
+- - **I turned down a setting with the name CMMC**, because a company would take it for a certificate. A setting with
+  another
   name that turns on the same things together might be useful. I did not weigh that enough.
-- **What would change my mind:** the words of an assessor, or of a small company that went through it, about what cost them
+- - **What would change my mind:** the words of an assessor, or of a small company that went through it, about what cost
+  them
   the most time.
 
 ## Part 2: questions of the project
@@ -227,52 +239,109 @@ None.
 
 ### The rules in full
 
-- **[0.3-12]** (not met) each entry of ACTIVATION_HISTORY MUST carry the time at which it was made and the kernel's identifier for that boot (§3.8). Otherwise nobody can say later which system ran at a given hour
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-15]** (checked in part) the system MUST be able to report, for each service, whether the permission in force is the declared one, reading the same declaration that the applying step reads. If it cannot tell, it MUST say that
-- **[9.2-6]** (met) `generation` MUST come from the running system. Reading it from the manifest would compare the manifest with itself
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same result, built twice with a difference whose cause is known, built twice with one that is not, or built once
+- **[0.3-12]** (not met) each entry of ACTIVATION_HISTORY MUST carry the time at which it was made and the kernel's
+  identifier for that boot (§3.8). Otherwise nobody can say later which system ran at a given hour
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[9-15]** (checked in part) the system MUST be able to report, for each service, whether the permission in force is
+  the declared one, reading the same declaration that the applying step reads. If it cannot tell, it MUST say that
+- **[9.2-6]** (met) `generation` MUST come from the running system. Reading it from the manifest would compare the
+  manifest with itself
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same
+  result, built twice with a difference whose cause is known, built twice with one that is not, or built once
 - **[18.3-30]** (not checked) a package that was built once MUST NOT be called reproducible
-- **[18.4-4]** (not met) a program that is started from the menu, or by opening a file, SHOULD be started so that neither it nor anything it starts can gain privilege. The kernel has a switch for that, `no_new_privs`. The programs that cannot work that way MUST be on a declared list, such as a terminal, in which people use `doas`, and an AppImage, which mounts itself with `fusermount3`
-- **[18.4-5]** (not met) a program that reads a file which nobody has opened, such as one that makes preview pictures, MUST be confined to that file and its own cache, and MUST NOT reach the network. Opening a folder is enough to start one
-- **[18.5-8]** (not met) a person MUST be able to have every file of a kept generation compared with what was published. The result MUST name each package that differs, and each one without a signature, such as those that the machine built itself
-- **[18.5-9]** (not met) a live medium MUST offer the same for an installed disk. It MUST use its own list of trusted keys, and not the one on the disk
-- **[18.5-10]** (not met) the check on a running system MUST say that it finds damage, and cannot find an attacker who is root
-- **[18.5-11]** (not met) the release notes MUST name each known flaw that the release fixes, with the day on which it became public and the day of the release. That shows afterward what is not promised beforehand
-- **[18.10-9]** (not met) one command MUST report every row of the table of postures above and of the table in §18.10.1 for the running machine: what is declared, what is in force, and where the two differ. A value that was not read MUST be shown as unknown and never as good
-- **[18.10-10]** (not met) it MUST say what the machine started: the generation, the signed boot file with its digest and who signed it, whether the signature is valid now and the stored hash is right now, the kernel, and the initramfs
-- **[18.10-11]** (not met) for each requirement of NIST SP 800-171 that a machine can meet, in revision 2 and in revision 3, the command MUST say what this machine shows for it and which part of the system does that. Where there is nothing it MUST say "none". A requirement that only one revision has MUST be shown for that one. Where both have it and one asks for more, the machine MUST be measured against that one
+- **[18.4-4]** (not met) a program that is started from the menu, or by opening a file, SHOULD be started so that
+  neither it nor anything it starts can gain privilege. The kernel has a switch for that, `no_new_privs`. The programs
+  that cannot work that way MUST be on a declared list, such as a terminal, in which people use `doas`, and an AppImage,
+  which mounts itself with `fusermount3`
+- **[18.4-5]** (not met) a program that reads a file which nobody has opened, such as one that makes preview pictures,
+  MUST be confined to that file and its own cache, and MUST NOT reach the network. Opening a folder is enough to start
+  one
+- **[18.5-8]** (not met) a person MUST be able to have every file of a kept generation compared with what was published.
+  The result MUST name each package that differs, and each one without a signature, such as those that the machine built
+  itself
+- **[18.5-9]** (not met) a live medium MUST offer the same for an installed disk. It MUST use its own list of trusted
+  keys, and not the one on the disk
+- **[18.5-10]** (not met) the check on a running system MUST say that it finds damage, and cannot find an attacker who
+  is root
+- **[18.5-11]** (not met) the release notes MUST name each known flaw that the release fixes, with the day on which it
+  became public and the day of the release. That shows afterward what is not promised beforehand
+- **[18.10-9]** (not met) one command MUST report every row of the table of postures above and of the table in §18.10.1
+  for the running machine: what is declared, what is in force, and where the two differ. A value that was not read MUST
+  be shown as unknown and never as good
+- **[18.10-10]** (not met) it MUST say what the machine started: the generation, the signed boot file with its digest
+  and who signed it, whether the signature is valid now and the stored hash is right now, the kernel, and the initramfs
+- **[18.10-11]** (not met) for each requirement of NIST SP 800-171 that a machine can meet, in revision 2 and in
+  revision 3, the command MUST say what this machine shows for it and which part of the system does that. Where there is
+  nothing it MUST say "none". A requirement that only one revision has MUST be shown for that one. Where both have it
+  and one asks for more, the machine MUST be measured against that one
 - **[18.10-12]** (not met) the report MUST also exist in a form for programs (§9)
-- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
+- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming
+  what was tested, by whom, and against which revision of which standard
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of
+  support for one MUST say that
 - **[18.10-15]** (not checked) evidence for one standard MUST NOT be presented as evidence for another
-- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
-- **[18.10-17]** (not met) a deployment MUST be able to require a second factor, such as a security key, at every way of logging in: the login screen, the text console, and remote login. One that requires it MUST also refuse the open console
-- **[18.10-22]** (not met) a program that a person starts MUST NOT be able to become root, or to act as a trusted user of the Nix daemon (§18.2), without that person giving a password or a second factor. A deployment that allows it MUST declare it, and the report below MUST show it. While a password is remembered, a program in the same terminal can use it
-- **[18.10-23]** (not met) in that form each requirement MUST carry the number that NIST gives it, with the revision, and each result the time at which it was read
+- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not
+  measure
+- **[18.10-17]** (not met) a deployment MUST be able to require a second factor, such as a security key, at every way of
+  logging in: the login screen, the text console, and remote login. One that requires it MUST also refuse the open
+  console
+- **[18.10-22]** (not met) a program that a person starts MUST NOT be able to become root, or to act as a trusted user
+  of the Nix daemon (§18.2), without that person giving a password or a second factor. A deployment that allows it MUST
+  declare it, and the report below MUST show it. While a password is remembered, a program in the same terminal can use
+  it
+- **[18.10-23]** (not met) in that form each requirement MUST carry the number that NIST gives it, with the revision,
+  and each result the time at which it was read
 - **[18.10-29]** (not met) it MUST be able to require it for unlocking the screen and for `doas` too
-- **[18.10-33]** (met) it MUST NOT be possible to turn this on before a second key, or a recovery code, has opened a login on this machine once. Whoever loses the only key is locked out
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.10.1-2]** (met) the audit rules MUST be loaded at boot, before anyone can log in. Some of what they watch happens before the first session
-- **[18.10.1-5]** (not met) these events MUST be recorded: a login and a failed one, the use of `doas`, a change of an account or a group, a mount, and the start and stop of auditing itself. Each record says what, when, where, from which source, with what outcome, and by whom
-- **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a change of a key that the system trusts, and a change of the state of Secure Boot
-- **[18.10.1-15]** (not met) a deployment MUST be able to select such a module. It MUST be built from the unchanged source of its certificate, by the steps that its security policy gives, and MUST pass its own test on each machine
-- **[18.10.1-16]** (not met) the report of §18.10 MUST name the certificate, the version, and the programs that use the module, and MUST list what encrypts without it, such as the kernel for the disk
+- **[18.10-33]** (met) it MUST NOT be possible to turn this on before a second key, or a recovery code, has opened a
+  login on this machine once. Whoever loses the only key is locked out
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.10.1-2]** (met) the audit rules MUST be loaded at boot, before anyone can log in. Some of what they watch
+  happens before the first session
+- **[18.10.1-5]** (not met) these events MUST be recorded: a login and a failed one, the use of `doas`, a change of an
+  account or a group, a mount, and the start and stop of auditing itself. Each record says what, when, where, from which
+  source, with what outcome, and by whom
+- **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a
+  change of a key that the system trusts, and a change of the state of Secure Boot
+- **[18.10.1-15]** (not met) a deployment MUST be able to select such a module. It MUST be built from the unchanged
+  source of its certificate, by the steps that its security policy gives, and MUST pass its own test on each machine
+- **[18.10.1-16]** (not met) the report of §18.10 MUST name the certificate, the version, and the programs that use the
+  module, and MUST list what encrypts without it, such as the kernel for the disk
 - **[18.10.1-17]** (not checked) the words "validated" and "FIPS" MUST NOT be used for the system
-- **[18.10.1-18]** (not met) a deployment MUST be able to send its trail to another machine of its owner while the events happen. It is off unless the owner turns it on ([18.11-1]). The way MUST be encrypted, and each side MUST prove who it is
-- **[18.10.1-19]** (not met) what was sent MUST NOT be changeable from the machine that sent it. Whoever is root there can delete the trail that stayed
-- **[18.10.1-20]** (not met) while the other machine cannot be reached, records MUST be kept and sent later, and the status report MUST say so
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[18.10.1-18]** (not met) a deployment MUST be able to send its trail to another machine of its owner while the
+  events happen. It is off unless the owner turns it on ([18.11-1]). The way MUST be encrypted, and each side MUST prove
+  who it is
+- **[18.10.1-19]** (not met) what was sent MUST NOT be changeable from the machine that sent it. Whoever is root there
+  can delete the trail that stayed
+- **[18.10.1-20]** (not met) while the other machine cannot be reached, records MUST be kept and sent later, and the
+  status report MUST say so
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### cmmc.md, chapter CMMC-aware system profiles
 

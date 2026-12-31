@@ -41,7 +41,9 @@ An idea is not turned down for being unusual. When one is, the specification nam
    The reason stands beside it and is no rule.
 3. Do not type a number. `python3 scripts/docform.py --number` gives one to each new rule.
 4. If the system does not do it yet, add a paragraph: `Not met ([9.1-2]): what is missing.`
-5. Write what is true now, and not what it was before. Plain words, American spelling, 79 columns.
+5. Write what is true now, and not what it was before. Plain words, American spelling. A line in the
+   specification ends at 79 columns, and a line in a page around it at 120, unless the line holds a link
+   that cannot be broken.
 6. Run these six. The first two write the lists again; the last four check,
    and each has to end without a finding:
 
@@ -70,8 +72,10 @@ stands behind it.
 ## License
 
 You keep the copyright to what you contribute. You offer code under MPL-2.0, and text and figures under CC BY-SA 4.0 and
-under MPL-2.0 as well. The second license for text lets a sentence of yours move into the programs of Saxum Linux, which are
+under MPL-2.0 as well. The second license for text lets a sentence of yours move into the programs of Saxum Linux, which
+are
 under MPL-2.0. [`LICENSING.md`](LICENSING.md) says what each license covers.
 
-Send only what you may pass on. Where you took over text or code of somebody else, name its origin and its license. It keeps
+Send only what you may pass on. Where you took over text or code of somebody else, name its origin and its license. It
+keeps
 that license, and the text says so at that place.

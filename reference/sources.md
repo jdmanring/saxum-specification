@@ -73,7 +73,8 @@ What is not shown:
   above are the reason not to rely on that. Google forbids makers of apps to use its age signal for advertising:
   <https://developer.android.com/google/play/age-signals/overview>. That page does not say what Google does itself.
 - How much of the 26.29 million dollars went to laws on age. The reports do not divide it.
-- That about two billion dollars were spent on such laws, as some reports say. The investigation that they name looked through
+- That about two billion dollars were spent on such laws, as some reports say. The investigation that they name looked
+  through
   two billion dollars of grants, and found that none of it went to groups for the safety of children:
   <https://github.com/upper-up/meta-lobbying-and-other-findings>.
 

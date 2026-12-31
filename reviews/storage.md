@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -144,10 +152,12 @@ become one step that either happens or does not. HAMMER2, the filesystem of Drag
 
 **What the editor thinks:**
 
-- **I made the model smaller than you proposed**: four grades of checkpoint in place of nine kinds, and no states for a snapshot.
+- - **I made the model smaller than you proposed**: four grades of checkpoint in place of nine kinds, and no states for
+  a snapshot.
   I would defend the names. I am less sure about the states (11-4): I claim that two records tell everything after
   a crash, and nobody has shown it. A sequence of steps that these records cannot tell apart would prove me wrong.
-- **HAMMER2 is decided, and I have a doubt about the word "flagship".** It has snapshots, compression, and checks of each
+- - **HAMMER2 is decided, and I have a doubt about the word "flagship".** It has snapshots, compression, and checks of
+  each
   block. OpenZFS has these too. What it has beyond them is a license that fits the kernel, and copies that several
   computers keep in step. It does not keep extended attributes yet. Say what a person at home would notice.
 - **An update across two filesystems** is where I expect my rules to break. They were written with one in mind.
@@ -398,98 +408,207 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
-- **[11.4-1]** (not met) A program MUST NOT learn a fact by reading output meant for people (§9). An interface for people and an interface for programs are two interfaces. Appendix B records the case against this.
-- **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
-- **[14-16]** (not met) every criterion MUST also be tested on a machine with the least memory and storage that the edition states ([17.7-2]). Where one fails there and passes with more memory or storage, the stated number is wrong
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave
+  a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[11.4-1]** (not met) A program MUST NOT learn a fact by reading output meant for people (§9). An interface for
+  people and an interface for programs are two interfaces. Appendix B records the case against this.
+- **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and
+  machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
+- **[14-16]** (not met) every criterion MUST also be tested on a machine with the least memory and storage that the
+  edition states ([17.7-2]). Where one fails there and passes with more memory or storage, the stated number is wrong
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
 - **[19.7-8]** (met) an operator MAY confirm a generation by hand, and MAY withdraw that
-- **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one
-- **[19.7-30]** (not met) a deployment MUST be able to name further services that have to be ready before the test passes, such as the database that a server exists for. [19.7-3] does not apply to these
-- **[19.7-31]** (not met) a deployment MUST be able to require that a person confirms each new generation. Until then the next start is FALLBACKBOOT, and the status report MUST say that a confirmation is missing. [19.7-26] does not restart a machine that only waits for this
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation
-- **[19.8-5]** (not met) a generation MUST be removed only when it is proved not to be one of the three. Where that cannot be proved, nothing is removed and the tool says so
-- **[19.8-12]** (not met) a person who may change the system MUST be able to keep a generation, with a name and a reason. The number MUST NOT remove it. The list of generations MUST show which ones are kept, by whom, and how much space each holds alone
-- **[19.8-13]** (not met) a removal MUST take the entry in the boot menu away first, then the checkpoints, and last what keeps the closure in the store. An interruption then leaves something to clean up, and never an entry that cannot start
-- **[19.11-1]** (not met) a person MUST be able to start any kept generation so that nothing which is written during that session is there after the next start
-- **[19.11-2]** (not met) in this mode the disks of the machine MUST NOT be written to. That includes the boot filesystem, the swap area, and what a filesystem repairs by itself when it is mounted. The kernel MUST refuse writes to the disk itself, since a filesystem that is mounted read-only does not stop every one. A removable disk that the person chooses for saving is not one of these disks
-- **[19.11-3]** (not met) the desktop MUST show during the whole session that nothing will be kept, and MUST offer to save files on a removable disk
-- **[20.9-1]** (checked in part) The build MUST fail if a kernel module does not build for the kernel of its generation or cannot be registered with it. The build does not imitate hardware. A driver that builds and then fails on a machine is answered by rollback (§19.7).
-- **[24.4-3]** (not met) damage is noticed only when something reads the data. Every such filesystem MUST be read completely on a declared schedule. The present one is monthly
-- **[24.5-3]** (not met) `@home` MUST stay in the snapshots. For a person without a backup that is the only way back to their own files
-- **[27.2-1]** (met) rollback restores state that belongs to a generation. It MUST NOT touch persistent state unless a person asks for that explicitly (§19.7)
+- **[19.7-14]** (not met) a rollback MUST be made by selecting FALLBACKBOOT at boot. Activating an older generation does
+  not replace the running kernel, and a NEXTBOOT write is not a rollback and MUST NOT be described as one
+- **[19.7-30]** (not met) a deployment MUST be able to name further services that have to be ready before the test
+  passes, such as the database that a server exists for. [19.7-3] does not apply to these
+- **[19.7-31]** (not met) a deployment MUST be able to require that a person confirms each new generation. Until then
+  the next start is FALLBACKBOOT, and the status report MUST say that a confirmation is missing. [19.7-26] does not
+  restart a machine that only waits for this
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can
+  all be one generation
+- **[19.8-5]** (not met) a generation MUST be removed only when it is proved not to be one of the three. Where that
+  cannot be proved, nothing is removed and the tool says so
+- **[19.8-12]** (not met) a person who may change the system MUST be able to keep a generation, with a name and a
+  reason. The number MUST NOT remove it. The list of generations MUST show which ones are kept, by whom, and how much
+  space each holds alone
+- **[19.8-13]** (not met) a removal MUST take the entry in the boot menu away first, then the checkpoints, and last what
+  keeps the closure in the store. An interruption then leaves something to clean up, and never an entry that cannot
+  start
+- **[19.11-1]** (not met) a person MUST be able to start any kept generation so that nothing which is written during
+  that session is there after the next start
+- **[19.11-2]** (not met) in this mode the disks of the machine MUST NOT be written to. That includes the boot
+  filesystem, the swap area, and what a filesystem repairs by itself when it is mounted. The kernel MUST refuse writes
+  to the disk itself, since a filesystem that is mounted read-only does not stop every one. A removable disk that the
+  person chooses for saving is not one of these disks
+- **[19.11-3]** (not met) the desktop MUST show during the whole session that nothing will be kept, and MUST offer to
+  save files on a removable disk
+- **[20.9-1]** (checked in part) The build MUST fail if a kernel module does not build for the kernel of its generation
+  or cannot be registered with it. The build does not imitate hardware. A driver that builds and then fails on a machine
+  is answered by rollback (§19.7).
+- **[24.4-3]** (not met) damage is noticed only when something reads the data. Every such filesystem MUST be read
+  completely on a declared schedule. The present one is monthly
+- **[24.5-3]** (not met) `@home` MUST stay in the snapshots. For a person without a backup that is the only way back to
+  their own files
+- **[27.2-1]** (met) rollback restores state that belongs to a generation. It MUST NOT touch persistent state unless a
+  person asks for that explicitly (§19.7)
 - **[27.3-1]** (not checked) a backend MUST NOT be reported as giving a guarantee it cannot give
-- **[27.3-6]** (not met) an error of a backend MUST be passed on as one of these, with the backend's own message: no space for data, no space for metadata, not durable, damaged, capability missing, busy, device failed, or unknown. "Unknown" MUST NOT be treated as success
-- **[27.3-7]** (not met) every declaration MUST answer the same questions, so that two can be compared: checkpoints, checkpoints that can be written, a hold on one, returning to one, which call makes data safe, space for data, space for metadata, limits on space, the search for damage, repair, several disks, copies to another machine, encryption, what an SSD is told, and what programs can use of attributes, access lists, containers, direct access, and swap files
-- **[27.3-8]** (not met) a declaration MUST exist in a form that a program can read. The installer chooses by it ([27.9-3])
+- **[27.3-6]** (not met) an error of a backend MUST be passed on as one of these, with the backend's own message: no
+  space for data, no space for metadata, not durable, damaged, capability missing, busy, device failed, or unknown.
+  "Unknown" MUST NOT be treated as success
+- **[27.3-7]** (not met) every declaration MUST answer the same questions, so that two can be compared: checkpoints,
+  checkpoints that can be written, a hold on one, returning to one, which call makes data safe, space for data, space
+  for metadata, limits on space, the search for damage, repair, several disks, copies to another machine, encryption,
+  what an SSD is told, and what programs can use of attributes, access lists, containers, direct access, and swap files
+- **[27.3-8]** (not met) a declaration MUST exist in a form that a program can read. The installer chooses by it
+  ([27.9-3])
 - **[27.3-9]** (not met) what was not measured MUST be declared as not measured, and counts as unavailable
-- **[27.4-1]** (not met) a generation MUST count as committed only when its commit record is durable. That a command returned success does not show this. Only the flush that the backend declares as durable does
-- **[27.4-4]** (not met) the transaction MUST make its checkpoints itself. It MUST NOT rely on something that is supposed to run before it
-- **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
-- **[27.4-6]** (not met) A generation can be a rollback target only while it is committed, its closure is in the store, and its checkpoints can be resolved. If the store no longer has the closure, the system MUST report the generation as unavailable.
-- **[27.4-7]** (not met) These operations touch the same records and MUST NOT overlap: a commit, a rollback, the deletion of a generation, a change to what the store must keep, the deletion of a checkpoint, a repair or scrub that changes checkpoints, and the publication of a boot target. A build outside the reserved domains MAY continue.
-- **[27.4-9]** (not met) the prepared record MUST hold the levels (§27.3) that the backend declared then. A later declaration MUST NOT change what an older generation promised
-- **[27.4-10]** (not met) a new feature of the root filesystem's format MUST NOT be switched on while a generation is kept that cannot read it. The system MUST name those generations. The installer MUST create the filesystem with a declared list of features
-- **[27.4-11]** (not met) these tests MUST be run for every filesystem that can hold a root. They MUST also be run with writes that fail, and with a full disk
-- **[27.4-12]** (not met) they MUST be run in the same way for a rollback, for the deletion of a checkpoint and of a generation, and for a collection of the store. After each, everything that §19.8 and [27.8-3] protect still exists
-- **[27.4-13]** (not met) before that, the program that carries out a transaction MUST be tested with an invented filesystem that fails on command, and with long random sequences of operations whose result is compared with a simple model
-- **[27.4-14]** (not met) whatever reads one of these records MUST be tested with damaged and random input, and MUST refuse it
-- **[27.4-15]** (not met) the exact form of the records MUST be written down before the first one is made, so that a reader can be written by somebody who has not seen the writer
+- **[27.4-1]** (not met) a generation MUST count as committed only when its commit record is durable. That a command
+  returned success does not show this. Only the flush that the backend declares as durable does
+- **[27.4-4]** (not met) the transaction MUST make its checkpoints itself. It MUST NOT rely on something that is
+  supposed to run before it
+- **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at
+  the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as
+  the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
+- **[27.4-6]** (not met) A generation can be a rollback target only while it is committed, its closure is in the store,
+  and its checkpoints can be resolved. If the store no longer has the closure, the system MUST report the generation as
+  unavailable.
+- **[27.4-7]** (not met) These operations touch the same records and MUST NOT overlap: a commit, a rollback, the
+  deletion of a generation, a change to what the store must keep, the deletion of a checkpoint, a repair or scrub that
+  changes checkpoints, and the publication of a boot target. A build outside the reserved domains MAY continue.
+- **[27.4-9]** (not met) the prepared record MUST hold the levels (§27.3) that the backend declared then. A later
+  declaration MUST NOT change what an older generation promised
+- **[27.4-10]** (not met) a new feature of the root filesystem's format MUST NOT be switched on while a generation is
+  kept that cannot read it. The system MUST name those generations. The installer MUST create the filesystem with a
+  declared list of features
+- **[27.4-11]** (not met) these tests MUST be run for every filesystem that can hold a root. They MUST also be run with
+  writes that fail, and with a full disk
+- **[27.4-12]** (not met) they MUST be run in the same way for a rollback, for the deletion of a checkpoint and of a
+  generation, and for a collection of the store. After each, everything that §19.8 and [27.8-3] protect still exists
+- **[27.4-13]** (not met) before that, the program that carries out a transaction MUST be tested with an invented
+  filesystem that fails on command, and with long random sequences of operations whose result is compared with a simple
+  model
+- **[27.4-14]** (not met) whatever reads one of these records MUST be tested with damaged and random input, and MUST
+  refuse it
+- **[27.4-15]** (not met) the exact form of the records MUST be written down before the first one is made, so that a
+  reader can be written by somebody who has not seen the writer
 - **[27.4-16]** (not met) a record MUST begin with the version of its form and with its length
-- **[27.4-17]** (not met) a reader that meets a version it does not know MUST pass over that record. It MUST NOT start the generation, and MUST NOT delete the record or anything that could belong to it
-- **[27.4-19]** (not met) every record MUST be stored twice, in different blocks of the disk, so that one damaged block does not take both copies. Two files with the same content are not enough where a filesystem stores equal blocks once, as HAMMER2 does. There every block of a copy MUST contain the number of that copy
+- **[27.4-17]** (not met) a reader that meets a version it does not know MUST pass over that record. It MUST NOT start
+  the generation, and MUST NOT delete the record or anything that could belong to it
+- **[27.4-19]** (not met) every record MUST be stored twice, in different blocks of the disk, so that one damaged block
+  does not take both copies. Two files with the same content are not enough where a filesystem stores equal blocks once,
+  as HAMMER2 does. There every block of a copy MUST contain the number of that copy
 - **[27.4-20]** (not met) every name in a record MUST say what kind of thing it names, and in which filesystem that lies
-- **[27.4-21]** (not met) the tests with a full disk MUST be run one by one: without room for data, without room for metadata, and with the reserve in use, as far as the filesystem lets these be told apart
-- **[27.4-25]** (not met) the test of a rollback MUST first write, change, and delete files in the persistent domain (§27.2) after the update. After the rollback every one of these files MUST be as it was just before it
-- **[27.5-1]** (not met) before work that uses space recovery depends on, a transaction MUST verify that there is room for its metadata, its checkpoints, its commit record, and its boot files
+- **[27.4-21]** (not met) the tests with a full disk MUST be run one by one: without room for data, without room for
+  metadata, and with the reserve in use, as far as the filesystem lets these be told apart
+- **[27.4-25]** (not met) the test of a rollback MUST first write, change, and delete files in the persistent domain
+  (§27.2) after the update. After the rollback every one of these files MUST be as it was just before it
+- **[27.5-1]** (not met) before work that uses space recovery depends on, a transaction MUST verify that there is room
+  for its metadata, its checkpoints, its commit record, and its boot files
 - **[27.5-4]** (not met) a refusal MUST state its reason
 - **[27.5-5]** (not met) a transaction that fails at any point MUST leave the last committed generation in authority
 - **[27.5-6]** (not met) a build MUST NOT be able to use up the reserve
-- **[27.5-7]** (not met) the status report (§9.2) MUST show what is total, what is free for data and for metadata, how many more files fit where that is limited, the reserve and whether it is complete, what kept checkpoints hold, and what the next transaction needs. A value that the filesystem cannot give MUST be shown as unknown
-- **[27.5-8]** (not met) it MUST also name one of four states: enough; warning, when the next transaction fits and the one after it does not; no new generation, when the next one would touch the reserve; and recovery only, when the reserve is in use and nothing but a deletion or a rollback is allowed
-- **[27.5-9]** (not met) it MUST also say for each filesystem whether damage was found and when all of it was last read, or that this is not known
-- **[27.5-10]** (not met) from the state "warning" on, it MUST name the generations and checkpoints that may be deleted, those first that free the most space. An estimate MUST be marked as one, and an unknown value as unknown. What is protected MUST NOT be on this list
-- **[27.8-2]** (not met) a set across several domains MUST NOT claim to be one instant unless the stack can prove it. That it belongs to one committed transaction is the honest claim, and it is enough
-- **[27.8-3]** (not met) a checkpoint MUST carry a purpose and a retention class. It MUST be deleted only when nothing needs it any more: it is not current, no generation policy requires it, it is not the oldest state recovery needs, no person holds it, and no transaction is using it
+- **[27.5-7]** (not met) the status report (§9.2) MUST show what is total, what is free for data and for metadata, how
+  many more files fit where that is limited, the reserve and whether it is complete, what kept checkpoints hold, and
+  what the next transaction needs. A value that the filesystem cannot give MUST be shown as unknown
+- **[27.5-8]** (not met) it MUST also name one of four states: enough; warning, when the next transaction fits and the
+  one after it does not; no new generation, when the next one would touch the reserve; and recovery only, when the
+  reserve is in use and nothing but a deletion or a rollback is allowed
+- **[27.5-9]** (not met) it MUST also say for each filesystem whether damage was found and when all of it was last read,
+  or that this is not known
+- **[27.5-10]** (not met) from the state "warning" on, it MUST name the generations and checkpoints that may be deleted,
+  those first that free the most space. An estimate MUST be marked as one, and an unknown value as unknown. What is
+  protected MUST NOT be on this list
+- **[27.8-2]** (not met) a set across several domains MUST NOT claim to be one instant unless the stack can prove it.
+  That it belongs to one committed transaction is the honest claim, and it is enough
+- **[27.8-3]** (not met) a checkpoint MUST carry a purpose and a retention class. It MUST be deleted only when nothing
+  needs it any more: it is not current, no generation policy requires it, it is not the oldest state recovery needs, no
+  person holds it, and no transaction is using it
 - **[27.8-4]** (not met) age alone MUST NOT decide a deletion
 - **[27.8-5]** (not met) the system MUST be able to say why a checkpoint is kept, naming each reason
-- **[27.8-6]** (not met) a deletion is a transaction with the same durable records as a creation. The catalog MUST NOT forget a checkpoint before the backend has finished
-- **[27.8-11]** (not met) a restore MUST NOT delete a checkpoint that is newer than the one it restores. The command of a filesystem can do that: `zfs rollback -r` destroys every snapshot in between. The restore MUST then use another way, such as a copy that can be written
+- **[27.8-6]** (not met) a deletion is a transaction with the same durable records as a creation. The catalog MUST NOT
+  forget a checkpoint before the backend has finished
+- **[27.8-11]** (not met) a restore MUST NOT delete a checkpoint that is newer than the one it restores. The command of
+  a filesystem can do that: `zfs rollback -r` destroys every snapshot in between. The restore MUST then use another way,
+  such as a copy that can be written
 - **[27.8-12]** (not met) before a restore changes a domain, it MUST make a checkpoint of the state that it replaces
 - **[27.8-13]** (not met) a checkpoint that something else on the backend is built on MUST NOT be deleted
-- **[27.8-14]** (not met) a checkpoint from which a copy is being made MUST NOT be deleted. One that the next copy to a named target compares itself with MUST NOT be deleted by the system itself. A person MAY give up that target, and MUST be told that the next copy will be a full one
-- **[27.8-15]** (not met) the comparison MUST be made after each start and before each deletion. Its result goes into the status report (§9.2)
-- **[27.8-16]** (not met) where it cannot be found out whether something still needs a checkpoint, the checkpoint MUST be kept
-- **[27.9-3]** (not met) the installer MUST offer OpenZFS and Btrfs, and choose by what each declares. No choice is fixed in the code
+- **[27.8-14]** (not met) a checkpoint from which a copy is being made MUST NOT be deleted. One that the next copy to a
+  named target compares itself with MUST NOT be deleted by the system itself. A person MAY give up that target, and MUST
+  be told that the next copy will be a full one
+- **[27.8-15]** (not met) the comparison MUST be made after each start and before each deletion. Its result goes into
+  the status report (§9.2)
+- **[27.8-16]** (not met) where it cannot be found out whether something still needs a checkpoint, the checkpoint MUST
+  be kept
+- **[27.9-3]** (not met) the installer MUST offer OpenZFS and Btrfs, and choose by what each declares. No choice is
+  fixed in the code
 - **[27.9-4]** (not met) the tests of §27.4 MUST pass
-- **[27.9-5]** (not met) the common test suite for Linux filesystems (fstests) MUST pass, or each failure MUST be on a published list with its consequence
+- **[27.9-5]** (not met) the common test suite for Linux filesystems (fstests) MUST pass, or each failure MUST be on a
+  published list with its consequence
 - **[27.9-6]** (not met) a damaged or invented disk MUST be refused without stopping the kernel
 - **[27.9-7]** (not met) a tool MUST be able to check a filesystem without writing to it, and to name what is damaged
-- **[27.9-8]** (not met) a tool that repairs MUST be started by a person. It MUST first offer to copy the files that can still be read, and show what it would change without writing. It MUST NOT invent data where the disk is ambiguous. It MUST name each file that was lost, and end with one of three results: repaired, repaired with losses, or not repaired
-- **[27.9-11]** (not met) where the filesystem exists in another system too, as HAMMER2 does, a disk from there MUST be readable here, and one from here MUST pass the check of the other system
-- **[27.9-12]** (not met) its speed MUST have been measured beside that of the root it replaces, also on a machine with the least memory that an edition allows and with a slow disk
+- **[27.9-8]** (not met) a tool that repairs MUST be started by a person. It MUST first offer to copy the files that can
+  still be read, and show what it would change without writing. It MUST NOT invent data where the disk is ambiguous. It
+  MUST name each file that was lost, and end with one of three results: repaired, repaired with losses, or not repaired
+- **[27.9-11]** (not met) where the filesystem exists in another system too, as HAMMER2 does, a disk from there MUST be
+  readable here, and one from here MUST pass the check of the other system
+- **[27.9-12]** (not met) its speed MUST have been measured beside that of the root it replaces, also on a machine with
+  the least memory that an edition allows and with a slow disk
 - **[27.9-15]** (not met) what OpenZFS has not shown of this list MUST be published too
-- **[27.9-16]** (met) a filesystem that the ruling above does not name as a root of today MAY be offered by the installer as a test, before it has passed the list below. That is HAMMER2. The installer MUST say then that its data can be lost
-- **[27.9-17]** (not checked) What Linux needs and the original lacks, such as extended attributes, MAY be added to the format. A disk that has such an extension MUST stay usable in DragonFly BSD: it can be mounted, read, written, and checked there, and none of that damages a file. Where a file was changed there, Linux MUST ignore an attribute that gives it a privilege, and MUST report it. DragonFly BSD does not know the attribute, and cannot remove it when it replaces the program.
+- **[27.9-16]** (met) a filesystem that the ruling above does not name as a root of today MAY be offered by the
+  installer as a test, before it has passed the list below. That is HAMMER2. The installer MUST say then that its data
+  can be lost
+- **[27.9-17]** (not checked) What Linux needs and the original lacks, such as extended attributes, MAY be added to the
+  format. A disk that has such an extension MUST stay usable in DragonFly BSD: it can be mounted, read, written, and
+  checked there, and none of that damages a file. Where a file was changed there, Linux MUST ignore an attribute that
+  gives it a privilege, and MUST report it. DragonFly BSD does not know the attribute, and cannot remove it when it
+  replaces the program.
 - **[27.9-18]** (not met) space that was freed MUST become usable again without a command from a person
-- **[27.9-21]** (not met) it MUST have passed a test with millions of small files, builds in parallel, checkpoints that are kept, and deletions, on a disk that is nearly full and a machine with the least memory that an edition allows
-- **[27.9-22]** (not met) a disk that fails to read, fails to write, or disappears MUST NOT stop the kernel, and MUST NOT damage what was already safe
+- **[27.9-21]** (not met) it MUST have passed a test with millions of small files, builds in parallel, checkpoints that
+  are kept, and deletions, on a disk that is nearly full and a machine with the least memory that an edition allows
+- **[27.9-22]** (not met) a disk that fails to read, fails to write, or disappears MUST NOT stop the kernel, and MUST
+  NOT damage what was already safe
 - **[27.9-25]** (not met) the origin and the license of every file taken from another project MUST be recorded
-- **[27.9-26]** (not met) the measurement of [27.9-12] MUST include an update, the removal of old generations, and the start of a large program
-- **[27.10-1]** (met) what is selected at boot is a generation, by one of the two references of §0.3. A backend's own name MUST NOT appear in a boot entry as the thing selected
-- **[27.10-2]** (not met) the bootloader does not read the root filesystem (§5.1). The selected generation MUST be resolved to its checkpoints in early boot, from the records of §27.4
-- **[27.12-2]** (not checked) one hardware rule MUST NOT decide storage for every machine. The choice considers the hardware, memory, capacity, number of devices, how the machine boots, the integrity level, and rollback it needs, how it is maintained, and licenses
-- **[27.13-1]** (not met) a backup MUST contain the persistent domain (§27.2), or the part of it that the person chose, the machine declaration (§17.9), and what the machine keeps outside both: the passwords, the identity (§24.7.1), and the networks that it knows, except where [27.13-6] leaves these out. The list of [24.5-10] names their files
-- **[27.13-3]** (not met) making one MUST NOT need an ability that only one filesystem has. It MAY read from a checkpoint where there is one
-- **[27.13-4]** (not met) it MUST be possible to restore it on another machine, and on another root filesystem than the one it came from. What the other filesystem cannot hold, such as extended attributes, MUST stay in the backup and MUST be named before the restore begins
+- **[27.9-26]** (not met) the measurement of [27.9-12] MUST include an update, the removal of old generations, and the
+  start of a large program
+- **[27.10-1]** (met) what is selected at boot is a generation, by one of the two references of §0.3. A backend's own
+  name MUST NOT appear in a boot entry as the thing selected
+- **[27.10-2]** (not met) the bootloader does not read the root filesystem (§5.1). The selected generation MUST be
+  resolved to its checkpoints in early boot, from the records of §27.4
+- **[27.12-2]** (not checked) one hardware rule MUST NOT decide storage for every machine. The choice considers the
+  hardware, memory, capacity, number of devices, how the machine boots, the integrity level, and rollback it needs, how
+  it is maintained, and licenses
+- **[27.13-1]** (not met) a backup MUST contain the persistent domain (§27.2), or the part of it that the person chose,
+  the machine declaration (§17.9), and what the machine keeps outside both: the passwords, the identity (§24.7.1), and
+  the networks that it knows, except where [27.13-6] leaves these out. The list of [24.5-10] names their files
+- **[27.13-3]** (not met) making one MUST NOT need an ability that only one filesystem has. It MAY read from a
+  checkpoint where there is one
+- **[27.13-4]** (not met) it MUST be possible to restore it on another machine, and on another root filesystem than the
+  one it came from. What the other filesystem cannot hold, such as extended attributes, MUST stay in the backup and MUST
+  be named before the restore begins
 
 ### Ideas of other files that are named here
 
@@ -498,7 +617,9 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### 00-executive-architecture.md, chapter 5: Non-Goals
 

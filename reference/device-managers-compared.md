@@ -77,7 +77,8 @@ itself. A list of models, which is what most of those rules are, is not needed f
 **gardendevd is not used.** The part from udev would have to be replaced, and USB devices would have to be
 described correctly.
 
-**keventd is tried after the first release**, for devices whose makers bring rules. This was decided on 2026-12-26. It needs four things: to run
+**keventd is tried after the first release**, for devices whose makers bring rules. This was decided on 2026-12-26. It
+needs four things: to run
 under s6 and say when it is ready, rules that do not come from udev, access for the person at the screen by the way of
 Saxum, and a libudev-zero that reads its database. The trial is won if a real desktop with a controller, a camera, and
 a telephone works at least as well as today, and the device-label step can go.

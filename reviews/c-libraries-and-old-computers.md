@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -140,16 +148,19 @@ runs without a graphics driver.
 
 **What the editor thinks:**
 
-- **LLVM's C library is not ready for s6.** I looked on 2026-12-26: 58 of 136 programs find every function that they need,
+- - **LLVM's C library is not ready for s6.** I looked on 2026-12-26: 58 of 136 programs find every function that they
+  need,
   and the ones that start the system do not. A small program took more memory with it than with musl
   (`reference/c-library-trial.md`). What would it give us that musl does not?
 - **NVIDIA's driver decides the library of the desktops.** The part that programs load needs glibc. The new nvdriver, in
   Rust, keeps that part. Only an open one, such as NVK, could change this (`reference/nvidia-drivers-compared.md`).
-- **I turned down a shared musl for the system services** (duallibc-1, duallibc-7). The saving was put at about 96 KB for
+- - **I turned down a shared musl for the system services** (duallibc-1, duallibc-7). The saving was put at about 96 KB
+  for
   each of a dozen programs in a decision note of 2026-08-17, and that is an estimate: no command and no output stand
   behind it, and the programs it concerns are small already. D-Bus and polkit would have to move as well. A measurement
   on a whole server, with memory and start time, could change my mind.
-- **The argument for glibc on the server is about people and not about technology:** they install the same packages as on a
+- - **The argument for glibc on the server is about people and not about technology:** they install the same packages as
+  on a
   desktop. A server on which nobody installs anything does not have that reason. Attack it there.
 - **32-bit computers wait**, because each further processor doubles the building and the testing. I think that is right
   until one release exists.
@@ -160,7 +171,8 @@ runs without a graphics driver.
 - **Drawing without a graphics driver** helps every edition when a driver fails ([20.5-1]). It deserves a short
   document of its own: which settings of Qt, GTK, and the compositors make it bearable?
 - **A desktop that fails after the login**: how does the system tell it from a person who logs out quickly?
-- **LLVM's C library.** An experiment is wanted. Which functions that s6, s6-rc, execline, and busybox use are missing in it
+- - **LLVM's C library.** An experiment is wanted. Which functions that s6, s6-rc, execline, and busybox use are missing
+  in it
   today? How large is each program with it and with musl, and how much memory does it take? Is there a distribution that
   already uses it, or another C library besides glibc and musl, and what did they learn?
 
@@ -272,71 +284,144 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ### The rules in full
 
-- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST NOT redefine or override it.
-- **[0.9-18]** (not checked) the capability MUST be kept. Giving it up is not a remedy, and this binds accessibility without exception. Where no remedy has succeeded yet, the case stays open
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-3]** (not checked) the application side MUST stay dynamic. A static build would turn each security fix in a library into a rebuild of everything that contains it
-- **[1-9]** (not met) one process MUST NOT load two C libraries, and a program of the application side MUST NOT become static because a build found a static library. The build MUST check the finished programs for both
-- **[1-11]** (checked in part) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets another processor MUST fail with that reason
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[1-13]** (not checked) a file or a message that programs of both sides read MUST have a layout of its own. It MUST NOT be a structure from a C library's header, because the two libraries may lay it out differently
+- **[0.1-1]** (checked in part) All later sections MUST take their meaning from this section only. A later section MUST
+  NOT redefine or override it.
+- **[0.9-18]** (not checked) the capability MUST be kept. Giving it up is not a remedy, and this binds accessibility
+  without exception. Where no remedy has succeeded yet, the case stays open
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-3]** (not checked) the application side MUST stay dynamic. A static build would turn each security fix in a
+  library into a rebuild of everything that contains it
+- **[1-9]** (not met) one process MUST NOT load two C libraries, and a program of the application side MUST NOT become
+  static because a build found a static library. The build MUST check the finished programs for both
+- **[1-11]** (checked in part) a rule, a check, or a patch that holds only for x86-64 MUST say so. A check that meets
+  another processor MUST fail with that reason
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[1-13]** (not checked) a file or a message that programs of both sides read MUST have a layout of its own. It MUST
+  NOT be a structure from a C library's header, because the two libraries may lay it out differently
 - **[2.1-15]** (not met) a graphical program MUST follow the interface guidelines of the desktop it is made for
 - **[2.1-16]** (not met) it MUST be usable with the keyboard alone and with a screen reader
-- **[2.1-17]** (not checked) it MUST use a standard Wayland protocol where one exists, and not one that a single compositor has
+- **[2.1-17]** (not checked) it MUST use a standard Wayland protocol where one exists, and not one that a single
+  compositor has
 - **[2.1-18]** (not met) one that runs in a terminal MUST be usable with 80 columns and 24 lines
-- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read, such as codes and names of fields, the same in every language
-- **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
-- **[3-10]** (met) it MUST be named here, apart from the desktop's compositor. It runs before any user has a session, and the login layer starts it
-- **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private to XFCE. labwc, the other candidate, is not shipped
-- **[3.1-6]** (met) the display protocol is a property of the session and MUST follow the same rules. A Wayland session and an X11 session of one desktop can be in one generation
-- **[3.1-10]** (not met) the standalone X server MUST belong to the generation together with its input and video drivers, and §6 governs its access to consoles and devices
-- **[3.2.2-3]** (not met) a setting whose correct value depends on the machine MUST be worked out by the machine itself when it starts, or be part of the machine declaration (§17.9). How many programs are built at once is such a setting. It follows from the processors and the free memory
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[9.2-9]** (not met) a check that could not run, or was not permitted to read something, MUST be reported as a fault of its own and never as healthy
-- **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
-- **[14-2]** (not met) these figures MUST be measured for each release, on a named machine and by a stated method: the time from power-on to the login screen, the time an update takes to become active, and the share of late frames in a named game. A release that is worse than the one before MUST say so
-- **[14-9]** (not met) every release MUST have notes: what changed, what a person has to do, what is known not to work, and which flaws are fixed and which are not (§18.5)
-- **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the memory in use then, how often an idle machine wakes its processor, how many services always run, and the space an edition takes on the disk
-- **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the numbers of services that run as root and of those that accept connections from a network
-- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in the release notes
-- **[14-14]** (not met) a criterion about hardware MUST be tested on hardware of that kind. A virtual machine does not count for it
-- **[14-16]** (not met) every criterion MUST also be tested on a machine with the least memory and storage that the edition states ([17.7-2]). Where one fails there and passes with more memory or storage, the stated number is wrong
-- **[14-17]** (not met) on a desktop edition the time from a key press or a click to the first picture that shows its effect MUST be measured in the same way: for the menu, a new terminal window, and a change of workspace
-- **[14-19]** (not met) an edition MUST NOT contain files that only a compiler needs, such as static libraries. An exception MUST be listed with its reason. The ten largest packages MUST be published with the size of the edition
-- **[14-20]** (not met) after the first release has been measured, and before the second is published, a limit MUST be set for each figure of [14-2] and [14-11]. A release beyond a limit fails a criterion
-- **[14-29]** (not checked) an exception MUST NOT cover a failure that loses a person's data, that keeps a supported machine from starting or from going back, or that makes a protection weaker than in the release before. That a machine is old is no reason for one
-- **[17.4-4]** (not met) the live medium MUST offer the same aids as the installed desktop: a screen reader, magnification, and high contrast (§2.1)
-- **[17.6-1]** (not met) The installer MUST determine, about the machine it installs on: the graphics processor (NVIDIA, AMD, or Intel); the audio hardware; the network interfaces; the storage devices; the processor and the memory
-- **[18.3-16]** (checked in part) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a Zen 4 can run this system
-- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
-- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
+- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read,
+  such as codes and names of fields, the same in every language
+- **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a
+  language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
+- **[3-10]** (met) it MUST be named here, apart from the desktop's compositor. It runs before any user has a session,
+  and the login layer starts it
+- **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private
+  to XFCE. labwc, the other candidate, is not shipped
+- **[3.1-6]** (met) the display protocol is a property of the session and MUST follow the same rules. A Wayland session
+  and an X11 session of one desktop can be in one generation
+- **[3.1-10]** (not met) the standalone X server MUST belong to the generation together with its input and video
+  drivers, and §6 governs its access to consoles and devices
+- **[3.2.2-3]** (not met) a setting whose correct value depends on the machine MUST be worked out by the machine itself
+  when it starts, or be part of the machine declaration (§17.9). How many programs are built at once is such a setting.
+  It follows from the processors and the free memory
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[9.2-9]** (not met) a check that could not run, or was not permitted to read something, MUST be reported as a fault
+  of its own and never as healthy
+- **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name
+  the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
+- **[14-2]** (not met) these figures MUST be measured for each release, on a named machine and by a stated method: the
+  time from power-on to the login screen, the time an update takes to become active, and the share of late frames in a
+  named game. A release that is worse than the one before MUST say so
+- **[14-9]** (not met) every release MUST have notes: what changed, what a person has to do, what is known not to work,
+  and which flaws are fixed and which are not (§18.5)
+- **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the
+  memory in use then, how often an idle machine wakes its processor, how many services always run, and the space an
+  edition takes on the disk
+- **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the
+  numbers of services that run as root and of those that accept connections from a network
+- **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single
+  measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in
+  the release notes
+- **[14-14]** (not met) a criterion about hardware MUST be tested on hardware of that kind. A virtual machine does not
+  count for it
+- **[14-16]** (not met) every criterion MUST also be tested on a machine with the least memory and storage that the
+  edition states ([17.7-2]). Where one fails there and passes with more memory or storage, the stated number is wrong
+- **[14-17]** (not met) on a desktop edition the time from a key press or a click to the first picture that shows its
+  effect MUST be measured in the same way: for the menu, a new terminal window, and a change of workspace
+- **[14-19]** (not met) an edition MUST NOT contain files that only a compiler needs, such as static libraries. An
+  exception MUST be listed with its reason. The ten largest packages MUST be published with the size of the edition
+- **[14-20]** (not met) after the first release has been measured, and before the second is published, a limit MUST be
+  set for each figure of [14-2] and [14-11]. A release beyond a limit fails a criterion
+- **[14-29]** (not checked) an exception MUST NOT cover a failure that loses a person's data, that keeps a supported
+  machine from starting or from going back, or that makes a protection weaker than in the release before. That a machine
+  is old is no reason for one
+- **[17.4-4]** (not met) the live medium MUST offer the same aids as the installed desktop: a screen reader,
+  magnification, and high contrast (§2.1)
+- **[17.6-1]** (not met) The installer MUST determine, about the machine it installs on: the graphics processor (NVIDIA,
+  AMD, or Intel); the audio hardware; the network interfaces; the storage devices; the processor and the memory
+- **[18.3-16]** (checked in part) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a
+  Zen 4 can run this system
+- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version
+  it was made for, whether the program's authors were told, and what has to happen before it can be dropped
+- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the
+  original program. The second kind is offered to its authors
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
 - **[18.3-25]** (not met) such a machine MUST NOT hold a key that an installed system trusts
-- **[18.3-26]** (checked in part) what it built MUST be kept in a cache of its own, and no installed system MAY be configured to use that one
-- **[18.3-27]** (not met) a path that it built MUST NOT be signed for a release unless a machine of this project built the same path with the same result
-- **[18.3-28]** (not met) trust in a source, in a recipe, in a machine that builds, and in a finished package are four decisions. The record of each MUST say which of the four it is. A trusted machine does not make an unread source good
-- **[18.8-1]** (checked in part) every program in a generation MUST be built with address randomization and stack protection, and without memory that is both writable and executable. An exception MUST be listed with its reason
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[20.3-2]** (met) the search path for drivers names a directory for 64-bit and one for 32-bit programs. The generation MUST create both. Without the second, Steam does not start
-- **[20.5-1]** (checked in part) a desktop edition and its live medium MUST still show a desktop. The processor draws it then, on the simple framebuffer, and it is slower
+- **[18.3-26]** (checked in part) what it built MUST be kept in a cache of its own, and no installed system MAY be
+  configured to use that one
+- **[18.3-27]** (not met) a path that it built MUST NOT be signed for a release unless a machine of this project built
+  the same path with the same result
+- **[18.3-28]** (not met) trust in a source, in a recipe, in a machine that builds, and in a finished package are four
+  decisions. The record of each MUST say which of the four it is. A trusted machine does not make an unread source good
+- **[18.8-1]** (checked in part) every program in a generation MUST be built with address randomization and stack
+  protection, and without memory that is both writable and executable. An exception MUST be listed with its reason
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[20.3-2]** (met) the search path for drivers names a directory for 64-bit and one for 32-bit programs. The
+  generation MUST create both. Without the second, Steam does not start
+- **[20.5-1]** (checked in part) a desktop edition and its live medium MUST still show a desktop. The processor draws it
+  then, on the simple framebuffer, and it is slower
 - **[20.5-2]** (checked in part) such a session MUST tell the person that the card is not in use, and why
-- **[20.5-3]** (checked in part) the boot menu of a desktop edition and of its live medium MUST have an entry that starts the same system without the driver of the graphics card. Its name MUST say in plain words what it is for. Most black screens come from a driver that loads and then fails, and not from one that is absent
-- **[20.5-4]** (not met) before each release that entry MUST be started on hardware, once for each maker of graphics cards that the edition supports
-- **[20.5-5]** (checked in part) a start through this entry MUST NOT make a generation CONFIRMED (§19.7). The driver was not tried, and a new system whose screen stays black would become the one that starts by default
-- **[21.7-1]** (not met) a program or a service that this project adds MUST wait to be told of a change, wherever the kernel, the supervisor, or the message bus can tell it. It MUST NOT ask on a timer
-- **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An exception MUST be recorded with its reason
-- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
-- **[21.7-4]** (not met) an index of what is in a person's files MUST be off until the person turns it on. Finding a program, a setting, or a file by its name MUST work without it
-- **[21.7-5]** (met) a service that the desktop can be used without MUST NOT delay the login screen or the desktop. It starts beside them or after them. The audit rules are the one exception, because [18.10.1-2] orders them first
-- **[22.7-8]** (not met) a program that cannot run on this machine's processor MUST NOT be offered, and a person who looks for it MUST be told why
-- **[23.8-3]** (not met) a condition counts as tested only when it has been seen to pass and to fail. Where a failure cannot be produced on a real system, it MUST be produced from made-up input
-- **[27.2-4]** (not checked) everything in the cache domain MUST be safe to delete at any time. A program MUST NOT keep something there that exists nowhere else
-- **[27.2-5]** (checked in part) a cache that this system makes MUST have a limit, and MUST be ignored when another version of its program wrote it
-- **[27.9-27]** (not met) a program built for 32 bits without support for large files, as many older games are, MUST be able to list a directory, and to open each file in it that is smaller than 2 GiB. A filesystem MAY fail in this where it made more than four billion files, because it gives each one a new number
+- **[20.5-3]** (checked in part) the boot menu of a desktop edition and of its live medium MUST have an entry that
+  starts the same system without the driver of the graphics card. Its name MUST say in plain words what it is for. Most
+  black screens come from a driver that loads and then fails, and not from one that is absent
+- **[20.5-4]** (not met) before each release that entry MUST be started on hardware, once for each maker of graphics
+  cards that the edition supports
+- **[20.5-5]** (checked in part) a start through this entry MUST NOT make a generation CONFIRMED (§19.7). The driver was
+  not tried, and a new system whose screen stays black would become the one that starts by default
+- **[21.7-1]** (not met) a program or a service that this project adds MUST wait to be told of a change, wherever the
+  kernel, the supervisor, or the message bus can tell it. It MUST NOT ask on a timer
+- **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An
+  exception MUST be recorded with its reason
+- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its
+  window cannot be seen, and MUST follow a person's setting for less motion
+- **[21.7-4]** (not met) an index of what is in a person's files MUST be off until the person turns it on. Finding a
+  program, a setting, or a file by its name MUST work without it
+- **[21.7-5]** (met) a service that the desktop can be used without MUST NOT delay the login screen or the desktop. It
+  starts beside them or after them. The audit rules are the one exception, because [18.10.1-2] orders them first
+- **[22.7-8]** (not met) a program that cannot run on this machine's processor MUST NOT be offered, and a person who
+  looks for it MUST be told why
+- **[23.8-3]** (not met) a condition counts as tested only when it has been seen to pass and to fail. Where a failure
+  cannot be produced on a real system, it MUST be produced from made-up input
+- **[27.2-4]** (not checked) everything in the cache domain MUST be safe to delete at any time. A program MUST NOT keep
+  something there that exists nowhere else
+- **[27.2-5]** (checked in part) a cache that this system makes MUST have a limit, and MUST be ignored when another
+  version of its program wrote it
+- **[27.9-27]** (not met) a program built for 32 bits without support for large files, as many older games are, MUST be
+  able to list a directory, and to open each file in it that is smaller than 2 GiB. A filesystem MAY fail in this where
+  it made more than four billion files, because it gives each one a new number
 
 ### Ideas of other files that are named here
 
@@ -344,7 +429,9 @@ An idea below marked (in part) is refused in part. The same number stands in par
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### 32-bit-and-qt-desktop.md, chapter 0: Executive Summary
 
@@ -409,7 +496,8 @@ A useful mental test for every proposed dependency is:
 
 ### 32-bit-and-qt-desktop.md, chapter 3: 32-bit kernel strategy
 
-About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. From a proposal, and not checked by this project.
+About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. From a proposal, and not checked by this
+project.
 
 ~~~~markdown
 # 3. 32-Bit Linux Kernel Strategy
@@ -1842,7 +1930,8 @@ This addendum upgrades the earlier architecture proposal into a more operational
 
 ### 32-bit-and-qt-desktop.md, chapter R4: upstream control
 
-About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. From a proposal, and not checked by this project.
+About 32bit-22, 32bit-23. Turned down, whole or in part: 32bit-22, 32bit-23. From a proposal, and not checked by this
+project.
 
 ~~~~markdown
 # R4. KERNEL UPSTREAM-INTEGRATION CONTROL
@@ -2840,7 +2929,8 @@ The static bootstrap exists specifically so that the system can function before 
 
 ### two-c-libraries.md, chapter 4: Dynamic-musl system
 
-About duallibc-1, duallibc-7. Turned down, whole or in part: duallibc-1, duallibc-7. From a proposal, and not checked by this project.
+About duallibc-1, duallibc-7. Turned down, whole or in part: duallibc-1, duallibc-7. From a proposal, and not checked by
+this project.
 
 ~~~~markdown
 # 4. Dynamic-musl system domain

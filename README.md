@@ -93,10 +93,10 @@ a build compiles nearly everything and takes many hours.
 | [`ROADMAP.md`](ROADMAP.md) | the way from this draft to version 1.0 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | how to report an error or a flaw, propose an idea, or change the text |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | how people work together here |
-| [`reviews/`](reviews/) | proposals, what the editor thinks of each, and how to improve or rebut that judgment |
-| [`reference/`](reference/) | measurements, readings, and a comparison with the specifications of other systems |
-| [`scripts/`](scripts/) | two programs: one checks the text, and one makes the web page and the book |
-| [`figures/`](figures/) | the drawings, as text |
+| [`reviews/`](reviews/README.md) | proposals, what the editor thinks of each, and how to improve or rebut that judgment. Its `README.md` lists every file |
+| [`reference/`](reference/README.md) | measurements, readings, and a comparison with the specifications of other systems. Its `README.md` names each page |
+| [`scripts/`](scripts/README.md) | two programs: one checks the text, and one makes the web page and the book. Its `README.md` says what each flag does |
+| [`figures/`](figures/README.md) | the drawings, as text for Graphviz, and the section each one belongs under |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
 
 The names of other products are the trademarks of their owners. No owner of any of them has reviewed this text.

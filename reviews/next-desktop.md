@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -144,12 +152,14 @@ made of parts that can be replaced one by one.
 
 **What the editor thinks:**
 
-- **This is the plan that I doubt most as a whole.** "As capable as Plasma and as light as XFCE" is a wish until somebody says
+- - **This is the plan that I doubt most as a whole.** "As capable as Plasma and as light as XFCE" is a wish until
+  somebody says
   which abilities cost the memory. In our measurement the whole system used 850 MiB with Plasma and 570 MiB with XFCE.
   The room for a third desktop between them is 280 MiB.
 - **I would begin with repairs to XFCE as it is**, and give them to its authors. A new part should be written only where
   they decline, or where XFCE cannot do it.
-- **Research before code is decided, and I think that it has lasted long enough.** Several first steps in part 3 take a day
+- - **Research before code is decided, and I think that it has lasted long enough.** Several first steps in part 3 take
+  a day
   and repair something that people notice now.
 - **Arranging windows belongs into the compositor.** I am sure of that. That we therefore wait for its authors is a
   consequence that I do not like. A better way that needs no fork would be welcome.
@@ -306,90 +316,186 @@ None.
 
 ### The rules in full
 
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[2.1-11]** (not met) An edition MUST provide all of these, or say in its release notes which it does not. A settings page MUST NOT be shown for something that is not there.
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[2.1-11]** (not met) An edition MUST provide all of these, or say in its release notes which it does not. A settings
+  page MUST NOT be shown for something that is not there.
 - **[2.1-15]** (not met) a graphical program MUST follow the interface guidelines of the desktop it is made for
 - **[2.1-16]** (not met) it MUST be usable with the keyboard alone and with a screen reader
-- **[2.1-17]** (not checked) it MUST use a standard Wayland protocol where one exists, and not one that a single compositor has
+- **[2.1-17]** (not checked) it MUST use a standard Wayland protocol where one exists, and not one that a single
+  compositor has
 - **[2.1-18]** (not met) one that runs in a terminal MUST be usable with 80 columns and 24 lines
-- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read, such as codes and names of fields, the same in every language
-- **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
-- **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
-- **[2.1-24]** (checked in part) a person MUST be able to hold back all notices that are not urgent, or those of one program, and to read afterward what was held back
-- **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private to XFCE. labwc, the other candidate, is not shipped
+- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read,
+  such as codes and names of fields, the same in every language
+- **[2.1-20]** (not met) one that runs with special rights, or reads what strangers wrote, SHOULD be written in a
+  language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
+- **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the
+  edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
+- **[2.1-24]** (checked in part) a person MUST be able to hold back all notices that are not urgent, or those of one
+  program, and to read afterward what was held back
+- **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private
+  to XFCE. labwc, the other candidate, is not shipped
 - **[3.1-12]** (not met) The system MUST provide all three, by decision of the system owner.
-- **[3.1-13]** (not met) it MUST be recorded which Wayland protocols each part of the edition needs, and which compositors offer them. For one that only xfwl4 offers, the record MUST say what would replace it. Nobody can otherwise say what a different compositor would break
-- **[3.1-14]** (met) where a desktop offers both, a setting that both sessions can carry out MUST hold in both. The settings that hold in only one MUST be listed
-- **[3.1-15]** (met) the edition MUST come with an image viewer, an archive tool, a calculator, and a document viewer, each from XFCE or made with GTK as XFCE is
-- **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers it on this system
-- **[3.5-2]** (not checked) where nothing answers, a program that this project writes or changes MUST say which interface is missing. It MUST NOT go on with a made-up value
-- **[3.5-3]** (checked in part) a part of a desktop that this project writes MUST ask for an interface and never for the name of the distribution or of its init system. It then works on every system that has the interface
-- **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory each has
-- **[5-5]** (not met) a live medium MUST be able to open the disk of an installed system, encrypted or not, list its generations, write its boot entries again, and copy a person's files to another disk. It MUST NOT run or trust anything from that system to do so
+- **[3.1-13]** (not met) it MUST be recorded which Wayland protocols each part of the edition needs, and which
+  compositors offer them. For one that only xfwl4 offers, the record MUST say what would replace it. Nobody can
+  otherwise say what a different compositor would break
+- **[3.1-14]** (met) where a desktop offers both, a setting that both sessions can carry out MUST hold in both. The
+  settings that hold in only one MUST be listed
+- **[3.1-15]** (met) the edition MUST come with an image viewer, an archive tool, a calculator, and a document viewer,
+  each from XFCE or made with GTK as XFCE is
+- **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers
+  it on this system
+- **[3.5-2]** (not checked) where nothing answers, a program that this project writes or changes MUST say which
+  interface is missing. It MUST NOT go on with a made-up value
+- **[3.5-3]** (checked in part) a part of a desktop that this project writes MUST ask for an interface and never for the
+  name of the distribution or of its init system. It then works on every system that has the interface
+- **[3.6-5]** (not met) a program MUST be able to ask which parts of the machine can compute, and how much free memory
+  each has
+- **[5-5]** (not met) a live medium MUST be able to open the disk of an installed system, encrypted or not, list its
+  generations, write its boot entries again, and copy a person's files to another disk. It MUST NOT run or trust
+  anything from that system to do so
 - **[5-6]** (not met) each of these MUST be an action that a person starts, and MUST say beforehand what it will write
-- **[6.3-3]** (checked in part) The failure model holds only while the per-user supervisor is absent from the authentication path. A per-user supervision failure MUST NOT be able to: block authentication for any user; block the administrative session required to repair it
-- **[6.5-13]** (not met) A panel, a file manager, or another part of the desktop that crashes MUST be started again, and everything else goes on. What runs inside such a part, as an extension of the panel can, ends and starts with it. The compositor is the exception: the session ends with it.
-- **[6.5-17]** (not met) where a part of the desktop ends again and again because of an extension that a person added, it MUST be started without that extension, and the person MUST be told which one it is. An extension that a person added is not updated with the system, and can stop fitting.
-- **[6.6-1]** (not met) a desktop that remembers a session, such as the windows to open again at the next login, MUST let a person see where that is kept, erase it, and turn it off
+- **[6.3-3]** (checked in part) The failure model holds only while the per-user supervisor is absent from the
+  authentication path. A per-user supervision failure MUST NOT be able to: block authentication for any user; block the
+  administrative session required to repair it
+- **[6.5-13]** (not met) A panel, a file manager, or another part of the desktop that crashes MUST be started again, and
+  everything else goes on. What runs inside such a part, as an extension of the panel can, ends and starts with it. The
+  compositor is the exception: the session ends with it.
+- **[6.5-17]** (not met) where a part of the desktop ends again and again because of an extension that a person added,
+  it MUST be started without that extension, and the person MUST be told which one it is. An extension that a person
+  added is not updated with the system, and can stop fitting.
+- **[6.6-1]** (not met) a desktop that remembers a session, such as the windows to open again at the next login, MUST
+  let a person see where that is kept, erase it, and turn it off
 - **[6.6-2]** (not met) where such a desktop could not open a program again, it MUST say which one after the login
-- **[7.1-2]** (not met) Every desktop edition MUST install both. A portal backend can arrive as another package's dependency while nothing brings the frontend. That state reports no error. KDE's own capture interface is no substitute, because it does not exist outside Plasma. Where several portal backends are installed, the edition's portal configuration MUST name the one that serves ScreenCast. Without that, capture fails and does not say why.
-- **[7.1-3]** (not met) notices that are not urgent MUST wait until it no longer fills the screen, and MUST be shown then
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[7.1-2]** (not met) Every desktop edition MUST install both. A portal backend can arrive as another package's
+  dependency while nothing brings the frontend. That state reports no error. KDE's own capture interface is no
+  substitute, because it does not exist outside Plasma. Where several portal backends are installed, the edition's
+  portal configuration MUST name the one that serves ScreenCast. Without that, capture fails and does not say why.
+- **[7.1-3]** (not met) notices that are not urgent MUST wait until it no longer fills the screen, and MUST be shown
+  then
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
 - **[9-17]** (met) the two MUST NOT be mixed, and neither is read from output meant for people
-- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
-- **[9.2-13]** (not met) A fault that is shown to a person MUST say what does not work, the cause as far as it is known, and what the person can do. It MUST NOT be only a code.
-- **[9.2-14]** (not met) one command MUST write a report that a person can attach to a request for help: the generation, the hardware, the session, the graphics driver, the text console with its font and keyboard layout, the faults, and the last lines of the logs that belong to them. What it cannot find out it MUST show as unknown
-- **[9.2-15]** (not met) it MUST NOT contain a password, a key, or the contents of a person's files. The person MUST be able to read it before it goes anywhere
-- **[9.3-1]** (not met) one command MUST describe the desktop in a form for programs, with the version of that form: the windows and workspaces, the screens and how they are arranged, the settings in force, the parts of the desktop that run, and the portals that answer
-- **[9.3-2]** (not met) it MUST read each of these where the desktop itself keeps it, and MUST NOT keep a copy. What it cannot read MUST be shown as unknown
-- **[9.3-3]** (not met) it MUST be the same command on every desktop edition. What only one desktop has MUST be marked as such
-- **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where the person can take each one back
-- **[9.3-5]** (not met) one level MUST NOT include another. The permission to act does not bring the one to watch. A program can be given both
-- **[9.3-6]** (not met) what a program asks for MUST be an action that the desktop itself offers, and MUST pass the same checks
+- **[9-21]** (checked in part) an action that changes the system MUST say beforehand what it will change, and MUST leave
+  a record. An action that cannot say it, such as "repair everything", MUST NOT be offered
+- **[9.2-13]** (not met) A fault that is shown to a person MUST say what does not work, the cause as far as it is known,
+  and what the person can do. It MUST NOT be only a code.
+- **[9.2-14]** (not met) one command MUST write a report that a person can attach to a request for help: the generation,
+  the hardware, the session, the graphics driver, the text console with its font and keyboard layout, the faults, and
+  the last lines of the logs that belong to them. What it cannot find out it MUST show as unknown
+- **[9.2-15]** (not met) it MUST NOT contain a password, a key, or the contents of a person's files. The person MUST be
+  able to read it before it goes anywhere
+- **[9.3-1]** (not met) one command MUST describe the desktop in a form for programs, with the version of that form: the
+  windows and workspaces, the screens and how they are arranged, the settings in force, the parts of the desktop that
+  run, and the portals that answer
+- **[9.3-2]** (not met) it MUST read each of these where the desktop itself keeps it, and MUST NOT keep a copy. What it
+  cannot read MUST be shown as unknown
+- **[9.3-3]** (not met) it MUST be the same command on every desktop edition. What only one desktop has MUST be marked
+  as such
+- **[9.3-4]** (not met) a permission MUST name the program that has it. All of them MUST be shown in one place, where
+  the person can take each one back
+- **[9.3-5]** (not met) one level MUST NOT include another. The permission to act does not bring the one to watch. A
+  program can be given both
+- **[9.3-6]** (not met) what a program asks for MUST be an action that the desktop itself offers, and MUST pass the same
+  checks
 - **[9.3-7]** (not met) each action MUST leave a record that the person can read: which program, what it did, and when
-- **[9.3-8]** (not met) where a program is not confined (§18.4), it can go around all this. The place that shows the permissions MUST say so
-- **[14-14]** (not met) a criterion about hardware MUST be tested on hardware of that kind. A virtual machine does not count for it
-- **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
-- **[14-17]** (not met) on a desktop edition the time from a key press or a click to the first picture that shows its effect MUST be measured in the same way: for the menu, a new terminal window, and a change of workspace
-- **[18.2-5]** (not met) the system MUST declare a default-deny position at the network interface for each posture, and MUST name what each posture opens. A machine that opens nothing declares that too. Otherwise nobody can tell a decision from an omission, and a component added later opens a port unnoticed
-- **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard, if there is one. That one can answer while the system is off
-- **[18.2-17]** (not met) the history of notices and of the clipboard MUST end after a stated time, and a person MUST be able to erase it and to turn it off
-- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the image where the license asks for that
-- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
-- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.6-1]** (met) A change to the system MUST go through a new generation (§0.8). A person starts one from the control center or from a shell. The control center is a path and not an authority. It runs without privilege and asks for what it cannot do itself (§9).
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
+- **[9.3-8]** (not met) where a program is not confined (§18.4), it can go around all this. The place that shows the
+  permissions MUST say so
+- **[14-14]** (not met) a criterion about hardware MUST be tested on hardware of that kind. A virtual machine does not
+  count for it
+- **[14-15]** (not met) the results MUST be published with the release: what was tested, on which generation and
+  machine, when, and whether it passed, failed, or was not tested. They MUST also say what these tests do not show
+- **[14-17]** (not met) on a desktop edition the time from a key press or a click to the first picture that shows its
+  effect MUST be measured in the same way: for the menu, a new terminal window, and a change of workspace
+- **[18.2-5]** (not met) the system MUST declare a default-deny position at the network interface for each posture, and
+  MUST name what each posture opens. A machine that opens nothing declares that too. Otherwise nobody can tell a
+  decision from an omission, and a component added later opens a port unnoticed
+- **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with
+  the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard,
+  if there is one. That one can answer while the system is off
+- **[18.2-17]** (not met) the history of notices and of the clipboard MUST end after a stated time, and a person MUST be
+  able to erase it and to turn it off
+- **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the
+  image where the license asks for that
+- **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version
+  it was made for, whether the program's authors were told, and what has to happen before it can be dropped
+- **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the
+  original program. The second kind is offered to its authors
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.6-1]** (met) A change to the system MUST go through a new generation (§0.8). A person starts one from the
+  control center or from a shell. The control center is a path and not an authority. It runs without privilege and asks
+  for what it cannot do itself (§9).
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless
+  a person switched that on after being told what is sent and to whom. A request for the time or for a package is not
+  such a report
 - **[18.11-2]** (not met) a program of an edition that can do this MUST be shipped with it switched off
 - **[18.11-3]** (met) the record of a crash (§26) MUST stay on the machine until a person sends it
 - **[18.11-4]** (not checked) installing, using, and updating the system MUST NOT need an account with any company
-- **[18.11-5]** (not met) the user guide (§14) MUST list every place that a machine contacts by itself, such as the time server and the package cache, with what each one learns from it
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
-- **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is not thinking of the documents written since
-- **[24.5-14]** (not met) a person MUST be able to return the desktop to the settings of the edition, all of them or one part, without losing a document. The settings that are replaced MUST be kept as a copy
-- **[24.5-15]** (not met) before a program of the desktop replaces a whole arrangement, such as the panel, the keyboard shortcuts, or the screens, the earlier one MUST be kept as a copy. It MUST be possible to bring that back from the text console, because the change can be what made the desktop unusable
-- **[24.5-16]** (not met) an arrangement of the panel MUST exist as one file that can be applied, given to somebody else, and taken back. Where it names a part that is not installed, the person MUST be told
-- **[24.5-17]** (not met) the keyboard shortcuts MUST be shown in one place, each with the program that it belongs to. A key that two of them use MUST be shown as a conflict
-- **[24.5-18]** (not met) where two programs or two toolkits keep the same setting, one place MUST be named that counts. The other is written from it, and never the reverse
-- **[24.5-19]** (not met) a person MUST be able to write out the settings of the desktop as text, and to apply that text on another machine
-- **[24.5-20]** (not met) such a file MUST hold data and no program, and applying it MUST change nothing but the panel. The format that KDE has for this is a script, which can write into any settings file, so a panel from a stranger could start a program. Such a script MUST be turned into data when it is taken in, and what is not about the panel MUST be left out and named
-- **[24.5-21]** (not met) a change between light and dark, or to another theme, MUST reach the programs of both toolkits, the frames of the windows, and the panel by one action. What cannot follow, or follows only after it is started again, MUST be named
-- **[24.5-22]** (not met) what is written out under [24.5-16] and [24.5-19] MUST NOT contain a password or a key. Where one was left out, the person MUST be told which program needs it
-- **[26.1-4]** (not met) every program that crashes MUST leave one record. The kernel starts the recorder at that moment, so no daemon has to be running
-- **[26.1-8]** (not met) Each disk that can report its own health MUST be asked by a declared schedule. A disk that expects to fail is a fault object, and a desktop edition MUST show it to the person.
+- **[18.11-5]** (not met) the user guide (§14) MUST list every place that a machine contacts by itself, such as the time
+  server and the package cache, with what each one learns from it
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[21.7-3]** (checked in part) a program that this project writes MUST NOT draw while nothing changes or while its
+  window cannot be seen, and MUST follow a person's setting for less motion
+- **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen
+  separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is
+  not thinking of the documents written since
+- **[24.5-14]** (not met) a person MUST be able to return the desktop to the settings of the edition, all of them or one
+  part, without losing a document. The settings that are replaced MUST be kept as a copy
+- **[24.5-15]** (not met) before a program of the desktop replaces a whole arrangement, such as the panel, the keyboard
+  shortcuts, or the screens, the earlier one MUST be kept as a copy. It MUST be possible to bring that back from the
+  text console, because the change can be what made the desktop unusable
+- **[24.5-16]** (not met) an arrangement of the panel MUST exist as one file that can be applied, given to somebody
+  else, and taken back. Where it names a part that is not installed, the person MUST be told
+- **[24.5-17]** (not met) the keyboard shortcuts MUST be shown in one place, each with the program that it belongs to. A
+  key that two of them use MUST be shown as a conflict
+- **[24.5-18]** (not met) where two programs or two toolkits keep the same setting, one place MUST be named that counts.
+  The other is written from it, and never the reverse
+- **[24.5-19]** (not met) a person MUST be able to write out the settings of the desktop as text, and to apply that text
+  on another machine
+- **[24.5-20]** (not met) such a file MUST hold data and no program, and applying it MUST change nothing but the panel.
+  The format that KDE has for this is a script, which can write into any settings file, so a panel from a stranger could
+  start a program. Such a script MUST be turned into data when it is taken in, and what is not about the panel MUST be
+  left out and named
+- **[24.5-21]** (not met) a change between light and dark, or to another theme, MUST reach the programs of both
+  toolkits, the frames of the windows, and the panel by one action. What cannot follow, or follows only after it is
+  started again, MUST be named
+- **[24.5-22]** (not met) what is written out under [24.5-16] and [24.5-19] MUST NOT contain a password or a key. Where
+  one was left out, the person MUST be told which program needs it
+- **[26.1-4]** (not met) every program that crashes MUST leave one record. The kernel starts the recorder at that
+  moment, so no daemon has to be running
+- **[26.1-8]** (not met) Each disk that can report its own health MUST be asked by a declared schedule. A disk that
+  expects to fail is a fault object, and a desktop edition MUST show it to the person.
 - **[27.5-6]** (not met) a build MUST NOT be able to use up the reserve
-- **[27.5-7]** (not met) the status report (§9.2) MUST show what is total, what is free for data and for metadata, how many more files fit where that is limited, the reserve and whether it is complete, what kept checkpoints hold, and what the next transaction needs. A value that the filesystem cannot give MUST be shown as unknown
-- **[27.5-8]** (not met) it MUST also name one of four states: enough; warning, when the next transaction fits and the one after it does not; no new generation, when the next one would touch the reserve; and recovery only, when the reserve is in use and nothing but a deletion or a rollback is allowed
+- **[27.5-7]** (not met) the status report (§9.2) MUST show what is total, what is free for data and for metadata, how
+  many more files fit where that is limited, the reserve and whether it is complete, what kept checkpoints hold, and
+  what the next transaction needs. A value that the filesystem cannot give MUST be shown as unknown
+- **[27.5-8]** (not met) it MUST also name one of four states: enough; warning, when the next transaction fits and the
+  one after it does not; no new generation, when the next one would touch the reserve; and recovery only, when the
+  reserve is in use and nothing but a deletion or a rollback is allowed
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### addendum.md, chapter 1: Purpose
 

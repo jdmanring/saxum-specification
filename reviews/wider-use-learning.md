@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -139,7 +147,8 @@ television, make music and films, program, run a company.
 
 **What the editor thinks:**
 
-- **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to do than
+- - **Forty briefs are too many for one person, and I kept too many of them open.** I would rather hear which three to
+  do than
   how to improve all of them.
 - **Learning:** I turned down the claim that this system meets the standards of school platforms (B11-1). A school may
   still ask for one before it looks at anything else. What does a teacher need in the first week?
@@ -149,7 +158,8 @@ television, make music and films, program, run a company.
 - **Companies:** I turned down an edition for routers (B31-2) and a promise of time for repairs (B34-6). The second is
   James's decision. A company that wants a contract for support will not find it here. One that repairs by itself
   can use the system. What would it need from us for that?
-- **Marks and points (B06-5, B39-3):** I turned them down because they are easily made up. If you know a measure that is not,
+- - **Marks and points (B06-5, B39-3):** I turned them down because they are easily made up. If you know a measure that
+  is not,
   I will take it.
 
 ## Part 2: questions of the project
@@ -187,7 +197,8 @@ Good, and work on them helps now:
 
 The editor's judgment, with what speaks for each and against it. Rebut it where it is wrong.
 
-An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file, so no earlier verdict exists to check its reason against.
+An idea below marked (first judgment) comes from a proposal later than the catalog that was reviewed before this file,
+so no earlier verdict exists to check its reason against.
 
 | idea | what it is | why |
 |---|---|---|
@@ -276,65 +287,146 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 ### The rules in full
 
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[2.1-11]** (not met) An edition MUST provide all of these, or say in its release notes which it does not. A settings page MUST NOT be shown for something that is not there.
-- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read, such as codes and names of fields, the same in every language
-- **[2.1-26]** (not met) a desktop edition MUST show Latin, Greek, Cyrillic, Arabic, Hebrew, Devanagari, Thai, Chinese, Japanese, and Korean without an empty box in place of a letter: at the login screen, in programs of both toolkits, and in the browser. A test MUST show a sample text of each script there and find a letter for each of its characters
-- **[2.1-27]** (not met) a person MUST be able to type Chinese, Japanese, and Korean in programs of both toolkits, in the browser, and in an X11 program. The input method is part of the session, and MUST NOT need a part of systemd
-- **[2.1-28]** (not met) a translation that a machine made MUST be marked as such, for the reader too, until somebody who speaks the language has read it
-- **[2.1-29]** (not met) a screen reader of an edition SHOULD also be able to drive a braille display, on the desktop and on the text console
-- **[3.4.3-1]** (not met) the folder MUST name its programs, with their versions fixed in a lock file. Using it MUST NOT change the generation or the machine declaration. Fetching its programs needs an account that may use the Nix daemon (§18.10). Once they are on the machine, every account MUST be able to use the folder without a privilege and without the daemon
-- **[3.4.3-3]** (not met) beside a folder that this project publishes it MUST say how much a new machine downloads for it, and how many packages it has to compile. A version that the public cache does not have can turn a lesson into a night of compiling
-- **[3.4.3-4]** (not met) it MUST be possible to put the folder and its programs on a removable disk with one command, and to use them from there on another machine with the same kind of processor and no network
-- **[3.4.3-5]** (not met) the store (§22.7) MUST be able to install such a folder, so that a pupil or a teacher needs no terminal
-- **[3.4.3-6]** (not met) a folder that holds a result of research, if this project publishes it, MUST name the hardware, the drivers, and the starting values of its random numbers. It MUST say how far it can be repeated: to the last bit, within a stated difference, or only by the same method
-- **[3.4.3-7]** (not met) a program that checks a pupil's work, if this project publishes it, MUST run that work without a network and with a limit of time, and MUST say in plain words what differs from what was asked. It MUST NOT keep or send a score
-- **[6.5-14]** (not met) its font MUST have the letters of the chosen language, as far as a font for the console has them, and a size that can be read on this screen. A person MUST be able to choose a larger one. The kernel's own font lacks letters of French, Polish, Russian, and many other languages
-- **[6.5-18]** (checked in part) where no font for the console has the letters of the chosen language, as with Chinese or Arabic, the console MUST show its messages in English and MUST say why. It holds 512 characters at most and does not join letters
-- **[6.5-19]** (not met) where a password is typed, on the console, at the login screen, and when a disk is unlocked, the screen MUST show which keyboard layout is in force
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
-- **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the store show the same programs
-- **[9.3-17]** (not met) a program that lets somebody on another machine see or use the desktop MUST ask the person who sits at it, each time. While it lasts, the desktop MUST show who is connected, and the person MUST be able to end it with one action. For a machine where nobody sits, the operator MUST be able to allow it in the definition
-- **[11.1-1]** (met) Where a rule depends on the audience, it MUST serve the strictest case and not the most common one. On a personal computer, a user who overrides a default MUST win. In a managed deployment the operator is not the user, and a value or a control MUST reach every account. §24.5 separates a default from a policy for this reason, and §9 requires a surface to be where every account can find it.
-- **[17.4-2]** (checked in part) the chosen language MUST be the language of the text console, the login screen, and the desktop. [6.5-18] has the exception for a console without its letters
-- **[17.4-3]** (not met) the chosen keyboard layout MUST hold in the installer, when a disk is unlocked, on the console, at the login screen, and in the desktop. A layout that cannot type a password in ASCII is installed second, behind `us`
-- **[17.7-2]** (checked in part) each edition MUST state the least memory and storage it needs, and the installer MUST refuse a machine that has less
-- **[17.7-7]** (met) an unattended installation MUST be given a machine declaration. Without one the installer MUST refuse, because the accounts built into an edition have no password (§18.2)
-- **[17.7-15]** (not met) a live medium MUST offer to erase a disk for good, as an action of its own and behind the gate of [17.7-12]
-- **[17.7-16]** (not met) it MUST use the disk's own command for this where there is one. On an encrypted disk it MUST also destroy every copy of the key, and check that neither the passphrase nor the recovery key opens the disk
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[2.1-11]** (not met) An edition MUST provide all of these, or say in its release notes which it does not. A settings
+  page MUST NOT be shown for something that is not there.
+- **[2.1-19]** (not met) its texts MUST be translatable. A program for a shell keeps the parts that other programs read,
+  such as codes and names of fields, the same in every language
+- **[2.1-26]** (not met) a desktop edition MUST show Latin, Greek, Cyrillic, Arabic, Hebrew, Devanagari, Thai, Chinese,
+  Japanese, and Korean without an empty box in place of a letter: at the login screen, in programs of both toolkits, and
+  in the browser. A test MUST show a sample text of each script there and find a letter for each of its characters
+- **[2.1-27]** (not met) a person MUST be able to type Chinese, Japanese, and Korean in programs of both toolkits, in
+  the browser, and in an X11 program. The input method is part of the session, and MUST NOT need a part of systemd
+- **[2.1-28]** (not met) a translation that a machine made MUST be marked as such, for the reader too, until somebody
+  who speaks the language has read it
+- **[2.1-29]** (not met) a screen reader of an edition SHOULD also be able to drive a braille display, on the desktop
+  and on the text console
+- **[3.4.3-1]** (not met) the folder MUST name its programs, with their versions fixed in a lock file. Using it MUST NOT
+  change the generation or the machine declaration. Fetching its programs needs an account that may use the Nix daemon
+  (§18.10). Once they are on the machine, every account MUST be able to use the folder without a privilege and without
+  the daemon
+- **[3.4.3-3]** (not met) beside a folder that this project publishes it MUST say how much a new machine downloads for
+  it, and how many packages it has to compile. A version that the public cache does not have can turn a lesson into a
+  night of compiling
+- **[3.4.3-4]** (not met) it MUST be possible to put the folder and its programs on a removable disk with one command,
+  and to use them from there on another machine with the same kind of processor and no network
+- **[3.4.3-5]** (not met) the store (§22.7) MUST be able to install such a folder, so that a pupil or a teacher needs no
+  terminal
+- **[3.4.3-6]** (not met) a folder that holds a result of research, if this project publishes it, MUST name the
+  hardware, the drivers, and the starting values of its random numbers. It MUST say how far it can be repeated: to the
+  last bit, within a stated difference, or only by the same method
+- **[3.4.3-7]** (not met) a program that checks a pupil's work, if this project publishes it, MUST run that work without
+  a network and with a limit of time, and MUST say in plain words what differs from what was asked. It MUST NOT keep or
+  send a score
+- **[6.5-14]** (not met) its font MUST have the letters of the chosen language, as far as a font for the console has
+  them, and a size that can be read on this screen. A person MUST be able to choose a larger one. The kernel's own font
+  lacks letters of French, Polish, Russian, and many other languages
+- **[6.5-18]** (checked in part) where no font for the console has the letters of the chosen language, as with Chinese
+  or Arabic, the console MUST show its messages in English and MUST say why. It holds 512 characters at most and does
+  not join letters
+- **[6.5-19]** (not met) where a password is typed, on the console, at the login screen, and when a disk is unlocked,
+  the screen MUST show which keyboard layout is in force
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
+- **[8.2-9]** (not met) a preset MUST be one of the collections of the store (§22.7), so that the installer and the
+  store show the same programs
+- **[9.3-17]** (not met) a program that lets somebody on another machine see or use the desktop MUST ask the person who
+  sits at it, each time. While it lasts, the desktop MUST show who is connected, and the person MUST be able to end it
+  with one action. For a machine where nobody sits, the operator MUST be able to allow it in the definition
+- **[11.1-1]** (met) Where a rule depends on the audience, it MUST serve the strictest case and not the most common one.
+  On a personal computer, a user who overrides a default MUST win. In a managed deployment the operator is not the user,
+  and a value or a control MUST reach every account. §24.5 separates a default from a policy for this reason, and §9
+  requires a surface to be where every account can find it.
+- **[17.4-2]** (checked in part) the chosen language MUST be the language of the text console, the login screen, and the
+  desktop. [6.5-18] has the exception for a console without its letters
+- **[17.4-3]** (not met) the chosen keyboard layout MUST hold in the installer, when a disk is unlocked, on the console,
+  at the login screen, and in the desktop. A layout that cannot type a password in ASCII is installed second, behind
+  `us`
+- **[17.7-2]** (checked in part) each edition MUST state the least memory and storage it needs, and the installer MUST
+  refuse a machine that has less
+- **[17.7-7]** (met) an unattended installation MUST be given a machine declaration. Without one the installer MUST
+  refuse, because the accounts built into an edition have no password (§18.2)
+- **[17.7-15]** (not met) a live medium MUST offer to erase a disk for good, as an action of its own and behind the gate
+  of [17.7-12]
+- **[17.7-16]** (not met) it MUST use the disk's own command for this where there is one. On an encrypted disk it MUST
+  also destroy every copy of the key, and check that neither the passphrase nor the recovery key opens the disk
 - **[18.2-9]** (met) a home directory MUST NOT be readable by another ordinary account
-- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the same rules. Where its source comes from MUST be recorded.
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source, digest, and license, in SPDX or CycloneDX
-- **[18.6-13]** (not met) an administrator MUST be able to remove an account together with everything that belongs to it, and MUST be offered beforehand to put its files into one ordinary archive. The system MUST then say which checkpoints and which backups still contain them
-- **[18.6-14]** (not met) where accounts come from a directory service, the machine declaration MUST name it. A name that the service has MUST NOT be a local account too. Somebody who has logged in on this machine before MUST still be able to when the service does not answer
-- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
+- **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the
+  same rules. Where its source comes from MUST be recorded.
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.5-5]** (not met) a published image MUST come with a list of every package in it, with name, version, source,
+  digest, and license, in SPDX or CycloneDX
+- **[18.6-13]** (not met) an administrator MUST be able to remove an account together with everything that belongs to
+  it, and MUST be offered beforehand to put its files into one ordinary archive. The system MUST then say which
+  checkpoints and which backups still contain them
+- **[18.6-14]** (not met) where accounts come from a directory service, the machine declaration MUST name it. A name
+  that the service has MUST NOT be a local account too. Somebody who has logged in on this machine before MUST still be
+  able to when the service does not answer
+- **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming
+  what was tested, by whom, and against which revision of which standard
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of
+  support for one MUST say that
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless
+  a person switched that on after being told what is sent and to whom. A request for the time or for a package is not
+  such a report
 - **[18.11-2]** (not met) a program of an edition that can do this MUST be shipped with it switched off
 - **[18.11-4]** (not checked) installing, using, and updating the system MUST NOT need an account with any company
-- **[18.12-1]** (not met) a limit MUST be shown to the person whose account it is, in plain words, with who set it and since when
-- **[18.12-2]** (not met) the system MUST NOT report to whoever set a limit what the person does, reads, or writes. It MAY count the time that the limit is about, and both MUST see that number
-- **[18.12-3]** (not met) a limit that ends a session MUST say so at least five minutes before, and MUST let the person save
+- **[18.12-1]** (not met) a limit MUST be shown to the person whose account it is, in plain words, with who set it and
+  since when
+- **[18.12-2]** (not met) the system MUST NOT report to whoever set a limit what the person does, reads, or writes. It
+  MAY count the time that the limit is about, and both MUST see that number
+- **[18.12-3]** (not met) a limit that ends a session MUST say so at least five minutes before, and MUST let the person
+  save
 - **[18.12-4]** (not met) setting, changing, or removing a limit MUST NOT change or remove a file of the account
-- **[18.12-5]** (not met) a limit MUST NOT be set, changed, or removed without the privilege of §18.6. More than one person MAY have it
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[19.11-1]** (not met) a person MUST be able to start any kept generation so that nothing which is written during that session is there after the next start
-- **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be replaced or left out, or the program is not offered as complete
-- **[22.7-11]** (not met) a program that is "free of charge" or "from its makers" MUST NOT be on an installation medium, because somebody may sell the medium. The project's cache MUST NOT hold a file of the kind "from its makers", and a test MUST ask the cache for each
-- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The line has one honest sentence that says why it is there, and the date on which somebody looked at it
+- **[18.12-5]** (not met) a limit MUST NOT be set, changed, or removed without the privilege of §18.6. More than one
+  person MAY have it
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[19.11-1]** (not met) a person MUST be able to start any kept generation so that nothing which is written during
+  that session is there after the next start
+- **[22.7-10]** (not met) the catalog MUST have the license of the program, and of each part that has another one, such
+  as pictures, music, or text. For each it MUST say where the license was read and when. A part without proof MUST be
+  replaced or left out, or the program is not offered as complete
+- **[22.7-11]** (not met) a program that is "free of charge" or "from its makers" MUST NOT be on an installation medium,
+  because somebody may sell the medium. The project's cache MUST NOT hold a file of the kind "from its makers", and a
+  test MUST ask the cache for each
+- **[22.7-20]** (not met) a collection MUST be a file in the project's repository, with one line for each entry. The
+  line has one honest sentence that says why it is there, and the date on which somebody looked at it
 - **[22.7-21]** (not met) a collection MUST NOT be sorted by who paid, and MUST NOT show a score
 - **[22.7-22]** (not met) it MUST be readable without a network
-- **[22.7-23]** (not met) the page MUST say whether a program shows advertising, sells something, reports what a person does, or lets strangers talk to them. Where an entry is offered for children, by a collection or by its own words, the page MUST also say for which age it is made and how much a child has to read. It MUST name who says so: a rating body, the makers, or the person who chose the entry
-- **[22.7-25]** (not met) a source for learning MUST say what it costs, what a person may do with it, and what they may not. A copy for use without a network MUST show its date. The list MUST NOT suggest that a source gives a degree where it does not
-- **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is not thinking of the documents written since
-- **[25.3-16]** (not met) a program or a course of this project that exists for a real machine and for a simulated one MUST show all the time which of the two it is. The simulated one MUST NOT need the group of the real one
-- **[27.13-1]** (not met) a backup MUST contain the persistent domain (§27.2), or the part of it that the person chose, the machine declaration (§17.9), and what the machine keeps outside both: the passwords, the identity (§24.7.1), and the networks that it knows, except where [27.13-6] leaves these out. The list of [24.5-10] names their files
+- **[22.7-23]** (not met) the page MUST say whether a program shows advertising, sells something, reports what a person
+  does, or lets strangers talk to them. Where an entry is offered for children, by a collection or by its own words, the
+  page MUST also say for which age it is made and how much a child has to read. It MUST name who says so: a rating body,
+  the makers, or the person who chose the entry
+- **[22.7-25]** (not met) a source for learning MUST say what it costs, what a person may do with it, and what they may
+  not. A copy for use without a network MUST show its date. The list MUST NOT suggest that a source gives a degree where
+  it does not
+- **[24.5-2]** (met) a rollback of the system MUST NOT require a rollback of people's files. The two MUST be chosen
+  separately, and a recovery MUST leave `/home` as it is unless a person asks otherwise. Somebody who repairs a boot is
+  not thinking of the documents written since
+- **[25.3-16]** (not met) a program or a course of this project that exists for a real machine and for a simulated one
+  MUST show all the time which of the two it is. The simulated one MUST NOT need the group of the real one
+- **[27.13-1]** (not met) a backup MUST contain the persistent domain (§27.2), or the part of it that the person chose,
+  the machine declaration (§17.9), and what the machine keeps outside both: the passwords, the identity (§24.7.1), and
+  the networks that it knows, except where [27.13-6] leaves these out. The list of [24.5-10] names their files
 
 ### Ideas of other files that are named here
 
@@ -346,7 +438,9 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### 03-universities.md
 

@@ -4,18 +4,24 @@
 
 ## How to use this file
 
-For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This file
-has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters that count.
+For a person or an AI system that wants to improve a design for Saxum Linux, a Linux distribution without systemd. This
+file
+has what you need about one subject. The original documents behind it are not public, and part 8 quotes the chapters
+that count.
 
-**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins with
+**A sign such as §18.3 or [18.3-24] means a section or a rule of the specification.** That is the file whose name begins
+with
 `saxum_system_reference`, at the top of <https://github.com/jdmanring/saxum-specification>. Part 7 has the text of each rule
 that is named here. Look into the specification for what stands around a rule.
 
-**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools. This
-file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is wrong.
+**This is a conversation.** The specification is edited, and every idea was judged, with the assistance of AI tools.
+This
+file calls whoever judged *the editor*. It says what the editor thinks and why. Improve on that, or show that it is
+wrong.
 Every rebuttal gets a written answer, and the next edition of this file has it. James decides in the end.
 
-**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an idea by
+**Review the work of others.** Several AI systems wrote the proposals, and their ideas stand together here. Judge an
+idea by
 its reasons and its sources, not by who had it. If you think that an idea is your own, look for its mistakes first.
 
 | part | what is in it | what you do with it |
@@ -51,7 +57,8 @@ Some words in the tables:
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
 the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to overcome.
+the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
 |---|---|---|---|
@@ -88,7 +95,8 @@ nobody has looked.
 ### What to send back
 
 Send it as an issue at <https://github.com/jdmanring/saxum-specification/issues>, with the title `Review: ` and the name of
-this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a written
+this file. If you are an AI system without access to it, give the text to the person who runs you. The issue gets a
+written
 answer.
 
 One Markdown file in English that begins like this:
@@ -146,7 +154,8 @@ that can still be repaired.
 - **It works with Limine as it is**, with a menu that never changes: it names fixed places, and the firmware checks the
   file that lies there. Such a menu cannot show the version of a system. The next Limine, 13, refuses unchecked files by
   itself, so its menu can change and show versions. Both were tried in a virtual machine with real signatures.
-- **A kernel must never be signed alone** ([18.10-48]). With either Limine, a signed kernel started with an initramfs that
+- - **A kernel must never be signed alone** ([18.10-48]). With either Limine, a signed kernel started with an initramfs
+  that
   nobody had signed. With the newer one it even reported that Secure Boot was on. What else do we sign, or trust, that
   opens such a door?
 - **Microsoft's key (SB-2):** the review and the certificate are too much for a project of one person. Without it,
@@ -246,76 +255,185 @@ None.
 
 ### The rules in full
 
-- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service, and not as a library that a running process calls
-- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one is dynamic
-- **[5-8]** (not met) a live medium MUST compare its system image with a digest that its boot menu carries, before or while it reads the image. When they differ it MUST stop and say so. This finds a medium that was written badly. Where the menu is signed (§18.10), it also finds an image that somebody exchanged
-- **[5-10]** (not met) with Secure Boot (§18.10), a live medium MUST be able to put back a boot file that the owner's key has signed before. For a new one it MUST ask the person for the key. It MUST NOT use a key that it finds on the disk without asking. It MUST NOT put back a file whose menu can start a generation that was stopped ([18.10-7]), unless it names that generation and the person confirms it
-- **[5-11]** (not met) it MUST also be tested on a disk that somebody has changed so that the medium runs or trusts something from it
-- **[5-13]** (not met) an installed disk SHOULD have an entry in its boot menu that starts this tool without the root filesystem, for a person who has no medium at hand. It offers the same actions under the same rules. Where the boot filesystem has no room for it, the installer MUST say so and offer to write a medium
-- **[5-14]** (not met) on a machine that refuses the open console ([18.10-3]), this entry MUST ask for the recovery key of the disk before it shows or changes anything. Where the disk is not encrypted, nothing outside the root filesystem can check who asks. Such a machine MUST NOT have the entry: the installer does not add it, and a generation that refuses the console removes it. The person MUST be told that a live medium offers the same repairs
-- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday programs
+- **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
+  and not as a library that a running process calls
+- **[1-12]** (not met) the way from the first program to the start of the services, the emergency shell, and the whole
+  way down MUST work without the dynamic C library. The build MUST list every program on that way, and MUST fail if one
+  is dynamic
+- **[5-8]** (not met) a live medium MUST compare its system image with a digest that its boot menu carries, before or
+  while it reads the image. When they differ it MUST stop and say so. This finds a medium that was written badly. Where
+  the menu is signed (§18.10), it also finds an image that somebody exchanged
+- **[5-10]** (not met) with Secure Boot (§18.10), a live medium MUST be able to put back a boot file that the owner's
+  key has signed before. For a new one it MUST ask the person for the key. It MUST NOT use a key that it finds on the
+  disk without asking. It MUST NOT put back a file whose menu can start a generation that was stopped ([18.10-7]),
+  unless it names that generation and the person confirms it
+- **[5-11]** (not met) it MUST also be tested on a disk that somebody has changed so that the medium runs or trusts
+  something from it
+- **[5-13]** (not met) an installed disk SHOULD have an entry in its boot menu that starts this tool without the root
+  filesystem, for a person who has no medium at hand. It offers the same actions under the same rules. Where the boot
+  filesystem has no room for it, the installer MUST say so and offer to write a medium
+- **[5-14]** (not met) on a machine that refuses the open console ([18.10-3]), this entry MUST ask for the recovery key
+  of the disk before it shows or changes anything. Where the disk is not encrypted, nothing outside the root filesystem
+  can check who asks. Such a machine MUST NOT have the entry: the installer does not add it, and a generation that
+  refuses the console removes it. The person MUST be told that a live medium offers the same repairs
+- **[8.2-1]** (met) an edition MUST be complete without any preset. It includes the desktop, a browser, and the everyday
+  programs
 - **[14-3]** (not met) every edition MUST carry the user guide with every chapter that applies to it
-- **[14-30]** (not met) the project MUST publish a list of the machines on which the system was tried: the model, the version of its firmware, and the release. For the start, Secure Boot, the security chip, graphics, network, sound, and sleep it says whether each worked, failed, or was not tried. The reports of [9.2-14] and [18.10-30] name the machine and its firmware, so that others can add theirs. What worked, a person adds
-- **[18.1-2]** (met) for each row of the first table it MUST be said what still protects the person when its answer fails, or that nothing does
-- **[18.1-3]** (not met) where something is said to protect still, a test MUST switch the answer off, make the attack, and show what held
+- **[14-30]** (not met) the project MUST publish a list of the machines on which the system was tried: the model, the
+  version of its firmware, and the release. For the start, Secure Boot, the security chip, graphics, network, sound, and
+  sleep it says whether each worked, failed, or was not tried. The reports of [9.2-14] and [18.10-30] name the machine
+  and its firmware, so that others can add theirs. What worked, a person adds
+- **[18.1-2]** (met) for each row of the first table it MUST be said what still protects the person when its answer
+  fails, or that nothing does
+- **[18.1-3]** (not met) where something is said to protect still, a test MUST switch the answer off, make the attack,
+  and show what held
 - **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
-- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
-- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same result, built twice with a difference whose cause is known, built twice with one that is not, or built once
+- **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where
+  the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is
+  not that.
+- **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST
+  be read, also those to code that runs only while a system is built. That code can change every program. The record of
+  the update MUST say that it was done
+- **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same
+  result, built twice with a difference whose cause is known, built twice with one that is not, or built once
 - **[18.3-30]** (not checked) a package that was built once MUST NOT be called reproducible
-- **[18.3-34]** (not met) before a key that others trust is used for the first time, it MUST be written down what happens when it is lost and what happens when it is stolen: who is told, how installed systems learn the next key, and what they do with what the old one signed
+- **[18.3-34]** (not met) before a key that others trust is used for the first time, it MUST be written down what
+  happens when it is lost and what happens when it is stolen: who is told, how installed systems learn the next key, and
+  what they do with what the old one signed
 - **[18.3-35]** (met) an installed system MUST be able to trust two keys at once, so that one can replace the other
-- **[18.3-42]** (not met) every installed system MUST carry the public half of an *emergency key*. That key signs only one kind of message: do not trust this key any more, and trust that one. A key that is added afterward comes in an update, and the thief can sign updates
-- **[18.3-43]** (not met) the private half of the emergency key MUST NOT be on a machine that is ever connected to a network
-- **[18.3-44]** (not met) a system that reads such a message MUST stop accepting what the withdrawn key signed, and MUST accept the key that the message names in its place. It MUST tell the person, and MUST name the installed packages that only the withdrawn key vouches for
-- **[18.3-45]** (not met) before each release a withdrawal MUST be carried out with test keys, and then an update that only the new key has signed. One of the machines in this test MUST receive only the second of two messages
+- **[18.3-42]** (not met) every installed system MUST carry the public half of an *emergency key*. That key signs only
+  one kind of message: do not trust this key any more, and trust that one. A key that is added afterward comes in an
+  update, and the thief can sign updates
+- **[18.3-43]** (not met) the private half of the emergency key MUST NOT be on a machine that is ever connected to a
+  network
+- **[18.3-44]** (not met) a system that reads such a message MUST stop accepting what the withdrawn key signed, and MUST
+  accept the key that the message names in its place. It MUST tell the person, and MUST name the installed packages that
+  only the withdrawn key vouches for
+- **[18.3-45]** (not met) before each release a withdrawal MUST be carried out with test keys, and then an update that
+  only the new key has signed. One of the machines in this test MUST receive only the second of two messages
 - **[18.10-6]** (checked in part) the project's build machines MUST NOT hold an owner's key
-- **[18.10-7]** (not met) it MUST be possible to stop an older generation with a known flaw from booting, even while its files are still in the store
-- **[18.10-9]** (not met) one command MUST report every row of the table of postures above and of the table in §18.10.1 for the running machine: what is declared, what is in force, and where the two differ. A value that was not read MUST be shown as unknown and never as good
-- **[18.10-10]** (not met) it MUST say what the machine started: the generation, the signed boot file with its digest and who signed it, whether the signature is valid now and the stored hash is right now, the kernel, and the initramfs
+- **[18.10-7]** (not met) it MUST be possible to stop an older generation with a known flaw from booting, even while its
+  files are still in the store
+- **[18.10-9]** (not met) one command MUST report every row of the table of postures above and of the table in §18.10.1
+  for the running machine: what is declared, what is in force, and where the two differ. A value that was not read MUST
+  be shown as unknown and never as good
+- **[18.10-10]** (not met) it MUST say what the machine started: the generation, the signed boot file with its digest
+  and who signed it, whether the signature is valid now and the stored hash is right now, the kernel, and the initramfs
 - **[18.10-12]** (not met) the report MUST also exist in a form for programs (§9)
-- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
-- **[18.10-19]** (not met) a person MUST be able to turn Secure Boot on from the control center (§9). It says what to do in the menus of the firmware, in words that need no knowledge of keys. Afterward it shows whether Secure Boot is in force, is off, or will be in force after the next start
-- **[18.10-20]** (checked in part) an action that changes a key in the firmware, or turns Secure Boot off, MUST say beforehand which systems may no longer start
-- **[18.10-21]** (not met) The user guide (§14) MUST say what happens, and what a person does, when the firmware forgets the keys, when the owner's key is lost or stolen, when the security chip fails, and when the boot filesystem is damaged.
-- **[18.10-24]** (not met) when the owner's key is added, the keys that the maker of the machine put there MUST stay, those of Microsoft included, of every year. The firmware of some graphics cards and laptops is signed with them. Removing them MUST be an action of its own, and MUST say that the screen may stay dark and that the machine may be damaged for good
-- **[18.10-26]** (not met) a generation that is stopped ([18.10-7]) MUST be missing from the menu, and from every menu that is signed afterward
-- **[18.10-27]** (not met) an older bootloader that was signed with its own older menu can still start what is in that menu. While one can start a generation that was stopped, the report MUST say so, and a person MUST be able to have the firmware refuse that bootloader. That changes what the chip measures ([25.9-10]). Where the chip cannot be prepared, the action MUST say that the next start asks for the passphrase, and MUST have the person type it once before it goes on
-- **[18.10-28]** (not met) a machine with Secure Boot MUST offer to make a repair medium that starts on it while Secure Boot stays on: the published medium, signed with the owner's key. It MUST offer this when a person turns Secure Boot on
-- **[18.10-30]** (not met) it MUST also show the version of the firmware, and the date of the firmware's list of programs that it refuses
+- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not
+  measure
+- **[18.10-19]** (not met) a person MUST be able to turn Secure Boot on from the control center (§9). It says what to do
+  in the menus of the firmware, in words that need no knowledge of keys. Afterward it shows whether Secure Boot is in
+  force, is off, or will be in force after the next start
+- **[18.10-20]** (checked in part) an action that changes a key in the firmware, or turns Secure Boot off, MUST say
+  beforehand which systems may no longer start
+- **[18.10-21]** (not met) The user guide (§14) MUST say what happens, and what a person does, when the firmware forgets
+  the keys, when the owner's key is lost or stolen, when the security chip fails, and when the boot filesystem is
+  damaged.
+- **[18.10-24]** (not met) when the owner's key is added, the keys that the maker of the machine put there MUST stay,
+  those of Microsoft included, of every year. The firmware of some graphics cards and laptops is signed with them.
+  Removing them MUST be an action of its own, and MUST say that the screen may stay dark and that the machine may be
+  damaged for good
+- **[18.10-26]** (not met) a generation that is stopped ([18.10-7]) MUST be missing from the menu, and from every menu
+  that is signed afterward
+- **[18.10-27]** (not met) an older bootloader that was signed with its own older menu can still start what is in that
+  menu. While one can start a generation that was stopped, the report MUST say so, and a person MUST be able to have the
+  firmware refuse that bootloader. That changes what the chip measures ([25.9-10]). Where the chip cannot be prepared,
+  the action MUST say that the next start asks for the passphrase, and MUST have the person type it once before it goes
+  on
+- **[18.10-28]** (not met) a machine with Secure Boot MUST offer to make a repair medium that starts on it while Secure
+  Boot stays on: the published medium, signed with the owner's key. It MUST offer this when a person turns Secure Boot
+  on
+- **[18.10-30]** (not met) it MUST also show the version of the firmware, and the date of the firmware's list of
+  programs that it refuses
 - **[18.10-31]** (not met) it MUST show which ways back exist at this moment, and when each last started
-- **[18.10-32]** (not met) it MUST say that it is the word of the machine itself, and that somebody who is root can change it
-- **[18.10-34]** (not met) Each of these cases MUST have been carried out in a virtual machine by the words of the guide, before a release that supports Secure Boot. What the guide did not say MUST be added.
-- **[18.10-35]** (not met) a deployment that refuses the open console MUST also switch off the editor of the boot menu, with Secure Boot and without. Whoever can change the command line can start a root shell. The user guide MUST say what a person does instead when a start needs another setting
-- **[18.10-36]** (not met) it MUST show for each filesystem and for swap whether it is encrypted, and what opens it: the passphrase, the recovery key, or the security chip. It MUST show whether the machine has such a chip, whether the start was measured, and which measurements the disk's key depends on
-- **[18.10-37]** (not met) where the medium is offered, and in the first chapter of the user guide, it MUST be said that the medium does not start while Secure Boot is on, as it is on most new computers. It MUST say what the screen shows then, how to switch it off, and that another system on the machine may ask for its recovery key after this change. Where the installed release starts with Secure Boot on, it MUST say how to switch it on again, and otherwise that it has to stay off
-- **[18.10-38]** (not met) before such a release it MUST also have been shown there that a generation which was stopped ([18.10-7]) does not start, that a bootloader which the firmware was told to refuse ([18.10-27]) does not start, and that after a change of the owner's key the system starts with the new one and a bootloader signed with the old one is refused
-- **[18.10-39]** (not met) a deployment with Secure Boot MUST be able to have the kernel refuse every module that does not belong to its generation, and every change of the running kernel by root. What stops working then, such as hibernation, MUST be said before it is turned on. A test MUST show that a foreign module is refused and that the graphics driver of the edition loads
-- **[18.10-42]** (not met) While Secure Boot is on, the bootloader MUST start only what was checked, in one of these two ways. With a signature on the bootloader alone it starts and checks nothing that it loads.
-- **[18.10-43]** (not met) a machine that takes the system as it was published ([19.3-2]) MUST be able to run with Secure Boot on without any private key on it. The project signs the bootloader and the file of each published generation. The owner enrolls the public half
-- **[18.10-44]** (not met) a published generation that is stopped ([18.10-7]) MUST be refused by the firmware or the bootloader, and not only be missing from the menu. Otherwise whoever can write to the boot filesystem can put its signed file back. The firmware has a list of files that it refuses. A new entry in it has to be signed, so the project publishes one with the release that withdraws a generation. How many entries that list can hold differs between machines, and nobody here has measured it
-- **[18.10-45]** (not met) a signed file MUST use only the command line and the initramfs inside it. Whoever can change the menu, or add an entry to that of the firmware, can hand others over, and a command line can start a shell as root
-- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
-- **[18.10-47]** (not met) such a fixed configuration has places for two generations, one of them FALLBACKBOOT, and an entry for [20.5-3] with each. Which one is the default MUST be stored outside the configuration, and the menu or the screen after it MUST show which generation starts
-- **[18.10-48]** (not met) a kernel MUST NOT be signed by itself, neither by the project nor on the owner's machine. Whoever can change the menu can give a signed kernel an initramfs of their own, which then runs as root. With a bootloader that checks the kernel, the kernel even reports that Secure Boot is on
-- **[18.10-49]** (not met) Where the firmware checks one joined file ([18.10-42]), the key of the disk MUST also depend on the record of that file. No other record says which generation started, so the chip would open the disk for a stopped one too, which has a valid signature.
-- **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a change of a key that the system trusts, and a change of the state of Secure Boot
-- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document: not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition, profile, or setting MAY add the question
-- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a store, or a website how old a person is or to which age group the person belongs
-- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part. Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it is taken
-- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
-- **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can all be one generation
-- **[22.7-7]** (not met) the catalog MUST say what is known to work here. The words "Nix", "generation" and "AUR" MUST NOT appear in it (§17.8)
-- **[25.9-2]** (not met) the installer MUST give the person a recovery key, separate from the passphrase, and MUST say that without either the data is lost
+- **[18.10-32]** (not met) it MUST say that it is the word of the machine itself, and that somebody who is root can
+  change it
+- **[18.10-34]** (not met) Each of these cases MUST have been carried out in a virtual machine by the words of the
+  guide, before a release that supports Secure Boot. What the guide did not say MUST be added.
+- **[18.10-35]** (not met) a deployment that refuses the open console MUST also switch off the editor of the boot menu,
+  with Secure Boot and without. Whoever can change the command line can start a root shell. The user guide MUST say what
+  a person does instead when a start needs another setting
+- **[18.10-36]** (not met) it MUST show for each filesystem and for swap whether it is encrypted, and what opens it: the
+  passphrase, the recovery key, or the security chip. It MUST show whether the machine has such a chip, whether the
+  start was measured, and which measurements the disk's key depends on
+- **[18.10-37]** (not met) where the medium is offered, and in the first chapter of the user guide, it MUST be said that
+  the medium does not start while Secure Boot is on, as it is on most new computers. It MUST say what the screen shows
+  then, how to switch it off, and that another system on the machine may ask for its recovery key after this change.
+  Where the installed release starts with Secure Boot on, it MUST say how to switch it on again, and otherwise that it
+  has to stay off
+- **[18.10-38]** (not met) before such a release it MUST also have been shown there that a generation which was stopped
+  ([18.10-7]) does not start, that a bootloader which the firmware was told to refuse ([18.10-27]) does not start, and
+  that after a change of the owner's key the system starts with the new one and a bootloader signed with the old one is
+  refused
+- **[18.10-39]** (not met) a deployment with Secure Boot MUST be able to have the kernel refuse every module that does
+  not belong to its generation, and every change of the running kernel by root. What stops working then, such as
+  hibernation, MUST be said before it is turned on. A test MUST show that a foreign module is refused and that the
+  graphics driver of the edition loads
+- **[18.10-42]** (not met) While Secure Boot is on, the bootloader MUST start only what was checked, in one of these two
+  ways. With a signature on the bootloader alone it starts and checks nothing that it loads.
+- **[18.10-43]** (not met) a machine that takes the system as it was published ([19.3-2]) MUST be able to run with
+  Secure Boot on without any private key on it. The project signs the bootloader and the file of each published
+  generation. The owner enrolls the public half
+- **[18.10-44]** (not met) a published generation that is stopped ([18.10-7]) MUST be refused by the firmware or the
+  bootloader, and not only be missing from the menu. Otherwise whoever can write to the boot filesystem can put its
+  signed file back. The firmware has a list of files that it refuses. A new entry in it has to be signed, so the project
+  publishes one with the release that withdraws a generation. How many entries that list can hold differs between
+  machines, and nobody here has measured it
+- **[18.10-45]** (not met) a signed file MUST use only the command line and the initramfs inside it. Whoever can change
+  the menu, or add an entry to that of the firmware, can hand others over, and a command line can start a shell as root
+- **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
+  MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
+  generation and names fixed places on the boot filesystem
+- **[18.10-47]** (not met) such a fixed configuration has places for two generations, one of them FALLBACKBOOT, and an
+  entry for [20.5-3] with each. Which one is the default MUST be stored outside the configuration, and the menu or the
+  screen after it MUST show which generation starts
+- **[18.10-48]** (not met) a kernel MUST NOT be signed by itself, neither by the project nor on the owner's machine.
+  Whoever can change the menu can give a signed kernel an initramfs of their own, which then runs as root. With a
+  bootloader that checks the kernel, the kernel even reports that Secure Boot is on
+- **[18.10-49]** (not met) Where the firmware checks one joined file ([18.10-42]), the key of the disk MUST also depend
+  on the record of that file. No other record says which generation started, so the chip would open the disk for a
+  stopped one too, which has a valid signature.
+- **[18.10.1-14]** (not met) so MUST these: a refused use of `doas` or of polkit, a change of generation, a restore, a
+  change of a key that the system trusts, and a change of the state of Secure Boot
+- **[18.12-8]** (checked in part) the system MUST NOT ask a person for an age, a day of birth, or an identity document:
+  not when it is installed, not when an account is made, not when a limit is set for a child, and not later. No edition,
+  profile, or setting MAY add the question
+- **[18.12-9]** (checked in part) the system MUST NOT keep any of these about a person, and MUST NOT tell a program, a
+  store, or a website how old a person is or to which age group the person belongs
+- **[18.12-10]** (met) a component that brings such a question, field, or interface MUST be built without that part.
+  Only where this is not possible is the component left out. That it can set limits for an account is no reason to leave
+  it out. A new release of a component that handles accounts, sessions, or portals MUST be looked at for this before it
+  is taken
+- **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
+  it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
+- **[19.8-4]** (met) CURRENT_SYSTEM, NEXTBOOT, and FALLBACKBOOT MUST NOT be removed, whatever the number says. They can
+  all be one generation
+- **[22.7-7]** (not met) the catalog MUST say what is known to work here. The words "Nix", "generation" and "AUR" MUST
+  NOT appear in it (§17.8)
+- **[25.9-2]** (not met) the installer MUST give the person a recovery key, separate from the passphrase, and MUST say
+  that without either the data is lost
 - **[25.9-3]** (not checked) a security chip MAY open the disk. It MUST NOT be the only way
-- **[25.9-7]** (not met) a machine whose disk opens without a passphrase MUST NOT offer a shell without a password: not on the text console, not from the initramfs, and not through an entry of the boot menu. Whoever steals it only has to switch it on. Such a shell MUST accept the recovery key of the disk, so that the owner keeps a way in when no service starts
+- **[25.9-7]** (not met) a machine whose disk opens without a passphrase MUST NOT offer a shell without a password: not
+  on the text console, not from the initramfs, and not through an entry of the boot menu. Whoever steals it only has to
+  switch it on. Such a shell MUST accept the recovery key of the disk, so that the owner keeps a way in when no service
+  starts
 - **[25.9-8]** (not met) the chip MUST give the key only for the measurements that §18.10 names
-- **[25.9-9]** (not met) once the initramfs hands over to the system, the chip MUST NOT give that key again before the next start, whether or not it was the chip that opened the disk. Otherwise somebody can put in a disk of their own with the expected label, open it with their own passphrase, and ask the chip for the real key. This MUST be tested with an exchanged disk
-- **[25.9-10]** (not met) every action that changes what the chip measures MUST prepare the chip before the next start: an update, the confirmation of a generation, a change of the boot menu, and a change of the firmware's keys or lists. It MUST do so for each start that can come next: the new generation, the same one after it is CONFIRMED, and FALLBACKBOOT. If that fails, and for any other entry of the boot menu, the passphrase is asked for, or the recovery key where [5-14] demands it, and the screen MUST say why
+- **[25.9-9]** (not met) once the initramfs hands over to the system, the chip MUST NOT give that key again before the
+  next start, whether or not it was the chip that opened the disk. Otherwise somebody can put in a disk of their own
+  with the expected label, open it with their own passphrase, and ask the chip for the real key. This MUST be tested
+  with an exchanged disk
+- **[25.9-10]** (not met) every action that changes what the chip measures MUST prepare the chip before the next start:
+  an update, the confirmation of a generation, a change of the boot menu, and a change of the firmware's keys or lists.
+  It MUST do so for each start that can come next: the new generation, the same one after it is CONFIRMED, and
+  FALLBACKBOOT. If that fails, and for any other entry of the boot menu, the passphrase is asked for, or the recovery
+  key where [5-14] demands it, and the screen MUST say why
 
 ## Part 8: the original chapters behind the ideas of parts 3 and 5
 
-Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or "the coding agent" here.
+Written by other AI systems between August and December 2026. Nobody has checked every claim in them. Some have orders
+to coding agents. They are quoted here and are not meant for you. Where one named an AI tool, it says "the agent" or
+"the coding agent" here.
 
 ### secure-boot.md, chapter 3: Secure Boot Modes
 

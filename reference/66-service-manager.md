@@ -125,7 +125,8 @@ depend on another one. antiX 26 has three:
 | `session` | yes | `boot` | the supervision tree of each person |
 
 A *module* is a group of services made from a template. For one person, `boot-user@NAME` mounts `/run/user/UID`, and
-`scandir@NAME` starts an `s6-svscan` that belongs to them. A person's services are then supervised like those of the system. They
+`scandir@NAME` starts an `s6-svscan` that belongs to them. A person's services are then supervised like those of the
+system. They
 are not background processes of a login script. §6.3 requires the same.
 
 In Saxum, a bundle does the work of a tree, and `s6-svperms` says who may control a service.
@@ -172,7 +173,8 @@ The search looked for `/lib/`, `/usr/libexec`, `/etc/default`, `dpkg`, `debian`,
 finds paths that are the same everywhere, and it misses a program that has another name elsewhere.
 
 Few services can say that they are ready. On one Artix computer with s6-base 3.3.3, 29 of 105 service
-directories declared it on 2026-12-26, and 28 of those were loggers. The limit is what the daemons can do, and not the service manager. For this reason [0.7-6] forbids
+directories declared it on 2026-12-26, and 28 of those were loggers. The limit is what the daemons can do, and not the
+service manager. For this reason [0.7-6] forbids
 requiring readiness of every service.
 
 ## Do the services of one distribution work on another?
