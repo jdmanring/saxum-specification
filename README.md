@@ -1,14 +1,19 @@
 # Saxum Linux: the specification
 
 Saxum Linux is a Linux distribution without systemd. Nix builds the whole system from one description, s6
-starts and watches the services, and Limine is the bootloader. Three editions are in development: KDE Plasma 6,
-XFCE, and server. A machine keeps its earlier generations, so an update that goes wrong is undone by starting
-one of them (section 19.7).
+starts and watches the services, and Limine is the bootloader. The service graph is decided when the system is
+built, not when it starts, and nothing that systemd does is missing (section 1). Three editions are in
+development: KDE Plasma 6, XFCE, and server. A machine keeps its earlier generations, so an update that goes
+wrong is undone by starting one of them (section 19.7).
 
 [![License: CC BY-SA 4.0](https://img.shields.io/github/license/jdmanring/saxum-specification.svg)](LICENSING.md)
 
-This repository says what the system has to be, and why. **There is no release yet.** The system is developed
-by one person, James Manring, with the assistance of AI tools. The first release will be an alpha for developers.
+This repository says what the system has to be, and why. **There is no release yet**; this is draft 0.13 of the
+text. The system is developed by one person, James Manring, with the assistance of AI tools. The first release
+will be an alpha for developers. The goal is a desktop that replaces Windows or macOS without asking its owner
+to adapt (section 22.9).
+
+## Age and identity checks
 
 Saxum Linux is not offered for download where the law requires an operating system to ask a person's age or to
 check who they are. It asks no one's age and checks no one's identity. [Why it will never ask your
@@ -54,6 +59,9 @@ of the source rather than runs of a system, and each row says which it is. A
 result that begins with "part" is not a pass: it says how far the reading got,
 and the rule is not counted as met.
 
+The text came first. The system is built to it, so where the system does not do
+what a rule asks, the rule stays in place and the register says it is not met.
+
 ## The source
 
 This repository has the text and not the system. The source of the system is in the repository `saxum`, which
@@ -82,4 +90,4 @@ a build compiles nearly everything and takes many hours.
 | [`figures/`](figures/) | the drawings, as text |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
 
-The names of other products are the trademarks of their owners. No owner of one has reviewed this text.
+The names of other products are the trademarks of their owners. No owner of any of them has reviewed this text.
