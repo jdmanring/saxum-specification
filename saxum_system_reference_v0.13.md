@@ -1973,6 +1973,11 @@ lock descriptor.
 - a small number of artifacts is not a violation. It shows that nobody has
   decided which services need which policy
 
+Not met ([3.2.4-4]): the checks read two of the three forms. The files of the
+service directory and the command that starts it are each asserted. Nothing
+reads the third, the script that runs when a service dies: the manifest records
+only whether one exists, not what the declared property became.
+
 ##### Which services need which policy
 
 This is a judgment about each service, and no build or check can make it. It is
@@ -8087,10 +8092,12 @@ would need a field that neither defines is a defect in §9.
   all generations (§19.7). After one of these was refused, the repair medium of
   [18.10-28] MUST bring the machine back
 
-Not met (§23.8, [23.8-6]): only C1 is reported under its own name. The status
-report covers C2, C3, and C5 with faults of other names. C2.1 and C4 cannot be
-read until the manifest has their fields, and C6 not until the state records
-deaths.
+Not met (§23.8, [23.8-3], [23.8-6]): only C1 is reported under its own name.
+The status report covers C2, C3, and C5 with faults of other names. C2.1 and C4
+cannot be read until the manifest has their fields, and C6 not until the state
+records deaths. The faults that exist are tested both ways, seen on a broken
+machine and absent on a healthy one; the four conditions that cannot be read
+have nothing to test.
 
 #### What conforming does not show
 

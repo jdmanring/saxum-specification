@@ -270,7 +270,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An exception MUST be recorded with its reason
 - **[21.7-3]** (not checked) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
 - **[23.2-4]** (not met) each capability MUST have exactly one selected provider
-- **[23.8-3]** (not checked) a condition counts as tested only when it has been seen to pass and to fail. Where a failure cannot be produced on a real system, it MUST be produced from made-up input
+- **[23.8-3]** (not met) a condition counts as tested only when it has been seen to pass and to fail. Where a failure cannot be produced on a real system, it MUST be produced from made-up input
 - **[27.2-4]** (not checked) everything in the cache domain MUST be safe to delete at any time. A program MUST NOT keep something there that exists nowhere else
 - **[27.2-5]** (not checked) a cache that this system makes MUST have a limit, and MUST be ignored when another version of its program wrote it
 - **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
