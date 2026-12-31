@@ -116,14 +116,14 @@ page have been run by a person.
 
 ## The release
 
-0.14 is published as the GitHub release `draft-0.14`, marked a pre-release, carrying the web page and the book
-that the tagged commit builds. Both files were downloaded again after the upload and hashed against the ones built
-here, so the release is the text and not a build of some other day's text: that is the fault this record was started
-to catch, since 0.13's release carried a page from before the text moved.
+0.14 has no release. The page and the book are built, and building them is the check this record describes: the program
+writes both from the text, reads the book back, and reports a page without a number, a contents line leading to the
+wrong page, or a book announcing neither its title nor its language.
 
-The checks this record describes are what stand behind that pair: the page's own numbers, its skip link and its
-scroll containers, the book's page numbers and contents, and what the book says about itself to a reader who cannot
-see it. All are read from the finished files, so a release that got them wrong is reported by
-`python3 scripts/publish.py --pdf` before anything is uploaded.
+Publishing them is the maintainer’s act, and it is blocked rather than undone: this repository refuses a new tag until
+the rule that prevents one is lifted, so a release cannot be created from here at all. The built pair sits in `build/`,
+which Git ignores, and reproduces byte for byte from the commit it was built at with one command.
 
-What the release does not have, and cannot until a person runs them: the four trials of the published page.
+The lesson is the one this record exists for. Two sentences claiming the release had been made were written and
+committed before it was tried, and the try failed; they were corrected in the next commit rather than left to read as
+done.
