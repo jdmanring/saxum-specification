@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 189 results dated 2026-12-30:
-33 met, 65 checked in part, and 91 not met. The 91 are paragraphs read
+that keeps this document. The register holds 196 results dated 2026-12-30:
+33 met, 65 checked in part, and 98 not met. The 98 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-Ninety-one further paragraphs were read against the tree and stand.
+Ninety-eight further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -170,7 +170,11 @@ invisible to it, and the boot and shutdown scripts run with the dynamic
 written out where a closure carries none of the x86-64 names, instead of
 skipping, so [1-11] moved to checked in part: the check obeys the rule, and
 the 75 patches have no field in which an architecture they hold for could be
-declared. The session and settings rules stand too: the script that starts a
+declared. The control center stands as written too: the permission step takes
+only the names from the declaration and grants two fixed values, it reports
+nothing it changed, both views poll on a timer rather than subscribing, their
+sign follows the process rather than readiness, a dead supervisor is read as a
+down service, and neither lists everything that starts with a session. The session and settings rules stand too: the script that starts a
 session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
 change does for a session is a script rather than a unit of the per-user
 tree, the bus forks `Exec=` outside the service graph with no bridge built,
