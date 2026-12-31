@@ -5,6 +5,8 @@ starts and watches the services, and Limine is the bootloader. It has an edition
 XFCE, and one for servers, all in development. A computer keeps earlier systems, and can go back to one of them
 when an update fails (section 19.7).
 
+[![License: CC BY-SA 4.0](https://img.shields.io/github/license/jdmanring/saxum-specification.svg)](LICENSING.md)
+
 This repository says what the system has to be, and why. **There is no release yet.** The system is developed
 by one person, James Manring, with the assistance of AI tools. The first release will be an alpha for developers.
 
