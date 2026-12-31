@@ -29,6 +29,11 @@ implementation, which is kept beside this repository and is not part of it. Wher
 every row naming a commit is reported as citing one it cannot find: that is all a fresh clone reports, and
 it says nothing against the text.
 
+A draft is named in one place, `VERSION` at the top of [docform.py](docform.py): the file name of the text, the
+names of the pair in `build/`, and the version on the page and on the cover all come from it, and publish.py
+imports it rather than keeping one of its own. Raising the number means renaming the text to match.
+
+
 ## [publish.py](publish.py): the page and the book
 
 | what it takes | what it does |
