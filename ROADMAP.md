@@ -24,17 +24,18 @@ not take it:
   checks every reference that it makes. That it works for a screen reader
   and on paper is not checked by a program. The trials are read by nobody,
   and are not written down here yet.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 278 are met, 723 are
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 280 are met, 721 are
   not, 130 have been checked in part, and 128 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 723, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 721, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
-a reader can check it.
+a reader can check it, and `--register` moves that line whenever an edit
+above it moves the paragraph.
 
 | the act that clears it | rules | the release |
 |---|---|---|
@@ -42,12 +43,11 @@ a reader can check it.
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
 | a package or service this project writes and gets wrong | 275 | waits for it |
-| the words of the text itself | 2 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 411 rules stand between the text and a first release, and 312 can wait
+So 409 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -63,13 +63,13 @@ Each piece below names the work, what it needs, and whose act it is. The
 order is not the order of importance but the order in which one piece
 makes the next smaller.
 
-### The words of the text: 2 rules
+### The words of the text: done
 
-Two rules became not met in the last pass and are wrong in the words rather
-than in the system. [9-19] rests on fifteen statements that say "every
-service" where the population differs, and [18.1-2] on a row of the first
-table that has no counterpart in the second. The act is an edit to the
-specification, and the row leaves the gate with it.
+Two rules were wrong in the words rather than in the system, and both are
+met. [9-19] asked every statement about services to say which population it
+means, and the twelve that left it to the reader now say. [18.1-2] asked for
+a counterpart to every row of the first threat table, and the network, the
+one without, has it. Both left the gate with the edit.
 
 ### The desk work: 52 rules
 
