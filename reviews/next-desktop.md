@@ -320,7 +320,7 @@ None.
 - **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private to XFCE. labwc, the other candidate, is not shipped
 - **[3.1-12]** (not met) The system MUST provide all three, by decision of the system owner.
 - **[3.1-13]** (not met) it MUST be recorded which Wayland protocols each part of the edition needs, and which compositors offer them. For one that only xfwl4 offers, the record MUST say what would replace it. Nobody can otherwise say what a different compositor would break
-- **[3.1-14]** (not checked) where a desktop offers both, a setting that both sessions can carry out MUST hold in both. The settings that hold in only one MUST be listed
+- **[3.1-14]** (met) where a desktop offers both, a setting that both sessions can carry out MUST hold in both. The settings that hold in only one MUST be listed
 - **[3.1-15]** (met) the edition MUST come with an image viewer, an archive tool, a calculator, and a document viewer, each from XFCE or made with GTK as XFCE is
 - **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers it on this system
 - **[3.5-2]** (not checked) where nothing answers, a program that this project writes or changes MUST say which interface is missing. It MUST NOT go on with a made-up value
@@ -359,7 +359,7 @@ None.
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
 - **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.6-1]** (not checked) A change to the system MUST go through a new generation (§0.8). A person starts one from the control center or from a shell. The control center is a path and not an authority. It runs without privilege and asks for what it cannot do itself (§9).
+- **[18.6-1]** (met) A change to the system MUST go through a new generation (§0.8). A person starts one from the control center or from a shell. The control center is a path and not an authority. It runs without privilege and asks for what it cannot do itself (§9).
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
 - **[18.11-2]** (not met) a program of an edition that can do this MUST be shipped with it switched off

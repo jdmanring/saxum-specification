@@ -272,7 +272,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[23.2-4]** (not met) each capability MUST have exactly one selected provider
 - **[23.8-3]** (not met) a condition counts as tested only when it has been seen to pass and to fail. Where a failure cannot be produced on a real system, it MUST be produced from made-up input
 - **[27.2-4]** (not checked) everything in the cache domain MUST be safe to delete at any time. A program MUST NOT keep something there that exists nowhere else
-- **[27.2-5]** (not checked) a cache that this system makes MUST have a limit, and MUST be ignored when another version of its program wrote it
+- **[27.2-5]** (checked in part) a cache that this system makes MUST have a limit, and MUST be ignored when another version of its program wrote it
 - **[27.4-5]** (not met) After an interruption at any point, recovery arrives at the previous committed generation, at the newly committed generation, or at an explicit recovery state. It MUST NOT arrive at an uncommitted generation as the normal one to boot. A generation that is only prepared is to be cleaned up and is not a boot target.
 - **[27.4-11]** (not met) these tests MUST be run for every filesystem that can hold a root. They MUST also be run with writes that fail, and with a full disk
 - **[27.4-13]** (not met) before that, the program that carries out a transaction MUST be tested with an invented filesystem that fails on command, and with long random sequences of operations whose result is compared with a simple model

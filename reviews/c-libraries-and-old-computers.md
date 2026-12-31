@@ -331,11 +331,11 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[21.7-2]** (not checked) a service that has nothing to do MUST NOT use processor time that can be measured. An exception MUST be recorded with its reason
 - **[21.7-3]** (not checked) a program that this project writes MUST NOT draw while nothing changes or while its window cannot be seen, and MUST follow a person's setting for less motion
 - **[21.7-4]** (not met) an index of what is in a person's files MUST be off until the person turns it on. Finding a program, a setting, or a file by its name MUST work without it
-- **[21.7-5]** (not checked) a service that the desktop can be used without MUST NOT delay the login screen or the desktop. It starts beside them or after them. The audit rules are the one exception, because [18.10.1-2] orders them first
+- **[21.7-5]** (met) a service that the desktop can be used without MUST NOT delay the login screen or the desktop. It starts beside them or after them. The audit rules are the one exception, because [18.10.1-2] orders them first
 - **[22.7-8]** (not met) a program that cannot run on this machine's processor MUST NOT be offered, and a person who looks for it MUST be told why
 - **[23.8-3]** (not met) a condition counts as tested only when it has been seen to pass and to fail. Where a failure cannot be produced on a real system, it MUST be produced from made-up input
 - **[27.2-4]** (not checked) everything in the cache domain MUST be safe to delete at any time. A program MUST NOT keep something there that exists nowhere else
-- **[27.2-5]** (not checked) a cache that this system makes MUST have a limit, and MUST be ignored when another version of its program wrote it
+- **[27.2-5]** (checked in part) a cache that this system makes MUST have a limit, and MUST be ignored when another version of its program wrote it
 - **[27.9-27]** (not met) a program built for 32 bits without support for large files, as many older games are, MUST be able to list a directory, and to open each file in it that is smaller than 2 GiB. A filesystem MAY fail in this where it made more than four billion files, because it gives each one a new number
 
 ### Ideas of other files that are named here
