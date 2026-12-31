@@ -8627,8 +8627,10 @@ it afterward, and do not sleep if that fails.
 
 A delay is not enough for work that must be finished before the machine sleeps.
 It ends after eight seconds whether or not the work is done, and no client can
-ask to be last. systemd has a directory of hooks for this. No package on this
-system needs one, so there is no such directory.
+ask to be last. systemd has a directory of hooks for this. One package here
+ships such a hook and finds no directory: the NVIDIA driver's own sleep script.
+Its work is done instead by the three scripts of ConsoleKit2 above, which write
+to the driver's node before the sleep and after the waking.
 
 **Rules for the day that one does:**
 
@@ -8638,6 +8640,12 @@ system needs one, so there is no such directory.
 - [25.2-5] they MUST run one at a time, in the order of the directory. A `pre`
   call that fails cancels the sleep, and `post` undoes what `pre` did. systemd
   runs them together and ignores failures, which cannot express an order
+
+Not met ([25.2-4], [25.2-5]): there is no directory of hooks. The NVIDIA
+driver ships `lib/systemd/system-sleep/nvidia` and nothing reads it, so its
+effect is produced by the three ConsoleKit2 scripts instead. That is one
+package's work done by hand, and not a way for a package to ask. Until a
+directory exists, a second package with such a hook has nowhere to put it.
 
 Not chosen: pm-utils, which passes the kind of sleep first, so that every hook
 would need a patch, and an s6-rc oneshot, because oneshots run when the service
