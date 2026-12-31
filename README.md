@@ -1,10 +1,10 @@
 # Saxum Linux: the specification
 
 Saxum Linux is a Linux distribution without systemd. Nix builds the whole system from one description, s6
-starts and watches the services, and Limine is the bootloader. The service graph is decided when the system is
-built, not when it starts, and nothing that systemd does is missing (section 1). Three editions are in
-development: KDE Plasma 6, XFCE, and server. A machine keeps its earlier generations, so an update that goes
-wrong is undone by starting one of them (section 19.7).
+supervises the services from a graph compiled when the system is built, and Limine is the bootloader. Nothing
+that systemd does is missing (section 1). Three editions are in development: KDE Plasma 6, XFCE, and server. A
+machine keeps its earlier generations, so an update that goes wrong is undone by starting one of them
+(section 19.7).
 
 [![License: CC BY-SA 4.0](https://img.shields.io/github/license/jdmanring/saxum-specification.svg)](LICENSING.md)
 
@@ -55,9 +55,9 @@ leaves no choice. One marked SHOULD can be set aside for a stated reason, and on
 A state is what the text says about a rule. It is not evidence that anybody
 tested the system. [`rule_register.tsv`](rule_register.tsv) has one row for each
 rule, and says how it was checked and what came of it. Most rows are readings
-of the source rather than runs of a system, and each row says which it is. A
-result that begins with "part" is not a pass: it says how far the reading got,
-and the rule is not counted as met.
+of the source rather than runs of a system. A row that names neither a check
+nor a result is refused by the checker. A result that begins with "part" is not
+a pass: it says how far the reading got, and the rule is not counted as met.
 
 The text came first. The system is built to it, so where the system does not do
 what a rule asks, the rule stays in place and the register says it is not met.
