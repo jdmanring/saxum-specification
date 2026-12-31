@@ -52,19 +52,18 @@ of it was read on 27, 28, and 29 December 2026.
 
 Malaysia made a duty of this kind by a code that took effect on 1 June 2026. It applies to services licensed there,
 which the regulator names as Facebook, Instagram, TikTok, and YouTube, and it puts the minimum age at 16, so it is not
-an
-obligation on the computer itself. It matters because the direction is the same: [the regulator's statement of that
+an obligation on the computer itself. It matters because the direction is the same: [the regulator's statement of that
 June](https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/MEDIA-STATEMENT_CHILD_PROTECTION_CODE_AGE_VERIFICATION_20260601_1303HRS.pdf)[^malaysia]
 says that the check must be made against records the government issues or the equivalent from another country, that
 nobody under 16 may register, and that those already registered are checked over six months from that day, with a month
 to take their data away first. An English text of the code itself was not read here, so this rests on the regulator's
 statement about it.
 
-The European Commission proposed a law in September 2026 that names [operating systems](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681)[^eu-kids]
-too, in Article 2. It does not make them ask for an age. A system that has a checked age already would have to pass it
-on
-when the user agrees (Article 29), and app stores would have to check the age of their users (Article 16). It is a
-proposal, and Parliament and Council have not decided about it.
+The European Commission proposed a law in September 2026 that names [operating
+systems](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC0681)[^eu-kids] too, in Article 2. It
+does not make them ask for an age. A system that has a checked age already would have to pass it on when the user agrees
+(Article 29), and app stores would have to check the age of their users (Article 16). It is a proposal, and Parliament
+and Council have not decided about it.
 
 Other laws put the duty on app stores. The one in Texas makes them check ages. A federal judge had stopped it, a
 federal appeals court [let it take effect](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]
@@ -72,9 +71,8 @@ while the case goes on, and in July 2026 the Supreme Court [declined to step in]
 without giving a reason.
 
 The table lists only where such a duty is law, or has been voted by a chamber. Reading the texts of the other countries
-on this page in
-December 2026 found no law among them that reaches the computer, though three put a related duty on a platform: India's
-draft from the child rights commission, Chile's motion 18.277-04, and Kenya's bill.
+on this page in December 2026 found no law among them that reaches the computer, though three put a related duty on a
+platform: India's draft from the child rights commission, Chile's motion 18.277-04, and Kenya's bill.
 
 Japan is deciding how an age should be checked. A panel of the Children and Families Agency, with the
 working group that is rewriting the law, put out a draft report that month and asked for the law to be amended
@@ -85,22 +83,22 @@ company, and an API that an operating system provides. The study group met on 18
 working group, and again on
 [23 December 2026](https://www.cfa.go.jp/councils/internet-kaigi/1ea0f985)[^japan-75th], and nothing is law there yet.
 
-Mexico [made platforms identify their users' ages](https://dof.gob.mx/nota_detalle.php?codigo=5801237&fecha=14/10/2026)[^mexico]
-by a decree published on 14 October 2026, and says such a method "no deberán limitarse a la autodeclaración de las
-personas usuarias para la acreditación de la edad", which is to say that declaring an age cannot be the method on its
-own (translated here). The decree names no fine. At an event it held in Mexico City, Screen Smart México, Meta proposed
-that
-[the app store and the operating system identify the age](https://es.wired.com/articulos/meta-propone-llevar-la-verificacion-de-edad-a-tiendas-de-apps)[^mexico-meta],
-so that developers need not ask each user, and that general bans "redistribuyen el daño en lugar de reducirlo", or
-move the harm about rather than reduce it (translated here).
+Mexico [made platforms identify their users'
+ages](https://dof.gob.mx/nota_detalle.php?codigo=5801237&fecha=14/10/2026)[^mexico] by a decree published on 14 October
+2026, and says such a method "no deberán limitarse a la autodeclaración de las personas usuarias para la acreditación de
+la edad", which is to say that declaring an age cannot be the method on its own (translated here). The decree names no
+fine. At an event it held in Mexico City, Screen Smart México, Meta proposed that [the app store and the operating
+system identify the
+age](https://es.wired.com/articulos/meta-propone-llevar-la-verificacion-de-edad-a-tiendas-de-apps)[^mexico-meta], so
+that developers need not ask each user, and that general bans "redistribuyen el daño en lugar de reducirlo", or move the
+harm about rather than reduce it (translated here).
 
 The United Arab Emirates is building one, and this page can say only what its government has announced about it: its
 cabinet resolution on regulating children's access to social media platforms, [Cabinet Resolution No. 106 of
 2026](https://www.zawya.com/en/press-release/government-news/child-digital-safety-council-discusses-future-strategies-plans-to-develop-integrated-digital-safety-framework-3298591)[^uae],
 is being carried out by a council that, in its own words, held its third meeting of 2026 to review the technical
-requirements
-for checking an age, the guidelines, and the support the platforms are given. The announcement gives no age limit and no
-date, and the project has not read the resolution itself.
+requirements for checking an age, the guidelines, and the support the platforms are given. The announcement gives no age
+limit and no date, and the project has not read the resolution itself.
 
 Some of what is written abroad is about self-declaration, not about the computer. Korea has required an age and an
 identity to be checked since 2001 [before certain media are shown](https://agegating.org/kr)[^korea] to someone
@@ -134,22 +132,25 @@ says otherwise the law is what holds. Nothing in the draft is a penalty of its o
 issues it under a section of its own statute that lets it review safeguards and recommend measures.
 
 Two countries have no rule of this kind and a court has told their governments to write one. In Bangladesh the High
-Court Division of the Supreme Court ordered the posts and telecommunications ministry and the telecom regulator to
-draft [mandatory interim guidelines](https://www.deccanherald.com/world/asia/bangladesh-court-orders-interim-curbs-on-social-media-for-children-under-16-4228177)[^bangladesh-court]
-that stop social media platforms registering users under sixteen, and ordered a committee of cybersecurity
-specialists, child psychologists, paediatricians and legal experts to examine
-["the impact of algorithmic feeds on minors"](https://www.republicworld.com/world-news/no-social-media-for-under-16s-bangladesh-high-court-orders-interim-guidelines-on-registration-2026-12-15-143353)[^bangladesh-rw],
-on a petition that no national policy existed; the certified copy of the order was signed on 9 December 2026
-and a compliance report was due within ninety days. The court was told there was no national policy, so what the
-guidelines will say had not been decided when the order was signed. In Pakistan the Islamabad High Court chief justice,
-Sardar Muhammad Sarfaraz
-Dogar, issued notices to the IT, information, interior and law ministries and to the telecom and media regulators,
-after being told that Pakistan had [no specific legislation regulating children's access to social media](https://www.gulfnews.com/world/asia/pakistan/could-pakistan-restrict-social-media-for-under-16s-court-seeks-answers-1.500658095)[^pakistan-court],
-on a petition asking for an ["effective age-verification system"](https://www.gulfnews.com/world/asia/pakistan/could-pakistan-restrict-social-media-for-under-16s-court-seeks-answers-1.500658095)[^pakistan-court]
+Court Division of the Supreme Court ordered the posts and telecommunications ministry and the telecom regulator to draft
+[mandatory interim
+guidelines](https://www.deccanherald.com/world/asia/bangladesh-court-orders-interim-curbs-on-social-media-for-children-under-16-4228177)[^bangladesh-court]
+that stop social media platforms registering users under sixteen, and ordered a committee of cybersecurity specialists,
+child psychologists, paediatricians and legal experts to examine ["the impact of algorithmic feeds on
+minors"](https://www.republicworld.com/world-news/no-social-media-for-under-16s-bangladesh-high-court-orders-interim-guidelines-on-registration-2026-12-15-143353)[^bangladesh-rw],
+on a petition that no national policy existed; the certified copy of the order was signed on 9 December 2026 and a
+compliance report was due within ninety days. The court was told there was no national policy, so what the guidelines
+will say had not been decided when the order was signed. In Pakistan the Islamabad High Court chief justice, Sardar
+Muhammad Sarfaraz Dogar, issued notices to the IT, information, interior and law ministries and to the telecom and media
+regulators, after being told that Pakistan had [no specific legislation regulating children's access to social
+media](https://www.gulfnews.com/world/asia/pakistan/could-pakistan-restrict-social-media-for-under-16s-court-seeks-answers-1.500658095)[^pakistan-court],
+on a petition asking for an ["effective age-verification
+system"](https://www.gulfnews.com/world/asia/pakistan/could-pakistan-restrict-social-media-for-under-16s-court-seeks-answers-1.500658095)[^pakistan-court]
 for accounts used by under-16s. Pakistan had tried this before: a Senate bill of July 2025, the Social Media (Age
-Restriction for Users) Bill, proposed barring under-16s from Facebook, Instagram, TikTok and YouTube, with fines up
-to five million rupees on platforms that did not comply, and was [withdrawn within weeks](https://tribune.com.pk/story/2619404/can-pakistan-keep-under-16s-off-social-media)[^pakistan-tribune]
-after objections that the penalties were too rigid. A revised version never returned.
+Restriction for Users) Bill, proposed barring under-16s from Facebook, Instagram, TikTok and YouTube, with fines up to
+five million rupees on platforms that did not comply, and was [withdrawn within
+weeks](https://tribune.com.pk/story/2619404/can-pakistan-keep-under-16s-off-social-media)[^pakistan-tribune] after
+objections that the penalties were too rigid. A revised version never returned.
 
 Indonesia's minister of communication and digital signed a regulation dated 6 March 2026 that does put a duty on the
 platform to check. An operator of an electronic system must ["menyediakan mekanisme verifikasi pengguna
@@ -167,70 +168,68 @@ thirteen to fifteen it asks for a parent's approval. The penalty is named by its
 written reprimand, a fine, a suspension, or cutting off access. It binds platforms, and says nothing about the
 computer.
 
-Chile, Argentina, Colombia, and Peru have bills, not law, and each does something the argument of this page
-has to make room for. Chile's motion, boletín 18.277-04, bans under-fourteens from the networks outright and then
-tells the platforms how to know: they must ["disponer de un sistema de verificación de identidad para controlar
-la edad de registro de los
-usuarios"](https://diariopenitenciario.cl/wp-content/uploads/2026/05/18277-04-.pdf)[^chile-18277], run an
-identity-checking system to control the age at which users register, with a complaints channel and an
-investigation that ["no podrá exceder de sesenta
-días"](https://diariopenitenciario.cl/wp-content/uploads/2026/05/18277-04-.pdf)[^chile-18277], and it fines a
-platform that fails at it ["quinientos a dos mil Unidades Tributarias
-Mensuales"](https://diariopenitenciario.cl/wp-content/uploads/2026/05/18277-04-.pdf)[^chile-18277], five hundred
-to two thousand monthly tax units, doubled for a repeat. It was filed as a motion of five senators, Sanhueza, Macaya,
-Moreira, Van Rysselberghe and Vial,
-which is what its own title says; the copy kept here is a third-party upload of the Senate's text, and the project did
-not open the signed motion to check who put their names to it. A second Chilean motion, boletín 18.300-04 of 3 June
-2026, filed in the Senate by
-["los Honorables Senadores señoras Provoste, Órdenes y Pascual, y señor Sanhueza"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300],
-bars the same age group and puts the check beyond a box the
-child ticks: a platform's age check must ["no se limiten exclusivamente a la declaración unilateral de
-éstos"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300], not rest on the users'
-own statement of their age, and may treat only what is ["estrictamente necesarios"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300]
-for the answer, which for the bill's purpose is a yes or no on being under fourteen. It also may not turn the
-answer to advertising: what it learns ["en ningún caso, podrán emplearse para
-fines publicitarios, elaboración de perfiles de comportamiento, sistemas de recomendación de contenidos,
-segmentación comercial"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300]. It also
-orders a transparency report every six months, from a platform that must put up ["un informe de transparencia
-actualizado a lo menos cada seis
-meses"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300], a transparency report
-no older than six months, where anyone can reach it. Peru's bill 498/2026-CR would forbid a
-platform to use what it learns in the check for anything else: ["no se utilizan para publicidad, elaboración de perfiles
-o recomendación de
-contenidos, ni son vendidos"](https://img.lpderecho.pe/wp-content/uploads/2026/10/PL-00498-2026-2031-CD-LP-Derecho.pdf)[^peru],
-not for advertising, profiling, or recommending content, and not sold. It also refuses to let a document be the
-only way in: ["el Documento Nacional de Identidad, el pasaporte u otro documento oficial de identidad no
-constituye el único mecanismo
-disponible"](https://img.lpderecho.pe/wp-content/uploads/2026/10/PL-00498-2026-2031-CD-LP-Derecho.pdf)[^peru].
-Colombia's statutory bill 522 of 2026 goes further into identity, checking a national identity card for anyone
-who earns money on a platform, and then forbids any other use: the data ["no podrán ser utilizados con fines
-comerciales, publicitarios o de
+Chile, Argentina, Colombia, and Peru have bills, not law, and each does something the argument of this page has to make
+room for. Chile's motion, boletín 18.277-04, bans under-fourteens from the networks outright and then tells the
+platforms how to know: they must ["disponer de un sistema de verificación de identidad para controlar la edad de
+registro de los usuarios"](https://diariopenitenciario.cl/wp-content/uploads/2026/05/18277-04-.pdf)[^chile-18277], run
+an identity-checking system to control the age at which users register, with a complaints channel and an investigation
+that ["no podrá exceder de sesenta
+días"](https://diariopenitenciario.cl/wp-content/uploads/2026/05/18277-04-.pdf)[^chile-18277], and it fines a platform
+that fails at it ["quinientos a dos mil Unidades Tributarias
+Mensuales"](https://diariopenitenciario.cl/wp-content/uploads/2026/05/18277-04-.pdf)[^chile-18277], five hundred to two
+thousand monthly tax units, doubled for a repeat. It was filed as a motion of five senators, Sanhueza, Macaya, Moreira,
+Van Rysselberghe and Vial, which is what its own title says; the copy kept here is a third-party upload of the Senate's
+text, and the project did not open the signed motion to check who put their names to it. A second Chilean motion,
+boletín 18.300-04 of 3 June 2026, filed in the Senate by ["los Honorables Senadores señoras Provoste, Órdenes y Pascual,
+y señor Sanhueza"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300], bars the same age
+group and puts the check beyond a box the child ticks: a platform's age check must ["no se limiten exclusivamente a la
+declaración unilateral de éstos"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300], not
+rest on the users' own statement of their age, and may treat only what is ["estrictamente
+necesarios"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300] for the answer, which for
+the bill's purpose is a yes or no on being under fourteen. It also may not turn the answer to advertising: what it
+learns ["en ningún caso, podrán emplearse para fines publicitarios, elaboración de perfiles de comportamiento, sistemas
+de recomendación de contenidos, segmentación
+comercial"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300]. It also orders a
+transparency report every six months, from a platform that must put up ["un informe de transparencia actualizado a lo
+menos cada seis meses"](https://www.camara.cl/verDoc.aspx?prmID=18528&prmTIPO=INICIATIVA)[^chile-18300], a transparency
+report no older than six months, where anyone can reach it. Peru's bill 498/2026-CR would forbid a platform to use what
+it learns in the check for anything else: ["no se utilizan para publicidad, elaboración de perfiles o recomendación de
+contenidos, ni son
+vendidos"](https://img.lpderecho.pe/wp-content/uploads/2026/10/PL-00498-2026-2031-CD-LP-Derecho.pdf)[^peru], not for
+advertising, profiling, or recommending content, and not sold. It also refuses to let a document be the only way in:
+["el Documento Nacional de Identidad, el pasaporte u otro documento oficial de identidad no constituye el único
+mecanismo disponible"](https://img.lpderecho.pe/wp-content/uploads/2026/10/PL-00498-2026-2031-CD-LP-Derecho.pdf)[^peru].
+Colombia's statutory bill 522 of 2026 goes further into identity, checking a national identity card for anyone who earns
+money on a platform, and then forbids any other use: the data ["no podrán ser utilizados con fines comerciales,
+publicitarios o de
 perfilamiento"](https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/documentos/proyecto-36591/PL-INDENTIDAD-DIGITAL.pdf)[^colombia],
-not for commercial, advertising, or profiling purposes. Argentina's bill 1114-D-2026 says the same in fewer
-words, that the data ["solo podrán utilizarse con esa finalidad"](https://economiasustentable.com/wp-content/uploads/2026/09/107610.pdf)[^argentina],
-may be used only for that purpose, and sets a fine of a hundred to a hundred thousand minimum wages.
+not for commercial, advertising, or profiling purposes. Argentina's bill 1114-D-2026 says the same in fewer words, that
+the data ["solo podrán utilizarse con esa
+finalidad"](https://economiasustentable.com/wp-content/uploads/2026/09/107610.pdf)[^argentina], may be used only for
+that purpose, and sets a fine of a hundred to a hundred thousand minimum wages.
 
-Kenya's bill is the case where the ban and the practice sit in the same clause, and it has not passed: the public
-had until [1 December 2026](https://hapakenya.com/2026/11/19/parliament-invites-public-views-on-the-online-safety-bill-national-care-policy-by-dec-1/)[^kenya-deadline]
+Kenya's bill is the case where the ban and the practice sit in the same clause, and it has not passed: the public had
+until [1 December
+2026](https://hapakenya.com/2026/11/19/parliament-invites-public-views-on-the-online-safety-bill-national-care-policy-by-dec-1/)[^kenya-deadline]
 to send the Clerk of the National Assembly written memoranda on it. The Online Safety Bill of 29 October 2026 lets a
 provider check a child's age with any of these: ["credit card
 verification"](https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf)[^kenya],
 cross-referencing a parent's identity, a decentralized digital identity, or whatever else the authority approves. Each
-of those is a way that a person paying, or a parent, supplies the
-proof; none of them asks the platform to look at how anybody behaves. And the clause does
-not leave the result in the provider's hands: the measure it uses must be ["highly effective in determining whether a
-particular user is a
+of those is a way that a person paying, or a parent, supplies the proof; none of them asks the platform to look at how
+anybody behaves. And the clause does not leave the result in the provider's hands: the measure it uses must be ["highly
+effective in determining whether a particular user is a
 child"](https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf)[^kenya],
-and a provider cannot conclude that children stay out unless it has run checks ["effective in preventing children
-from ordinarily accessing the
+and a provider cannot conclude that children stay out unless it has run checks ["effective in preventing children from
+ordinarily accessing the
 service"](https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf)[^kenya].
 A credit card, a parent's identity and a digital identity, held to that standard. The copy kept here ends with ["MARK
-MURIITHI MWENJE, Member
-of Parliament"](https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf)[^kenya],
-dated 29 October 2026, the name under the bill's statements about money, delegation and county governments;
-the copy gives no constituency. It carries penalties of ["five hundred million shillings"](https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf)[^kenya]
-or ten percent of the provider's worldwide turnover, whichever is higher, and up to ten million shillings or five
-years in prison for the executive who let it happen. It is a bill, and it had not passed when this page was written.
+MURIITHI MWENJE, Member of
+Parliament"](https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf)[^kenya],
+dated 29 October 2026, the name under the bill's statements about money, delegation and county governments; the copy
+gives no constituency. It carries penalties of ["five hundred million
+shillings"](https://www.parliament.go.ke/sites/default/files/2026-11/THE%20ONLINE%20SAFETY%20BILL%2C%202026.pdf)[^kenya]
+or ten percent of the provider's worldwide turnover, whichever is higher, and up to ten million shillings or five years
+in prison for the executive who let it happen. It is a bill, and it had not passed when this page was written.
 
 The Philippines wrote the opposite rule into its Senate bill and the House wrote a different one, so the two chambers
 now have to agree. The Senate passed bill 2424, whose section 4 keeps sixteen as the floor and puts 16 to 18 under
@@ -317,24 +316,26 @@ New Mexico is different, because there a jury and a judge decided. The judge wro
 the control of people over their data was ["a systematic pattern of deception at the core of Facebook's business
 model"](https://nmdoj.gov/wp-content/uploads/Facebook-Judgement.pdf)[^nm-judgment]. A higher court can still change that.
 
-The penalties came years after the data was used. The complaints against Meta in Europe were made [on the first day
-of the new law, 25 May
+The penalties came years after the data was used. The complaints against Meta in Europe were made [on the first day of
+the new law, 25 May
 2018](https://www.dataprotection.ie/en/news-media/data-protection-commission-announces-conclusion-two-inquiries-meta-ireland)[^ie-meta],
 and decided at the end of 2022. The decision about Google is from 2026, and looks at [the time up to February
 2020](https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location)[^ie-google].
 
-A person can now say no to all of it at once. California requires a business to treat a browser signal as that
-refusal, and webXray, a privacy company, put the signal to the test in March 2026: [7,634 sites popular in
+A person can now say no to all of it at once. California requires a business to treat a browser signal as that refusal,
+and webXray, a privacy company, put the signal to the test in March 2026: [7,634 sites popular in
 California](https://globalprivacyaudit.org/2026/california)[^webxray], each loaded twice, once with the signal and once
 without. [55 percent of them](https://globalprivacyaudit.org/2026/california)[^webxray] still set an advertising cookie
-with the refusal sent. Google did so on [86 in a hundred](https://globalprivacyaudit.org/2026/california)[^webxray] of the occasions
-that it would have without the signal, Microsoft on [50](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit], and [Meta's pixel carries no check for the signal at
-all](https://globalprivacyaudit.org/2026/california)[^webxray]: it loads, counts the visit, and sets its cookie whatever
-the browser was told. The companies answered that the work misunderstands them. Meta called it ["a marketing
+with the refusal sent. Google did so on [86 in a hundred](https://globalprivacyaudit.org/2026/california)[^webxray] of
+the occasions that it would have without the signal, Microsoft on
+[50](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit], and
+[Meta's pixel carries no check for the signal at all](https://globalprivacyaudit.org/2026/california)[^webxray]: it
+loads, counts the visit, and sets its cookie whatever the browser was told. The companies answered that the work
+misunderstands them. Meta called it ["a marketing
 ploy"](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit], Google a
 ["fundamental
-misunderstanding"](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit] of
-its products, and Microsoft that some of its cookies are needed to operate. The audit's author is the company's own
+misunderstanding"](https://ppc.land/audit-finds-google-meta-and-microsoft-set-ad-cookies-after-users-opt-out/)[^ppc-audit]
+of its products, and Microsoft that some of its cookies are needed to operate. The audit's author is the company's own
 former head of cookie policy, and the audit says plainly that [nothing in it "represents a legal
 conclusion"](https://globalprivacyaudit.org/2026/california)[^webxray]. What it is, is a measurement: the refusal
 exists, the law requires it be honored, and the largest advertising businesses set the cookie anyway.
@@ -351,16 +352,20 @@ power over the account itself: [if a platform "has reasonable suspicion that som
 of the age limits, it must suspend the account and require age verification before it can be used
 again"](https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts)[^tr-law].
 
-The same law makes the other half of the pattern plain. Writing about it in October 2026, the industry publication
-[put the two together](https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts)[^tr-law]: "But fines and other slaps on the wrist have so far proven to be of minimal use
-in motivating social media companies to follow the rules." The reward is the data. Where a regulator in Europe asked
-Meta
-to check an age with a method that keeps the identity private, [Meta replied in May 2026](https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions)[^meta-profiling] that it
-would rather read what people write. It uses [AI "to analyze entire profiles for contextual clues"](https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions)[^meta-profiling],
+The same law makes the other half of the pattern plain. Writing about it in October 2026, the industry publication [put
+the two
+together](https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts)[^tr-law]:
+"But fines and other slaps on the wrist have so far proven to be of minimal use in motivating social media companies to
+follow the rules." The reward is the data. Where a regulator in Europe asked Meta to check an age with a method that
+keeps the identity private, [Meta replied in May
+2026](https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions)[^meta-profiling]
+that it would rather read what people write. It uses [AI "to analyze entire profiles for contextual
+clues"](https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions)[^meta-profiling],
 across posts, comments, a biography, and a caption, and now photos and videos, looking at "height or bone structure" to
 guess how old somebody is, on accounts "even if they have declared an age over 18". It calls this ["not facial
-recognition"](https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions)[^meta-profiling]. A business that sells advertising by age has an interest in estimating the age
-itself, from everything a person has posted, rather than accepting a yes or no that arrives instead.
+recognition"](https://www.biometricupdate.com/202605/meta-uses-ai-profiling-to-infer-user-age-enforce-teen-restrictions)[^meta-profiling].
+A business that sells advertising by age has an interest in estimating the age itself, from everything a person has
+posted, rather than accepting a yes or no that arrives instead.
 
 Where a government builds the check, it joins the state's identity system to every account. Türkiye's law follows a
 president who [has called social media platforms "cesspools"](https://www.biometricupdate.com/202604/norway-turkiye-malaysia-pursue-social-media-age-restriction)[^tr-context], and a government that
@@ -389,8 +394,7 @@ been fined for taking, repeatedly, in every jurisdiction that has looked.
 The map matters for the same reason. Where a state has a working identity system, the law routes the check through it:
 Türkiye through e-Devlet, Malaysia against government-issued records, Colombia through the national registry's attribute
 attestation. Where a state does not, the law hands the job to the platform and lists the shortcuts, which is what
-Kenya's
-credit card and the Philippines' behavioral inference are. So the same companies are handed the age of an entire
+Kenya's credit card and the Philippines' behavioral inference are. So the same companies are handed the age of an entire
 population in the countries least able to audit what they do with it, and the fine they would face there is the smallest
 of all. A company weighing whether to obey has one arithmetic: what the checked population is worth, against what the
 weakest regulator it operates under can charge.
@@ -426,19 +430,19 @@ A filed meeting does record what is needed to follow a trail, where the parties 
 the place, the hour, the length, the subject, everyone who attended, and the interest each of them represented.
 
 What this page could not do is read the meetings themselves. The one captured response from the register's own feed that
-the Archive holds is a whole page of its list, and that page reports ["total":7947](https://web-back.senado.cl/api/transparency/audiences)[^cl-senate-feed]
-next to ["per_page":10](https://web-back.senado.cl/api/transparency/audiences)[^cl-senate-feed], so one capture of it is
-ten records and the other 7,937 were not read. What the stored script shows is that a reader's typing never leaves the
+the Archive holds is a whole page of its list, and that page reports
+["total":7947](https://web-back.senado.cl/api/transparency/audiences)[^cl-senate-feed] next to
+["per_page":10](https://web-back.senado.cl/api/transparency/audiences)[^cl-senate-feed], so one capture of it is ten
+records and the other 7,937 were not read. What the stored script shows is that a reader's typing never leaves the
 browser, because the only request the page sends as records change is a page number. What it cannot show is that the
 server refuses a name, since the project never put one to it. The Senate's register is therefore described here as
 machinery that makes the trail expensive to follow, not as evidence that any senator named on this page met any of these
 companies. Nothing in this section says that happened, and if it did happen the record of it is behind a list that has
-to
-be walked one page at a time.
+to be walked one page at a time.
 
 That is the best case. Colombia, Peru, Kenya, the Philippines and Indonesia have no register this page could read, and
-the
-bills themselves name no funder, so the question the European entry answers in a line cannot be asked of them at all.
+the bills themselves name no funder, so the question the European entry answers in a line cannot be asked of them at
+all.
 
 The same publication did the arithmetic when the European Commission opened a case against Meta: the largest fine
 allowed is ["6 percent of the total worldwide annual turnover of the provider"](https://www.biometricupdate.com/202604/governments-want-fast-action-on-social-media-age-checks-but-compliance-lags)[^compliance-lags], which against Meta's turnover
@@ -457,35 +461,36 @@ a ceiling written into the law. The same article puts suspension of the service 
 beside the fine: ["suspensão temporária das atividades; IV - proibição de exercício das atividades"](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm)[^br-fine] (translated
 here). Those are powers of the regulator, and they come after a process it runs.
 
-The bills elsewhere are filed the same way: by a named person who can be asked what they knew and who came to
-them. In Colombia the ["Niños Sin Redes" bill](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos],
+The bills elsewhere are filed the same way: by a named person who can be asked what they knew and who came to them. In
+Colombia the ["Niños Sin Redes"
+bill](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos],
 filed on 27 July 2026, sets fourteen as the floor and orders age checks at the platform, and was filed over the
-signature of María Camila Salas Salas, a representative for Bolívar. The identity bill of November 2026, statutory
-bill 522, was filed by Daniel Briceño of Bogotá with Miguel Ángel Pinto Rueda of Santander and Mauricio Toro Orjuela
-among the authors, and by two more representatives as co-authors: Eimy Suárez González of Norte de Santander and
-Juan David Londoño Arango of Vichada. In Peru the bill is the work of Marino Lavado Valdivia of Juntos por el Perú, who
-brought
-it under article 107 of the constitution. Argentina's bill 1114-D-2026, the digital-majority regime, is in the chamber
-of deputies, and the copy that carries
-the text is one uploaded to a law site, not the chamber's own record, so the project read the bill and did not read
-the name of the deputy who filed it.
+signature of María Camila Salas Salas, a representative for Bolívar. The identity bill of November 2026, statutory bill
+522, was filed by Daniel Briceño of Bogotá with Miguel Ángel Pinto Rueda of Santander and Mauricio Toro Orjuela among
+the authors, and by two more representatives as co-authors: Eimy Suárez González of Norte de Santander and Juan David
+Londoño Arango of Vichada. In Peru the bill is the work of Marino Lavado Valdivia of Juntos por el Perú, who brought it
+under article 107 of the constitution. Argentina's bill 1114-D-2026, the digital-majority regime, is in the chamber of
+deputies, and the copy that carries the text is one uploaded to a law site, not the chamber's own record, so the project
+read the bill and did not read the name of the deputy who filed it.
 
 None of those papers names a company. The next link is the register of who is paid to be heard on these bills. In
-Colombia that link is at least legible
-from the text: the identity bill of November 2026 writes the companies it binds into its own definitions, because a
-provider is large scale at ["tres millones (3.000.000) o más de usuarios activos mensuales promedio en el territorio
+Colombia that link is at least legible from the text: the identity bill of November 2026 writes the companies it binds
+into its own definitions, because a provider is large scale at ["tres millones (3.000.000) o más de usuarios activos
+mensuales promedio en el territorio
 nacional"](https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/documentos/proyecto-36591/PL-INDENTIDAD-DIGITAL.pdf)[^colombia],
 and then names them: ["Se consideran, en todo caso, proveedores de gran escala Meta (Facebook e Instagram), TikTok, X
-(antes Twitter) y Google (YouTube)"](https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/documentos/proyecto-36591/PL-INDENTIDAD-DIGITAL.pdf)[^colombia].
+(antes Twitter) y Google
+(YouTube)"](https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/documentos/proyecto-36591/PL-INDENTIDAD-DIGITAL.pdf)[^colombia].
 That is a list of who the bill reaches, not a list of who wrote it; the paper's own reason for reaching them is the
 older bill. The July 2026 "Niños Sin Redes" bill argues from a test of Meta's own product, an evaluation of ["47
-funcionalidades de seguridad promocionadas por Meta"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos]
-for Instagram's teen accounts, which found that ["solo 17% de dichas funcionalidades operaban tal como Meta"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos],
+funcionalidades de seguridad promocionadas por
+Meta"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos]
+for Instagram's teen accounts, which found that ["solo 17% de dichas funcionalidades operaban tal como
+Meta"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos],
 17 percent of the features worked as Meta said. On that finding the bill rests a case for mandatory independent
-oversight instead of
-leaving the job to the company, which is the opposite of the shortcut the Kenyan and Philippine bills take. Neither
-Colombian bill names a company among its authors, and nothing in the record here connects a sponsor to one. Where the
-trail runs elsewhere on this page, it runs through a register; here there is none to read.
+oversight instead of leaving the job to the company, which is the opposite of the shortcut the Kenyan and Philippine
+bills take. Neither Colombian bill names a company among its authors, and nothing in the record here connects a sponsor
+to one. Where the trail runs elsewhere on this page, it runs through a register; here there is none to read.
 
 The Colombian identity bill carries a sentence that cuts against the reading of it as a privacy measure, and it is in
 the text. Article 12 forbids the advertising use and then exempts one: the ban ["no impide que las plataformas
@@ -521,21 +526,28 @@ videos"](https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/MEDIA-STATEMENT_CH
 before anything is restricted. The check is against the state's record. What a platform was told to compare it with is
 a document that names the child.
 
-One case from New York shows what a company does when the safety feature costs it money. In October 2026 an
-amended complaint by the state's attorney general was made public. It says TikTok
-[withheld "an algorithmic protection designed to interrupt repetitive exposure to distressing content from approximately
-10 percent of U.S. users, representing an estimated 15 million people"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo]. Separately, in three experiments in 2023, it gave more than 63,000
-experiment placements the button that resets the recommendations, a control that looked as if it worked and did
-nothing, and it measured what that did to time spent and to advertising revenue. One of its own product managers
-objected, according to the complaint, that ["a placebo group completely conflicts with that"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo],
+One case from New York shows what a company does when the safety feature costs it money. In October 2026 an amended
+complaint by the state's attorney general was made public. It says TikTok [withheld "an algorithmic protection designed
+to interrupt repetitive exposure to distressing content from approximately 10 percent of U.S. users, representing an
+estimated 15 million
+people"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo].
+Separately, in three experiments in 2023, it gave more than 63,000 experiment placements the button that resets the
+recommendations, a control that looked as if it worked and did nothing, and it measured what that did to time spent and
+to advertising revenue. One of its own product managers objected, according to the complaint, that ["a placebo group
+completely conflicts with
+that"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo],
 the feature being about "algorithm transparency and control". A boy of 16 whose account was left out of the protection
-died
-by suicide in February 2022, and the company's own later review found its protection had not reached his account "by
-design". An internal review found his exposure linked to the decision to withhold it, but the article
-[says plainly that these findings "do not, by themselves, establish that TikTok caused his death"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges), and [TikTok "has broadly denied New York's allegations"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo]. The
-point here is not the death but the experiment: someone chose to withhold a safeguard from millions to learn
-what the safeguard cost in attention and in money, and the answer was measured in both. In September 2026 TikTok
-[agreed to pay Alabama up to $300 million](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo] and to change the platform for teenagers, to settle a similar state case.
+died by suicide in February 2022, and the company's own later review found its protection had not reached his account
+"by design". An internal review found his exposure linked to the decision to withhold it, but the article [says plainly
+that these findings "do not, by themselves, establish that TikTok caused his
+death"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges),
+and [TikTok "has broadly denied New York's
+allegations"](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo].
+The point here is not the death but the experiment: someone chose to withhold a safeguard from millions to learn what
+the safeguard cost in attention and in money, and the answer was measured in both. In September 2026 TikTok [agreed to
+pay Alabama up to $300
+million](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo]
+and to change the platform for teenagers, to settle a similar state case.
 
 That is the ground on which these laws are built. A person's age would be collected by the computer, held in a
 form that programs can read, and passed to whoever asks. The record above is what has happened to data collected for
@@ -543,14 +555,15 @@ safety when advertising wanted it, and no company in it has said no.
 
 ## Who asks for these laws
 
-This is a business now. In 2021 [not one](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2021&page_size=1)[^lda-2021]
+This is a business now. In 2021 [not
+one](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2021&page_size=1)[^lda-2021]
 lobbying report to the Congress of the United States named "age verification". In 2025 there were
-[31](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2025&page_size=1)[^lda-2025], and in 2026 there are [64 so
+[31](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2025&page_size=1)[^lda-2025],
+and in 2026 there are [64 so
 far](https://lda.gov/api/v1/filings/?filing_specific_lobbying_issues=%22age%20verification%22&filing_year=2026&page_size=1)[^lda-2026].
 The count is taken from the official register, and it includes filings for and against. The companies that sell such
-checks have [an
-association of their own, with more than 35 members](https://avpassociation.com/)[^avpa], and one of its stated aims is to
-represent them to lawmakers.
+checks have [an association of their own, with more than 35 members](https://avpassociation.com/)[^avpa], and one of its
+stated aims is to represent them to lawmakers.
 
 **Meta** (Facebook, Instagram, WhatsApp) says it openly. In May 2026 it wrote: ["legislation should require app
 stores to verify age and provide apps and developers with this
@@ -630,15 +643,15 @@ Then it [praised the law of
 California](https://wicks.asmdc.org/press-releases/20250909-google-meta-among-tech-leaders-and-child-advocates-voicing-support-wicks)[^wicks],
 which is about operating systems.
 
-**Microsoft** has built the signal already. Windows 11 has a function by which [programs can learn the age group of
-the person who is signed in](https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/)[^ms-signals], if that
-person allows it. In 2024 the same company had warned that such checks risk ["undermining online anonymity and
+**Microsoft** has built the signal already. Windows 11 has a function by which [programs can learn the age group of the
+person who is signed in](https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/)[^ms-signals], if
+that person allows it. In 2024 the same company had warned that such checks risk ["undermining online anonymity and
 freedom of
 expression"](https://blogs.microsoft.com/on-the-issues/2024/01/16/youth-online-safety-ai-safer-internet/)[^ms-2024]. Its
-[privacy statement](https://www.microsoft.com/en-us/privacy/privacystatement)[^ms-privacy] says that it takes "age range signals
-received from app stores", and that it may share age groups with apps of others, as a protection. Its [lobbying
-report](https://lda.gov/filings/public/filing/ad3bb2ee-1374-49e2-b90c-be6f247cfad8/print/)[^lda-ms] names the federal bill
-on app stores, H.R. 3149, and does not say for or against.
+[privacy statement](https://www.microsoft.com/en-us/privacy/privacystatement)[^ms-privacy] says that it takes "age range
+signals received from app stores", and that it may share age groups with apps of others, as a protection. Its [lobbying
+report](https://lda.gov/filings/public/filing/ad3bb2ee-1374-49e2-b90c-be6f247cfad8/print/)[^lda-ms] names the federal
+bill on app stores, H.R. 3149, and does not say for or against.
 
 Microsoft also backed a bill that prepares the ground. In January 2024 its president wrote about the Kids Online
 Safety Act: ["Microsoft supports this legislation, encourages its
@@ -652,48 +665,49 @@ at the risks to privacy as well, and the statement of Microsoft does not mention
 approved a new text in August 2026. No statement was found in which Microsoft asks for the check itself to be
 made law.
 
-**OpenAI**, the maker of ChatGPT, shows how support can be made to look like a movement of parents. In 2026 groups
-that work for the safety of children were asked to join the Parents & Kids Safe AI Coalition, which called for age
+**OpenAI**, the maker of ChatGPT, shows how support can be made to look like a movement of parents. In 2026 groups that
+work for the safety of children were asked to join the Parents & Kids Safe AI Coalition, which called for age
 verification among other things. It ["was funded entirely by
-OpenAI"](https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/)[^sfstandard], the San Francisco Standard reported,
-and many of the e-mails did not say so. Two groups said that they asked to be taken off the list of supporters when
-they found out. A spokesperson of the coalition answered that its "supporters and financial backers alike are
-proudly speaking up to protect kids". This was about chatbots, and not about operating systems. [Microsoft held
-about 27
-percent](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)[^ms-openai] of
-OpenAI in October 2025. Nothing read here says that Microsoft took part in this.
+OpenAI"](https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/)[^sfstandard], the San Francisco Standard
+reported, and many of the e-mails did not say so. Two groups said that they asked to be taken off the list of supporters
+when they found out. A spokesperson of the coalition answered that its "supporters and financial backers alike are
+proudly speaking up to protect kids". This was about chatbots, and not about operating systems. [Microsoft held about 27
+percent](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)[^ms-openai]
+of OpenAI in October 2025. Nothing read here says that Microsoft took part in this.
 
 In the pages linked above, each of the four gives the safety of children or teenagers as the reason.
 
 Brazil shows the same trade at work where somebody was watching. The Chamber of Deputies passed the children's online
-safety bill, PL 2628/2022, on 20 August 2025, and the Agencia Publica published an account of what that day in
-the chamber looked like. Teams from ["Google e Meta"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
-were both there, and so was the Conselho Digital, which the report describes as
-["uma associação de lobby das empresas de tecnologia que tem como membros Google, Meta, TikTok, Kwai e Discord"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
-a technology lobby association whose members it names as Google, Meta, TikTok, Kwai and Discord. Its head of
-institutional
-relations, ["Roberta Jacarandá"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
-spoke in the general commission on the invitation of a party, and a Meta safety manager told the chamber that
-["a segurança dos jovens nas nossas plataformas é uma prioridade"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+safety bill, PL 2628/2022, on 20 August 2025, and the Agencia Publica published an account of what that day in the
+chamber looked like. Teams from ["Google e
+Meta"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica] were both
+there, and so was the Conselho Digital, which the report describes as ["uma associação de lobby das empresas de
+tecnologia que tem como membros Google, Meta, TikTok, Kwai e
+Discord"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica], a
+technology lobby association whose members it names as Google, Meta, TikTok, Kwai and Discord. Its head of institutional
+relations, ["Roberta
+Jacarandá"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+spoke in the general commission on the invitation of a party, and a Meta safety manager told the chamber that ["a
+segurança dos jovens nas nossas plataformas é uma
+prioridade"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
 the safety of young people on our platforms is a priority. The association produced at least two documents proposing
-other
-wording for the articles. According to the article's source, who followed the meetings of that day, some of the
-association's arguments were
-["bem próximos"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
-(very close) to those of a party bloc that opposed the bill, on the same points: that the text
-["delegados poderes normativos extensos e desproporcionais"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
+other wording for the articles. According to the article's source, who followed the meetings of that day, some of the
+association's arguments were ["bem
+próximos"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica] (very
+close) to those of a party bloc that opposed the bill, on the same points: that the text ["delegados poderes normativos
+extensos e
+desproporcionais"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica]
 to the national authority, and that only some people should be able to notify a platform. The article then states that
-on both points the association and the bloc
-["obtiveram sucesso"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
-succeeded, and that on the authority it was
-["um sucesso parcial"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
-a partial one, because the sanctions were split between the autonomous administrative authority and the courts. When the
-revised text came out, the association's executive director, in the chamber, said
-["Melhorou muito, muito"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
-it improved a great deal. The fine the passed text allows can reach
-["R$50 milhões"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
-fifty million reais. This is a reporter's account of who was in the room and what changed in the text. It does not say
-that
+on both points the association and the bloc ["obtiveram
+sucesso"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica],
+succeeded, and that on the authority it was ["um sucesso
+parcial"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica], a
+partial one, because the sanctions were split between the autonomous administrative authority and the courts. When the
+revised text came out, the association's executive director, in the chamber, said ["Melhorou muito,
+muito"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica], it
+improved a great deal. The fine the passed text allows can reach ["R$50
+milhões"](https://apublica.org/2025/08/criancas-nas-redes-bastidores-e-lobby-na-aprovacao-do-pl-2628/)[^apublica], fifty
+million reais. This is a reporter's account of who was in the room and what changed in the text. It does not say that
 any company paid for a vote, and the page does not either.
 
 ## What age is worth to them
@@ -711,8 +725,8 @@ Advertising is what pays for two of them. Meta makes ["substantially all of our
 revenue"](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)[^meta-10k] with it, and Google
 ["more than 70%"](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)[^google-10k].
 
-A federal appeals court put it like this: ["Detailed user data, including that of minors, is the lifeblood of the
-app store monetization
+A federal appeals court put it like this: ["Detailed user data, including that of minors, is the lifeblood of the app
+store monetization
 ecosystem."](https://www.courtlistener.com/docket/71664632/78/computer-communications-industry-association-v-paxton/)[^ccia]
 The court wrote that in favor of the law of Texas, as a reason why the state may regulate app stores.
 
@@ -847,42 +861,42 @@ Everyone on both sides of this wants children to be safe. The question is whethe
   words are given in the French and translated here. The reason a check on everybody is hard to defend is not that
   it fails to work. It is that it makes everybody prove who they are.
 
-**The check decides what an advertisement is worth.** A firm that sells age checks to advertisers says that until a
-user is shown to be an adult, the safe treatment is
-["a contextual, non-personalized ad"](https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/)[^xident],
-and that ["the absence of a reliable adult signal is now a monetization
+**The check decides what an advertisement is worth.** A firm that sells age checks to advertisers says that until a user
+is shown to be an adult, the safe treatment is ["a contextual, non-personalized
+ad"](https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/)[^xident], and that ["the absence
+of a reliable adult signal is now a monetization
 event"](https://xident.io/blog/age-assurance-targeted-advertising-minors-ad-revenue-2026/)[^xident]. That firm is
-selling a service, and says so in its own words. A publication that ranks influencer agencies reports from agency
-media buyers that delivery to a restricted segment runs ["15-30% higher
+selling a service, and says so in its own words. A publication that ranks influencer agencies reports from agency media
+buyers that delivery to a restricted segment runs ["15-30% higher
 CPMs"](https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/)[^influencers-time] than
 the same audience does when it can be targeted, and that the price rises because advertisers compete for ["a narrower
 pool of verifiably-adult, interest-matchable
 users"](https://www.influencers-time.com/tiktok-coppa-age-assurance-rules-squeeze-ad-targeting/)[^influencers-time]. So
 the user worth most to an advertiser is the one a platform can place as an adult. The Center for Democracy and
-Technology, reading the settlement that Meta signed, finds that it
-[creates a strong incentive for users to submit to whatever age assurance methods Meta
+Technology, reading the settlement that Meta signed, finds that it [creates a strong incentive for users to submit to
+whatever age assurance methods Meta
 imposes](https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/)[^cdt-settlement],
 because a user who is not assessed within 14 days is treated as a teenager. It sets [no comparable ceiling on the
 mistakes that hit
 adults](https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/)[^cdt-settlement],
 who wait, under the restrictions for teenagers, for an appeal to be heard. And the duty to delete covers data collected
-["for the sole purpose"](https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/)[^cdt-settlement]
+["for the sole
+purpose"](https://cdt.org/insights/to-comply-with-its-settlement-meta-will-have-to-age-verify-everyone/)[^cdt-settlement]
 of the check, so whatever a company already held for advertising stays. None of this proves why a company wants a law.
-It shows what a law makes possible, and who is paid when the answer is yes.
-- **Germany has decided the other way.** In October 2026 the federal government adopted a plan that would
-  ["Kindern unter 13 Jahren die Nutzung sozialer Netzwerke grundsätzlich
-  untersagen"](https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)[^germany],
-  bar the use of social networks to children under 13 in principle (translated here), while Europe sets no minimum age,
-  and it will make its own digital wallet, "d-you", available from 2027 as a way to prove an age to a service. It is
-  here because it is a serious government doing what this page argues against, and because it shows where the pressure
-  is going:
-  the wallet is in the system, and the check in the app follows.
-- **Singapore has already put the check in the store.** From 1 April 2026 its app stores must
-  [stop users younger than 18](https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/)[^mddi-stores]
-  from downloading apps that are for adults, and all five of the designated stores did it. The same ministry is now
-  extending the duty to the social services, and has told Parliament that a service which will not introduce the
-  safeguards [may have its minimum age raised to
-  18](https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-strengthening-child-social-media-safeguards-against-online-grooming-of-minors-and-measures-restricting-harmful-accounts/)[^mddi-social].
+It shows what a law makes possible, and who is paid when the answer is yes. - **Germany has decided the other way.** In
+October 2026 the federal government adopted a plan that would ["Kindern unter 13 Jahren die Nutzung sozialer Netzwerke
+grundsätzlich
+untersagen"](https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/pressemitteilungen/bundesregierung-beschliesst-eckpunkte-fuer-besseren-kinder-und-jugendmedienschutz-298288)[^germany],
+bar the use of social networks to children under 13 in principle (translated here), while Europe sets no minimum age,
+and it will make its own digital wallet, "d-you", available from 2027 as a way to prove an age to a service. It is here
+because it is a serious government doing what this page argues against, and because it shows where the pressure is
+going: the wallet is in the system, and the check in the app follows. - **Singapore has already put the check in the
+store.** From 1 April 2026 its app stores must [stop users younger than
+18](https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-app-stores--compliance-with-age-assurance-measures-and-enforcement-actions-against-non-compliant-stores/)[^mddi-stores]
+from downloading apps that are for adults, and all five of the designated stores did it. The same ministry is now
+extending the duty to the social services, and has told Parliament that a service which will not introduce the
+safeguards [may have its minimum age raised to
+18](https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-strengthening-child-social-media-safeguards-against-online-grooming-of-minors-and-measures-restricting-harmful-accounts/)[^mddi-social].
 
 **Even a good check is a poor instrument.** A study presented at a security conference in 2026 put 1,635 people
 through an imaginary check, and recorded what they did. A box to tick was completed by [99 percent](https://www.usenix.org/system/files/usenixsecurity26-lin-yanzi.pdf)[^usenix].

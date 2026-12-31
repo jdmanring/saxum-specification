@@ -82,13 +82,11 @@ Tried on 2026-12-26. Finix's own modules were evaluated, a script of 66 lines tr
 | needs code of our own | reloading (39 settings), run levels (26), control groups (24) |
 
 Three of them, `syslogd`, `seatd`, and `dbus`, were started under s6 in a namespace of their own. All three came up in
-order,
-`seatd` came back after it was killed, `dbus` answered a call, and all stopped. This was not a whole system, and `dbus`
-had a small configuration of its own.
+order, `seatd` came back after it was killed, `dbus` answered a call, and all stopped. This was not a whole system, and
+`dbus` had a small configuration of its own.
 
 `dbus` reported that it was ready only with a repaired s6. `s6-notify-fd-from-socket` of 2.15.1.0 overlooks the message
-of
-systemd when no line ending follows it. The two newest commits of s6, up to 4ea3aea, correct that.
+of systemd when no line ending follows it. The two newest commits of s6, up to 4ea3aea, correct that.
 
 ## What was not examined
 

@@ -126,8 +126,7 @@ depend on another one. antiX 26 has three:
 
 A *module* is a group of services made from a template. For one person, `boot-user@NAME` mounts `/run/user/UID`, and
 `scandir@NAME` starts an `s6-svscan` that belongs to them. A person's services are then supervised like those of the
-system. They
-are not background processes of a login script. §6.3 requires the same.
+system. They are not background processes of a login script. §6.3 requires the same.
 
 In Saxum, a bundle does the work of a tree, and `s6-svperms` says who may control a service.
 
