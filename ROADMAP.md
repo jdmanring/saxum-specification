@@ -441,6 +441,11 @@ It is a correction edition: five rules are new, one is retired, and seven now
 say which population they mean. [saxum_system_reference_v0.14.md](saxum_system_reference_v0.14.md) lists them
 under "Changes in 0.14", and [rule_register.tsv](rule_register.tsv) holds the state of each.
 
+0.14 is published the same way, as `draft-0.14`: the tag names the commit, and the page and
+the book on the release of that name are the files that commit builds. They can be checked rather
+than believed, because `python3 scripts/publish.py --pdf` writes the same pair from the text
+and this page states what the page it writes contains.
+
 An edition that promised all 706 rules that are not met would be the unbounded
 work that stalled before. `python3 scripts/docform.py --unmet` prints them;
 `--gate` prints the subset that holds a first release.

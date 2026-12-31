@@ -113,3 +113,17 @@ on purpose against the real book and each was reported.
 The parts of accessibility that no program can settle stay where the roadmap puts them: whether the reading order
 makes sense, whether a table's headers are read with the cells of a row, and whether the four trials of the published
 page have been run by a person.
+
+## The release
+
+0.14 is published as the GitHub release `draft-0.14`, marked a pre-release, carrying the web page and the book
+that the tagged commit builds. Both files were downloaded again after the upload and hashed against the ones built
+here, so the release is the text and not a build of some other day's text: that is the fault this record was started
+to catch, since 0.13's release carried a page from before the text moved.
+
+The checks this record describes are what stand behind that pair: the page's own numbers, its skip link and its
+scroll containers, the book's page numbers and contents, and what the book says about itself to a reader who cannot
+see it. All are read from the finished files, so a release that got them wrong is reported by
+`python3 scripts/publish.py --pdf` before anything is uploaded.
+
+What the release does not have, and cannot until a person runs them: the four trials of the published page.
