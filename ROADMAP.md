@@ -45,14 +45,14 @@ not take it:
   that the printed pages carry their running heads, their page numbers and
   a contents list with a page number for each part. Whoever runs one writes
   what was used and what happened here.
-- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 310 are met, 712 are
+- Stage 5, by `rule_register.tsv`. Of 1,259 rules, 312 are met, 710 are
   not, 155 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-`rule_gate.tsv` stands every rule the text marks not met, all 712, in the
+`rule_gate.tsv` stands every rule the text marks not met, all 710, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -63,12 +63,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 94 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 266 | waits for it |
+| a package or service this project writes and gets wrong | 264 | waits for it |
 | a second machine, or a card the maintainer does not have | 7 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 293 | can wait past it |
 
-So 400 rules stand between the text and a first release, and 312 can wait
+So 398 rules stand between the text and a first release, and 312 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -95,11 +95,13 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 290 results dated 2026-12-30
-and 2026-12-31: 33 met, 65 checked in part, and 192 not met. The 192 are
-paragraphs read against the tree and found to hold. Every rule whose cause is a
-package or a service this project writes and gets wrong now carries a reading;
-none of them rests on its paragraph alone. Earlier in the pass five rules were
+that keeps this document. The register holds 309 results dated 2026-12-30
+and 2026-12-31: 35 met, 65 checked in part, and 209 not met. The 209 are
+paragraphs read against the tree and found to hold, and two readings found that
+their paragraph no longer did: [18.10-14] and [18.10-16] are met, and the
+paragraph beside them is gone. Every rule whose cause is a package or a service
+this project writes and gets wrong now carries a reading; none of them rests on
+its paragraph alone. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
 82 rules left not checked, 57 are reviews held at each change or release, and
@@ -143,7 +145,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-One hundred ninety-two further paragraphs were read against the tree and stand.
+Two hundred nine further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -224,10 +226,12 @@ refuses eight patterns and loads every other name it is asked for, recording it.
 The account numbers are per-group constants rather than declared ranges, nothing
 takes an account from a directory service, nothing strips a control character
 from a log line before printing it, and konsole's clipboard is left at its own
-default. The assurance rules stand too, and one sentence of theirs had gone
-stale: the CMMC page now says in its own words that a company is certified and
-never an operating system, while two other pages still speak of CMMC compliance
-without saying it. The user guide still says only how to switch Secure Boot off
+default. The assurance rules stand too, apart from the two the paragraph had
+wrong. Both rules about what a text claims are met: the compliance page and the
+pillars page each say that a company is certified and never an operating system,
+and both sentences a person reads after a return name what was measured rather
+than asserting that an update failed. The user guide still says only how to
+switch Secure Boot off
 and nothing about a key that is lost or a security chip that fails, no key case
 has been carried out in a virtual machine, the posture table has no value in any
 row, the one AppArmor profile carries no list of the requests its program

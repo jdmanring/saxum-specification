@@ -1,6 +1,6 @@
 # The wider use of Saxum: companies, developers, devices, and the project itself
 
-`wider-use-working.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`wider-use-working.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -374,8 +374,8 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[18.5-12]** (not met) the project MUST publish which parts of the system have had neither a release nor an answer from their authors for two years, and what depends on each. For one that reads data from strangers, the list MUST say what would replace it, or who repairs it here
 - **[18.6-14]** (not met) where accounts come from a directory service, the machine declaration MUST name it. A name that the service has MUST NOT be a local account too. Somebody who has logged in on this machine before MUST still be able to when the service does not answer
 - **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (not met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
-- **[18.10-16]** (not met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
+- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
 - **[18.10-40]** (not met) a smart card MUST be able to serve as the second factor too. Companies and public offices give them to people who work there
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report

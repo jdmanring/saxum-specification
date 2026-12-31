@@ -1,6 +1,6 @@
 # The wider use of Saxum: learning, teaching, and research
 
-`wider-use-learning.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`wider-use-learning.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -310,7 +310,7 @@ An idea below marked (first judgment) comes from a proposal later than the catal
 - **[18.6-13]** (not met) an administrator MUST be able to remove an account together with everything that belongs to it, and MUST be offered beforehand to put its files into one ordinary archive. The system MUST then say which checkpoints and which backups still contain them
 - **[18.6-14]** (not met) where accounts come from a directory service, the machine declaration MUST name it. A name that the service has MUST NOT be a local account too. Somebody who has logged in on this machine before MUST still be able to when the service does not answer
 - **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (not met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every generation and names fixed places on the boot filesystem
 - **[18.11-1]** (not met) a machine MUST NOT send a report about itself, the people who use it, or what they do, unless a person switched that on after being told what is sent and to whom. A request for the time or for a package is not such a report
 - **[18.11-2]** (not met) a program of an edition that can do this MUST be shipped with it switched off

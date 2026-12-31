@@ -404,7 +404,7 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.10-3]** (not met) a deployment that does not control who can reach the machine MUST be able to refuse the open console, and MUST be told what it gives up: the only local way in when no service starts. The refusal is checked on the running system, because the service that opens the shell is not in the compiled database (§9)
 - **[18.10-7]** (not met) it MUST be possible to stop an older generation with a known flaw from booting, even while its files are still in the store
 - **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (not met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
 - **[18.10-15]** (not checked) evidence for one standard MUST NOT be presented as evidence for another
 - **[18.10-17]** (not met) a deployment MUST be able to require a second factor, such as a security key, at every way of logging in: the login screen, the text console, and remote login. One that requires it MUST also refuse the open console
 - **[18.10-18]** (checked in part) the last generation that can be returned to MUST NOT be stopped before another one is CONFIRMED

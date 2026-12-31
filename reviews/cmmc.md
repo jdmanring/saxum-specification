@@ -1,6 +1,6 @@
 # CMMC and NIST SP 800-171
 
-`cmmc.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`cmmc.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -247,9 +247,9 @@ None.
 - **[18.10-11]** (not met) for each requirement of NIST SP 800-171 that a machine can meet, in revision 2 and in revision 3, the command MUST say what this machine shows for it and which part of the system does that. Where there is nothing it MUST say "none". A requirement that only one revision has MUST be shown for that one. Where both have it and one asks for more, the machine MUST be measured against that one
 - **[18.10-12]** (not met) the report MUST also exist in a form for programs (§9)
 - **[18.10-13]** (not checked) a published text MUST NOT call the system secure, certified, or compliant without naming what was tested, by whom, and against which revision of which standard
-- **[18.10-14]** (not met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
+- **[18.10-14]** (met) a standard such as CMMC certifies a company and never an operating system. A text that speaks of support for one MUST say that
 - **[18.10-15]** (not checked) evidence for one standard MUST NOT be presented as evidence for another
-- **[18.10-16]** (not met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
+- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
 - **[18.10-17]** (not met) a deployment MUST be able to require a second factor, such as a security key, at every way of logging in: the login screen, the text console, and remote login. One that requires it MUST also refuse the open console
 - **[18.10-22]** (not met) a program that a person starts MUST NOT be able to become root, or to act as a trusted user of the Nix daemon (§18.2), without that person giving a password or a second factor. A deployment that allows it MUST declare it, and the report below MUST show it. While a password is remembered, a program in the same terminal can use it
 - **[18.10-23]** (not met) in that form each requirement MUST carry the number that NIST gives it, with the revision, and each result the time at which it was read

@@ -6167,11 +6167,6 @@ Not met ([18.10-1], [18.10-3], [18.10-22], [18.10-35]):
 Not met ([18.10-9] to [18.10-12], [18.10-23], [18.10-30], [18.10-31],
 [18.10-32], [18.10-36]): no such command exists.
 
-Not met ([18.10-14], [18.10-16]): the page of the implementation about CMMC
-does not say that a company is certified and never an operating system. After a
-start of the older system, a person is told that the update did not start, also
-when that person chose the older one.
-
 #### A second factor
 
 **Rules:**

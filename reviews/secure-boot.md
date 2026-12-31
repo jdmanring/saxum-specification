@@ -1,6 +1,6 @@
 # Secure Boot
 
-`secure-boot.md`, made on 2026-12-30 from draft 0.13 of the specification.
+`secure-boot.md`, made on 2026-12-31 from draft 0.13 of the specification.
 
 ## How to use this file
 
@@ -274,7 +274,7 @@ None.
 - **[18.10-9]** (not met) one command MUST report every row of the table of postures above and of the table in §18.10.1 for the running machine: what is declared, what is in force, and where the two differ. A value that was not read MUST be shown as unknown and never as good
 - **[18.10-10]** (not met) it MUST say what the machine started: the generation, the signed boot file with its digest and who signed it, whether the signature is valid now and the stored hash is right now, the kernel, and the initramfs
 - **[18.10-12]** (not met) the report MUST also exist in a form for programs (§9)
-- **[18.10-16]** (not met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
+- **[18.10-16]** (met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
 - **[18.10-19]** (not met) a person MUST be able to turn Secure Boot on from the control center (§9). It says what to do in the menus of the firmware, in words that need no knowledge of keys. Afterward it shows whether Secure Boot is in force, is off, or will be in force after the next start
 - **[18.10-20]** (checked in part) an action that changes a key in the firmware, or turns Secure Boot off, MUST say beforehand which systems may no longer start
 - **[18.10-21]** (not met) The user guide (§14) MUST say what happens, and what a person does, when the firmware forgets the keys, when the owner's key is lost or stolen, when the security chip fails, and when the boot filesystem is damaged.
