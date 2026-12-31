@@ -1,8 +1,8 @@
 # The map of this documentation
 
 Every page here, by the question it answers, so that a reader who arrives from a search engine finds the rest without
-guessing. A link to a folder reaches every page under it, and each of those folders opens with a page that lists its
-own files; nothing here is left out.
+guessing. A link to a folder reaches every page under it, and a folder that holds more than one page opens with a
+page that lists its own files; nothing here is left out.
 
 The specification is [saxum_system_reference_v0.14.md](../saxum_system_reference_v0.14.md). Nothing else in this
 repository binds anybody. The front page, which says what the project is and whether to care, is

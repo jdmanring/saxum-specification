@@ -132,3 +132,10 @@ which Git ignores, and reproduces byte for byte from the commit it was built at 
 The lesson is the one this record exists for. Two sentences claiming the release had been made were written and
 committed before it was tried, and the try failed; they were corrected in the next commit rather than left to read as
 done.
+
+## Erratum
+
+The paragraph above that begins "There is no `docs/README.md` here" was true when these tests ran, and
+it is left as it was written, by the rule that a record is not edited afterward. [`docs/README.md`](../README.md) was added in 99ed95b:
+it lists every page by the question it answers, and the front page now sends a reader to it rather than to its own
+table.
