@@ -6956,9 +6956,11 @@ to it is offered to its makers first.
 Not met ([19.7-5], [19.7-17], [0.3-6], [19.7-25] to [19.7-33]): the test looks
 at the login only. It checks neither the root filesystem nor the ESSENTIAL
 services. On the server only the status report says that it went back, and the
-person who logs in is not told. The build layer sets FALLBACKBOOT from the
-booted generation whether or not that one was CONFIRMED. The drivers for the
-usual watchdogs are there, and nothing uses them.
+person who logs in is not told. On the desktop a notification says it, and it
+says the update did not start even when somebody chose the fallback in the menu.
+The fallback is written from the generation that started before, and nothing
+records a confirmation, because nothing asks for one. No program opens a
+hardware watchdog, and the trial keeps no count of failures.
 
 Not decided: what happens when the login screen works and the desktop behind it
 does not. The test passes then, and a person has to select FALLBACKBOOT.
