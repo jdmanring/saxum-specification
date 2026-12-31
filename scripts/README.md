@@ -24,6 +24,11 @@ sentence it is written in, the terms, the examples, the gate, the commits it cit
 It compares section 25 with a list of systemd's parts, which is in the repository of the implementation.
 Without that list it says so, and checks everything else.
 
+It also looks up the commit that each register row cites, in the cleaned published history of the
+implementation, which is kept beside this repository and is not part of it. Where that history is missing,
+every row naming a commit is reported as citing one it cannot find: that is all a fresh clone reports, and
+it says nothing against the text.
+
 ## [publish.py](publish.py): the page and the book
 
 | what it takes | what it does |

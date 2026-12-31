@@ -60,7 +60,7 @@ python3 scripts/publish.py --selftest    # the publisher still catches a fault
 The three checks each print one line, and these are what a clean run looks like: `docform: clean`, which then gives the
 number of rules and of terms it counted (a count that moves whenever a rule is added, so it is not written down here);
 `docform: selftest passed`; and `publish: selftest passed`. A run that finds something prints one line for each finding,
-beginning with the name of the check, such as `RULENUM`, `GATE` or `ROADMAP`, and exits 1.
+beginning with the name of the check, such as `RULENUM`, `GATE`, `REGISTER` or `ROADMAP`, and exits 1.
 
 A result in the register begins with `passed` or with `part`, and cites a
 commit of at least eight characters, of the history that is published.
