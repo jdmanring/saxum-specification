@@ -694,6 +694,11 @@ without limit, and to remain down with a report.
   its PID namespace. A service that needs a guarantee about every descendant
   MUST therefore declare the third scope. §25.13 says what each scope reaches
 
+Not met ([0.7-28]): no service declares the third scope. The manifest records
+the field and no definition sets it. The one service that needs the
+guarantee, the message bus, kills its process group from a finish script
+instead, and its own comment says a child that leaves the group escapes.
+
 Three things abort a switch: a stop that outlasts its bound, a oneshot that
 exits nonzero, and a service that does not come up in time. The first can be
 ruled out when the system is built. The other two are meant to fire: what the
@@ -5476,6 +5481,10 @@ computing time and no trust.
 **Rules:**
 
 - [18.3-25] such a machine MUST NOT hold a key that an installed system trusts
+
+Not met ([18.3-25]): one machine both builds and installs, and it holds the
+secret half of both keys that site/release-keys names for packages. An
+installed system trusts those two from its first start.
 - [18.3-26] what it built MUST be kept in a cache of its own, and no installed
   system MAY be configured to use that one
 - [18.3-27] a path that it built MUST NOT be signed for a release unless a

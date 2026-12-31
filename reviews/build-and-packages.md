@@ -283,8 +283,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.3-9]** (met) every source of built packages MUST be named in §18.2, with its purpose and the public key that its contents are verified against. Adding one is a trust decision, like adding a package repository
 - **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is not that.
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.3-25]** (not checked) such a machine MUST NOT hold a key that an installed system trusts
-- **[18.3-26]** (not checked) what it built MUST be kept in a cache of its own, and no installed system MAY be configured to use that one
+- **[18.3-25]** (not met) such a machine MUST NOT hold a key that an installed system trusts
+- **[18.3-26]** (checked in part) what it built MUST be kept in a cache of its own, and no installed system MAY be configured to use that one
 - **[18.3-27]** (not met) a path that it built MUST NOT be signed for a release unless a machine of this project built the same path with the same result
 - **[18.3-28]** (not met) trust in a source, in a recipe, in a machine that builds, and in a finished package are four decisions. The record of each MUST say which of the four it is. A trusted machine does not make an unread source good
 - **[18.3-29]** (not met) for each package of a release it MUST be recorded whether it was built twice with the same result, built twice with a difference whose cause is known, built twice with one that is not, or built once

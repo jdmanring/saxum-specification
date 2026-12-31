@@ -311,8 +311,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version it was made for, whether the program's authors were told, and what has to happen before it can be dropped
 - **[18.3-23]** (not met) a patch that only this system can want MUST be told apart from one that belongs in the original program. The second kind is offered to its authors
 - **[18.3-24]** (not met) before a new revision of the build layer (SixOS and infuse) is used, all of its changes MUST be read, also those to code that runs only while a system is built. That code can change every program. The record of the update MUST say that it was done
-- **[18.3-25]** (not checked) such a machine MUST NOT hold a key that an installed system trusts
-- **[18.3-26]** (not checked) what it built MUST be kept in a cache of its own, and no installed system MAY be configured to use that one
+- **[18.3-25]** (not met) such a machine MUST NOT hold a key that an installed system trusts
+- **[18.3-26]** (checked in part) what it built MUST be kept in a cache of its own, and no installed system MAY be configured to use that one
 - **[18.3-27]** (not met) a path that it built MUST NOT be signed for a release unless a machine of this project built the same path with the same result
 - **[18.3-28]** (not met) trust in a source, in a recipe, in a machine that builds, and in a finished package are four decisions. The record of each MUST say which of the four it is. A trusted machine does not make an unread source good
 - **[18.8-1]** (checked in part) every program in a generation MUST be built with address randomization and stack protection, and without memory that is both writable and executable. An exception MUST be listed with its reason

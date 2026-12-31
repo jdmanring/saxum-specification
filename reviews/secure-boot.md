@@ -276,7 +276,7 @@ None.
 - **[18.10-12]** (not met) the report MUST also exist in a form for programs (§9)
 - **[18.10-16]** (not met) a machine MUST NOT claim to be another operating system, or to be in a state that it did not measure
 - **[18.10-19]** (not met) a person MUST be able to turn Secure Boot on from the control center (§9). It says what to do in the menus of the firmware, in words that need no knowledge of keys. Afterward it shows whether Secure Boot is in force, is off, or will be in force after the next start
-- **[18.10-20]** (not checked) an action that changes a key in the firmware, or turns Secure Boot off, MUST say beforehand which systems may no longer start
+- **[18.10-20]** (checked in part) an action that changes a key in the firmware, or turns Secure Boot off, MUST say beforehand which systems may no longer start
 - **[18.10-21]** (not met) The user guide (§14) MUST say what happens, and what a person does, when the firmware forgets the keys, when the owner's key is lost or stolen, when the security chip fails, and when the boot filesystem is damaged.
 - **[18.10-24]** (not met) when the owner's key is added, the keys that the maker of the machine put there MUST stay, those of Microsoft included, of every year. The firmware of some graphics cards and laptops is signed with them. Removing them MUST be an action of its own, and MUST say that the screen may stay dark and that the machine may be damaged for good
 - **[18.10-26]** (not met) a generation that is stopped ([18.10-7]) MUST be missing from the menu, and from every menu that is signed afterward
