@@ -7,7 +7,7 @@ This is about the document. The system is built elsewhere and has versions of it
 | 1. One correct text | each requirement is stated once, in the present tense, with a permanent number | finished with 0.9 |
 | 2. Nothing left out | every idea that reached the project, and everything that other specifications do better, is in the text, planned, or turned down with a reason | written, under review |
 | 3. Everything can be found | a register has all rules, a list has all terms, and every document says what it is for | nearly finished |
-| 4. The published form | the web page and the book have been used with a keyboard alone, with a screen reader, on a telephone, and on paper | both are made. The trials are open |
+| 4. The published form | the web page and the book have been used with a keyboard alone, with a screen reader, on a telephone, and on paper | both are made. What a program can settle, it settles; none of the four trials has been run |
 | 5. Checked against the system | every rule has a check that was seen to fail when the rule is broken, and its last result is recorded | begun. The rules the first release waits for come first |
 | 6. Final | reviewers who did not work on the text have read all of it, and no open question is left by accident | not started |
 
@@ -21,9 +21,30 @@ not take it:
 - Stage 2, by `scripts/docform.py --unmet` for what is required and not
   true yet, and by hand for what was turned down, which `reviews/` holds.
 - Stage 4, by `python3 scripts/publish.py`, which writes the page and
-  checks every reference that it makes. That it works for a screen reader
-  and on paper is not checked by a program. The trials are read by nobody,
-  and are not written down here yet.
+  checks every reference that it makes, and by a reading of the page it
+  writes. What a program can settle, it settles: the page declares its
+  language and its title, and its text has one first-level heading, the
+  cover's being for print alone. Its headings use five levels and never
+  skip one. All 119 tables carry a header row, and all 283 header cells say
+  whether they head a column. The four figures each carry a caption, and
+  each drawing is labeled for a reader who cannot see it and says that the
+  text of its section tells the same thing. A link skips to the text before
+  anything else, and shows itself when it has the focus. The contents list
+  is named for a screen reader. No image lacks its text, no link is empty,
+  and no wide element, table, drawing or code block, is left to widen the
+  page: each sits in a container of its own that scrolls. Both palettes,
+  light and dark, carry every pair of colors at or above the ratio the
+  standard asks for, the lowest at 5.59 to 1.
+
+  None of the four trials has been run. Nobody has yet used the page with a
+  keyboard alone, listened to it with a screen reader, opened it on a
+  telephone, or printed it. Each is a trial of its own: that every control
+  can be reached and that the focus is visible; that the page is spoken in
+  an order that makes sense and that a table's headers are read with the
+  cells of its row; that the text is readable at the width of a hand; and
+  that the printed pages carry their running heads, their page numbers and
+  a contents list with a page number for each part. Whoever runs one writes
+  what was used and what happened here.
 - Stage 5, by `rule_register.tsv`. Of 1,259 rules, 310 are met, 712 are
   not, 155 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
