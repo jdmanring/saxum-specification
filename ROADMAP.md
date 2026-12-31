@@ -74,8 +74,8 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session
-that keeps this document. The register holds 206 results dated 2026-12-30:
-33 met, 65 checked in part, and 108 not met. The 108 are paragraphs read
+that keeps this document. The register holds 215 results dated 2026-12-30:
+33 met, 65 checked in part, and 117 not met. The 117 are paragraphs read
 against the tree and found to hold. Earlier in the pass five rules were
 moved to not met because a reading found the system wrong, and all five are
 met or back in part now that the implementation tree has fixed them. Of the
@@ -120,7 +120,7 @@ space falls below a floor, and does exit with a message when it cannot read
 the usage, but nothing installs or schedules it and the floor is the
 script's own default rather than an amount the system declares.
 
-One hundred eight further paragraphs were read against the tree and stand.
+One hundred seventeen further paragraphs were read against the tree and stand.
 Each now carries a reading in its result column naming what was checked:
 the single wait on `consolekit2-ready` with nothing else ordered after it,
 the manifest collected from the targets and so still missing the two
@@ -184,7 +184,15 @@ of the user guide about the password now says what a person sees and what to do
 when it does not, as does the one about adding software, while the network,
 printer, sound and browser chapters still say only the first half. Encryption
 is still not offered, and a person still adds software with the commands of
-Nix. The session and settings rules stand too: the script that starts a
+Nix. The Nix rules stand as written: both lists are declared in nix.conf and
+`trusted-users` names `james` on every development desktop, which section 18.10
+allows only root to be, and nothing reports the grant; `kvm` and `uid-range` sit
+in `system-features` with no rule selecting the packages that want them; and the
+small-step build is reached through the two mounts `/nn-driver` and `/nn-task`,
+which only the workstation provides. The patch page is one sentence for the
+whole page rather than a field per patch, so 76 rows stand for 75 files with a
+drop condition named in two of them, and its own summary still says no patch
+has been sent to anyone. The session and settings rules stand too: the script that starts a
 session puts store paths into `PATH` and `LD_PRELOAD`, the work a generation
 change does for a session is a script rather than a unit of the per-user
 tree, the bus forks `Exec=` outside the service graph with no bridge built,
