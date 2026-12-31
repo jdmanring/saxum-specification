@@ -2,3 +2,7 @@ __pycache__/
 
 # made by scripts/publish.py
 build/
+
+# the code graph, which is a tool's cache and made again in a minute
+graphify-out/
+.graphifyignore

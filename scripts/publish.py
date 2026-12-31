@@ -53,6 +53,7 @@ def begin(item):
 
 
 class Page:
+    """One web page, from the text. Each renderer below appends to self.out."""
     def __init__(self, text):
         self.text, self.lines = text, text.split("\n")
         self.start = next((n - 1 for n, _ in header_lines(text)), 0)
@@ -89,6 +90,7 @@ class Page:
         return "".join(parts)
 
     def table(self, block):
+        """A table, each wide one in a container of its own so that it scrolls."""
         head, body = cells(block[0]), [cells(x) for x in block[2:]]
         return ("<div class=scroll><table><thead><tr>"
                 + "".join(f"<th scope=col>{self.inline(c)}</th>" for c in head)
@@ -105,6 +107,7 @@ class Page:
         return "", self.inline(body)
 
     def heading(self, i):
+        """One heading. Its level is the number of marks, and its number and title are kept for the contents."""
         m = HEADING.match(self.lines[i])
         assert m, self.lines[i]
         depth, title = len(m.group(1)), m.group(5)
@@ -123,6 +126,7 @@ class Page:
             self.out.append(f"<h{depth}>{self.inline(title)}</h{depth}>")
 
     def body(self):
+        """The body, walked from the first line to the last, one block at a time."""
         i, lines, out = 1, self.lines, self.out
         def run(start, mark):
             """The end of the lines from START that begin with MARK."""
@@ -179,6 +183,7 @@ class Page:
         return i
 
     def paragraph(self, i):
+        """One paragraph, from line I to the first blank line or the start of another block."""
         lines, out, a = self.lines, self.out, i
         i += 1
         while (i < len(lines) and lines[i].strip() and not lines[i].startswith(docform.NO_TEXT)
@@ -210,6 +215,7 @@ class Page:
         return i
 
     def contents(self):
+        """The table of contents, nested to the depth of its headings and leading to each one."""
         out, depth = [], 1
         for d, sec, name, title in self.toc:
             if d > 4:
@@ -224,6 +230,7 @@ class Page:
         return "".join(out + ["</ol>"] * (depth - 1))
 
     def lists(self):
+        """The two lists at the end of the page: what is required and not true yet, and what is not decided."""
         out = []
         for key, name, title, lead in (
                 ("met", "unmet", "What is required and not true yet",
@@ -348,6 +355,7 @@ def with_figures(body, where):
 
 
 def page(text, figures=None):
+    """The whole page as one string: the head, the stylesheet, and the body in order."""
     p = Page(text)
     body = p.body()
     if figures:
@@ -413,6 +421,7 @@ COUNTED = {w: n for n, w in enumerate("zero one two three four five six seven ei
 def ratio(a, b):
     """The contrast between two colors, as WCAG defines it. A three-digit hex is doubled first."""
     def lum(c):
+        """The relative luminance of a color by the WCAG formula, from its hex digits."""
         c = c.lstrip("#")
         c = "".join(x * 2 for x in c) if len(c) == 3 else c
         v = [int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -515,6 +524,7 @@ def claims(out, root):
     palette = dict(re.findall(r"(--[\w-]+):(#[0-9a-fA-F]{3,6})", css[i:css.index("}", i)]))
 
     def pair(n, tok_a, tok_b):
+        """-> findings. A contrast ratio that ROADMAP states for two colors is the one the page makes."""
         a, b = palette.get(tok_a), palette.get(tok_b)
         if not a or not b:
             return [f"ROADMAP compares {tok_a} with {tok_b}, and one is no color of the page"]
@@ -674,6 +684,7 @@ def print_findings(pages):
             bad.append("page %d is numbered %s" % (i, found[0]))
 
     def starts_here(num, title, n):
+        """True when the chapter under a number begins a page, by that number and the first words of its title."""
         words = [w for w in re.sub(r"[^a-z0-9 ]", " ", title.lower()).split() if w][:3]
         for line in body.get(n, ()):
             low = re.sub(r"[^a-z0-9. ]", " ", line.lower()).lstrip()

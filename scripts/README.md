@@ -32,6 +32,19 @@ Without that list it says so, and checks everything else.
 | `--pdf` | writes the book as a PDF into `build/` as well |
 | `--selftest` | checks that the publisher still catches a planted fault |
 
+Both files are made from the text at the commit it runs at, so a pair in `build/` is never carried over from an
+older draft. With `--pdf` the book is read back before the program exits. It reports a page with no number, a
+contents line that leads to the wrong page, a heading that carries no tag, and a book that declares neither its
+title nor its language. It also takes every number [ROADMAP.md](../ROADMAP.md) states about the page and requires
+the page it has just made to agree, so a sentence that the text has outgrown is a finding and not a claim.
+
+A clean run ends with one line for the page and one for the book. The counts are of the draft it ran on:
+
+```
+build/saxum-0.14.html: N headings, N index entries, N unmet, N undecided
+build/saxum-0.14.pdf: written
+```
+
 It needs Graphviz for the figures, and WeasyPrint for the book. When one is missing and Nix is installed,
 Nix fetches it from its cache, and the program says so. The figures it draws, and the section each one
 belongs under, are in [figures/README.md](../figures/README.md).
