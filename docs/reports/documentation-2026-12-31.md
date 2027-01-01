@@ -147,28 +147,33 @@ The two reading tests ask whether a stranger can follow the pages. This pass ask
 every claim on them survives a program. It ran over all 46 tracked Markdown pages, and over the specification
 itself, in one afternoon after the tests.
 
-What held as it stood, needing no correction, with the rule each number was counted by. Every relative link
-resolves: 144 by path and 3 within a page, out of 621 inline links, every link on a line outside a fenced block
-counted, and several lines carry two or three of them; the 474 absolute targets were not fetched. Every one of
-the 2,428 rule citations and the 691 section citations on the review pages names a rule the register has and a
-section the specification has, read from the bracketed numbers and the section marks. All 1,000 lines of the
-reviews that print a rule with its state match the register, the number and the state read from each line and
-compared with the state column. No page skips a heading level, a skip being a jump of more than one level between
-consecutive headings; several top-level headings on one page are normal, because each review page holds
-chapters. Of the 18 fixed lists of names that [SECTIONS.md](../../SECTIONS.md) locates by section, 16 hold the
-section's own wording and 2 give the same thing in other words: the two routes by which a service says it is
-ready, and the dispositions of a part of systemd, which the section also divides further. Every em dash and en
-dash in the repository sits inside a fenced block, and those blocks hold the proposals' own chapters; none is in
-prose of ours. A fence was counted as ending only on a line with nothing after its marks, since several open with
-a mark that names its language. The count in [ROADMAP.md](../../ROADMAP.md) that can be recomputed from the page,
-and the contrast ratio beside it, are checked by the two programs rather than believed.
+What held as it stood, needing no correction, with the rule each number was counted by and the commit it was counted at.
+Every relative link resolves: 148 by path and 3 within a page, out of 625 inline links, every link on a line outside a
+fenced block counted, and several lines carry two or three of them; the 474 absolute targets were not fetched. Every one
+of the 2,430 rule citations and the 691 section citations on the review pages names a rule the register has and a
+section the specification has, read from the bracketed numbers and the section marks. All 1,000 lines of the reviews
+that print a rule with its state match the register, the number and the state read from each line and compared with the
+state column. No page skips a heading level, a skip being a jump of more than one level between consecutive headings;
+several top-level headings on one page are normal, because each review page holds chapters. Of the 18 fixed lists of
+names that [SECTIONS.md](../../SECTIONS.md) locates by section, 16 hold the section's own wording and 2 give the same
+thing in other words: the two routes by which a service says it is ready, and the dispositions of a part of systemd,
+which the section also divides further. Every em dash and en dash in the repository sits inside a fenced block, and
+those blocks hold the proposals' own chapters; none is in prose of ours. A fence was counted as ending only on a line
+with nothing after its marks, since several open with a mark that names its language. The count in
+[ROADMAP.md](../../ROADMAP.md) that can be recomputed from the page, and the contrast ratio beside it, are checked by
+the two programs rather than believed.
+
+Those numbers are counted at `dceb0ee` and move as pages and rules change: the citation count rose by two when a rule
+this record's third round reworded began quoting the two rules beside it, and the link count rose as pages gained links.
+A reader recomputing one should count at that commit, and treat a difference since then as a page that moved rather than
+as a fault.
 
 What did not hold, with the commit that fixed each.
 
 - 29 lines in three reference pages ended mid sentence and carried on below, in 26 paragraphs. Joined and
   rewrapped, and the word list compared before and after on each page: identical. `aa0e188`. 367 lines of the reference
   pages outside their tables still pass 120 columns, 365 of them in no-age-checks.md, and each holds a link,
-  which the width rule exempts; 19 short lines remain because the link that follows cannot fit beside them.
+  which the width rule exempts; 22 short lines remain because the link that follows cannot fit beside them.
 - One line of the specification's front matter, which says where to report an error, was 81 columns against the
   79 the text keeps to. `a751dc2`.
 - A cold read of the review front page, given that page alone, could not tell what its four number columns
@@ -187,7 +192,7 @@ What did not hold, with the commit that fixed each.
   rule, and the register has 18.4-2 to 18.4-6 and no 18.4. The sentence paraphrases that section's own statement
   that Flatpak is not built, so it cites the section now. Corrected where it is written, a proposal, at `d046a13`,
   and the page regenerated in this commit. The check that reported every citation resolving looked only for
-  rule-shaped citations, so the wrong shape was invisible to it; it now counts both kinds, 2,428 rules and 691
+  rule-shaped citations, so the wrong shape was invisible to it; it now counts both kinds, 2,430 rules and 691
   sections, none unresolved.
 
 Vale reports no errors over the 28 pages outside the generated reviews, and five warnings: each is inside a
