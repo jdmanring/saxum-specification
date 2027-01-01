@@ -748,3 +748,25 @@ Everything the check establishes is on disk: a number is in the register or it i
 widening of a pattern moves either. That is the difference between this and the absence-claim rule withdrawn two
 sections above, whose count moved with every probe.
 The change is `d049599`.
+
+## The limit the guard section left open, closed
+
+That section ends by saying that a finding named no file even when the path was in hand, and that the report wanted a
+label. Both are done, and the second was the larger fault.
+The guard carried each commit message into the patch stream behind a plus on its first line and nothing in front of the
+rest, which is the shape of the text of a file. Two things followed. A finding printed the commit and the private text
+and never the file. And a message line beginning with a dash or a space was skipped the way a removed or unchanged line
+of a file is, so a message could carry a path of this computer as a bullet and pass unread. A plus line was judged as
+content, so it was caught, but reported with no sign that it came from a message.
+There are two reads now, each holding one kind of text: the patch stream carries files, and the messages come from a
+read of their own split on a NUL, which git refuses inside a message. A finding from a file names the file, and a
+finding from a message is reported under its commit and named "the message". Over the public repository the two reads
+parse 338 commits and 338 records, so nothing is dropped.
+That population reading is a fact about the corpus and not about the reader, and the session that holds the rest of the
+studio said so before it was written down here. So the arms were planted instead, and the reader the change replaced was
+put back to check them: a message body opening with a dash, with a space and with a plus, three commits, each asserted
+to give one finding naming the message. Against the old reader the file arm fails first; with that arm taken out, the
+dash arm fails, giving one finding where two are expected, and the same reading gives nothing at all for a space and a
+finding with no message in it for a plus. Each arm therefore fails where the subject executes, which the population
+reading could never have shown.
+The change is `f38e7de` and the arms are `40e7e66`, in the tree that holds the guard.
