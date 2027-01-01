@@ -636,3 +636,30 @@ not written down, and none of them can be closed from this tree: every one of th
 built machine, and forty-seven of them in a field that site/status.nix does not emit. That is the honest shape of the
 remainder, and it is why the count moved while the gate did not.
 The two commits are `b53500e` and `18d9194`.
+
+## A reading that contradicted the page it came from
+
+The sweep for readings that conclude nothing found one pattern and one real fault. Sixty-three results begin "the same
+reading", and each continues past the colon with a specific finding, so that is a cross-reference to the pass that
+established it and not a restatement: it is legitimate and stayed. Three more deferred to the paragraph with the words
+"which is what the paragraph says", which adds nothing after the finding has been stated, and they are rewritten to say
+what was read.
+The real fault was in five rows of section 9.2, and it was mine. Each said that saxum-status emits none of the fields
+section 9.2 names. The page says something narrower and true: the report lacks supervised, satisfied, last_exit,
+death_tally and permanently_failed, reports ready for a service that declares no readiness, and reports up for a
+oneshot. Reading sites/status.nix at the current pin shows the page is right: the report takes up, ready, pid and
+for_seconds from s6-svstat, sets up for a service that is not a longrun from the boot down list, and records a probe
+that failed without raising it as a fault. So the register contradicted its own source, which is the one thing a
+register cannot do.
+Each of the five now names the lines that show it: 86 to 94 for up and ready read apart, 76 to 82 for the oneshot, 97 to
+102 for the probe that failed, 499 to 525 for the fault list it never reaches. The states did not move, because they are
+taken from the page and the page was right. What moved is that a reader can now go to the file and check the reading
+instead of taking a paraphrase on trust.
+That correction then found a defect in the checker. The row for [9.2-3] says that a oneshot succeeded, and docform
+refused it for citing cceeded, the seven letters inside that word being all hexadecimal digits. Any word of a to f
+letters, seven or more of them, was read as a commit: acceded, defaced and effaced are all such words, and all of them
+would have been refused. A hash now has to stand between characters that are neither letters nor digits. A word made
+only of a to f letters still reads as one, which no shape can tell from a hash, so the comment beside the pattern says
+so and the writer chooses another word.
+The checker fix is `4c92b24` and the five readings are `1ff2bc4`. Two arms hold the first: a hex run inside a longer
+word is not a commit, and a hash inside brackets still is.
