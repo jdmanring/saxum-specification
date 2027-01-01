@@ -604,6 +604,77 @@ def table_findings(root):
     return out
 
 
+def section_groups(root):
+    """The group table of SECTIONS.md as [(name, its sections)], or None when it is not there."""
+    doc = root / "SECTIONS.md"
+    if not doc.exists():
+        return None
+    text = doc.read_text(encoding="utf-8")
+    at = text.find("\n## The groups of sections")
+    if at < 0:
+        return None
+    block = text[at:]
+    nxt = block.find("\n## ", 1)
+    if nxt > 0:
+        block = block[:nxt]
+    rows = []
+    for line in block.split("\n"):
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 2 or cells[0] == "group" or set(cells[1]) <= set("-: "):
+            continue
+        rows.append((cells[0], cells[1]))
+    return rows
+
+
+def grouped(rows):
+    """{section: the groups naming it} from a groups table, where a section belongs to one."""
+    def spread(spec):
+        out = set()
+        for part in spec.split(","):
+            part = part.strip()
+            if m := re.fullmatch(r"([0-9A-E]+) to ([0-9A-E]+)", part):
+                a, b = m.group(1), m.group(2)
+                out |= ({str(x) for x in range(int(a), int(b) + 1)} if a.isdigit()
+                        else {chr(x) for x in range(ord(a), ord(b) + 1)})
+            elif re.fullmatch(r"[0-9A-E]+", part):
+                out.add(part)
+        return out
+    out = {}
+    for name, spec in rows:
+        for s in spread(spec):
+            out.setdefault(s, []).append(name)
+    return out
+
+
+def section_group_findings(root):
+    """Every section of the text stands in exactly one group, or a writer cannot tell what it holds."""
+    rows = section_groups(root)
+    if rows is None:
+        return ["GROUPS    SECTIONS.md, or the table in it, is not here, so this check ASKED NOTHING"]
+    doc = root / DEFAULT
+    if not doc.exists():
+        return [f"GROUPS    {DEFAULT} is not here, so this check ASKED NOTHING"]
+    have = set()
+    for line in doc.read_text(encoding="utf-8").split("\n"):
+        if not (m := re.match(r"^## (.+)$", line)):
+            continue
+        t = m.group(1).strip()
+        if n := re.match(r"^(\d+)\.", t):
+            have.add(n.group(1))
+        elif t.lower().startswith("appendix "):
+            have.add(t.split()[1].rstrip(","))
+    where = grouped(rows)
+    order = lambda x: (not x.isdigit(), int(x) if x.isdigit() else x)
+    return ([f"GROUPS    §{s} stands in no group of SECTIONS.md, so a writer cannot tell what it may hold"
+             for s in sorted(have - set(where), key=order)]
+            + [f"GROUPS    SECTIONS.md gives §{s} to a group, and the text has no such section"
+               for s in sorted(set(where) - have, key=order)]
+            + [f"GROUPS    §{s} stands in two groups, {' and '.join(names)}"
+               for s, names in sorted(where.items(), key=lambda kv: order(kv[0])) if len(names) > 1])
+
+
 def committed(root):
     """The document as the last commit has it, under whatever version name."""
     def git(*a):
@@ -688,7 +759,7 @@ def form(root):
     return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
             + register_findings(text, root / REGISTER, in_history) + example_findings(text)
             + component_findings(text) + gate_findings(text, root) + roadmap_findings(root)
-            + table_findings(root))
+            + table_findings(root) + section_group_findings(root))
 
 
 def selftest():
@@ -865,6 +936,29 @@ def selftest():
         assert table_findings(root) == [], table_findings(root)
         page.write_text("| a | b |\n| 1 | 2 | 3 |\n", encoding="utf-8")
         assert table_findings(root) == [], table_findings(root)
+    # Every section belongs to exactly one group of SECTIONS.md, or a writer cannot tell what may
+    # stand in it. A section in none, one in two, and a group naming a section the text lacks are
+    # each caught.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        spec = root / DEFAULT
+        spec.write_text("# T\n\n## 0. A\n\n## 1. B\n\n## Appendix A - C\n\n", encoding="utf-8")
+        groups = root / "SECTIONS.md"
+        good = ("# What\n\n## The groups of sections\n\n"
+                "| group | sections | says | does not say |\n|---|---|---|---|\n"
+                "| authority | 0 | a | b |\n| structure | 1 | a | b |\n"
+                "| appendices | A to A | a | b |\n\n## Next\n")
+        groups.write_text(good, encoding="utf-8")
+        assert section_group_findings(root) == [], section_group_findings(root)
+        groups.write_text(good.replace("| structure | 1 |", "| structure | 2 |"), encoding="utf-8")
+        found = " ".join(section_group_findings(root))
+        assert "stands in no group" in found and "no such section" in found, found
+        groups.write_text(good.replace("| 0 |", "| 0, 1 |", 1), encoding="utf-8")
+        assert "stands in two groups" in " ".join(section_group_findings(root))
+        groups.write_text(good.replace("| structure | 1 | a | b |\n", ""), encoding="utf-8")
+        assert "stands in no group" in " ".join(section_group_findings(root))
+        groups.unlink()
+        assert "ASKED NOTHING" in section_group_findings(root)[0]
     print("docform: selftest passed")
 
 
