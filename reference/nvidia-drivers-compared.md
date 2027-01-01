@@ -27,18 +27,17 @@ The repository began on 2026-11-27. AI systems write much of it. It says that it
 software: more video streams at once, direct transfers between two cards, the whole memory of the card visible to the
 processor.
 
-- **On a chip of the kind AD103**, one owner of an RTX 4080 SUPER measured the same speed as with NVIDIA's driver
-  (issue 1423). Display and sleep were not tested. The card refused the switch that should make its tensor cores
-  faster. A maintainer calls that a lock in the hardware. The same owner lifted it with another program, `gpu_unlock`,
-  which runs before the driver of NVIDIA loads and is experimental on this chip: 225 instead of 113 TFLOPS in FP16. For
-  the RTX 4070 Ti SUPER, the build
-  and the tests that need no card pass, and nobody has reported in that issue that the driver ran on one (issue 533).
+- **On a chip of the kind AD103**, one owner of an RTX 4080 SUPER measured the same speed as with NVIDIA's driver (issue
+  1423). Display and sleep were not tested. The card refused the switch that should make its tensor cores faster. A
+  maintainer calls that a lock in the hardware. The same owner lifted it with another program, `gpu_unlock`, which runs
+  before the driver of NVIDIA loads and is experimental on this chip, and so reported 225 instead of 113 TFLOPS in FP16
+  in that issue. For the RTX 4070 Ti SUPER, the build and the tests that need no card pass, and nobody has reported in
+  that issue that the driver ran on one (issue 533).
 - **The desktop** has run on an RTX 3080 Ti and an RTX 4060. One owner of an RTX 4060 Ti, whose monitors are
   connected to another graphics chip, reports a distorted picture (issue 2095). Without any module of NVIDIA, the X
   driver of NVIDIA does not work, and an X server has to use its general `modesetting` driver.
 - **It gains most on old and special cards**: Maxwell, Pascal, and Volta, which NVIDIA's open modules do not support,
-  and
-  cards that were sold for mining.
+  and cards that were sold for mining.
 - **Its origin is a risk.** The project calls itself "clean-room". Its rules tell contributors to decompile NVIDIA's
   driver and to write the same logic again. In a clean room, those who read the original are not those who write the
   new code. Whether NVIDIA will object is not known. This is not legal advice.
@@ -56,7 +55,8 @@ processor.
   glibc. NVK is the one that could change this, because Mesa can be built for musl.
 - nvdriver is worth a trial by itself, in a virtual machine that is given the card. Ask again when a desktop has run for
   weeks on an AD103, with sleep, and when it is clear whether its origin holds.
-- It should never be on by default while its own documents say that it can freeze the computer.
+- It should never be on by default. Its build instructions carry a warning, under "Build nvdriver for your GPU", that "a
+  failed bring-up can hang the machine or leave the GPU unusable until a power cycle" (nvdriver at d41aeb47).
 
 ## Sources
 
