@@ -70,6 +70,11 @@ CHECK_PATH = re.compile(r"\b((?:scripts|site|tests|docs|reference|reviews|figure
                         r"[\w./-]+\.(?:nix|sh|py|md|json|tsv))")
 RULE_START = re.compile(r"^ *(?:- |\d+\. )?\[(\d+(?:\.\d+)*-\d+)\]", re.M)
 RULE_LABEL = re.compile(r"^\*\*Rules?\b[^.]*:\*\*$")
+# A range such as [1-2] to [1-5], which promises a rule for each number between them.
+RANGE_IDS = re.compile(r"\[(\d+(?:\.\d+)*)-(\d+)\] to \[(\d+(?:\.\d+)*)-(\d+)\]")
+# A bracket holding a section number and no rule number. It looks like a citation and is one,
+# which is how a sweep that required the dash form missed it.
+SECTION_ONLY = re.compile(r"\[(\d+(?:\.\d+)+)\]")
 HEAD = re.compile(r"^#{1,6} ")
 NO_TEXT = ("```", "#", "|", ">")              # code, a heading, a table, a quotation
 ITEM = re.compile(r"^( *)(- |\d+\. )")
@@ -326,6 +331,31 @@ def check_path_findings(root, impl=None):
             if not ((root / name).exists() or (impl / name).exists()):
                 out.append(f"CHECKPATH [{f[0]}] names {name}, which is in neither tree")
     return out
+
+def citation_findings(text):
+    """Every rule number the text cites names a rule, or one that Appendix D retired.
+
+    A citation nobody can look up is worse than none, because the reader trusts it. A range
+    is read as its members: a promise of four rules may name three.
+    """
+    live = {num for num, *_ in rules(text) if num}
+    gone = retired(text)
+    at = {}
+    for m in RULE_ID.finditer(text):
+        at.setdefault(m.group(1), text.count("\n", 0, m.start()) + 1)
+    for m in RANGE_IDS.finditer(text):
+        # The ends are the second and the fourth groups: a section, a number, then both again.
+        if m.group(1) != m.group(3):
+            continue
+        line = text.count("\n", 0, m.start()) + 1
+        for k in range(int(m.group(2)), int(m.group(4)) + 1):
+            at.setdefault(f"{m.group(1)}-{k}", line)
+    for m in SECTION_ONLY.finditer(text):
+        at.setdefault(m.group(1), text.count("\n", 0, m.start()) + 1)
+    return [f"CITE      {line}: [{num}] is no rule of this text, and Appendix D does not list it"
+            for num, line in sorted(at.items(), key=lambda kv: kv[1])
+            if num not in live and num not in gone]
+
 
 # rule_gate.tsv sorts every rule the text marks not met into the act that clears it.
 # A cause of the first kind the release waits for; of the second it can wait past.
@@ -861,7 +891,7 @@ def form(root):
             + register_findings(text, root / REGISTER, in_history) + example_findings(text)
             + component_findings(text) + gate_findings(text, root) + roadmap_findings(root)
             + table_findings(root) + section_group_findings(root) + link_findings(root)
-            + check_path_findings(root))
+            + check_path_findings(root) + citation_findings(text))
 
 
 def selftest():
@@ -911,6 +941,14 @@ def selftest():
     assert keys(cited_rows, holds) == [("0-1", ["0-2"])], keys(cited_rows, holds)
     assert keys(cited_rows.replace("[0-1] asks", "[0-2] asks"), holds) == [], "cited by itself"
     assert keys(cited_rows, holds.replace("\n0-2\tgate\tx\t2", "")) == [], "outside the gate"
+    # A citation nobody can look up is worse than none, because the reader trusts it. A
+    # range promises every number between its ends, so one that is not a rule is reported.
+    assert citation_findings(done) == [], citation_findings(done)
+    assert "[0-9]" in " ".join(citation_findings(done + "see [0-9]")), "a rule that does not exist"
+    assert citation_findings(done + "see [0-1]") == [], "a rule that exists"
+    assert citation_findings(done + "see [1-7]") == [], "Appendix D retires that number"
+    assert "[0.9]" in " ".join(citation_findings(done + "see [0.9]")), "a bare section names no rule"
+    assert "[0-5]" in " ".join(citation_findings(done + "see [0-1] to [0-9]")), "every number in the range"
     reg = register(shown)
     assert [x.split("\t")[:3] for x in reg.split("\n")[1:3]] == [["0-1", "MUST", "not met"], ["0-2", "MAY", "not checked"]]
     mine = reg.replace("0-1\tMUST\tnot met\t\t", "0-1\tMUST\tnot met\trun it\tfailed")
