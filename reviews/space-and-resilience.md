@@ -705,7 +705,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
   full disk, with an encrypted disk, and during a rollback
 - **[27.4-23]** (met) a package MUST NOT count as present in the store before its contents are durable. Otherwise a loss
   of power leaves empty files that count as finished, and a committed generation can name one of them
-- **[27.4-24]** (not met) a record counts when one copy of it is valid. The damaged copy MUST be reported and written
+- **[27.4-24]** (not met) a record counts when one copy of it is valid: that copy's length agrees with its own first
+  field, and its version is one the reader knows ([27.4-16], [27.4-17]). The damaged copy MUST be reported and written
   again. This MUST be tested by overwriting a block of one copy on the disk
 - **[27.4-25]** (not met) the test of a rollback MUST first write, change, and delete files in the persistent domain
   (§27.2) after the update. After the rollback every one of these files MUST be as it was just before it

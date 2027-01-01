@@ -277,9 +277,9 @@ None.
 - **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it
   (§3.6) then have no network, and MUST reach other programs only through this interface
 - **[9.3-12]** (not met) when a sealed assistant ends, everything that it wrote MUST be gone, and what it saw MUST NOT
-  reach the swap space or a record of a crash. It MAY keep what the person tells it to remember. The desktop itself, and
-  not the assistant, MUST show each such note and ask before it is kept, because an order can also stand in a text on
-  the screen ([9.3-15]). The person MUST be able to read and erase every note
+  reach the swap space or a record of a crash. It MAY keep what the person tells it to remember through an action of the
+  desktop's own. The desktop itself, and not the assistant, MUST show each such note and ask before it is kept, because
+  an order can also stand in a text on the screen ([9.3-15]). The person MUST be able to read and erase every note
 - **[9.3-13]** (not met) a sealed assistant MAY be allowed to see all windows, the marked ones ([18.2-19]) included. The
   person decides that once
 - **[9.3-14]** (not met) the desktop MUST show whether an assistant is sealed, and MUST know it from the system and not

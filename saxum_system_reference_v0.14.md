@@ -675,8 +675,8 @@ services name ConsoleKit itself.
 
 [0.7-23] A service definition MUST be able to declare each property below. They
 MUST NOT be set at runtime. A service that declares none gets the system
-default, never an inherited value. §3.2.4 states where a declaration becomes an
-artifact.
+default, never a value inherited from another service. §3.2.4 states where a
+declaration becomes an artifact.
 
 - **stop signal**: the signal that stops the service
 - **timeouts**: how long to wait for it to come up, and how long to wait after
@@ -4226,10 +4226,10 @@ system can hold it to it. Such an assistant is *sealed*.
   programs only through this interface
 - [9.3-12] when a sealed assistant ends, everything that it wrote MUST be gone,
   and what it saw MUST NOT reach the swap space or a record of a crash. It MAY
-  keep what the person tells it to remember. The desktop itself, and not the
-  assistant, MUST show each such note and ask before it is kept, because an
-  order can also stand in a text on the screen ([9.3-15]). The person MUST be
-  able to read and erase every note
+  keep what the person tells it to remember through an action of the desktop's
+  own. The desktop itself, and not the assistant, MUST show each such note and
+  ask before it is kept, because an order can also stand in a text on the
+  screen ([9.3-15]). The person MUST be able to read and erase every note
 - [9.3-13] a sealed assistant MAY be allowed to see all windows, the marked
   ones ([18.2-19]) included. The person decides that once
 - [9.3-14] the desktop MUST show whether an assistant is sealed, and MUST know
@@ -4769,11 +4769,9 @@ the other two.
 - [17-2] the text installer MUST be usable on a text console of 80 by 24
   characters, over a serial line, and with a screen reader
 
-Not met (§17): the image of a live medium has never been built from the
-system's own definition.
-
 Not met ([17-1], [17-2]): there is no text installer. The server edition has
-the unattended path only.
+the unattended path only, and the image of a live medium has never been built
+from the system's own definition.
 
 ### 17.1 Design goal
 
@@ -5106,8 +5104,8 @@ start undoes the change.
   edition was built with. It MUST be reported as a fault (§9.2), and the
   accounts in use stay
 
-Not met (§17.9): the file carries the accounts and the values of §25.6 only.
-The disk and its filesystem are given to the installer separately.
+The file carries the accounts and the values of §25.6 only. The disk and its
+filesystem are given to the installer separately.
 
 #### Two kinds of identity
 
@@ -10431,9 +10429,10 @@ finds what this month's program wrote.
   content are not enough where a filesystem stores equal blocks once, as
   HAMMER2 does. There every block of a copy MUST contain the number of that
   copy
-- [27.4-24] a record counts when one copy of it is valid. The damaged copy MUST
-  be reported and written again. This MUST be tested by overwriting a block of
-  one copy on the disk
+- [27.4-24] a record counts when one copy of it is valid: that copy's length
+  agrees with its own first field, and its version is one the reader knows
+  ([27.4-16], [27.4-17]). The damaged copy MUST be reported and written again.
+  This MUST be tested by overwriting a block of one copy on the disk
 - [27.4-20] every name in a record MUST say what kind of thing it names, and in
   which filesystem that lies
 

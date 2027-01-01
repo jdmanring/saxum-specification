@@ -251,457 +251,457 @@ rule	scope	cause	where
 14-38	gate	the first release, built twice and signed	4651
 14-39	gate	the first release, built twice and signed	4651
 16-1	gate	a package or service this project writes and gets wrong	4724
-17-1	deferred	nothing started yet	4775
-17-2	deferred	nothing started yet	4775
-17.2-4	gate	a package or service this project writes and gets wrong	4813
-17.4-3	gate	a package or service this project writes and gets wrong	4871
-17.4-4	gate	one machine built and started	4868
-17.6-1	gate	a package or service this project writes and gets wrong	4901
-17.7-1	gate	a package or service this project writes and gets wrong	4970
-17.7-3	gate	a package or service this project writes and gets wrong	4970
-17.7-6	gate	a package or service this project writes and gets wrong	4970
-17.7-8	gate	a package or service this project writes and gets wrong	4970
-17.7-12	gate	a package or service this project writes and gets wrong	4970
-17.7-15	deferred	nothing started yet	5032
-17.7-16	deferred	nothing started yet	5032
-17.7-17	deferred	nothing started yet	5032
-17.7-18	deferred	nothing started yet	5032
-17.7-28	gate	a package or service this project writes and gets wrong	4970
-17.8-1	gate	a package or service this project writes and gets wrong	5054
-17.8-2	gate	a package or service this project writes and gets wrong	5054
-18.1-1	gate	one machine built and started	5161
-18.1-3	gate	one machine built and started	5193
-18.2-2	gate	a package or service this project writes and gets wrong	5248
-18.2-4	gate	a package or service this project writes and gets wrong	5248
-18.2-5	gate	a package or service this project writes and gets wrong	5283
-18.2-8	gate	what only the maintainer's own machine shows	5346
-18.2-12	gate	a package or service this project writes and gets wrong	5206
-18.2-13	gate	what only the maintainer's own machine shows	5206
-18.2-14	gate	what only the maintainer's own machine shows	5206
-18.2-15	gate	what only the maintainer's own machine shows	5346
-18.2-17	gate	what only the maintainer's own machine shows	5206
-18.2-18	gate	what only the maintainer's own machine shows	5206
-18.2-19	gate	what only the maintainer's own machine shows	5206
-18.2-20	gate	what only the maintainer's own machine shows	5206
-18.2-21	gate	a package or service this project writes and gets wrong	5283
-18.2-22	gate	what only the maintainer's own machine shows	5206
-18.2-23	gate	what only the maintainer's own machine shows	5206
-18.2-24	gate	what only the maintainer's own machine shows	5206
-18.3-1	gate	the first release, built twice and signed	5396
-18.3-3	gate	the first release, built twice and signed	5396
-18.3-8	gate	a package or service this project writes and gets wrong	5502
-18.3-10	gate	a package or service this project writes and gets wrong	5544
-18.3-11	gate	a package or service this project writes and gets wrong	5544
-18.3-13	gate	a package or service this project writes and gets wrong	5549
-18.3-14	gate	the first release, built twice and signed	5670
-18.3-15	gate	the first release, built twice and signed	5688
-18.3-18	deferred	nothing started yet	5736
-18.3-20	gate	a package or service this project writes and gets wrong	5740
-18.3-21	deferred	nothing started yet	5736
-18.3-22	gate	a package or service this project writes and gets wrong	5448
-18.3-23	gate	a package or service this project writes and gets wrong	5448
-18.3-24	gate	a package or service this project writes and gets wrong	5452
-18.3-25	deferred	a second machine, or a card the maintainer does not have	5533
-18.3-27	gate	the first release, built twice and signed	5553
-18.3-28	gate	the first release, built twice and signed	5553
-18.3-29	gate	the first release, built twice and signed	5599
-18.3-31	gate	the first release, built twice and signed	5599
-18.3-32	gate	the first release, built twice and signed	5599
-18.3-33	gate	the first release, built twice and signed	5599
-18.3-34	gate	the first release, built twice and signed	5670
-18.3-37	gate	a package or service this project writes and gets wrong	5452
-18.3-38	gate	a package or service this project writes and gets wrong	5452
-18.3-39	gate	the first release, built twice and signed	5553
-18.3-40	gate	the first release, built twice and signed	5599
-18.3-41	gate	the first release, built twice and signed	5599
-18.3-42	gate	the first release, built twice and signed	5670
-18.3-43	gate	the first release, built twice and signed	5670
-18.3-44	gate	the first release, built twice and signed	5670
-18.3-45	gate	the first release, built twice and signed	5670
-18.3-46	gate	the first release, built twice and signed	5670
-18.3-47	gate	the first release, built twice and signed	5599
-18.3-48	gate	the first release, built twice and signed	5599
-18.3-49	gate	the first release, built twice and signed	5599
-18.3-50	gate	the first release, built twice and signed	5599
-18.3-51	gate	the first release, built twice and signed	5670
-18.3-52	gate	the first release, built twice and signed	5670
-18.3-53	gate	the first release, built twice and signed	5670
-18.3-54	gate	the first release, built twice and signed	5670
-18.3-55	gate	the first release, built twice and signed	5670
-18.3-57	gate	the first release, built twice and signed	5445
-18.3-58	gate	the first release, built twice and signed	5396
-18.4-2	gate	a package or service this project writes and gets wrong	5755
-18.4-3	gate	a package or service this project writes and gets wrong	5755
-18.4-4	deferred	nothing started yet	5755
-18.4-5	deferred	nothing started yet	5755
-18.4-6	deferred	nothing started yet	5755
-18.5-1	deferred	nothing started yet	5897
-18.5-2	deferred	nothing started yet	5897
-18.5-3	deferred	nothing started yet	5897
-18.5-4	deferred	nothing started yet	5897
-18.5-5	gate	the first release, built twice and signed	5865
-18.5-6	gate	the first release, built twice and signed	5865
-18.5-7	gate	the first release, built twice and signed	5865
-18.5-8	deferred	nothing started yet	5838
-18.5-9	deferred	nothing started yet	5838
-18.5-10	deferred	nothing started yet	5838
-18.5-11	deferred	nothing started yet	5897
-18.5-12	deferred	nothing started yet	5897
-18.6-10	gate	a package or service this project writes and gets wrong	6006
-18.6-13	gate	a package or service this project writes and gets wrong	6006
-18.6-14	gate	a package or service this project writes and gets wrong	6006
-18.7-3	deferred	a second machine, or a card the maintainer does not have	6036
-18.8-2	gate	a package or service this project writes and gets wrong	6097
-18.8-3	gate	a package or service this project writes and gets wrong	6100
-18.8-5	gate	a package or service this project writes and gets wrong	6087
-18.8-7	gate	a package or service this project writes and gets wrong	6092
-18.10-1	gate	a package or service this project writes and gets wrong	6172
-18.10.1-1	gate	a package or service this project writes and gets wrong	6460
-18.10.1-5	gate	a package or service this project writes and gets wrong	6532
-18.10.1-12	gate	a package or service this project writes and gets wrong	6567
-18.10.1-14	gate	a package or service this project writes and gets wrong	6532
-18.10.1-15	deferred	what another project decides or builds	6485
-18.10.1-16	deferred	what another project decides or builds	6485
-18.10.1-18	gate	a package or service this project writes and gets wrong	6532
-18.10.1-19	gate	a package or service this project writes and gets wrong	6532
-18.10.1-20	gate	a package or service this project writes and gets wrong	6532
-18.10.1-22	gate	a package or service this project writes and gets wrong	6532
-18.10-3	gate	a package or service this project writes and gets wrong	6172
-18.10-7	gate	the first release, built twice and signed	6355
-18.10-8	gate	the first release, built twice and signed	6355
-18.10-9	deferred	nothing started yet	6231
-18.10-10	deferred	nothing started yet	6231
-18.10-11	deferred	nothing started yet	6231
-18.10-12	deferred	nothing started yet	6231
-18.10-17	deferred	nothing started yet	6249
-18.10-19	gate	the first release, built twice and signed	6355
-18.10-21	gate	a package or service this project writes and gets wrong	6400
-18.10-22	gate	a package or service this project writes and gets wrong	6172
-18.10-23	deferred	nothing started yet	6231
-18.10-24	gate	the first release, built twice and signed	6355
-18.10-25	gate	the first release, built twice and signed	6355
-18.10-26	gate	the first release, built twice and signed	6355
-18.10-27	gate	the first release, built twice and signed	6355
-18.10-28	gate	the first release, built twice and signed	6355
-18.10-29	deferred	nothing started yet	6249
-18.10-30	deferred	nothing started yet	6231
-18.10-31	deferred	nothing started yet	6231
-18.10-32	deferred	nothing started yet	6231
-18.10-34	gate	a package or service this project writes and gets wrong	6400
-18.10-35	gate	a package or service this project writes and gets wrong	6172
-18.10-36	deferred	nothing started yet	6231
-18.10-37	gate	a package or service this project writes and gets wrong	6400
-18.10-38	gate	a package or service this project writes and gets wrong	6400
-18.10-39	gate	the first release, built twice and signed	6355
-18.10-40	deferred	nothing started yet	6249
-18.10-42	gate	the first release, built twice and signed	6355
-18.10-43	gate	the first release, built twice and signed	6355
-18.10-44	gate	the first release, built twice and signed	6355
-18.10-45	gate	the first release, built twice and signed	6355
-18.10-46	gate	the first release, built twice and signed	6355
-18.10-47	gate	the first release, built twice and signed	6355
-18.10-48	gate	the first release, built twice and signed	6355
-18.10-49	gate	the first release, built twice and signed	6355
-18.11-1	gate	one machine built and started	6597
-18.11-2	gate	one machine built and started	6597
-18.11-5	gate	one machine built and started	6597
-18.12-1	gate	a package or service this project writes and gets wrong	6627
-18.12-2	gate	a package or service this project writes and gets wrong	6627
-18.12-3	gate	a package or service this project writes and gets wrong	6627
-18.12-4	gate	a package or service this project writes and gets wrong	6627
-18.12-5	gate	a package or service this project writes and gets wrong	6627
-18.12-6	gate	a package or service this project writes and gets wrong	6627
-18.12-12	gate	a package or service this project writes and gets wrong	6722
-18.12-13	deferred	what another project decides or builds	6724
-19.2-1	deferred	nothing started yet	6821
-19.2-2	deferred	nothing started yet	6821
-19.3-1	gate	the first release, built twice and signed	6875
-19.3-2	gate	the first release, built twice and signed	6879
-19.7-5	gate	a package or service this project writes and gets wrong	7018
-19.7-14	gate	a package or service this project writes and gets wrong	7104
-19.7-15	gate	a package or service this project writes and gets wrong	7101
-19.7-16	gate	a package or service this project writes and gets wrong	7139
-19.7-17	gate	a package or service this project writes and gets wrong	7018
-19.7-21	gate	a package or service this project writes and gets wrong	7139
-19.7-23	gate	a package or service this project writes and gets wrong	7139
-19.7-24	gate	a package or service this project writes and gets wrong	7139
-19.7-25	gate	a package or service this project writes and gets wrong	7018
-19.7-26	gate	a package or service this project writes and gets wrong	7018
-19.7-27	gate	a package or service this project writes and gets wrong	7018
-19.7-28	gate	a package or service this project writes and gets wrong	7018
-19.7-29	gate	a package or service this project writes and gets wrong	7018
-19.7-30	gate	a package or service this project writes and gets wrong	7018
-19.7-31	gate	a package or service this project writes and gets wrong	7018
-19.7-32	gate	a package or service this project writes and gets wrong	7018
-19.7-33	gate	a package or service this project writes and gets wrong	7018
-19.7-34	gate	one machine built and started	7073
-19.7-35	gate	one machine built and started	7073
-19.7-36	gate	a package or service this project writes and gets wrong	7014
-19.7-37	gate	a package or service this project writes and gets wrong	7014
-19.8-5	gate	a package or service this project writes and gets wrong	7198
-19.8-10	gate	a package or service this project writes and gets wrong	7198
-19.8-12	deferred	nothing started yet	7195
-19.8-13	deferred	nothing started yet	7195
-19.8-14	deferred	nothing started yet	7195
-19.8-15	deferred	nothing started yet	7195
-19.10-1	gate	a package or service this project writes and gets wrong	7267
-19.10-2	gate	a package or service this project writes and gets wrong	7267
-19.10-3	gate	a package or service this project writes and gets wrong	7267
-19.11-1	deferred	nothing started yet	7302
-19.11-2	deferred	nothing started yet	7302
-19.11-3	deferred	nothing started yet	7302
-19.11-4	deferred	nothing started yet	7302
-19.11-5	deferred	nothing started yet	7302
-19.11-6	deferred	nothing started yet	7302
-19.11-7	deferred	nothing started yet	7302
-20.1-1	gate	a package or service this project writes and gets wrong	7325
-20.3-1	gate	a package or service this project writes and gets wrong	7364
-20.3-3	gate	a package or service this project writes and gets wrong	7364
-20.3-4	deferred	a second machine, or a card the maintainer does not have	7361
-20.3-5	gate	a package or service this project writes and gets wrong	7364
-20.4-5	gate	a package or service this project writes and gets wrong	7412
-20.4-6	gate	a package or service this project writes and gets wrong	7412
-20.4-8	gate	a package or service this project writes and gets wrong	7412
-20.5-4	gate	what only the maintainer's own machine shows	7447
-20.5-6	gate	what only the maintainer's own machine shows	7470
-20.6-1	gate	what only the maintainer's own machine shows	7490
-20.6-2	gate	what only the maintainer's own machine shows	7490
-20.8-1	deferred	nothing started yet	7541
-21.3-2	gate	one machine built and started	7623
-21.3-5	gate	one machine built and started	7623
-21.7-1	gate	a package or service this project writes and gets wrong	7682
-21.7-4	gate	a package or service this project writes and gets wrong	7682
-22.4-1	deferred	nothing started yet	7742
-22.4-3	deferred	nothing started yet	7742
-22.7-1	deferred	nothing started yet	7926
-22.7-2	deferred	nothing started yet	7926
-22.7-3	deferred	nothing started yet	7926
-22.7-4	deferred	nothing started yet	7926
-22.7-5	deferred	nothing started yet	7926
-22.7-6	deferred	nothing started yet	7926
-22.7-7	deferred	nothing started yet	7926
-22.7-8	deferred	nothing started yet	7926
-22.7-9	deferred	nothing started yet	7926
-22.7-10	deferred	nothing started yet	7926
-22.7-11	deferred	nothing started yet	7926
-22.7-12	deferred	nothing started yet	7926
-22.7-13	deferred	nothing started yet	7926
-22.7-14	deferred	nothing started yet	7926
-22.7-15	deferred	nothing started yet	7926
-22.7-16	deferred	nothing started yet	7926
-22.7-17	deferred	nothing started yet	7926
-22.7-18	deferred	nothing started yet	7926
-22.7-19	deferred	nothing started yet	7926
-22.7-20	deferred	nothing started yet	7926
-22.7-21	deferred	nothing started yet	7926
-22.7-22	deferred	nothing started yet	7926
-22.7-23	deferred	nothing started yet	7926
-22.7-24	deferred	nothing started yet	7926
-22.7-25	deferred	nothing started yet	7926
-22.7-26	deferred	nothing started yet	7926
-22.7-27	deferred	nothing started yet	7926
-22.7-28	deferred	nothing started yet	7926
-22.7-29	deferred	nothing started yet	7926
-22.7-30	deferred	nothing started yet	7926
-22.7-31	deferred	nothing started yet	7926
-22.7-32	deferred	nothing started yet	7926
-22.7-33	deferred	nothing started yet	7926
-22.7-34	deferred	nothing started yet	7926
-22.7-35	deferred	nothing started yet	7926
-22.7-36	deferred	nothing started yet	7926
-22.7-37	deferred	nothing started yet	7926
-23.2-2	gate	a package or service this project writes and gets wrong	7998
-23.2-3	gate	a package or service this project writes and gets wrong	7998
-23.2-4	gate	a package or service this project writes and gets wrong	7998
-23.2-5	gate	a package or service this project writes and gets wrong	7998
-23.2-6	gate	a package or service this project writes and gets wrong	7998
-23.2-7	gate	a package or service this project writes and gets wrong	7998
-23.2-8	gate	a package or service this project writes and gets wrong	7998
-23.2-9	gate	a package or service this project writes and gets wrong	7998
-23.2-10	gate	a package or service this project writes and gets wrong	7998
-23.2-12	gate	a package or service this project writes and gets wrong	8043
-23.2-16	gate	a package or service this project writes and gets wrong	7998
-23.8-3	gate	a package or service this project writes and gets wrong	8167
-23.8-6	gate	a package or service this project writes and gets wrong	8167
-24.2-1	gate	a package or service this project writes and gets wrong	8224
-24.4-3	gate	a package or service this project writes and gets wrong	8283
-24.4-6	gate	a package or service this project writes and gets wrong	8298
-24.5-1	deferred	nothing started yet	8316
-24.5-3	deferred	nothing started yet	8316
-24.5-9	gate	a package or service this project writes and gets wrong	8402
-24.5-10	deferred	nothing started yet	8419
-24.5-11	deferred	nothing started yet	8419
-24.5-12	deferred	nothing started yet	8316
-24.5-14	gate	a package or service this project writes and gets wrong	8402
-24.5-15	gate	a package or service this project writes and gets wrong	8402
-24.5-16	gate	a package or service this project writes and gets wrong	8402
-24.5-17	gate	a package or service this project writes and gets wrong	8402
-24.5-18	gate	a package or service this project writes and gets wrong	8402
-24.5-19	gate	a package or service this project writes and gets wrong	8402
-24.5-20	gate	a package or service this project writes and gets wrong	8402
-24.5-21	gate	a package or service this project writes and gets wrong	8402
-24.5-22	gate	a package or service this project writes and gets wrong	8402
-25.2-3	gate	a package or service this project writes and gets wrong	8681
-25.3-13	gate	a package or service this project writes and gets wrong	8885
-25.3-14	gate	a package or service this project writes and gets wrong	8885
-25.3-15	gate	a package or service this project writes and gets wrong	8885
-25.3-16	gate	a package or service this project writes and gets wrong	8885
-25.4-5	gate	a package or service this project writes and gets wrong	9085
-25.4-14	gate	a package or service this project writes and gets wrong	9149
-25.4-18	gate	a package or service this project writes and gets wrong	9149
-25.4-19	gate	a package or service this project writes and gets wrong	9152
-25.6-1	gate	a package or service this project writes and gets wrong	9288
-25.6-3	gate	a package or service this project writes and gets wrong	9292
-25.6-4	gate	a package or service this project writes and gets wrong	9288
-25.6-14	gate	a package or service this project writes and gets wrong	9292
-25.6-15	deferred	what another project decides or builds	9380
-25.7-1	gate	a package or service this project writes and gets wrong	9454
-25.7-6	gate	a package or service this project writes and gets wrong	9482
-25.7-7	gate	a package or service this project writes and gets wrong	9482
-25.8-1	deferred	nothing started yet	9594
-25.8-2	deferred	nothing started yet	9594
-25.8-3	deferred	nothing started yet	9594
-25.8-4	deferred	nothing started yet	9594
-25.8-6	deferred	nothing started yet	9594
-25.8-7	deferred	nothing started yet	9594
-25.9-1	gate	a package or service this project writes and gets wrong	9741
-25.9-2	gate	a package or service this project writes and gets wrong	9741
-25.9-4	gate	a package or service this project writes and gets wrong	9741
-25.9-5	gate	a package or service this project writes and gets wrong	9741
-25.9-7	gate	a package or service this project writes and gets wrong	9741
-25.9-8	gate	a package or service this project writes and gets wrong	9741
-25.9-9	gate	a package or service this project writes and gets wrong	9741
-25.9-10	gate	a package or service this project writes and gets wrong	9741
-25.9-11	gate	a package or service this project writes and gets wrong	9741
-25.9-12	gate	a package or service this project writes and gets wrong	9741
-25.9-13	gate	a package or service this project writes and gets wrong	9741
-25.9-14	gate	a package or service this project writes and gets wrong	9741
-25.10-1	deferred	nothing started yet	9789
-25.10-2	deferred	nothing started yet	9789
-25.10-3	deferred	nothing started yet	9789
-25.10-4	deferred	nothing started yet	9789
-25.10-5	deferred	nothing started yet	9812
-25.10-6	deferred	nothing started yet	9812
-25.10-7	deferred	nothing started yet	9812
-25.14-4	gate	a package or service this project writes and gets wrong	10014
-25.15-1	gate	a package or service this project writes and gets wrong	10053
-25.15-5	gate	a package or service this project writes and gets wrong	10053
-25.16-1	deferred	nothing started yet	10103
-25.16-2	deferred	nothing started yet	10103
-25.16-3	deferred	nothing started yet	10103
-25.16-4	deferred	nothing started yet	10103
-26.1-1	gate	a package or service this project writes and gets wrong	10129
-26.1-2	gate	a package or service this project writes and gets wrong	10129
-26.1-4	gate	a package or service this project writes and gets wrong	10184
-26.1-6	gate	a package or service this project writes and gets wrong	10184
-26.1-7	gate	what only the maintainer's own machine shows	10189
-26.1-8	gate	a package or service this project writes and gets wrong	10141
-26.1-9	deferred	nothing started yet	10166
-26.1-10	deferred	nothing started yet	10166
-26.1-12	deferred	nothing started yet	10166
-26.1-13	deferred	nothing started yet	10166
-26.1-14	deferred	nothing started yet	10166
-26.3-1	gate	a package or service this project writes and gets wrong	10224
-26.4-1	gate	a package or service this project writes and gets wrong	10239
-26.5-1	deferred	nothing started yet	10267
-26.5-2	deferred	nothing started yet	10267
-26.5-6	deferred	nothing started yet	10267
-27.1-3	deferred	nothing started yet	10372
-27.3-3	deferred	nothing started yet	10372
-27.3-4	deferred	nothing started yet	10372
-27.3-5	deferred	nothing started yet	10372
-27.3-6	deferred	nothing started yet	10372
-27.3-7	deferred	nothing started yet	10372
-27.3-8	deferred	nothing started yet	10372
-27.3-9	deferred	nothing started yet	10372
-27.4-1	deferred	nothing started yet	10476
-27.4-2	deferred	nothing started yet	10476
-27.4-3	deferred	nothing started yet	10476
-27.4-4	deferred	nothing started yet	10476
-27.4-5	deferred	nothing started yet	10476
-27.4-6	deferred	nothing started yet	10476
-27.4-7	deferred	nothing started yet	10476
-27.4-8	deferred	nothing started yet	10476
-27.4-9	deferred	nothing started yet	10476
-27.4-10	deferred	nothing started yet	10476
-27.4-11	deferred	nothing started yet	10476
-27.4-12	deferred	nothing started yet	10476
-27.4-13	deferred	nothing started yet	10476
-27.4-14	deferred	nothing started yet	10476
-27.4-15	deferred	nothing started yet	10476
-27.4-16	deferred	nothing started yet	10476
-27.4-17	deferred	nothing started yet	10476
-27.4-18	deferred	nothing started yet	10476
-27.4-19	deferred	nothing started yet	10476
-27.4-20	deferred	nothing started yet	10476
-27.4-21	deferred	nothing started yet	10476
-27.4-22	deferred	nothing started yet	10476
-27.4-24	deferred	nothing started yet	10476
-27.4-25	deferred	nothing started yet	10476
-27.5-1	deferred	nothing started yet	10533
-27.5-2	deferred	nothing started yet	10533
-27.5-3	deferred	nothing started yet	10533
-27.5-4	deferred	nothing started yet	10533
-27.5-5	deferred	nothing started yet	10533
-27.5-6	deferred	nothing started yet	10533
-27.5-7	deferred	nothing started yet	10533
-27.5-8	deferred	nothing started yet	10533
-27.5-9	deferred	nothing started yet	10533
-27.5-10	deferred	nothing started yet	10533
-27.8-1	deferred	nothing started yet	10645
-27.8-2	deferred	nothing started yet	10645
-27.8-3	deferred	nothing started yet	10645
-27.8-4	deferred	nothing started yet	10645
-27.8-5	deferred	nothing started yet	10645
-27.8-6	deferred	nothing started yet	10645
-27.8-7	deferred	nothing started yet	10645
-27.8-8	deferred	nothing started yet	10645
-27.8-9	deferred	nothing started yet	10645
-27.8-10	deferred	nothing started yet	10645
-27.8-11	deferred	nothing started yet	10645
-27.8-12	deferred	nothing started yet	10645
-27.8-13	deferred	nothing started yet	10645
-27.8-14	deferred	nothing started yet	10645
-27.8-15	deferred	nothing started yet	10645
-27.8-16	deferred	nothing started yet	10645
-27.8-17	deferred	nothing started yet	10645
-27.9-3	gate	a package or service this project writes and gets wrong	10697
-27.9-4	deferred	nothing started yet	10758
-27.9-5	deferred	nothing started yet	10758
-27.9-6	deferred	nothing started yet	10758
-27.9-7	deferred	nothing started yet	10758
-27.9-8	deferred	nothing started yet	10758
-27.9-9	deferred	nothing started yet	10758
-27.9-10	deferred	nothing started yet	10758
-27.9-11	deferred	nothing started yet	10758
-27.9-12	deferred	nothing started yet	10758
-27.9-13	deferred	nothing started yet	10758
-27.9-14	deferred	nothing started yet	10758
-27.9-15	deferred	nothing started yet	10758
-27.9-18	deferred	nothing started yet	10758
-27.9-19	deferred	nothing started yet	10758
-27.9-20	deferred	nothing started yet	10758
-27.9-21	deferred	nothing started yet	10758
-27.9-22	deferred	nothing started yet	10758
-27.9-23	deferred	nothing started yet	10758
-27.9-24	deferred	nothing started yet	10758
-27.9-25	deferred	nothing started yet	10758
-27.9-26	deferred	nothing started yet	10758
-27.9-27	deferred	nothing started yet	10758
-27.10-2	deferred	nothing started yet	10797
-27.11-2	deferred	nothing started yet	10826
-27.12-1	gate	a package or service this project writes and gets wrong	10865
-27.12-4	gate	a package or service this project writes and gets wrong	10865
-27.13-1	deferred	nothing started yet	10923
-27.13-2	deferred	nothing started yet	10923
-27.13-3	deferred	nothing started yet	10923
-27.13-4	deferred	nothing started yet	10923
-27.13-5	deferred	nothing started yet	10923
-27.13-6	deferred	nothing started yet	10923
-27.13-7	deferred	nothing started yet	10923
-27.13-8	deferred	nothing started yet	10923
-27.13-9	deferred	nothing started yet	10923
-27.13-10	deferred	nothing started yet	10923
-27.13-11	deferred	nothing started yet	10923
-27.13-12	deferred	nothing started yet	10923
+17-1	deferred	nothing started yet	4772
+17-2	deferred	nothing started yet	4772
+17.2-4	gate	a package or service this project writes and gets wrong	4811
+17.4-3	gate	a package or service this project writes and gets wrong	4869
+17.4-4	gate	one machine built and started	4866
+17.6-1	gate	a package or service this project writes and gets wrong	4899
+17.7-1	gate	a package or service this project writes and gets wrong	4968
+17.7-3	gate	a package or service this project writes and gets wrong	4968
+17.7-6	gate	a package or service this project writes and gets wrong	4968
+17.7-8	gate	a package or service this project writes and gets wrong	4968
+17.7-12	gate	a package or service this project writes and gets wrong	4968
+17.7-15	deferred	nothing started yet	5030
+17.7-16	deferred	nothing started yet	5030
+17.7-17	deferred	nothing started yet	5030
+17.7-18	deferred	nothing started yet	5030
+17.7-28	gate	a package or service this project writes and gets wrong	4968
+17.8-1	gate	a package or service this project writes and gets wrong	5052
+17.8-2	gate	a package or service this project writes and gets wrong	5052
+18.1-1	gate	one machine built and started	5159
+18.1-3	gate	one machine built and started	5191
+18.2-2	gate	a package or service this project writes and gets wrong	5246
+18.2-4	gate	a package or service this project writes and gets wrong	5246
+18.2-5	gate	a package or service this project writes and gets wrong	5281
+18.2-8	gate	what only the maintainer's own machine shows	5344
+18.2-12	gate	a package or service this project writes and gets wrong	5204
+18.2-13	gate	what only the maintainer's own machine shows	5204
+18.2-14	gate	what only the maintainer's own machine shows	5204
+18.2-15	gate	what only the maintainer's own machine shows	5344
+18.2-17	gate	what only the maintainer's own machine shows	5204
+18.2-18	gate	what only the maintainer's own machine shows	5204
+18.2-19	gate	what only the maintainer's own machine shows	5204
+18.2-20	gate	what only the maintainer's own machine shows	5204
+18.2-21	gate	a package or service this project writes and gets wrong	5281
+18.2-22	gate	what only the maintainer's own machine shows	5204
+18.2-23	gate	what only the maintainer's own machine shows	5204
+18.2-24	gate	what only the maintainer's own machine shows	5204
+18.3-1	gate	the first release, built twice and signed	5394
+18.3-3	gate	the first release, built twice and signed	5394
+18.3-8	gate	a package or service this project writes and gets wrong	5500
+18.3-10	gate	a package or service this project writes and gets wrong	5542
+18.3-11	gate	a package or service this project writes and gets wrong	5542
+18.3-13	gate	a package or service this project writes and gets wrong	5547
+18.3-14	gate	the first release, built twice and signed	5668
+18.3-15	gate	the first release, built twice and signed	5686
+18.3-18	deferred	nothing started yet	5734
+18.3-20	gate	a package or service this project writes and gets wrong	5738
+18.3-21	deferred	nothing started yet	5734
+18.3-22	gate	a package or service this project writes and gets wrong	5446
+18.3-23	gate	a package or service this project writes and gets wrong	5446
+18.3-24	gate	a package or service this project writes and gets wrong	5450
+18.3-25	deferred	a second machine, or a card the maintainer does not have	5531
+18.3-27	gate	the first release, built twice and signed	5551
+18.3-28	gate	the first release, built twice and signed	5551
+18.3-29	gate	the first release, built twice and signed	5597
+18.3-31	gate	the first release, built twice and signed	5597
+18.3-32	gate	the first release, built twice and signed	5597
+18.3-33	gate	the first release, built twice and signed	5597
+18.3-34	gate	the first release, built twice and signed	5668
+18.3-37	gate	a package or service this project writes and gets wrong	5450
+18.3-38	gate	a package or service this project writes and gets wrong	5450
+18.3-39	gate	the first release, built twice and signed	5551
+18.3-40	gate	the first release, built twice and signed	5597
+18.3-41	gate	the first release, built twice and signed	5597
+18.3-42	gate	the first release, built twice and signed	5668
+18.3-43	gate	the first release, built twice and signed	5668
+18.3-44	gate	the first release, built twice and signed	5668
+18.3-45	gate	the first release, built twice and signed	5668
+18.3-46	gate	the first release, built twice and signed	5668
+18.3-47	gate	the first release, built twice and signed	5597
+18.3-48	gate	the first release, built twice and signed	5597
+18.3-49	gate	the first release, built twice and signed	5597
+18.3-50	gate	the first release, built twice and signed	5597
+18.3-51	gate	the first release, built twice and signed	5668
+18.3-52	gate	the first release, built twice and signed	5668
+18.3-53	gate	the first release, built twice and signed	5668
+18.3-54	gate	the first release, built twice and signed	5668
+18.3-55	gate	the first release, built twice and signed	5668
+18.3-57	gate	the first release, built twice and signed	5443
+18.3-58	gate	the first release, built twice and signed	5394
+18.4-2	gate	a package or service this project writes and gets wrong	5753
+18.4-3	gate	a package or service this project writes and gets wrong	5753
+18.4-4	deferred	nothing started yet	5753
+18.4-5	deferred	nothing started yet	5753
+18.4-6	deferred	nothing started yet	5753
+18.5-1	deferred	nothing started yet	5895
+18.5-2	deferred	nothing started yet	5895
+18.5-3	deferred	nothing started yet	5895
+18.5-4	deferred	nothing started yet	5895
+18.5-5	gate	the first release, built twice and signed	5863
+18.5-6	gate	the first release, built twice and signed	5863
+18.5-7	gate	the first release, built twice and signed	5863
+18.5-8	deferred	nothing started yet	5836
+18.5-9	deferred	nothing started yet	5836
+18.5-10	deferred	nothing started yet	5836
+18.5-11	deferred	nothing started yet	5895
+18.5-12	deferred	nothing started yet	5895
+18.6-10	gate	a package or service this project writes and gets wrong	6004
+18.6-13	gate	a package or service this project writes and gets wrong	6004
+18.6-14	gate	a package or service this project writes and gets wrong	6004
+18.7-3	deferred	a second machine, or a card the maintainer does not have	6034
+18.8-2	gate	a package or service this project writes and gets wrong	6095
+18.8-3	gate	a package or service this project writes and gets wrong	6098
+18.8-5	gate	a package or service this project writes and gets wrong	6085
+18.8-7	gate	a package or service this project writes and gets wrong	6090
+18.10-1	gate	a package or service this project writes and gets wrong	6170
+18.10.1-1	gate	a package or service this project writes and gets wrong	6458
+18.10.1-5	gate	a package or service this project writes and gets wrong	6530
+18.10.1-12	gate	a package or service this project writes and gets wrong	6565
+18.10.1-14	gate	a package or service this project writes and gets wrong	6530
+18.10.1-15	deferred	what another project decides or builds	6483
+18.10.1-16	deferred	what another project decides or builds	6483
+18.10.1-18	gate	a package or service this project writes and gets wrong	6530
+18.10.1-19	gate	a package or service this project writes and gets wrong	6530
+18.10.1-20	gate	a package or service this project writes and gets wrong	6530
+18.10.1-22	gate	a package or service this project writes and gets wrong	6530
+18.10-3	gate	a package or service this project writes and gets wrong	6170
+18.10-7	gate	the first release, built twice and signed	6353
+18.10-8	gate	the first release, built twice and signed	6353
+18.10-9	deferred	nothing started yet	6229
+18.10-10	deferred	nothing started yet	6229
+18.10-11	deferred	nothing started yet	6229
+18.10-12	deferred	nothing started yet	6229
+18.10-17	deferred	nothing started yet	6247
+18.10-19	gate	the first release, built twice and signed	6353
+18.10-21	gate	a package or service this project writes and gets wrong	6398
+18.10-22	gate	a package or service this project writes and gets wrong	6170
+18.10-23	deferred	nothing started yet	6229
+18.10-24	gate	the first release, built twice and signed	6353
+18.10-25	gate	the first release, built twice and signed	6353
+18.10-26	gate	the first release, built twice and signed	6353
+18.10-27	gate	the first release, built twice and signed	6353
+18.10-28	gate	the first release, built twice and signed	6353
+18.10-29	deferred	nothing started yet	6247
+18.10-30	deferred	nothing started yet	6229
+18.10-31	deferred	nothing started yet	6229
+18.10-32	deferred	nothing started yet	6229
+18.10-34	gate	a package or service this project writes and gets wrong	6398
+18.10-35	gate	a package or service this project writes and gets wrong	6170
+18.10-36	deferred	nothing started yet	6229
+18.10-37	gate	a package or service this project writes and gets wrong	6398
+18.10-38	gate	a package or service this project writes and gets wrong	6398
+18.10-39	gate	the first release, built twice and signed	6353
+18.10-40	deferred	nothing started yet	6247
+18.10-42	gate	the first release, built twice and signed	6353
+18.10-43	gate	the first release, built twice and signed	6353
+18.10-44	gate	the first release, built twice and signed	6353
+18.10-45	gate	the first release, built twice and signed	6353
+18.10-46	gate	the first release, built twice and signed	6353
+18.10-47	gate	the first release, built twice and signed	6353
+18.10-48	gate	the first release, built twice and signed	6353
+18.10-49	gate	the first release, built twice and signed	6353
+18.11-1	gate	one machine built and started	6595
+18.11-2	gate	one machine built and started	6595
+18.11-5	gate	one machine built and started	6595
+18.12-1	gate	a package or service this project writes and gets wrong	6625
+18.12-2	gate	a package or service this project writes and gets wrong	6625
+18.12-3	gate	a package or service this project writes and gets wrong	6625
+18.12-4	gate	a package or service this project writes and gets wrong	6625
+18.12-5	gate	a package or service this project writes and gets wrong	6625
+18.12-6	gate	a package or service this project writes and gets wrong	6625
+18.12-12	gate	a package or service this project writes and gets wrong	6720
+18.12-13	deferred	what another project decides or builds	6722
+19.2-1	deferred	nothing started yet	6819
+19.2-2	deferred	nothing started yet	6819
+19.3-1	gate	the first release, built twice and signed	6873
+19.3-2	gate	the first release, built twice and signed	6877
+19.7-5	gate	a package or service this project writes and gets wrong	7016
+19.7-14	gate	a package or service this project writes and gets wrong	7102
+19.7-15	gate	a package or service this project writes and gets wrong	7099
+19.7-16	gate	a package or service this project writes and gets wrong	7137
+19.7-17	gate	a package or service this project writes and gets wrong	7016
+19.7-21	gate	a package or service this project writes and gets wrong	7137
+19.7-23	gate	a package or service this project writes and gets wrong	7137
+19.7-24	gate	a package or service this project writes and gets wrong	7137
+19.7-25	gate	a package or service this project writes and gets wrong	7016
+19.7-26	gate	a package or service this project writes and gets wrong	7016
+19.7-27	gate	a package or service this project writes and gets wrong	7016
+19.7-28	gate	a package or service this project writes and gets wrong	7016
+19.7-29	gate	a package or service this project writes and gets wrong	7016
+19.7-30	gate	a package or service this project writes and gets wrong	7016
+19.7-31	gate	a package or service this project writes and gets wrong	7016
+19.7-32	gate	a package or service this project writes and gets wrong	7016
+19.7-33	gate	a package or service this project writes and gets wrong	7016
+19.7-34	gate	one machine built and started	7071
+19.7-35	gate	one machine built and started	7071
+19.7-36	gate	a package or service this project writes and gets wrong	7012
+19.7-37	gate	a package or service this project writes and gets wrong	7012
+19.8-5	gate	a package or service this project writes and gets wrong	7196
+19.8-10	gate	a package or service this project writes and gets wrong	7196
+19.8-12	deferred	nothing started yet	7193
+19.8-13	deferred	nothing started yet	7193
+19.8-14	deferred	nothing started yet	7193
+19.8-15	deferred	nothing started yet	7193
+19.10-1	gate	a package or service this project writes and gets wrong	7265
+19.10-2	gate	a package or service this project writes and gets wrong	7265
+19.10-3	gate	a package or service this project writes and gets wrong	7265
+19.11-1	deferred	nothing started yet	7300
+19.11-2	deferred	nothing started yet	7300
+19.11-3	deferred	nothing started yet	7300
+19.11-4	deferred	nothing started yet	7300
+19.11-5	deferred	nothing started yet	7300
+19.11-6	deferred	nothing started yet	7300
+19.11-7	deferred	nothing started yet	7300
+20.1-1	gate	a package or service this project writes and gets wrong	7323
+20.3-1	gate	a package or service this project writes and gets wrong	7362
+20.3-3	gate	a package or service this project writes and gets wrong	7362
+20.3-4	deferred	a second machine, or a card the maintainer does not have	7359
+20.3-5	gate	a package or service this project writes and gets wrong	7362
+20.4-5	gate	a package or service this project writes and gets wrong	7410
+20.4-6	gate	a package or service this project writes and gets wrong	7410
+20.4-8	gate	a package or service this project writes and gets wrong	7410
+20.5-4	gate	what only the maintainer's own machine shows	7445
+20.5-6	gate	what only the maintainer's own machine shows	7468
+20.6-1	gate	what only the maintainer's own machine shows	7488
+20.6-2	gate	what only the maintainer's own machine shows	7488
+20.8-1	deferred	nothing started yet	7539
+21.3-2	gate	one machine built and started	7621
+21.3-5	gate	one machine built and started	7621
+21.7-1	gate	a package or service this project writes and gets wrong	7680
+21.7-4	gate	a package or service this project writes and gets wrong	7680
+22.4-1	deferred	nothing started yet	7740
+22.4-3	deferred	nothing started yet	7740
+22.7-1	deferred	nothing started yet	7924
+22.7-2	deferred	nothing started yet	7924
+22.7-3	deferred	nothing started yet	7924
+22.7-4	deferred	nothing started yet	7924
+22.7-5	deferred	nothing started yet	7924
+22.7-6	deferred	nothing started yet	7924
+22.7-7	deferred	nothing started yet	7924
+22.7-8	deferred	nothing started yet	7924
+22.7-9	deferred	nothing started yet	7924
+22.7-10	deferred	nothing started yet	7924
+22.7-11	deferred	nothing started yet	7924
+22.7-12	deferred	nothing started yet	7924
+22.7-13	deferred	nothing started yet	7924
+22.7-14	deferred	nothing started yet	7924
+22.7-15	deferred	nothing started yet	7924
+22.7-16	deferred	nothing started yet	7924
+22.7-17	deferred	nothing started yet	7924
+22.7-18	deferred	nothing started yet	7924
+22.7-19	deferred	nothing started yet	7924
+22.7-20	deferred	nothing started yet	7924
+22.7-21	deferred	nothing started yet	7924
+22.7-22	deferred	nothing started yet	7924
+22.7-23	deferred	nothing started yet	7924
+22.7-24	deferred	nothing started yet	7924
+22.7-25	deferred	nothing started yet	7924
+22.7-26	deferred	nothing started yet	7924
+22.7-27	deferred	nothing started yet	7924
+22.7-28	deferred	nothing started yet	7924
+22.7-29	deferred	nothing started yet	7924
+22.7-30	deferred	nothing started yet	7924
+22.7-31	deferred	nothing started yet	7924
+22.7-32	deferred	nothing started yet	7924
+22.7-33	deferred	nothing started yet	7924
+22.7-34	deferred	nothing started yet	7924
+22.7-35	deferred	nothing started yet	7924
+22.7-36	deferred	nothing started yet	7924
+22.7-37	deferred	nothing started yet	7924
+23.2-2	gate	a package or service this project writes and gets wrong	7996
+23.2-3	gate	a package or service this project writes and gets wrong	7996
+23.2-4	gate	a package or service this project writes and gets wrong	7996
+23.2-5	gate	a package or service this project writes and gets wrong	7996
+23.2-6	gate	a package or service this project writes and gets wrong	7996
+23.2-7	gate	a package or service this project writes and gets wrong	7996
+23.2-8	gate	a package or service this project writes and gets wrong	7996
+23.2-9	gate	a package or service this project writes and gets wrong	7996
+23.2-10	gate	a package or service this project writes and gets wrong	7996
+23.2-12	gate	a package or service this project writes and gets wrong	8041
+23.2-16	gate	a package or service this project writes and gets wrong	7996
+23.8-3	gate	a package or service this project writes and gets wrong	8165
+23.8-6	gate	a package or service this project writes and gets wrong	8165
+24.2-1	gate	a package or service this project writes and gets wrong	8222
+24.4-3	gate	a package or service this project writes and gets wrong	8281
+24.4-6	gate	a package or service this project writes and gets wrong	8296
+24.5-1	deferred	nothing started yet	8314
+24.5-3	deferred	nothing started yet	8314
+24.5-9	gate	a package or service this project writes and gets wrong	8400
+24.5-10	deferred	nothing started yet	8417
+24.5-11	deferred	nothing started yet	8417
+24.5-12	deferred	nothing started yet	8314
+24.5-14	gate	a package or service this project writes and gets wrong	8400
+24.5-15	gate	a package or service this project writes and gets wrong	8400
+24.5-16	gate	a package or service this project writes and gets wrong	8400
+24.5-17	gate	a package or service this project writes and gets wrong	8400
+24.5-18	gate	a package or service this project writes and gets wrong	8400
+24.5-19	gate	a package or service this project writes and gets wrong	8400
+24.5-20	gate	a package or service this project writes and gets wrong	8400
+24.5-21	gate	a package or service this project writes and gets wrong	8400
+24.5-22	gate	a package or service this project writes and gets wrong	8400
+25.2-3	gate	a package or service this project writes and gets wrong	8679
+25.3-13	gate	a package or service this project writes and gets wrong	8883
+25.3-14	gate	a package or service this project writes and gets wrong	8883
+25.3-15	gate	a package or service this project writes and gets wrong	8883
+25.3-16	gate	a package or service this project writes and gets wrong	8883
+25.4-5	gate	a package or service this project writes and gets wrong	9083
+25.4-14	gate	a package or service this project writes and gets wrong	9147
+25.4-18	gate	a package or service this project writes and gets wrong	9147
+25.4-19	gate	a package or service this project writes and gets wrong	9150
+25.6-1	gate	a package or service this project writes and gets wrong	9286
+25.6-3	gate	a package or service this project writes and gets wrong	9290
+25.6-4	gate	a package or service this project writes and gets wrong	9286
+25.6-14	gate	a package or service this project writes and gets wrong	9290
+25.6-15	deferred	what another project decides or builds	9378
+25.7-1	gate	a package or service this project writes and gets wrong	9452
+25.7-6	gate	a package or service this project writes and gets wrong	9480
+25.7-7	gate	a package or service this project writes and gets wrong	9480
+25.8-1	deferred	nothing started yet	9592
+25.8-2	deferred	nothing started yet	9592
+25.8-3	deferred	nothing started yet	9592
+25.8-4	deferred	nothing started yet	9592
+25.8-6	deferred	nothing started yet	9592
+25.8-7	deferred	nothing started yet	9592
+25.9-1	gate	a package or service this project writes and gets wrong	9739
+25.9-2	gate	a package or service this project writes and gets wrong	9739
+25.9-4	gate	a package or service this project writes and gets wrong	9739
+25.9-5	gate	a package or service this project writes and gets wrong	9739
+25.9-7	gate	a package or service this project writes and gets wrong	9739
+25.9-8	gate	a package or service this project writes and gets wrong	9739
+25.9-9	gate	a package or service this project writes and gets wrong	9739
+25.9-10	gate	a package or service this project writes and gets wrong	9739
+25.9-11	gate	a package or service this project writes and gets wrong	9739
+25.9-12	gate	a package or service this project writes and gets wrong	9739
+25.9-13	gate	a package or service this project writes and gets wrong	9739
+25.9-14	gate	a package or service this project writes and gets wrong	9739
+25.10-1	deferred	nothing started yet	9787
+25.10-2	deferred	nothing started yet	9787
+25.10-3	deferred	nothing started yet	9787
+25.10-4	deferred	nothing started yet	9787
+25.10-5	deferred	nothing started yet	9810
+25.10-6	deferred	nothing started yet	9810
+25.10-7	deferred	nothing started yet	9810
+25.14-4	gate	a package or service this project writes and gets wrong	10012
+25.15-1	gate	a package or service this project writes and gets wrong	10051
+25.15-5	gate	a package or service this project writes and gets wrong	10051
+25.16-1	deferred	nothing started yet	10101
+25.16-2	deferred	nothing started yet	10101
+25.16-3	deferred	nothing started yet	10101
+25.16-4	deferred	nothing started yet	10101
+26.1-1	gate	a package or service this project writes and gets wrong	10127
+26.1-2	gate	a package or service this project writes and gets wrong	10127
+26.1-4	gate	a package or service this project writes and gets wrong	10182
+26.1-6	gate	a package or service this project writes and gets wrong	10182
+26.1-7	gate	what only the maintainer's own machine shows	10187
+26.1-8	gate	a package or service this project writes and gets wrong	10139
+26.1-9	deferred	nothing started yet	10164
+26.1-10	deferred	nothing started yet	10164
+26.1-12	deferred	nothing started yet	10164
+26.1-13	deferred	nothing started yet	10164
+26.1-14	deferred	nothing started yet	10164
+26.3-1	gate	a package or service this project writes and gets wrong	10222
+26.4-1	gate	a package or service this project writes and gets wrong	10237
+26.5-1	deferred	nothing started yet	10265
+26.5-2	deferred	nothing started yet	10265
+26.5-6	deferred	nothing started yet	10265
+27.1-3	deferred	nothing started yet	10370
+27.3-3	deferred	nothing started yet	10370
+27.3-4	deferred	nothing started yet	10370
+27.3-5	deferred	nothing started yet	10370
+27.3-6	deferred	nothing started yet	10370
+27.3-7	deferred	nothing started yet	10370
+27.3-8	deferred	nothing started yet	10370
+27.3-9	deferred	nothing started yet	10370
+27.4-1	deferred	nothing started yet	10475
+27.4-2	deferred	nothing started yet	10475
+27.4-3	deferred	nothing started yet	10475
+27.4-4	deferred	nothing started yet	10475
+27.4-5	deferred	nothing started yet	10475
+27.4-6	deferred	nothing started yet	10475
+27.4-7	deferred	nothing started yet	10475
+27.4-8	deferred	nothing started yet	10475
+27.4-9	deferred	nothing started yet	10475
+27.4-10	deferred	nothing started yet	10475
+27.4-11	deferred	nothing started yet	10475
+27.4-12	deferred	nothing started yet	10475
+27.4-13	deferred	nothing started yet	10475
+27.4-14	deferred	nothing started yet	10475
+27.4-15	deferred	nothing started yet	10475
+27.4-16	deferred	nothing started yet	10475
+27.4-17	deferred	nothing started yet	10475
+27.4-18	deferred	nothing started yet	10475
+27.4-19	deferred	nothing started yet	10475
+27.4-20	deferred	nothing started yet	10475
+27.4-21	deferred	nothing started yet	10475
+27.4-22	deferred	nothing started yet	10475
+27.4-24	deferred	nothing started yet	10475
+27.4-25	deferred	nothing started yet	10475
+27.5-1	deferred	nothing started yet	10532
+27.5-2	deferred	nothing started yet	10532
+27.5-3	deferred	nothing started yet	10532
+27.5-4	deferred	nothing started yet	10532
+27.5-5	deferred	nothing started yet	10532
+27.5-6	deferred	nothing started yet	10532
+27.5-7	deferred	nothing started yet	10532
+27.5-8	deferred	nothing started yet	10532
+27.5-9	deferred	nothing started yet	10532
+27.5-10	deferred	nothing started yet	10532
+27.8-1	deferred	nothing started yet	10644
+27.8-2	deferred	nothing started yet	10644
+27.8-3	deferred	nothing started yet	10644
+27.8-4	deferred	nothing started yet	10644
+27.8-5	deferred	nothing started yet	10644
+27.8-6	deferred	nothing started yet	10644
+27.8-7	deferred	nothing started yet	10644
+27.8-8	deferred	nothing started yet	10644
+27.8-9	deferred	nothing started yet	10644
+27.8-10	deferred	nothing started yet	10644
+27.8-11	deferred	nothing started yet	10644
+27.8-12	deferred	nothing started yet	10644
+27.8-13	deferred	nothing started yet	10644
+27.8-14	deferred	nothing started yet	10644
+27.8-15	deferred	nothing started yet	10644
+27.8-16	deferred	nothing started yet	10644
+27.8-17	deferred	nothing started yet	10644
+27.9-3	gate	a package or service this project writes and gets wrong	10696
+27.9-4	deferred	nothing started yet	10757
+27.9-5	deferred	nothing started yet	10757
+27.9-6	deferred	nothing started yet	10757
+27.9-7	deferred	nothing started yet	10757
+27.9-8	deferred	nothing started yet	10757
+27.9-9	deferred	nothing started yet	10757
+27.9-10	deferred	nothing started yet	10757
+27.9-11	deferred	nothing started yet	10757
+27.9-12	deferred	nothing started yet	10757
+27.9-13	deferred	nothing started yet	10757
+27.9-14	deferred	nothing started yet	10757
+27.9-15	deferred	nothing started yet	10757
+27.9-18	deferred	nothing started yet	10757
+27.9-19	deferred	nothing started yet	10757
+27.9-20	deferred	nothing started yet	10757
+27.9-21	deferred	nothing started yet	10757
+27.9-22	deferred	nothing started yet	10757
+27.9-23	deferred	nothing started yet	10757
+27.9-24	deferred	nothing started yet	10757
+27.9-25	deferred	nothing started yet	10757
+27.9-26	deferred	nothing started yet	10757
+27.9-27	deferred	nothing started yet	10757
+27.10-2	deferred	nothing started yet	10796
+27.11-2	deferred	nothing started yet	10825
+27.12-1	gate	a package or service this project writes and gets wrong	10864
+27.12-4	gate	a package or service this project writes and gets wrong	10864
+27.13-1	deferred	nothing started yet	10922
+27.13-2	deferred	nothing started yet	10922
+27.13-3	deferred	nothing started yet	10922
+27.13-4	deferred	nothing started yet	10922
+27.13-5	deferred	nothing started yet	10922
+27.13-6	deferred	nothing started yet	10922
+27.13-7	deferred	nothing started yet	10922
+27.13-8	deferred	nothing started yet	10922
+27.13-9	deferred	nothing started yet	10922
+27.13-10	deferred	nothing started yet	10922
+27.13-11	deferred	nothing started yet	10922
+27.13-12	deferred	nothing started yet	10922
 7.1-4	gate	a package or service this project writes and gets wrong	3529
