@@ -60,10 +60,11 @@ of a device, and nearly all of these rules do. Its looser modes write lines that
 
 ## Forks, and who works on them
 
-- **gardendevd** began in March 2026 and has 119 commits by four people. Its two forks hold nothing that it lacks. Both
-  pull requests were merged. Of ten issues three are open: a manual page, tests that fail while Debian builds the
-  package, and a desktop that starts without sound or with a black screen. A repair for the sound is in the source and
-  not in a release. Since the end of July there were two commits, both in October
+- **gardendevd** began in March 2026 and has 119 commits by four people, counted with `git log` at the revision named in
+  the source block. Its two forks hold nothing that it lacks. Both pull requests were merged. Of ten issues three are
+  open: a manual page, tests that fail while Debian builds the package, and a desktop that starts without sound or with
+  a black screen. A repair for the sound is in the source and not in a release. Since the end of July there were two
+  commits, both in October
 - **libudev-garden** is a fork of libudev-zero that reads the database. libudev-zero itself is maintained
 - **keventd** is written by the author of finit, with repairs from two other people since October. One pull request is
   open, for names with spaces

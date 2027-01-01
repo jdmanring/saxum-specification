@@ -15,11 +15,17 @@ portals, §24.5 for settings.
 Two virtual machines with 4 GiB and 12 processors each, started one after the other on an idle host,
 logged in and left alone.
 
+Memory is each guest's own `/proc/meminfo` read from inside it, and every process row is that
+process's RSS from `ps`. Processor time is the compositor's own `utime` and `stime` from
+`/proc/<pid>/stat`, read over 60 seconds after 180 idle, with USER_HZ 100. Startup is from the
+login keystroke at the real greeter to a frame carrying the panel and its clock, read by
+`spicy-screenshot` at half-second steps.
+
 | reading | KDE Plasma | XFCE |
 |---|---|---|
 | memory in use by the whole system | 850 MiB | 570 MiB |
-| compositor | 197 MB (`kwin_wayland`) | 143 MB (`xfwl4`) |
-| panel and desktop | 318 MB (`plasmashell`) | 118 MB (two programs) |
+| compositor | 192 MiB (`kwin_wayland`) | 140 MiB (`xfwl4`) |
+| panel and desktop | 311 MiB (`plasmashell`) | 115 MiB (two programs) |
 | programs in the session | 44 | 37 |
 | processor time of the compositor in 60 idle seconds | none measurable | 0.64 s, 1.07 percent of one core |
 | from the login to a visible clock | 7.34 s, first start of that day | 4.00 s, a repeated start |
@@ -27,6 +33,9 @@ logged in and left alone.
 - Only the first row compares the systems as a whole. The rows below it count shared memory more than
   once.
 - The last row flatters XFCE, because its image was already in the host's memory.
+- `kwin_wayland` spent under one jiffy in the 60 seconds. Its pid was alive and the read
+  returned the same count twice, which is not what a dead pid gives, so the zero is a measurement of
+  no work rather than a reading that failed.
 - `xfwl4` does something while nothing changes on the screen. What it draws was not traced.
 - `ps` cuts names at 15 characters, and Nix wraps programs under names such as `.xfce4-panel-wr`. A
   search for the plain name finds nothing and looks like an answer.

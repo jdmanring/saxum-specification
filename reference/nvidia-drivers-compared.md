@@ -44,11 +44,10 @@ processor.
   new code. Whether NVIDIA will object is not known. This is not legal advice.
 - A maintainer closed a request to work toward Linux itself and toward Mesa as out of scope (issue 2380), so it stays
   a module outside the kernel.
-- **Games were compared with NVIDIA's driver only on Windows**, on an RTX 5090. The new driver reached: Cyberpunk 2077
-  at 103
-  percent, Black Myth: Wukong at 89, 3DMark Steel Nomad at 89, and Solar Bay Extreme with ray tracing at 86. DLSS does
-  not work, games with a guard against cheating in the kernel often refuse it, and its installer does not accept the
-  RTX 4070 Ti SUPER.
+- **Games were compared with NVIDIA's driver only on Windows**, on an RTX 5090. nvdriver-windows reports that the new
+  driver reached Cyberpunk 2077 at 103 percent, Black Myth: Wukong at 89, 3DMark Steel Nomad at 89, and Solar Bay
+  Extreme with ray tracing at 86. DLSS does not work, games with a guard against cheating in the kernel often refuse it,
+  and its installer does not accept the RTX 4070 Ti SUPER.
 
 ## What follows for Saxum
 
