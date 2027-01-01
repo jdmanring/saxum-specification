@@ -421,10 +421,10 @@ page each.
 - The bootloader row gave a count of commits with the day it was read, which says when but not where. It gives the
   address of the forge's contributor list and says that the list names 82 people, so the share can be recounted.
 - The X11 row quoted Artix's reason for going back to X.Org and said that the address of that announcement was not
-  recorded. It is recorded now, at `https://artixlinux.org/news.php`, read on 2026-12-31, which gives the reason as
-  "due to the unusually high amount of XLibre-related bug reports on our forum" and dates the switch to the 2026.08
-  ISO. The same sentence was corrected in the project's own record of its decisions, and the package log that the timeline comes from is named by
-  its path, `/var/log/pacman.log`, so that a reader knows whose machine it is.
+  recorded. It is recorded now, at `https://artixlinux.org/news.php`, read on 2026-12-31, which gives the reason as "due
+  to the unusually high amount of XLibre-related bug reports on our forum" and dates the switch to the 2026.08 ISO. The
+  same sentence was corrected in the project's own record of its decisions, and the package log that the timeline comes
+  from is named by its path, `/var/log/pacman.log`, so that a reader knows whose machine it is.
 - The storage page pointed at step P14 of the HAMMER2 port's roadmap for "a snapshot that can be proved genuine".
   P14 is logical encryption; the step it meant is P24, "snapshots an operator can rely on". The page names that step.
 - The build page gave two sizes, 10.7 MB and 5.5 MB, for the lists that nixpkgs publishes with each channel version,
@@ -448,3 +448,43 @@ in the age page and leaves the exit code red.
 
 The corrections are `152f4b0` in the tree that holds the proposals and the decisions, `007e7e0` and `65753a0` for the
 two rows, `e46528b` for the table check, and `2e9f58a` for the pages written again from the corrected sources.
+
+## Three cold reads, and two checks the reading made necessary
+
+Three reviewers read the last nine review pages without the sources they were written from, the way a reader
+meets them. All three returned FIX-FIRST, and every finding was in the subject-specific parts; the shared sections
+had been revised the same day and were not re-litigated.
+
+- The games page asked for ten entries of a set it never counted. `games.tsv` holds 209 entries of the kind
+  COMPLETE, and 45 of them name Debian and no other license. The page gives that count, the day it was taken, and
+  asks which ten were taken.
+- Five claims about other projects stood as fact. The strategy page gave a version with nothing behind it and a count of
+  build accounts that nobody had taken: the version is what the strategy's own status line says, and the
+  count is gone. The BusyBox answer asserted its license, and quotes the project's own license file now. The
+  OpenSSL certificate row gave a date and a list of tested systems that no record here holds; it says what the
+  certificate page says, that this system is not among those tested.
+- Fifteen rows of the wider-use catalog carried the same defect, in a table of open questions rather than in
+  prose: "TVHeadend is not in nixpkgs", "nixpkgs builds it with systemd", "`ludusavi` knows where thousands of
+  games save". Each says now what stands behind it. The three package questions were put to nixpkgs: TVHeadend and
+  Veyon have no package there, and kmscon is built against `libsystemd` rather than "with systemd". "About 300" is
+  the 297 CATALOG and FLAGSHIP entries that the table gives. Zork's release carries its day and its announcement.
+  One row was wrong outright: "§6 is written for one seat" is not what §6 says, which gives a person one session and
+  says nothing about two screens.
+- Three findings were judged and left. A separate pedal having no button is a statement about this system, set
+  beside the rule it belongs to, [25.3-2]. A "when Flatpak confines programs" clause gives the condition under
+  which a rule applies and asserts nothing by itself. The firewall row says what this tree has and what a built
+  system would show.
+
+Two checks came out of the reading, both of them classes rather than instances. `scripts/docform.py` reads every
+table row of every markdown file against the header of its table now: two rows the reviewers found by hand carry a
+field more than their header, so the rendered page drops a cell and the text a person reads here does not show it.
+Its selftest places a good table, an overflowing row, a short row, a quoted table and a row with no delimiter under
+it, and a fault injected into a copy of the whole tree turns the gate red. The same file checks that every section
+in the text stands in exactly one group of `SECTIONS.md`, with three placed breaks of its own: a section in no
+group, a section in two, and a group naming a section the text does not have. That check found the list present in
+this tree and absent from the tree that runs the shared gate, which held the text, the register and the gate as
+links and no link to the list.
+
+The corrections are `4bb764e` and `5d3009f` for the first two findings, `4540e6d` and `8d88049` for the
+fifteen rows, `e46528b` for the table check, `8b05157` for the groups check, and `97b205b` for the link and the
+declaration its arrival required.

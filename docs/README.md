@@ -53,7 +53,7 @@ anybody.
 
 | record | what it holds |
 |---|---|
-| [reports/documentation-2026-12-31.md](reports/documentation-2026-12-31.md) | the two reading tests, what each asked, the score of each run, every gap with the line that failed it, what was changed for it, what neither test can settle, and the three audits that followed, one by program and two by readers, with the commit for each fix |
+| [reports/documentation-2026-12-31.md](reports/documentation-2026-12-31.md) | the two reading tests, what each asked and the score of each run; every gap with the line that failed it, and what was changed for it; then each audit that followed, by a program or by a reader who had not seen the sources the pages were written from, with its findings and the commit for every fix |
 
 A reading test is given to a reader that has not seen the project: it gets one named page and no other, and answers the
 questions a stranger would ask of it. The result goes into [reports/](reports/), named for the day it ran, and is never
