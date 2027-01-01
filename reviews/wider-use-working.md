@@ -1,6 +1,6 @@
 # The wider use of Saxum: companies, developers, devices, and the project itself
 
-`wider-use-working.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`wider-use-working.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -313,7 +313,7 @@ so no earlier verdict exists to check its reason against.
 
 - **[0.7-16]** (not met) where two services provide one capability, exactly one MUST be selected during evaluation
 - **[0.7-18]** (not met) a role MUST be held by exactly one service in a generation. Two holders, or none where the role
-  is required, is a build failure
+  is required, is a build failure. The build declares which roles are required
 - **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
   and not as a library that a running process calls
 - **[1-10]** (not checked) an edition MUST be a complete system, however small it is: it starts, it is updated, it goes

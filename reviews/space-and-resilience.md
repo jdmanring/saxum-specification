@@ -1,6 +1,6 @@
 # Space systems and resilience
 
-`space-and-resilience.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`space-and-resilience.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -417,8 +417,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[9.2-17]** (not met) the status report MUST list each sign that somebody may have changed the machine: what was
   seen, when, and what the person can do. Such signs are a file that differs from what was published, a boot file whose
   signature or digest is wrong, a machine that went back by itself, auditing that was stopped, and more failed logins
-  than a declared number within a declared time. Each MUST be a fact that a rule can check, and not a guess. A person
-  who may become root can mark one as explained, and that mark MUST be recorded
+  than the number and the time that [18.2-7] declares. Each MUST be a fact that a rule can check, and not a guess. A
+  person who may become root can mark one as explained, and that mark MUST be recorded
 - **[14-1]** (not met) a release MUST NOT be published while a criterion fails or was not tested. An exception MUST name
   the criterion, the reason, who allowed it, and when it ends, and MUST be in the release notes
 - **[14-11]** (not met) these figures MUST be measured in the same way: the time from the login to a usable desktop, the
@@ -603,10 +603,11 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[19.7-28]** (not met) after a return to an older generation, the status report MUST name the published flaws
   ([18.5-3]) that it has and that the newer one had corrected
 - **[19.7-29]** (not met) when a generation has failed three times in a row to reach the login, CONFIRMED or not, the
-  machine MUST start FALLBACKBOOT once, if that is another generation and the firmware can hold the selection for one
-  start. In every other case, and when that one fails too, the boot menu MUST wait without a time limit and say why. A
-  disk that begins to fail can break a system that worked. A start that ends before the initramfs runs is not counted,
-  since the bootloader keeps no count. There a person selects FALLBACKBOOT in the menu
+  machine MUST start FALLBACKBOOT once, if that is another generation and the firmware, or on a BIOS machine the
+  bootloader of [19.7-36], can hold the selection for one start. In every other case, and when that one fails too, the
+  boot menu MUST wait without a time limit and say why. A disk that begins to fail can break a system that worked. A
+  start that ends before the initramfs runs is not counted, since the bootloader keeps no count. There a person selects
+  FALLBACKBOOT in the menu
 - **[19.7-36]** (not met) on a BIOS machine the bootloader itself MUST hold the selection for one start. It MUST erase
   it before it starts the kernel, and MUST NOT change the structure of a filesystem for that
 - **[19.8-14]** (not met) while the status report lists a fault of the store or of a disk, or a boot file that somebody

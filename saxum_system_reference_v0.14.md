@@ -651,7 +651,8 @@ three steps that are not: two mounts and the paths for foreign programs.
   MUST name the capability and MUST NOT name the provider. Otherwise replacing
   the provider means editing every place that named it
 - [0.7-18] a role MUST be held by exactly one service in a generation. Two
-  holders, or none where the role is required, is a build failure
+  holders, or none where the role is required, is a build failure. The build
+  declares which roles are required
 - [0.7-19] a role MUST be assigned at build time. Runtime MUST NOT assign,
   move, or infer one
 - [0.7-20] two services that conflict MUST NOT be in one generation. Both
@@ -732,9 +733,9 @@ service therefore needs no readiness declaration from it.
 
 **Rules for limits and privilege:**
 
-- [0.7-29] a service MUST declare its own limit. The ceiling above it is set
-  for the whole system at boot. A definition that appears to raise its own
-  ceiling is a build failure
+- [0.7-29] a service that needs more than the kernel's limits MUST declare
+  its own limit. The ceiling above it is set for the whole system at boot. A
+  definition that appears to raise its own ceiling is a build failure
 - [0.7-30] a privilege restriction MUST be declared by the service it binds and
   MUST NOT be applied to the whole system. A service that starts a privileged
   helper cannot work under one, so nobody may assume it for a service that
@@ -749,7 +750,8 @@ service therefore needs no readiness declaration from it.
   unless it declares a restart policy. Exit codes and signals MUST be
   declarable as separate causes
 - [0.7-32] the supervisor MUST keep at least as many recorded deaths as the
-  declared count, or the policy cannot be evaluated
+  death count that the restart policy declares, or the policy cannot be
+  evaluated
 - [0.7-33] every service of the compiled graph ([9-19]) MUST have a recovery
   disposition. A service that declares none gets the system's, which is itself
   declared
@@ -853,8 +855,9 @@ that is new in this generation.
   system runs, with the version of each: the first program, the service
   manager, the message bus, and the device manager at least. Where one of them
   differs, an activation MUST refuse to act on the running system, name the
-  part, and offer the next start. A person MAY override this. An update that
-  waits for the next start anyway ([19.3-6]) is installed as usual
+  part, and offer the next start. The operator MAY override it at the
+  refusal. An update that waits for the next start anyway ([19.3-6]) is
+  installed as usual
 
 Not met ([0.8-9], [0.8-10], [0.8-12], [0.8-13], [0.8-18]): an activation
 reports none of this, it refuses nothing, and it can restart a service that
@@ -879,7 +882,8 @@ grants it.
 [0.8-16] A way to gain privilege MUST survive a failed activation. The previous
 generation's escalation program MUST be kept across an activation, and MUST be
 taken from ACTIVATION_HISTORY. CURRENT_SYSTEM does not exist yet on a first
-boot, and names the new generation after a switch.
+boot, and names the new generation after a switch. A first boot has nothing to
+keep, so its program is the one that booted.
 
 Not met ([0.8-16]): the program is kept and its configuration is not. The kept
 program reads the new generation's policy through a link into the current
@@ -2918,7 +2922,8 @@ login screen. The server edition has no session.
 - [6.2.1-6] the module that kills the processes MUST come before the one that
   owns the directory, and that one MUST be the last session module. The
   authentication library runs its modules in the same order when a session
-  closes as when it opens
+  closes as when it opens. For a logged-in person that owner is ConsoleKit2,
+  through `pam_ck_connector` (§25.4)
 
 ##### Display and input devices
 
@@ -3205,6 +3210,9 @@ hangs cannot block it.
 supervision mechanism, with system lifetime, under which each user has a
 subdirectory owned by that user. The subdirectory is created before the tree
 starts.
+
+The implementation roots the tree in `/run/six/user`, one directory for each
+account.
 
 [6.3-5] It MUST NOT root in the user's runtime directory. The login stack
 creates that directory at login and deletes it at logout, so a supervisor
@@ -4067,9 +4075,10 @@ sign follows the process and not its readiness.
   the machine: what was seen, when, and what the person can do. Such signs are
   a file that differs from what was published, a boot file whose signature or
   digest is wrong, a machine that went back by itself, auditing that was
-  stopped, and more failed logins than a declared number within a declared
-  time. Each MUST be a fact that a rule can check, and not a guess. A person
-  who may become root can mark one as explained, and that mark MUST be recorded
+  stopped, and more failed logins than the number and the time that [18.2-7]
+  declares. Each MUST be a fact that a rule can check, and not a guess. A
+  person who may become root can mark one as explained, and that mark MUST be
+  recorded
 
 - [9.2-18] the check for a changed file MUST read the file the way a program is
   started, through the kernel's memory. The flaws that [18.8-7] names change a
@@ -5293,9 +5302,9 @@ an open console, and answers no remote login.
 
 **Rules:**
 
-- [18.2-7] after a declared number of failed logins, further attempts MUST be
-  delayed. This applies to the login screen, the console, the screen lock, and
-  remote login
+- [18.2-7] after a declared number of failed logins within a declared time,
+  further attempts MUST be delayed. This applies to the login screen, the
+  console, the screen lock, and remote login
 - [18.2-25] this delay MUST end by itself, and MUST NOT be a way to keep
   somebody else out. A program can hand any account's name to the dialog that
   asks for a password, so failures there MUST be counted apart from those of a
@@ -6913,12 +6922,17 @@ A new generation gets one start. It becomes the standing default when that
 start has passed the test below.
 
 1. an operator writes NEXTBOOT. The boot selection offers that generation at
-   the next boot only, and FALLBACKBOOT at every boot after it
+   the next boot, and FALLBACKBOOT at every boot after the test has given its
+   verdict
 2. the generation boots, and the confirmation test runs
 3. if the test passes, the generation is recorded as CONFIRMED and is offered
    at every boot
 4. if it does not pass, nothing is written. The next boot is FALLBACKBOOT.
    [19.7-33] has the one exception
+
+A restart by [19.7-4], [19.7-25] or [19.7-26] does not use up that one start.
+The generation is tried again, so a machine that hangs once does not go back
+without showing whether the update works. [19.7-29] is what ends such a trial.
 
 The return is prepared before the new generation has run at all. A crash, a
 hang, and a loss of power therefore all end the same way at the next start, and
@@ -6968,8 +6982,10 @@ the implementation declares:
   watchdog MUST NOT run out while a shell is open for a repair
 - [19.7-26] when the test has not passed within a declared time, the machine
   MUST restart, if another generation is offered next and nobody has logged in.
-  Where the next start would be the same generation ([19.7-7]), it
-  MUST NOT, because it would restart without end
+  Where the next start would be the same generation ([19.7-7]), it MUST NOT,
+  because it would restart without end. The declared time MUST be longer than
+  the time for which [19.7-17] requires the conditions to have held, or the
+  test could not pass and every update would go back
 - [19.7-27] the status report (§9.2) MUST say whether the machine has a
   watchdog. Without one, a person has to switch it off and on after a hang, and
   the user guide (§14) MUST say so
@@ -6978,12 +6994,12 @@ the implementation declares:
   corrected
 - [19.7-29] when a generation has failed three times in a row to reach the
   login, CONFIRMED or not, the machine MUST start FALLBACKBOOT once, if that is
-  another generation and the firmware can hold the selection for one start. In
-  every other case, and when that one fails too, the boot menu MUST wait
-  without a time limit and say why. A disk that begins to fail can break a
-  system that worked. A start that ends before the initramfs runs is not
-  counted, since the bootloader keeps no count. There a person selects
-  FALLBACKBOOT in the menu
+  another generation and the firmware, or on a BIOS machine the bootloader of
+  [19.7-36], can hold the selection for one start. In every other case, and
+  when that one fails too, the boot menu MUST wait without a time limit and say
+  why. A disk that begins to fail can break a system that worked. A start that
+  ends before the initramfs runs is not counted, since the bootloader keeps no
+  count. There a person selects FALLBACKBOOT in the menu
 - [19.7-32] from the menu that waits, a person MUST be able to start every
   entry. A start that a person chose, and a start that reaches the login, MUST
   set the count back to zero
@@ -7154,8 +7170,8 @@ them, and a removed generation cannot be returned to.
 #### Retention
 
 The policy is one number, declared when the system is built: how many entries
-of ACTIVATION_HISTORY to keep, beyond the generations that are never removed.
-The oldest go first. Age plays no part.
+each of the three system profiles keeps, beyond the generations that are never
+removed. The oldest go first. Age plays no part.
 
 **Rules:**
 

@@ -1,6 +1,6 @@
 # The foundation
 
-`foundation.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`foundation.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -241,8 +241,9 @@ An idea below marked (in part) is refused in part. The same number stands in par
   NOT redefine or override it.
 - **[0.8-18]** (not met) a generation MUST name the parts that cannot be exchanged while the system runs, with the
   version of each: the first program, the service manager, the message bus, and the device manager at least. Where one
-  of them differs, an activation MUST refuse to act on the running system, name the part, and offer the next start. A
-  person MAY override this. An update that waits for the next start anyway ([19.3-6]) is installed as usual
+  of them differs, an activation MUST refuse to act on the running system, name the part, and offer the next start. The
+  operator MAY override it at the refusal. An update that waits for the next start anyway ([19.3-6]) is installed as
+  usual
 - **[0.9-19]** (checked in part) systemd code MUST NOT be executed: not as PID 1, not as a supervisor, not as a service,
   and not as a library that a running process calls
 - **[1-1]** (met) a section MUST NOT specialize its content for one workload. A difference between workloads that cannot
