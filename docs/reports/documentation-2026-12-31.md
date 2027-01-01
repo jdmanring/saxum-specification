@@ -988,3 +988,27 @@ Register state is unchanged: 315 met, 707 not met, 156 checked in part, 82 not c
 state, because each already recorded its gap. The register and the gate are made again, four review pages that quote
 these rules are packed again, and the page and the book are built: 245 headings, 401 index entries, 203 unmet
 paragraphs, 10 undecided.
+
+## Two implementation readings corrected their evidence
+
+The implementation readings for [23.2-7], [23.2-10], [23.2-16], and [24.5-9] were checked against the named files. The
+bus activation files are removed for the three services named by [23.2-7], while the remaining comparison is still a
+hand-kept runtime list. The five services declare `notification-fd` at `site/base/default.nix:12505`, `12538`, `12595`,
+`12961`, and `13026`, and set `timeout-up = 30000` at `12511`, `12539`, `12596`, `12962`, and `13034`; the readiness
+check remains a person-run check and its baseline still permits eleven funnels without readiness. The store-path test
+declares a subset, while `test-service-deps.sh` checks store references in generated service scripts. The KDE settings
+test records delivery kinds, but it reads only `saxum-kde`; the XFCE assembly at `site/base/parts/xfce.nix:294-310`
+still has no corresponding record.
+
+The page-driven states did not move. The register cells for [23.2-10] and [24.5-9] were refreshed from the current line
+numbers and changed to say `part`; their state remains `not met` because the page's `Not met` paragraphs still name
+them. The check for a phantom path also caught `site/consolekit2.nix` in the result for [20.4-6]. The implementation
+holds that file at `scripts/consolekit2.nix`, so the result now names the file that exists and the current line numbers.
+An attempted widening of the path check to result cells was rejected after it reported four deliberate statements that
+absent files do not exist; the existing check remains scoped to runnable check cells.
+
+The recorded state remains 315 met, 707 not met, 156 checked in part, and 82 not checked. `docform.py` and its selftest
+pass, Vale reports zero findings on the specification, roadmap, and report, the consistency check reports zero gating
+findings, the review handouts are in sync, and the public-tree check reports nothing found. No page text changed, so the
+page and the book were built again to the same output: 245 headings, 401 index entries, 203 unmet paragraphs, 10
+undecided.
