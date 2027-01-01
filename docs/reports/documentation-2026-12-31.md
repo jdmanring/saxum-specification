@@ -663,3 +663,21 @@ only of a to f letters still reads as one, which no shape can tell from a hash, 
 so and the writer chooses another word.
 The checker fix is `4c92b24` and the five readings are `1ff2bc4`. Two arms hold the first: a hex run inside a longer
 word is not a commit, and a hash inside brackets still is.
+
+## A field whose depth depended on a policy that may not exist
+
+The register said the status report emits none of the fields section 9.2 names, and five rows were traced to that. The
+implementation session answered from what the supervisor provides: last_exit is in the supervisor status call already,
+satisfied lives in a second state directory, supervised is the machine declaration and not the supervisor, and
+permanently_failed follows from a supervisor that stopped wanting the service. Four are that session work, and one of
+them, satisfied, is already ruled on by [9.2-2], which forbids concluding it from up in either direction.
+The fifth is the text one, and not in the way the field list suggested. The table gave death_tally as recorded deaths,
+with a depth as far back as the restart policy needs. [0.7-37] says a service may have no restart policy at all, and for
+such a service the clause that bounds the depth has no referent: the field applies, and what it asks for is undefined.
+The row now says that where a service has no restart policy, the depth is the count and the time the system declares,
+which [0.7-37] requires of every system anyway.
+That distinction would have been easy to get wrong. [9.2-4] already says a field that does not apply must be reported as
+not applying, and it would have been tempting to let it cover this. It does not. The field applies to every service; it
+was the bound on its depth that assumed a policy. Calling that a field that does not apply would have told an
+implementation to leave a tally out where the text wants one kept, to some depth.
+The text fix is `a62eb5f`, and the register regenerates unchanged beside it.
