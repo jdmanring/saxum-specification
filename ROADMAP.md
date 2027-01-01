@@ -108,29 +108,30 @@ one without, has it. Both left the gate with the edit.
 ### The desk work
 
 Needs the tree and this document, and no machine. The act is the session that
-keeps this document. The register holds 738 results dated 2026-12-30 and
-2026-12-31: 38 met, 67 checked in part, and 633 not met. The 633 are
-paragraphs read against the tree, and six readings found that their paragraph
-no longer did: [18.10-14], [18.10-16], [18.10.1-6], [8.2-1] and [18.7-1] are
-met, [18.7-2] is checked in part, and what a paragraph said beside each is
-gone or now names what the tree declares. One was wrong about the system
-rather than by omission: [7.3-1] said no firewall command existed, and
-`saxum-network` does, though no service starts it. One more was incomplete
-rather than wrong: the paragraph beside [26.1-7] said a UEFI machine keeps the
-kernel's last messages in its firmware, and the `pstore` oneshot moves them to
-the disk and removes them from the firmware only once the copy is made. The
-rule stays unmet, because a machine that starts with BIOS has no such store
-and loses them without a word. One rule was added, [7.1-4], because section
-7.1 listed four components and no rule required any of them to work. What
-remains of the reading is none: every rule of the register carries a check or
-a reading of its own, which the gate now refuses to let a row lose. The
-sweep's own script read that as zero when 268 rules still rested on their
-paragraph, because it counted only the paragraphs it could match; the register
-is what counts, and it agrees at zero. Earlier in the pass five rules were
-moved to not met because a reading found the system wrong, and all five are
-met or back in part now that the implementation tree has fixed them. Of the 82
-rules left not checked, 57 are reviews held at each change or release, and 25
-are checks not yet run, each of which needs a built or running machine.
+keeps this document. The register holds 761 results dated 2026-12-30,
+2026-12-31 and 2027-01-01: 38 met, 67 checked in part, and 656 not met. All but
+twenty-three of the 656 are paragraphs read against the tree; the twenty-three
+read the page itself and cite the line that records what is missing. Six
+readings found that their paragraph no longer did: [18.10-14], [18.10-16],
+[18.10.1-6], [8.2-1] and [18.7-1] are met, [18.7-2] is checked in part, and
+what a paragraph said beside each is gone or now names what the tree declares.
+One was wrong about the system rather than by omission: [7.3-1] said no
+firewall command existed, and `saxum-network` does, though no service starts
+it. One more was incomplete rather than wrong: the paragraph beside [26.1-7]
+said a UEFI machine keeps the kernel's last messages in its firmware, and the
+`pstore` oneshot moves them to the disk and removes them from the firmware only
+once the copy is made. The rule stays unmet, because a machine that starts with
+BIOS has no such store and loses them without a word. One rule was added,
+[7.1-4], because section 7.1 listed four components and no rule required any of
+them to work. What remains of the reading is none: every rule of the register
+carries a check or a reading of its own, which the gate now refuses to let a
+row lose. The sweep's own script read that as zero when 268 rules still rested
+on their paragraph, because it counted only the paragraphs it could match; the
+register is what counts, and it agrees at zero. Earlier in the pass five rules
+were moved to not met because a reading found the system wrong, and all five
+are met or back in part now that the implementation tree has fixed them. Of the
+82 rules left not checked, 57 are reviews held at each change or release, and
+25 are checks not yet run, each of which needs a built or running machine.
 
 Each rule of the desk work ends in one of three ways: as passed, as
 checked in part with what the run did not cover, or as not met with a
