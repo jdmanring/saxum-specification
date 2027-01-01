@@ -420,7 +420,9 @@ so no earlier verdict exists to check its reason against.
 - **[18.2-12]** (not met) the status report (§9.2) MUST list everything that accepts connections from a network, with
   the service it belongs to and whether this section permits it. It MUST name a management controller on the mainboard,
   if there is one. That one can answer while the system is off
-- **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
+- **[18.3-1]** (not met) All system packages, an AUR-translated one among them, MUST be built in the Nix sandbox,
+  reproducible, and hash-verified. An AUR-translated package is also rebuilt into the Nix store, and never executed
+  directly from a PKGBUILD
 - **[18.3-2]** (checked in part) A package that this project makes itself, because nixpkgs lacks it, is built under the
   same rules. Where its source comes from MUST be recorded.
 - **[18.3-3]** (not met) the license of every package in a published image MUST be recorded, and its text MUST be in the

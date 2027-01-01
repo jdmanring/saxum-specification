@@ -4050,7 +4050,8 @@ STATUS: REQUIRED
 **Rules:**
 
 - [9.2-1] `ready` MUST NOT be concluded from `up`. A service that declares no
-  readiness reports none
+  readiness reports none, and so does one whose process is not running.
+  `false` means a process that runs and has not signaled yet
 - [9.2-2] `satisfied` MUST NOT be concluded from `up`, in either direction
 - [9.2-3] `up` MUST NOT be reported for a service that is not supervised, such
   as a oneshot. A LATENT service is down on purpose, and MUST be shown as
@@ -5368,16 +5369,10 @@ password only, in a test without the rest of the system.
 
 ### 18.3 Package trust model
 
-[18.3-1] All system packages MUST be:
-
-- built in the Nix sandbox
-- reproducible
-- hash-verified
-
-AUR-translated packages:
-
-- rebuilt into the Nix store
-- never executed directly from a PKGBUILD
+[18.3-1] All system packages, an AUR-translated one among them, MUST be
+built in the Nix sandbox, reproducible, and hash-verified. An
+AUR-translated package is also rebuilt into the Nix store, and never
+executed directly from a PKGBUILD
 
 [18.3-2] A package that this project makes itself, because nixpkgs lacks it, is
 built under the same rules. Where its source comes from MUST be recorded.
@@ -5635,8 +5630,9 @@ checked without printing it, and how to recover. A backup alone is not that.
   be two keys. The loss of one then does not affect the other
 - [18.3-42] every installed system MUST carry the public half of an *emergency
   key*. That key signs only one kind of message: do not trust this key any
-  more, and trust that one. A key that is added afterward comes in an update,
-  and the thief can sign updates
+  more, and trust that one. The public half of every key that such a message
+  names MUST be carried inside the message. A key that is added in any other
+  way comes in an update, and the thief can sign updates
 - [18.3-43] the private half of the emergency key MUST NOT be on a machine that
   is ever connected to a network
 - [18.3-44] a system that reads such a message MUST stop accepting what the
@@ -7748,9 +7744,11 @@ Flatpak is a full alternative and not only what is left when the others fail.
   compiles it
 
 The desktops use two browser engines as libraries, `qtwebengine` and
-WebKitGTK. Nobody publishes a build of them that fits this system, so this
-project compiles them, and a fix for them arrives with the next release. A
-program that opens pages from strangers with one of them counts as a browser.
+WebKitGTK. They are libraries and not browsers, so [22.4-3] does not forbid
+compiling them, and nobody publishes a build of them that fits this
+system, so this project compiles them and a fix for them arrives with the
+next release. A program that opens pages from strangers with one of them
+counts as a browser, and [22.4-3] forbids compiling that program.
 
 Proton and Wine run Windows programs (§7.1). They are not a source of Linux
 software and have no place in this order.
@@ -11114,7 +11112,7 @@ component that takes the place of another one in §3 gets its line here.
 | chrony | programs that believe any time server. It makes the server prove who it is, and corrects gradually (§25.7) |
 | utmps | the C library's files, which any program with write access can forge (§25.6) |
 | AppArmor | SELinux, which was not compared. nixpkgs' own start script for AppArmor brings systemd, so the loader is run directly |
-| s6-portable- utils | busybox's tools, in the build layer. `s6-ln` replaces a link in one step, which `ln` does not promise. The service scripts of this system use busybox |
+| s6-portable-utils | busybox's tools, in the build layer. `s6-ln` replaces a link in one step, which `ln` does not promise. The service scripts of this system use busybox |
 | s6-log | the journal, which is systemd code, and syslog for everything. A log is a plain file for each service (§3.8) |
 | OpenZFS, Btrfs | §27.9 |
 | NVIDIA's open module | the proprietary module, which is used only for cards the open one does not support (§3.6) |
@@ -11239,8 +11237,9 @@ allows no second try.
 }
 ```
 
-`ready` is null where a service declares no readiness. That is not the same as
-false, which means that it has not signaled yet.
+`ready` is null where a service declares no readiness, and where its process is
+not running. That is not the same as false, which means that a process runs and
+has not signaled yet.
 
 ### C.4 A machine declaration (§17.9)
 

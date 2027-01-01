@@ -503,8 +503,9 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[18.3-36]** (checked in part) the key of the package cache and the key that signs releases MUST be two keys. The
   loss of one then does not affect the other
 - **[18.3-42]** (not met) every installed system MUST carry the public half of an *emergency key*. That key signs only
-  one kind of message: do not trust this key any more, and trust that one. A key that is added afterward comes in an
-  update, and the thief can sign updates
+  one kind of message: do not trust this key any more, and trust that one. The public half of every key that such a
+  message names MUST be carried inside the message. A key that is added in any other way comes in an update, and the
+  thief can sign updates
 - **[18.3-43]** (not met) the private half of the emergency key MUST NOT be on a machine that is ever connected to a
   network
 - **[18.3-44]** (not met) a system that reads such a message MUST stop accepting what the withdrawn key signed, and MUST

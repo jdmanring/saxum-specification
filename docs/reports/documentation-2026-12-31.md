@@ -207,6 +207,7 @@ again in the third round below, and the pair is `ee3a3311` and `aa4902a3`.
 
 Neither reading test above can settle this pass, and it cannot settle them: a program reads citations, widths,
 links and counts, and no program has yet said whether a page states a true thing well.
+
 ## The second round, which read the reference pages
 
 The first round checked pages against programs. This one gave the reference folder and four pages around it to
@@ -273,6 +274,7 @@ What was found and left, with the reason. A reader has to be able to tell a judg
 
 Neither round can settle whether a page states a true thing well. Both can settle whether it states something a
 program can check, and whether the number it prints came from where it says.
+
 ## The third round, which read the specification's own prose
 
 The first two rounds read the pages around the specification. This one read the
@@ -345,6 +347,7 @@ This round can settle whether a rule is checkable by somebody who has the
 section and not the rest of the document. It cannot settle whether the rule is
 right, which is the editor's judgment, and it did not reach sections 1 to 8, 10
 to 17, 19 to 21, 23 to 26, 28 or Appendices A, B, D and E.
+
 ## What was still open when the three rounds ended
 
 Each round left findings it judged rather than fixed. Those were read again afterwards, and three of them turned out to
@@ -824,3 +827,78 @@ Two are left alone. [3.3-4] leaves a wait to a time that is declared, and only t
 it waits, so the other reading cannot be built. [2.1-31] asks a browser choice to say how much is loaded, which can be
 memory or network traffic; either is a true thing to show, and which one belongs to whoever writes that page rather than
 to a reader of this one.
+
+## A field that had no value once its process stopped
+
+[9.2-1] said that `ready` must not be concluded from `up`, and that a service that declares no readiness reports none.
+It did not say what a service reports once its process has stopped, whether or not it declared readiness. Appendix C.3
+shows such a service, `chronyd`, with `ready` null, beside a note that null means the service declares no readiness. The
+example therefore asserts something about `chronyd` that the page never establishes, and an implementation that reported
+`false` for a stopped service would satisfy the rule as written. A surface reading `false` would show a dead service as
+one that is still starting, which is the reading that [9.2-1] exists to prevent.
+
+The rule now says that a service whose process is not running reports none, and that `false` means a process that runs
+and has not signaled yet. The note beside the example says the same. [9.2-4] already asked a field that does not apply
+to be reported as not applying, so the repair names the case rather than adding a requirement.
+
+## A component name with a space in it
+
+The table in Appendix B.6 gives the reason for each component that was chosen. Its row for s6-portable-utils read
+`s6-portable- utils`, with a space after the hyphen. The column is read by a person and matched by any tool that looks a
+package up, and neither finds a package by that name. It is corrected.
+
+The table is the only place in the page where the name appears split.
+
+## Nine sections read cold for the first time
+
+The rest of the sweep covered sections and appendices that no reader had looked at: section 4 on AUR translation,
+section 12 on hard constraints, section 13 on risks, section 20 on hardware enablement, and appendices A, B, C, D and E.
+They returned the two faults above and nothing else.
+
+Section 20 was the one expected to yield the most, being the longest of them and full of claims about hardware. It held
+up. Its rules already name who acts, what is checked, and what happens when the check fails, and each known gap is
+recorded as not met where it belongs. Section 4 and section 12 are short and add no rule that another section does not
+carry; section 12 says so itself. Appendix A and Appendix D are tables of provenance and of retired numbers, and the
+checks that read them are the ones that would catch a fault, not a reader.
+
+The two citations in section 13 were tested rather than accepted. It says that section 25.4 rules out elogind, and
+section 25.4 does, in two places. It says that the message bus launcher hands a start request to systemd and nothing
+else, which is the constraint that section 6.2.3 builds the bridge to answer. Both hold.
+
+Register state is unchanged: 315 met, 706 not met, 157 checked in part, 82 not checked. The register and the gate are
+made again, and the index of the built page gains one entry. The change is the two repairs and this section.
+
+## Two rules that read a class out of its own requirements
+
+[18.3-1] said that all system packages must be built in the Nix sandbox, reproducible, and hash-verified, and then gave
+a second block headed AUR-translated packages with two different requirements and no word about whether those packages
+are inside the first set. Read one way, an AUR-translated package is a system package and carries all five; read the
+other, it is an exception class that owes only the two. An implementer reading the second could ship a package that was
+never proven reproducible, and nothing in section 4 or in the reproducibility rule says which set it belongs to. The
+rule now says that an AUR-translated package is a system package, so the five requirements apply and its two extra ones
+come on top.
+
+Section 22.4 had the same fault in the opposite direction. [22.4-3] forbids this project from compiling a web browser,
+and the paragraph beneath it says that the project compiles the two browser engines, because nobody publishes a build of
+them that fits, and that a program opening pages with one of them counts as a browser. That last sentence, read
+literally, makes the engines browsers, which the rule forbids compiling, which contradicts the paragraph that says they
+are compiled. It now says that an engine is a library and not a browser, that the rule therefore does not reach
+compiling it, and that the rule does reach a program built on one.
+
+## Where the replacement key travels
+
+[18.3-42] makes every installed machine carry the public half of an emergency key, which signs one kind of message: do
+not trust this key any more, and trust that one. The rule warns in the same breath that a key added afterward comes in
+an update, and that the thief who holds the stolen key can sign updates. [18.3-44] then says that a machine reading such
+a message must accept the key that the message names in its place. Neither says whether the message carries the
+replacement's public half or only its name.
+
+Read one way the message is self-contained and works on the machine with no network, which is the machine that most
+needs it. Read the other, the replacement arrives in an update, and an update is the channel the rule has just called
+untrustworthy, so the thief who caused the withdrawal supplies the next key and the emergency key has bought nothing.
+The rule now says that the public half of every key the message names travels inside the message.
+
+[18.3-51] already pointed the same way, since it requires each message to name every key withdrawn so far and every key
+trusted now, because a machine may never see the one before it. A machine cannot check a signature by a key whose public
+half it was never given, so the requirement only holds under one of the two readings. The repair says out loud what that
+requirement implies.

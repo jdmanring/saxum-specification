@@ -1,6 +1,6 @@
 # Secure Boot
 
-`secure-boot.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`secure-boot.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -283,7 +283,9 @@ None.
   fails, or that nothing does
 - **[18.1-3]** (not met) where something is said to protect still, a test MUST switch the answer off, make the attack,
   and show what held
-- **[18.3-1]** (not met) All system packages MUST be: built in the Nix sandbox; reproducible; hash-verified
+- **[18.3-1]** (not met) All system packages, an AUR-translated one among them, MUST be built in the Nix sandbox,
+  reproducible, and hash-verified. An AUR-translated package is also rebuilt into the Nix store, and never executed
+  directly from a PKGBUILD
 - **[18.3-14]** (not met) The private half of a key that others trust MUST have a recorded custody arrangement: where
   the copies are, who may read them, how a copy is checked without printing it, and how to recover. A backup alone is
   not that.
@@ -298,8 +300,9 @@ None.
   what they do with what the old one signed
 - **[18.3-35]** (met) an installed system MUST be able to trust two keys at once, so that one can replace the other
 - **[18.3-42]** (not met) every installed system MUST carry the public half of an *emergency key*. That key signs only
-  one kind of message: do not trust this key any more, and trust that one. A key that is added afterward comes in an
-  update, and the thief can sign updates
+  one kind of message: do not trust this key any more, and trust that one. The public half of every key that such a
+  message names MUST be carried inside the message. A key that is added in any other way comes in an update, and the
+  thief can sign updates
 - **[18.3-43]** (not met) the private half of the emergency key MUST NOT be on a machine that is ever connected to a
   network
 - **[18.3-44]** (not met) a system that reads such a message MUST stop accepting what the withdrawn key signed, and MUST
