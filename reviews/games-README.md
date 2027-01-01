@@ -30,14 +30,15 @@ it also keeps what is not offered:
 | SKIP | not offered, with the reason |
 
 `pick` says what a person sees: FLAGSHIP is shown first, CATALOG is in the list, and an empty field means not now.
-`nixpkgs` is the name of the package, or "no". `?` in a field means that nobody knows it, so a game with `?` in a
-license field needs another look before it is packaged.
+`nixpkgs` is the name of the package, "no", or "?" when nobody has looked. `?` in a field means that nobody knows it, so
+a game with `?` in a license field needs another look before it is packaged.
 
 Before a game is packaged, the sentence of its license is copied from the version that is packaged. What was found on
 the way and is easy to miss:
 
-- **C-Dogs SDL** has the data of Wolfenstein 3D in `missions/WOLF3D`. Debian takes them out, and the recipe in nixpkgs
-  does not. Without that step it must not be on a medium.
+- **C-Dogs SDL** has the data of Wolfenstein 3D in `missions/WOLF3D`. Debian takes them out, and the nixpkgs recipe does
+  not: it patches one line of the build and deletes nothing (`cdogs-sdl` 2.5.0, `pkgs/by-name/cd/cdogs-sdl/package.nix`,
+  read on 2026-12-31). Without that step it must not be on a medium.
 - **Shareware of the nineties** (Apogee, id Software, Epic) may be passed on without charge when the archive stays
   whole. A disc and a bundle need a written permission. So these are offered one by one, and never as part of a
   collection that installs itself.
@@ -47,8 +48,9 @@ the way and is easy to miss:
   Without these files they would be complete.
 - **`knossosnet`** in nixpkgs fetches the big space conversions for FreeSpace 2 from their makers. Saxum ships none of
   them.
-- **EmuTOS** (GPL-2.0) lets the Atari emulator Hatari start without files of Atari. It needs a package, and it is a
-  small one.
+- **EmuTOS** is the free replacement for the TOS images that Hatari needs, by Hatari's own note: it is "a replacement
+  for the TOS images needed for using the emulators", under the GPL (`doc/emutos.txt`, read on 2026-12-31). It has no
+  package in nixpkgs, checked on the same day, and it is a small one to write.
 
 A line needs work when one of these is true:
 

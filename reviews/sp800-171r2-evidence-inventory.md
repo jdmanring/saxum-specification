@@ -48,17 +48,22 @@ The audited cells, and the discriminator each audit produced:
 
 | class | objectives | share |
 |---|---|---|
-| MECH | 172 | 54% |
-| ASSIST | 97 | 30% |
+| MECH | 173 | 54% |
+| ASSIST | 96 | 30% |
 | ORG | 51 | 16% |
 | total | 320 | |
 
 Moves against the requirement-level inheritance: 36 MECH to ASSIST (the population definitions), 7 ORG to ASSIST (the
 named mechanisms above), 3 ASSIST to MECH (the closure scan). Net: the objective-level view is less mechanized than the
-requirement-level headline (56% of objectives against 64% of point mass) and the difference is precisely the
+requirement-level headline (54% of objectives against 64% of point mass) and the difference is precisely the
 organizational content an SSP generator must collect. That is the second finding in favor of the generator being first
-among equals: its prompt list is the 97 ASSIST objectives (36 of them the population definitions living inside MECH
+among equals: its prompt list is the 96 ASSIST objectives (36 of them the population definitions living inside MECH
 requirements), and this table is that list.
+
+Six rows broke the derivation above and were corrected on 2026-12-31, by reading each against its class: 3.1.4[b] and
+3.13.5[a] take E-SSP like every other ASSIST row, the three 3.4.5 rows take E-ORG like every other ORG row, and
+3.13.5[b] is MECH, since it says what the system's separation does. That moves one objective from ASSIST to MECH, so the
+table reads 173 and 96. The 2026-08-22 paragraph below is the record of that day and stands as written.
 
 ## Evidence artifact vocabulary
 
@@ -95,7 +100,7 @@ the rule.
 | 3.1.3[d] | DEF | ASSIST | E-SSP | authorizations for controlling the flow of CUI are defined. |
 | 3.1.3[e] | IMPL | MECH | E-CFG+E-VER | approved authorizations for controlling the flow of CUI are enforced. |
 | 3.1.4[a] | DEF | ASSIST | E-SSP | the duties of individuals requiring separation are defined. |
-| 3.1.4[b] | IMPL | ASSIST | E-CFG+E-VER | responsibilities for duties that require separation are assigned to separate individuals. |
+| 3.1.4[b] | IMPL | ASSIST | E-SSP | responsibilities for duties that require separation are assigned to separate individuals. |
 | 3.1.4[c] | IMPL | MECH | E-CFG+E-VER | access privileges that enable individuals to exercise the duties that require separation are granted to separate individuals. |
 | 3.1.5[a] | DEF | ASSIST | E-SSP | privileged accounts are identified. |
 | 3.1.5[b] | IMPL | MECH | E-CFG+E-VER | access to privileged accounts is authorized in accordance with the principle of least privilege. |
@@ -218,9 +223,9 @@ the rule.
 | 3.4.3[d] | IMPL | ASSIST | E-SSP | changes to the system are logged. |
 | 3.4.4[-] | IMPL | ASSIST | E-SSP | the security impact of changes to the system is analyzed prior to implementation. |
 | 3.4.5[a] | DEF | ASSIST | E-SSP | physical access restrictions associated with changes to the system are defined. |
-| 3.4.5[b] | IMPL | ORG | E-CFG+E-VER | physical access restrictions associated with changes to the system are documented. |
-| 3.4.5[c] | IMPL | ORG | E-CFG+E-VER | physical access restrictions associated with changes to the system are approved. |
-| 3.4.5[d] | IMPL | ORG | E-CFG+E-VER | physical access restrictions associated with changes to the system are enforced. |
+| 3.4.5[b] | IMPL | ORG | E-ORG | physical access restrictions associated with changes to the system are documented. |
+| 3.4.5[c] | IMPL | ORG | E-ORG | physical access restrictions associated with changes to the system are approved. |
+| 3.4.5[d] | IMPL | ORG | E-ORG | physical access restrictions associated with changes to the system are enforced. |
 | 3.4.5[e] | DEF | MECH | E-CFG | logical access restrictions associated with changes to the system are defined. |
 | 3.4.5[f] | IMPL | MECH | E-CFG+E-VER | logical access restrictions associated with changes to the system are documented. |
 | 3.4.5[g] | IMPL | MECH | E-CFG+E-VER | logical access restrictions associated with changes to the system are approved. |
@@ -418,8 +423,8 @@ the rule.
 | 3.13.3[b] | DEF | MECH | E-CFG | system management functionality is identified. |
 | 3.13.3[c] | IMPL | MECH | E-CFG+E-VER | user functionality is separated from system management functionality. |
 | 3.13.4[-] | IMPL | MECH | E-CFG+E-VER | unauthorized and unintended information transfer via shared system resources is prevented. |
-| 3.13.5[a] | DEF | ASSIST | E-CFG | publicly accessible system components are identified. |
-| 3.13.5[b] | IMPL | ASSIST | E-CFG+E-VER | subnetworks for publicly accessible system components are physically or logically separated from internal networks. |
+| 3.13.5[a] | DEF | ASSIST | E-SSP | publicly accessible system components are identified. |
+| 3.13.5[b] | IMPL | MECH | E-CFG+E-VER | subnetworks for publicly accessible system components are physically or logically separated from internal networks. |
 | 3.13.6[a] | IMPL | MECH | E-CFG+E-VER | network communications traffic is denied by default. |
 | 3.13.6[b] | IMPL | MECH | E-CFG+E-VER | network communications traffic is allowed by exception. |
 | 3.13.7[-] | IMPL | MECH | E-CFG+E-VER | remote devices are prevented from simultaneously establishing non-remote connections with the system and communicating via some other connection to resources in external networks (i.e., split tunneling). |
