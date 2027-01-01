@@ -6157,10 +6157,9 @@ one of §8's presets, and no preset changes it.
   giving a password or a second factor. A deployment that allows it MUST
   declare it, and the report below MUST show it. While a password is
   remembered, a program in the same terminal can use it
-- [18.10-41] what a medium installs MUST NOT have the looser setting. It is for
-  the machine on which this system is developed, whose tests become root
-  without
-  a person
+- [18.10-41] what a medium installs MUST NOT have the looser setting. The
+  looser setting is for the machine on which this system is developed, whose
+  tests become root without a person
 
 Building packages does not need it: a person who may use the daemon can build,
 and only a trusted one can bring in packages without a signature.
@@ -6298,9 +6297,10 @@ starts and checks nothing that it loads.
   on the owner's machine. Whoever can change the menu can give a signed kernel
   an initramfs of their own, which then runs as root. With a bootloader that
   checks the kernel, the kernel even reports that Secure Boot is on
-- [18.10-45] a signed file MUST use only the command line and the initramfs
-  inside it. Whoever can change the menu, or add an entry to that of the
-  firmware, can hand others over, and a command line can start a shell as root
+- [18.10-45] a bootloader MUST take the command line and the initramfs from
+  inside the signed file that carries them, and from no other source.
+  Whoever can change the menu, or add an entry to that of the firmware, can
+  hand others over, and a command line can start a shell as root
 - [18.10-44] a published generation that is stopped ([18.10-7]) MUST be refused
   by the firmware or the bootloader, and not only be missing from the menu.
   Otherwise whoever can write to the boot filesystem can put its signed file
@@ -6552,10 +6552,11 @@ controls it. On a physical machine nothing is.
 **Rules:**
 
 - [18.10.1-7] the kernel parameter `lsm=` MUST name every module that is
-  wanted, because it replaces the kernel's own list. The list is `landlock`,
-  `lockdown`, `yama`, `integrity`, `apparmor`, and `bpf`, and
-  `/sys/kernel/security/lsm` shows what took effect. `bpf` MUST come after
-  `apparmor`, or the audit records lose the name of the profile
+  wanted, because it replaces the kernel's own list. The modules that it
+  MUST name are `landlock`, `lockdown`, `yama`, `integrity`, `apparmor`,
+  and `bpf`, and `/sys/kernel/security/lsm` shows what took effect. `bpf`
+  MUST come after `apparmor`, or the audit records lose the name of the
+  profile
 - [18.10.1-8] a profile MUST be generated in the same build as the program it
   confines, so that the path in it is always right
 - [18.10.1-9] a profile's name MUST NOT contain a store path. The path changes
@@ -6713,8 +6714,9 @@ out systemd is not enough.
   changed version of the system on a machine of their own, neither by technical
   means, Secure Boot included, nor by contract
 - [18.12-12] a limit for a child MUST be set by what it permits: programs,
-  kinds of content, and hours. The age for which the makers of a program rate
-  it describes the program, and MAY be shown and compared with a limit
+  kinds of content, and hours, and MAY also end on a named day. The age for
+  which the makers of a program rate it describes the program, and MAY be
+  shown and compared with a limit
 - [18.12-13] a program in a sandbox, a store, and a website MUST NOT be able to
   read the limits of an account, because these tell nearly as much as an age.
   They learn only that something was refused.
@@ -8877,9 +8879,8 @@ It takes no device or subsystem as an argument, so it does not replace a
 - [25.3-19] on such a machine, access to these devices MUST belong to the
   person whose session is in front on the screen. It MUST end when that session
   ends or another person's comes to the front, also for a program that has the
-  device open already. The services that a person has from boot on (§6.3) are
-  no
-  exception
+  device open already. The services that a person has from boot on (§6.3)
+  are no exception
 - [25.3-4] a rule that denies a device MUST be findable. The program that fails
   says only "Permission denied"
 - [25.3-12] an account that may not become root MUST NOT be able to make a
@@ -8898,7 +8899,8 @@ It takes no device or subsystem as an argument, so it does not replace a
   machine and for a simulated one MUST show all the time which of the two it
   is. The simulated one MUST NOT need the group of the real one
 
-Not met ([25.3-13] to [25.3-16]): the rules for devices have none of these
+Not met ([25.3-13] to [25.3-16], [25.3-19]): the rules for devices have none
+of these
 groups. The device-label step reads the serial number and the port of a device
 already. It runs after the device got its group, so a device that is named has
 to get no group until that step has seen it.
@@ -8910,9 +8912,11 @@ everybody may read what kind of device it is, and only its owner can use it. A
 server has no session at a screen, so there they are root's. No built edition
 has been tried yet.
 
-A changed permission counts when a device is opened, and not for a program that
-has it open. PipeWire lets go of a sound device by itself when it loses the
-right to it. A program that records without PipeWire does not have to.
+Today a changed permission counts when a device is opened, and not for a
+program that has it open. PipeWire lets go of a sound device by itself when it
+loses the right to it, and a program that records without PipeWire does not
+have to. [25.3-19] asks that access end for that program too, and nothing on
+a built edition does it yet.
 
 #### Device rules and properties
 
@@ -9131,8 +9135,9 @@ A crash or a reboot leaves its processes running without this group.
 
 - [25.4-10] the group MUST exist, and the session's first process MUST be in
   it, before the session is registered with ConsoleKit2. A process MUST NOT
-  start outside it. If the group cannot be made, the login MUST go on and the
-  failure MUST be reported, because the repair needs a login too
+  start outside it, except the first process of a login whose group cannot be
+  made: that one MUST go on, because the repair needs a login too, and the
+  failure MUST be reported
 - [25.4-11] the session MUST be ended with the control group's kill control,
   not with a signal to the process group. A program that starts its own session
   escapes a signal
@@ -10063,8 +10068,8 @@ its bounds asks the desktop portals (§3.7).
   loaded and enforced, or whether a process has it
 - [25.15-4] a process whose profile cannot be read MUST be reported as unknown,
   and not as unconfined
-- [25.15-5] services that take data from a network or from strangers MUST come
-  first
+- [25.15-5] of the services that need confinement, those that take data from
+  a network or from strangers MUST be confined first
 
 Not met ([25.15-1], [25.15-5]): one program is confined, by AppArmor. No
 service declares a confinement.

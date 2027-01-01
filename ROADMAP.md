@@ -58,14 +58,14 @@ not take it:
   telephone. What it cannot say is whether the reading order makes sense, or
   whether the type is comfortable on paper. Those are a person's, and none has
   been run.
-- Stage 5, by [rule_register.tsv](rule_register.tsv). Of 1,260 rules, 315 are met, 706 are
-  not, 157 have been checked in part, and 82 have not been checked.
+- Stage 5, by [rule_register.tsv](rule_register.tsv). Of 1,260 rules, 315 are met, 707 are
+  not, 156 have been checked in part, and 82 have not been checked.
 - Stage 6, by nobody. A stage closes only on a reading of this file, and
   no stage after 4 has a program that would notice it going back.
 
 ## What the first release waits for
 
-[rule_gate.tsv](rule_gate.tsv) stands every rule the text marks not met, all 706, in the
+[rule_gate.tsv](rule_gate.tsv) stands every rule the text marks not met, all 707, in the
 one act that clears it. `python3 scripts/docform.py --gate` prints them,
 by act. Each row cites the line of the paragraph its act was read from, so
 a reader can check it, and `--register` moves that line whenever an edit
@@ -76,12 +76,12 @@ above it moves the paragraph.
 | one machine built and started | 16 | waits for it |
 | the first release, built twice and signed | 93 | waits for it |
 | what only the maintainer's own machine shows | 24 | waits for it |
-| a package or service this project writes and gets wrong | 264 | waits for it |
+| a package or service this project writes and gets wrong | 265 | waits for it |
 | a second machine, or a card the maintainer does not have | 5 | can wait past it |
 | what another project decides or builds | 12 | can wait past it |
 | nothing started yet | 292 | can wait past it |
 
-So 397 rules stand between the text and a first release, and 309 can wait
+So 398 rules stand between the text and a first release, and 309 can wait
 past it without holding it back. The first two rows are one work: a machine
 that starts is what a release is signed from. The fourth row is not a
 missing feature but a fault in what exists, and it is the one row a reader
@@ -91,7 +91,7 @@ The acts are a reading of the text. A program checks that every rule not
 met stands in exactly one act and that the line it cites names it; it cannot
 check that the reading is the right one.
 Some rules wait on others inside the gate. `python3 scripts/docform.py --keys`
-prints them. Of the 706, 51 are named by another rule that is also not met,
+prints them. Of the 707, 53 are named by another rule that is also not met,
 and the rest hold nothing but themselves. The one that holds most is
 [18.10-7], because stopping a generation with a known flaw from booting is
 what [18.10-26], [18.10-38], [18.10-44] and [5-10] each assume. A reader
@@ -466,6 +466,6 @@ under "Changes in 0.14", and [rule_register.tsv](rule_register.tsv) holds the st
 writes both files from the text at the commit it runs at, and this page states what the page it
 writes contains, and that program checks each of those statements.
 
-An edition that promised all 706 rules that are not met would be the unbounded
+An edition that promised all 707 rules that are not met would be the unbounded
 work that stalled before. `python3 scripts/docform.py --unmet` prints them;
 `--gate` prints the subset that holds a first release.

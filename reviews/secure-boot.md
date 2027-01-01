@@ -379,8 +379,9 @@ None.
   signed file back. The firmware has a list of files that it refuses. A new entry in it has to be signed, so the project
   publishes one with the release that withdraws a generation. How many entries that list can hold differs between
   machines, and nobody here has measured it
-- **[18.10-45]** (not met) a signed file MUST use only the command line and the initramfs inside it. Whoever can change
-  the menu, or add an entry to that of the firmware, can hand others over, and a command line can start a shell as root
+- **[18.10-45]** (not met) a bootloader MUST take the command line and the initramfs from inside the signed file that
+  carries them, and from no other source. Whoever can change the menu, or add an entry to that of the firmware, can hand
+  others over, and a command line can start a shell as root
 - **[18.10-46]** (not met) a bootloader that starts unchecked files as long as no hash of its configuration is stored
   MUST NOT be signed without that hash. Limine up to 12.11.3 is one. Its configuration is then the same for every
   generation and names fixed places on the boot filesystem

@@ -246,7 +246,7 @@ What was wrong, and the commit that carries each fix.
 - One page drew a conclusion from three cases: that both smallest models solve their makers' easy example, 3 of 3,
   "so the test is sound". Three cases of a maker's choosing show that a question reaches a model and comes back
   answered. They say nothing about whether the questions this page asks are sound. 737f544.
-- A spelling pass fixed one "behavioural" and left its sibling in the same page, four hundred lines later. 737f544.
+- A spelling pass fixed one "behavioral" and left its sibling in the same page, four hundred lines later. 737f544.
 - Thirteen paragraphs of ROADMAP.md opened with a bolded fragment and a lowercase continuation. The term is a run-in
   heading with a colon and a whole sentence after it. 7e239ab.
 - The width rule in CONTRIBUTING.md exempted a line holding a link and not a table row, so 342 rows of the
@@ -902,3 +902,46 @@ The rule now says that the public half of every key the message names travels in
 trusted now, because a machine may never see the one before it. A machine cannot check a signature by a key whose public
 half it was never given, so the requirement only holds under one of the two readings. The repair says out loud what that
 requirement implies.
+
+## Ten rules that named a thing twice, or named two things at once
+
+The last stretch had nine readers over sections 18 through 27, which no reader had taken cold before. They returned
+twelve findings between them, and ten are repaired here. Section 18 alone took four readers and yielded the most, as its
+size suggested it would.
+
+Four of the ten name something twice. [18.10.1-7] says the kernel parameter lsm= must name every wanted module, then
+says the list is landlock, lockdown, yama, integrity, apparmor and bpf; the list can be the one that must be named, or
+the kernel's own list that the parameter replaces, and a deployment that reads it the second way may enable fewer than
+six. The rule now says which list it means. [18.12-12] set a child's limit by programs, kinds of content and hours,
+where section 18.12 opens by granting every limit an end day; the rule now says the day may be named. [18.10-45] said a
+signed file must use only the command line and the initramfs inside it, which reads either as what a bootloader may take
+from the file or as what the file may contain. The second reading forbids sealing a kernel in the file, which [18.10-42]
+and [18.10-48] both require, so the rule now says the bootloader takes them from inside the file and from no other
+source. [18.10-41] left a looser privilege setting attached to whichever of two nouns a reader took from the previous
+sentence.
+
+Two are collisions rather than ambiguities. [25.4-10] required every process of a session to be inside its control group
+and, in the next sentence, required the login to go on when that group cannot be made, which leaves an implementer
+between two MUSTs. The rule now carves out the first process of that login and keeps the rest absolute. Section 25.3 had
+the same shape in the opposite direction: [25.3-19] says access to a camera or a microphone must end for a program that
+has the device open already, while the prose beneath it says a changed permission counts only when a device is opened
+and that a program recording without PipeWire does not have to let go. That prose is now marked as the present
+behavior, and the rule is recorded as not met, because nothing on a built edition ends that access.
+
+Section 25.15 had a rule that could be read as an ordering of boot. [25.15-5] said services that take data from a
+network or from strangers must come first, where every other rule in the subsection is about confinement; read as start
+order it would contradict the model that services start with the machine. It now says that among the services that need
+confinement, those are confined first.
+
+Two findings were dropped after a check. [18.10-22] forbids a program that a person starts from becoming root without a
+password, and the posture table grants passwordless doas for root; the rule's own next sentence requires a deployment
+that allows it to declare it, and the posture is that declaration, so the two agree. [24.4-6] asks for an amount of
+space to stay unassigned without naming where the amount is declared; the page's section on how to read it says that
+where the document is silent the builder chooses and records the choice in the implementation, which is what makes a
+declared amount workable here, and several other rules rely on the same provision.
+
+A rule that turns not met does not enter the gate by itself, because rule_gate.tsv only ever keeps a row the editor
+placed. [25.3-19] therefore needed its act named by hand, in the row for what this project writes and gets wrong.
+Register state moved for the first time in this stretch: 707 not met and 156 checked in part, and the numbers in
+ROADMAP.md and its table of acts follow the measurement rather than the reverse. The paragraph that counts the rules
+another rule waits on also moved, from 51 to 53, which is what python3 scripts/docform.py --keys prints.
