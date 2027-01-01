@@ -52,8 +52,9 @@ Some words in the tables:
 ### What is decided for the whole project
 
 These decisions hold until James changes one. Design with them, so that your work can be used. None is above criticism:
-the last column has the editor's own doubts, and yours belong under "decisions" in your answer. "On record" means that
-the project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
+the last column has the editor's own doubts, and yours belong under "decisions" in your answer. Where a line there gives
+a source or a number, it is yours to check; the rest is my judgment, and you may test it. "On record" means that the
+project's list of decisions names James. For the others that list has nothing, and a better proposal has less to
 overcome.
 
 | subject | decision, and why | whose | what the editor doubts |
@@ -62,12 +63,12 @@ overcome.
 | dates | None are given | not on record | A date for the next step only could help a reader more than it harms |
 | services | s6 and s6-rc start and watch them. Nothing of systemd runs, and no elogind (§0.7, [0.9-19], §25.4) | James, before the document existed | None about s6. Each part that expects systemd costs a replacement that this project then maintains |
 | age and identity | The system never asks for an age, a day of birth, or an identity document, never keeps one, and never tells a program about it (§18.12, [18.12-8] to [18.12-10]) | James, on record | None. This is settled: a proposal that adds such a check, also as an option, is not taken |
-| building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS, and the newest change in the revision used here is of 2026-10-28. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
+| building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS: 533 of the 594 commits in a clone of it are under one name, and 60 more under that name with a middle initial. The revision used here, `26c564b4`, is of 2026-10-28, as `reference/service-managers-compared.md` records. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
 | C library | glibc on every edition, because the desktops, the graphics driver, and Steam need it. The programs that run before the services, and the emergency shell, are to be static, with musl today (§1, [1-12]). James also wants an experiment with a third C library. LLVM's is the one that a proposal names (32bit-2) | James, on record. LLVM's library was not compared when glibc was chosen | The reasons for glibc do not hold for a server by themselves. There the argument is that people install the same packages of nixpkgs, which are built and tested with glibc |
 | processors | 64-bit x86. One set of packages for AMD Zen 4, and one for every 64-bit PC (§18.3) | James, on record | None. This is settled. CachyOS has offered packages for Zen 4 and Zen 5 since July 2024, names 5 to 20 percent for `x86-64-v3` over the lowest level, and more with AVX-512 where a program uses it (<https://wiki.cachyos.org/features/optimized_repos/>, read on 2026-12-26). The set for every 64-bit PC is there for the other machines |
-| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | the editor, on a question of James, 2026-12-27 | One person makes about nine of ten of its changes. It holds no selection for one start on old computers ([19.7-36]), and that needs a change to Limine. It does not open encrypted disks, which §25.9 answers. With Secure Boot its menu cannot show versions before Limine 13 ([18.10-46]) |
+| bootloader | Limine, because its menu is a plain list without a script language (§5.1) | the editor, on a question of James, 2026-12-27 | One person makes about nine of ten of its changes, 4,629 of the 5,163 commits in its contributors list, read on 2026-12-31. It holds no selection for one start on old computers ([19.7-36]), and that needs a change to Limine. It does not open encrypted disks, which §25.9 answers. With Secure Boot its menu cannot show versions before Limine 13 ([18.10-46]) |
 | desktops | KDE Plasma 6, and XFCE. neXtFCE is to grow out of XFCE, and none of it is built (§2.1) | James, on record | A desktop is years of work for one person. Improving XFCE itself may give people more, sooner |
-| X11 | XLibre, where an X11 session is offered (§3.1) | James, on record | None about the choice. XLibre is maintained: its stable series had a release on 2026-12-09 (25.1.12, <https://github.com/X11Libre/xserver/releases>). Artix dropped it in 2026 and named many fault reports. Its packages were weeks behind the releases of XLibre, and nobody has shown whether that caused the reports. What is missing is a test on this system, and a decision which of its series is followed |
+| X11 | XLibre, where an X11 session is offered (§3.1) | James, on record | None about the choice. XLibre is maintained: its stable series had a release on 2026-12-09 (25.1.12, <https://github.com/X11Libre/xserver/releases>). Artix went back to X.Org's server with its release of August 2026, and gave "the unusually high amount of XLibre-related bug reports" as the reason, though the address of that announcement is not recorded here. One machine's package log shows neither 25.0.0.24 nor the first 25.1 arriving while it was updated often until 20 July, then 25.0.0.25 on 4 August and 25.1.9 on 18 August. Whether that caused the reports is not known. What is missing is a test on this system, and a decision which of its series is followed |
 | sessions and seats | ConsoleKit2 and seatd, because elogind is systemd code (§25.4) | not on record | Few people work on ConsoleKit2, and this project already carries changes to it |
 | filesystem | OpenZFS, until HAMMER2 has shown what §27.9 asks. Btrfs is the second one. HAMMER2 is to be the flagship | James, on record | What HAMMER2 has beyond OpenZFS is a license that fits the kernel, and copies kept in step between computers. Whether a person would notice is not shown. The word "flagship" could wait for that |
 | programs | First a build made for the processor, then the ordinary Nix package. Where a Flatpak exists too, the person can choose it (§22.4) | James, on record | None |
@@ -75,8 +76,9 @@ overcome.
 | a profile | Boxes that the installer checks beforehand, and never a different system (§8.1, [8.2-1]) | James, on record | None |
 | license | MPL-2.0 for what this project writes: who passes on a changed file of ours publishes it. The text of this specification is under CC BY-SA 4.0 | James, 2026-12-28 | None. The clause about patents, an open question until then, is part of MPL-2.0 |
 
-Decided does not mean built. Part 7 says "not met" where the system does not do it yet, and "not checked" where nobody
-has looked.
+Decided does not mean built. Part 7 marks each rule with one of four states: "met", where the named check ran and
+passed; "checked in part", where a reading ran and did not settle it; "not met", where the system does not do it yet;
+and "not checked", where nobody has looked. rule_register.tsv names the check and gives the result for every rule.
 
 ### What helps, and what does not
 
@@ -84,7 +86,7 @@ has looked.
 |---|---|
 | what a person gains from the idea | a restatement of part 7 |
 | a first step that one person can do in a day, and what it would show | a plan with teams, phases, and dates |
-| a number, with who measured it and on what | "world-class", "gold standard", "comprehensive" |
+| a number, with who measured it and on what | `world-class`, `gold standard`, `comprehensive` |
 | a source: address, author, and the day on which you read it | a source from memory, or a sentence that sounds certain and has none |
 | "I could not find this out" | a guess that looks like a fact |
 
@@ -152,8 +154,8 @@ be repaired.
 - **A kernel must never be signed alone** ([18.10-48]). With either Limine, a signed kernel started with an initramfs
   that nobody had signed. With the newer one it even reported that Secure Boot was on. What else do we sign, or trust,
   that opens such a door?
-- **Microsoft's key (SB-2):** the review and the certificate are too much for a project of one person. Without it, the
-  hardest step is left to the person who knows the least. I have no good answer to that.
+- **Microsoft's key (SB-2):** in my judgment the review and the certificate are too much for a project of one person.
+  Without it, the hardest step is left to the person who knows the least. I have no good answer to that.
 - **None of this is built.** So the most useful rebuttal is one that makes the first step smaller.
 - **What would change my mind:** a small distribution that does this with one or two people, and how.
 
