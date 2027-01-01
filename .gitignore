@@ -6,3 +6,4 @@ build/
 # the code graph, which is a tool's cache and made again in a minute
 graphify-out/
 .graphifyignore
+CLAUDE.md
