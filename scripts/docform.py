@@ -27,6 +27,10 @@ rule that is not marked "not met" a result is empty, starts with "passed", or
 starts with "part". A commit hash that a result cites must be an ancestor of
 the published history, unless the name of another project stands before it.
 
+EVERY TABLE ROW has as many fields as the header of its table. A row with fewer loses a cell
+where the page is rendered, and a row with more has its last one dropped, and neither shows in
+the text a person reads here.
+
 THE GATE, rule_gate.tsv, stands every rule the text marks not met in one cause,
 the act that clears it. A cause is "gate" when the first release waits for the
 rule and "deferred" when it can wait past it. A row cites the line of the
@@ -562,6 +566,44 @@ def component_findings(text, parts=PARTS):
             + component_rows(text))
 
 
+def table_findings(root):
+    """Every row whose field count is not its header's, which loses a cell on the page."""
+    out = []
+    for path in sorted(root.rglob("*.md")):
+        if ".git" in path.parts or path.relative_to(root).parts[0] in ("build", "graphify-out"):
+            continue
+        lines = path.read_text(encoding="utf-8").split("\n")
+
+        def pipes(s):
+            return s.replace("\\|", "").count("|")
+
+        fence = False
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            if line.startswith("~~~~") or line.startswith("```"):
+                fence = not fence
+                i += 1
+                continue
+            under = lines[i + 1] if i + 1 < len(lines) else ""
+            # A table begins where a row has the dashes of a delimiter under it. A row with no
+            # delimiter is a quotation of one, and has no header to be measured against.
+            if fence or not line.startswith("|") or not under.strip() \
+                    or not set(under.replace("|", "").strip()) <= set("-: "):
+                i += 1
+                continue
+            want = pipes(line)
+            j = i + 1
+            while j < len(lines) and lines[j].startswith("|"):
+                if pipes(lines[j]) != want:
+                    out.append(f"TABLE     {path.relative_to(root)}:{j + 1} carries "
+                               f"{pipes(lines[j])} fields where the header of its table has {want}, "
+                               f"so a cell is dropped or the row overflows it")
+                j += 1
+            i = j
+    return out
+
+
 def committed(root):
     """The document as the last commit has it, under whatever version name."""
     def git(*a):
@@ -645,7 +687,8 @@ def form(root):
     text = doc.read_text(encoding="utf-8")
     return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
             + register_findings(text, root / REGISTER, in_history) + example_findings(text)
-            + component_findings(text) + gate_findings(text, root) + roadmap_findings(root))
+            + component_findings(text) + gate_findings(text, root) + roadmap_findings(root)
+            + table_findings(root))
 
 
 def selftest():
@@ -806,6 +849,22 @@ def selftest():
         root.joinpath(REGISTER).write_text(register(done), encoding="utf-8")
         refresh_gate(root)
         assert gate.read_text(encoding="utf-8").strip() == "\t".join(GATE_COLUMNS)
+    # A table row has as many fields as its header, or the page loses a cell where it is rendered
+    # and nothing in the text says so.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        page = root / "page.md"
+        page.write_text("| a | b |\n|---|---|\n| 1 | 2 |\n", encoding="utf-8")
+        assert table_findings(root) == [], table_findings(root)
+        page.write_text("| a | b |\n|---|---|\n| 1 | 2 | 3 |\n", encoding="utf-8")
+        assert "carries 4 fields" in " ".join(table_findings(root)), table_findings(root)
+        page.write_text("| a | b |\n|---|---|\n| 1 |\n", encoding="utf-8")
+        assert "carries 2 fields" in " ".join(table_findings(root)), table_findings(root)
+        # A quoted table is a quotation, and a row with no delimiter under it is no table.
+        page.write_text("~~~~text\n| a | b |\n|---|---|\n| 1 | 2 | 3 |\n~~~~\n", encoding="utf-8")
+        assert table_findings(root) == [], table_findings(root)
+        page.write_text("| a | b |\n| 1 | 2 | 3 |\n", encoding="utf-8")
+        assert table_findings(root) == [], table_findings(root)
     print("docform: selftest passed")
 
 
