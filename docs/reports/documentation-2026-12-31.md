@@ -251,6 +251,10 @@ What was wrong, and the commit that carries each fix.
 - The width rule in CONTRIBUTING.md exempted a line holding a link and not a table row, so 342 rows of the
   specification's own tables and 71 of the reference pages broke a rule the pages had always broken. The rule now
   says what the pages do. 6e766c2.
+- The desktops page named its instruments in four of its six parts, and its
+  source line said every part. The part on the icon theme names none, so the
+  line now says which parts measure and that this part records what the theme
+  packages and GTK do. 94da725.
 
 What was found and left, with the reason. A reader has to be able to tell a judgment from an oversight.
 
