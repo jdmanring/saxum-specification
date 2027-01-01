@@ -265,8 +265,9 @@ desktop, which section 18.10 allows only root to be, and nothing reports the gra
 small-step build is reached through the two mounts `/nn-driver` and `/nn-task`, which only the
 workstation provides.
 
-**Patches:** 76 rows stand for 75 files with a drop condition named in two of them, and its own
-summary still says no patch has been sent to anyone.
+**Patches:** 77 entries stand for 76 files under `patches/` and one beside its package; a drop
+condition is named in three of them, and its own summary still says no patch has been sent to
+anyone.
 
 **Postures and confinement:** There is no posture in the tree for the table to have rows against, no
 file selects the console shell or refuses it, the development desktops still give `wheel` `permit

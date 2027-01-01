@@ -42,6 +42,9 @@ An idea is not turned down for being unusual. When one is, the specification nam
 3. Do not type a number. `python3 scripts/docform.py --number` gives one to each new rule.
 4. If the system does not do it yet, add a paragraph under the rule: `Not met ([9.1-2]): what is missing.`
    Here 9.1-2 is the rule's own number, and the sentence after the colon says what the system does not do.
+   Then give the rule a row of its own in [`rule_gate.tsv`](rule_gate.tsv): the rule, whether the first release
+   waits for it, the act that clears it, and the line of the paragraph that says so. `--register` moves that
+   line and never adds the row, and the checker refuses a not-met rule that stands in no act.
 5. Write what is true now, and not what it was before. Plain words, American spelling. A line in the
    specification ends at 79 columns, and a line in a page around it at 120, unless the line holds a link
    that cannot be broken, or is a row of a table, which is read by column.
@@ -53,7 +56,7 @@ python3 scripts/docform.py --terms       # writes the list of terms again
 python3 scripts/docform.py --register    # writes rule_register.tsv again
 python3 scripts/docform.py               # the form, the gate, and cited commits
 python3 scripts/docform.py --selftest    # the checker still catches a fault
-python3 scripts/publish.py               # every reference
+python3 scripts/publish.py --pdf         # the page and the book, every reference
 python3 scripts/publish.py --selftest    # the publisher still catches a fault
 ```
 
@@ -63,7 +66,7 @@ number of rules and of terms it counted (a count that moves whenever a rule is a
 beginning with the name of the check, such as `RULENUM`, `GATE`, `REGISTER` or `ROADMAP`, and exits 1.
 
 A result in the register begins with `passed` or with `part`, and cites a
-commit of at least eight characters, of the history that is published.
+commit of at least seven characters, of the history that is published.
 
 A rule keeps its number when only its words change. When it asks for something else, the old number is retired
 in Appendix D, and the new rule gets a new one.

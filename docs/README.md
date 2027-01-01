@@ -62,6 +62,8 @@ The result goes into [reports/](reports/), named for the day it ran, and is neve
 fixed, the record names the commit that fixed it.
 
 Two of the pages above are generated rather than written: [rule_register.tsv](../rule_register.tsv) and
-[rule_gate.tsv](../rule_gate.tsv) come from the text by `python3 scripts/docform.py --register`, so a change made to
-either by hand is lost by the next run. The proposal reviews are generated the same way, from the sources named in
-[reviews/README.md](../reviews/README.md).
+[rule_gate.tsv](../rule_gate.tsv) come from the text by `python3 scripts/docform.py --register`, so a change made by
+hand to a row that is already there is lost by the next run. A rule newly marked not met is the exception: its gate row
+has to be written by hand, naming the act that clears it, and `--register` then fills the line that row cites. The
+checker refuses a not-met rule that stands in no act, so the row cannot be forgotten. The proposal reviews are generated
+the same way, from the sources named in [reviews/README.md](../reviews/README.md).

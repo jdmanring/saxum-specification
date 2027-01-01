@@ -45,7 +45,7 @@ search the page for it, brackets included.
 
 The [Releases page](https://github.com/jdmanring/saxum-specification/releases) has the last published draft as a web
 page, with a table of contents, a link on every reference, and an index, and as a book in PDF. Both are the draft that
-page names, and neither is a release of the system.
+the Releases page names, and neither is a release of the system.
 
 `python3 scripts/publish.py --pdf` makes both in `build/`.
 
