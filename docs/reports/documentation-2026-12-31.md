@@ -523,3 +523,44 @@ Each now breaks where its second topic starts; no fact, number or link changed.
 
 The corrections are `71c8e01` in the tree that holds the sources and `b5ea064` for the two pages written from them,
 `f0eb0e6` for the paragraphs, and `87c6e80` for the link check.
+
+## The guard on this tree's own publishing
+
+The checks this record leans on had four defects of their own, and a reviewer found them one after
+another, all in the same rule.
+
+The guard refuses a push that would publish private text: a path of this computer, a secret, the name
+of the tree that holds the sources, or the name of an AI tool. A studio standard requires every
+project to keep its working notes out of Git by naming them in `.gitignore`, so the one line that
+names them can never satisfy the guard. Exempting the line was the first fix, and it exempted too
+much: the whole file was passed over, so a project name, a folder of working notes or a tool name
+written there went unreported. The exemption is now a list of the notes files themselves, read only
+in the `.gitignore` at the root, and every other line of that file is judged as before.
+
+Three more defects were in the history scan, which reads every commit because a commit that removes a
+line leaves the line in the log for anyone to read.
+
+- The file a line belonged to was carried from one commit to the next, so a commit that changed only
+  a `.gitignore` widened the exemption for the commit after it. It resets at every commit now.
+- A line of content that happened to read like a diff header named the file it was in, so a page
+  could carry text the scan then judged as an ignore list. A file name is now taken only from a line
+  git writes in header position, and the marker before a line of content is taken off before the
+  line is judged.
+- The exemption accepted any opening run of characters before a slash, so a `.gitignore` that named
+  a path of this computer ending in a notes file was passed over by the very check that exists to
+  catch it. A prefix is a relative step below the root now: a path that starts at the root, at a home
+  directory or above the root is reported whatever it ends with.
+
+Fifteen cases were then checked one at a time against the finished rule, five of them the rejections
+above and the rest the paths that stay exempt, among them a relative path below the root and a
+`.gitignore` that itself sits below the root.
+
+One limit is worth recording, because it caught this record's own commit. The scan reads a commit
+message body as if it were file content, so a message that named the notes file was refused. The
+refusal was right, since a message is published with the tree, but the report named no file and gave
+no sign that the line had come from a message, so a reader would go looking for it in the files. The
+message was reworded and the report still wants a label.
+
+The four fixes are `f01d4b0` and `19f208d` in the tree that holds the sources, and the ignore line
+itself landed here as `2e20ea2` once the guard stopped refusing it.
+
