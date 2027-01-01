@@ -723,3 +723,28 @@ absent the check asks nothing and says so on stderr, in the same way docform alr
 published history, so a reader with only this repository gets a statement rather than 366 failures.
 Its four arms are a path beside the register, a path in the implementation, a path in neither, and a tree with no
 implementation beside it. The third is the break the check exists for. The change is `a190a33`.
+
+## Every rule number the text cites names a rule
+
+The text is a 12,000-line document whose whole value depends on a bracketed number sending a reader to a rule. Nothing
+read those brackets as a claim. The checker validated the numbers a rule gives itself, the parentheses of a Not met
+paragraph, and every relative link between files, and it never asked whether [18.10-7] in the middle of a sentence is a
+rule at all.
+It was measured before it was written. The text cites 1,902 rule numbers, of which 1,261 are distinct, and one of those
+named no rule: [6.3-6], cited in the change note for 0.14 as the rule that was retired into [6.3-7]. Appendix D lists
+it, so the citation is correct and deliberate, and a check that refused it would have been wrong. Nothing else was
+unresolved, no range promised a member that is not a rule, and no bracket in the text holds a section number with no
+rule number in it.
+So the check allows two sorts of number, a rule that exists and one Appendix D retired, and reports the rest. A range is
+expanded into the numbers it promises, because [1-2] to [1-5] tells a reader there are four and may name three. The
+bracket with no rule number in it is reported as well: that is the form an earlier sweep missed, whose pattern required
+the dash and so could not match a bare [18.4].
+Two of the six selftest arms caught defects in the check itself before it ran on the text, which is the argument for
+placing them. The first draft read the wrong pair of groups out of a range and would have expanded every range to
+nothing, reporting only its last number, while the text would still have read clean. The second had a stray parenthesis
+in its pattern, so a bare section number would have passed as a rule name. Both were caught by the arm and not by the
+document, which is exactly backwards from what a green run on the document would have suggested.
+Everything the check establishes is on disk: a number is in the register or it is in the Appendix D table, and no
+widening of a pattern moves either. That is the difference between this and the absence-claim rule withdrawn two
+sections above, whose count moved with every probe.
+The change is `d049599`.
