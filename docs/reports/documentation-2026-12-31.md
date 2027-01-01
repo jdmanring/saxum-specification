@@ -147,13 +147,17 @@ The two reading tests ask whether a stranger can follow the pages. This pass ask
 every claim on them survives a program. It ran over all 46 tracked Markdown pages, and over the specification
 itself, in one afternoon after the tests.
 
-What held without a change. All 145 relative links resolve, anchors included. Every one of the 2,428 rule
-citations and 690 section citations on the review pages names a rule the register has and a section the
-specification has. All 1,000 rule lines that print a state match the register. No page has a heading that skips a
-level. Of the 18 fixed lists of names that [SECTIONS.md](../../SECTIONS.md) locates by section, 16 hold the
-section's own wording and 2 are accurate paraphrase of it. Every em dash and en dash in the repository sits
-inside a fenced quotation, none in prose of ours. The count in [ROADMAP.md](../../ROADMAP.md) that can be
-recomputed from the page, and the contrast ratio beside it, are checked by the two programs rather than believed.
+What held without a change, with the rule each number was counted by. Every relative link resolves: 144 by path
+and 3 within a page, out of 621 inline links, whose 474 absolute targets were not fetched. Every one of the 2,428
+rule citations and the 690 section citations on the review pages names a rule the register has and a section the
+specification has, read from the bracketed numbers and the section marks. All 1,000 rule lines that print a state
+match the register, the number and the state read from each line. No page has a heading that skips a level. Of the
+18 fixed lists of names that [SECTIONS.md](../../SECTIONS.md) locates by section, 16 hold the section's own
+wording and 2 are accurate paraphrase of it, each row read against the section it names. Every em dash and en
+dash in the repository sits inside a fenced block, and those blocks hold the proposals' own chapters; none is in
+prose of ours. A fence was counted as ending only on a line with nothing after its marks, since several open with
+a mark that names its language. The count in [ROADMAP.md](../../ROADMAP.md) that can be recomputed from the page,
+and the contrast ratio beside it, are checked by the two programs rather than believed.
 
 What did not hold, with the commit that fixed each.
 
@@ -162,10 +166,10 @@ What did not hold, with the commit that fixed each.
   120 columns and each holds a link, which the width rule exempts; 19 short lines remain because the link that
   follows cannot fit beside them.
 - One line of the specification's front matter, which says where to report an error, was 81 columns against the
-  79 the text keeps to. `aa0e188`.
+  79 the text keeps to. `a751dc2`.
 - A cold read of the review front page, given that page alone, could not tell what its four number columns
   counted, and read "the name of the file" in step 3 as possibly the front page itself. Both sentences now name
-  the part and the file. `aa0e188`, with the generator that writes them at `98357fd`.
+  the part and the file. `05b1750`, with the generator that writes them at `98357fd`.
 - The workshop's own checker could not complete its selftest. An arm required the literal "unrecognised" above
   every sibling script's dispatch, and publish.py has always said "unrecognized". Measured on a copy holding
   docform.py as it stood before the spelling was changed, it failed then too, so the defect predates that
@@ -180,7 +184,7 @@ quotation, from the Indian draft guidelines, the Irish regulator, a news report,
 manual, so each stays as quoted.
 
 The page and the book were rebuilt after the one text edit and hash to the same pair as before it, `b46035e1` and
-`191c8273`, which is what a line break moving and no word changing looks like.
+`191c8273` by sha256, which is what a line break moving and no word changing looks like.
 
 Neither reading test above can settle this pass, and it cannot settle them: a program reads citations, widths,
 links and counts, and no program has yet said whether a page states a true thing well.
