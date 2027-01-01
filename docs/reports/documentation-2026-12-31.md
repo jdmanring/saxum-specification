@@ -564,3 +564,21 @@ message was reworded and the report still wants a label.
 The four fixes are `f01d4b0` and `19f208d` in the tree that holds the sources, and the ignore line
 itself landed here as `2e20ea2` once the guard stopped refusing it.
 
+## Which rule the others wait on
+
+The gate sorts the 706 rules the text marks not met into the act that clears each one, and it says nothing about order
+inside an act. Order matters where one rule cannot be met until another is: a report that must show a version, a menu
+that must refuse an older bootloader, a boot entry that must ask for the recovery key. Each of those is stated in its
+own paragraph, and a reader has to notice the dependency and hold it in mind.
+
+`python3 scripts/docform.py --keys` reads the register for a rule number that stands inside another rule's text and
+prints the gate rules that are named that way, the most named first. Of the 706, 51 are named by another rule that is
+also not met. Four name [18.10-7], the rule that a generation with a known flaw must be stoppable from booting:
+[18.10-26], [18.10-38], [18.10-44] and [5-10]. No other rule gathers more than two.
+
+What the report cannot see is written beside it in the script. A rule counts as waiting on another only where that
+number stands in its own text, so a debt told in a paragraph, as most of them are, is invisible to it. The count is a
+floor and not a total, and saying so is the difference between a measurement and a claim.
+
+The mode is `68e0d9d` in this tree. It arrived with a paragraph in ROADMAP that names [18.10-7], and with a row in
+AGENTS.md for the question it answers.
