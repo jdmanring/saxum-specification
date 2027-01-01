@@ -704,3 +704,22 @@ and no shape distinguishes those from the five that had drifted: the five were c
 one method this record keeps recommending and the one no checker here replaces.
 The proposal is therefore withdrawn rather than deferred. Nothing in the checker changed, and no row of the register
 moved.
+
+## A check that names a file nobody has
+
+The register had two halves that never met. A check cell says how somebody follows a rule, and nothing in the tree read
+one as a claim about a file. So the pass before this one wrote 47 cells, and one of them named site/kconfig-cascade.nix,
+which has never existed in the implementation or anywhere else: the git log of that repository has no entry for it,
+added or deleted. The cell named it beside the file that does the work, scripts/test-xdg-cascade.nix, and a reader
+following the check would have gone looking for a file that was never there.
+That is the class this record keeps finding, and this time the instrument is cheap. docform now reads every check cell
+for a path with one of the folder names the two trees use, and reports each one that stands in neither. It found the one
+phantom among 367 citations, and none is unresolved now. The cell names the test script alone, with the command its own
+header gives and what it refuses: a file shipped into etc/xdg with no delivery kind recorded.
+Two things keep the check from being the kind this record has twice refused. Its population is a fact about the files,
+not about the pattern: a path either resolves on disk or it does not, and no widening of a list of folder names turns
+one into the other, which is exactly what three probes did to the absence-claim count. And where the implementation is
+absent the check asks nothing and says so on stderr, in the same way docform already treats the systemd parts and the
+published history, so a reader with only this repository gets a statement rather than 366 failures.
+Its four arms are a path beside the register, a path in the implementation, a path in neither, and a tree with no
+implementation beside it. The third is the break the check exists for. The change is `a190a33`.
