@@ -48,7 +48,8 @@ systemd does elsewhere. It binds nothing.
 | Obarun | 66 with s6 | none | JWM |
 | antiX 26 | five to choose from | slimski | JWM |
 
-Five of these run KDE Plasma without systemd: Artix, Alpine, Gentoo, Chimera, and KaOS. Four of the five use SDDM.
+Five of these run KDE Plasma without systemd: Artix, Alpine, Gentoo, Chimera, and KaOS. Artix, Alpine and
+Chimera were run; Gentoo and KaOS come from the notes, as the source line above says. Four of the five use SDDM.
 KaOS uses greetd, so greetd with Plasma and without systemd is a combination that exists.
 
 KaOS also starts with the boot loader Limine (12.4.0), from a Btrfs subvolume. Its configuration is a list of

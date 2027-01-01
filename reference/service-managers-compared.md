@@ -54,7 +54,7 @@ Both make a system without systemd from nixpkgs.
 | folders under `modules/services` | does not apply | 84, among them SDDM, NVIDIA, ZFS, Flatpak, and polkit. Its authors say that several of them were not tested for some time |
 | exchangeable parts | tags | *providers*: a service names an ability, such as "devices", and not the program behind it |
 | services of each person | not looked at | planned for the next large version of finit |
-| a system that failed to start | nothing | nothing found |
+| a system that failed to start | nothing | nothing found in the source and documents read |
 
 Saxum carries 15 patches to SixOS. In September 2026 it carried 10.
 
