@@ -194,8 +194,11 @@ Vale reports no errors over the 28 pages outside the generated reviews, and five
 quotation, from the Indian draft guidelines, the Irish regulator, a news report, a release title, and the Nix
 manual, so each stays as quoted.
 
-The page and the book were rebuilt after the one text edit and hash to the same pair as before it, `b46035e1` and
-`191c8273` by sha256, which is what a line break moving and no word changing looks like.
+The page and the book were rebuilt after the one text edit and hash to the same
+pair as before it, `b46035e1` and `191c8273` by sha256, which is what a line
+break moving and no word changing looks like.
+That pair belongs to that edit and not to the book now. The text has changed
+again in the third round below, and the pair is `ee3a3311` and `aa4902a3`.
 
 Neither reading test above can settle this pass, and it cannot settle them: a program reads citations, widths,
 links and counts, and no program has yet said whether a page states a true thing well.
@@ -261,3 +264,75 @@ What was found and left, with the reason. A reader has to be able to tell a judg
 
 Neither round can settle whether a page states a true thing well. Both can settle whether it states something a
 program can check, and whether the number it prints came from where it says.
+## The third round, which read the specification's own prose
+
+The first two rounds read the pages around the specification. This one read the
+specification: the front matter and section 0, sections 9.1 to 9.3, 18.4, 22.6
+to 22.7 and 27.4, and Appendix C, each given to a reader who was asked to
+implement it from the section and nothing else. The mechanical rules ran over
+the whole document.
+
+What held. All 1,260 rules use one of the three strength words the front matter
+allows and no other. Every one of the 80 section references in the sampled
+sections names a heading that exists. No table row has a field count different
+from its header's. Vale reports no error over the sampled text, and no line
+outside a table and a link passes 79 columns. No buzzword from the list in
+CONTRIBUTING.md appears, no "not just this but that" construction, and no
+signposting opener. Bolded text in the sample is a defined term or a label,
+never emphasis on a sentence.
+
+What was wrong, and the commit that carries each fix. In each case the text
+left the reader to supply the part that decides how the rule is met, so two
+implementers could both comply and disagree.
+
+- `[0.7-23]` said that a service declaring no execution policy gets the system
+  default, "never an inherited value", without saying what it would otherwise
+  be inherited from. The supervisor, the parent service, the generation and the
+  machine are all readings a programmer could take, and one of them would
+  forbid a default that a parent sets, which the rest of section 0.7 allows. It
+  now says another service. `d113033`.
+- `[9.3-12]` let a sealed assistant keep "what the person tells it to
+  remember", which the rule does not separate from text on the screen, the same
+  text it forbids the assistant to obey. It now says the note is kept through
+  an action of the desktop's own, which is the distinction the sentence after
+  it already relies on when it makes the desktop ask. `d113033`.
+- `[27.4-24]` counted a record when one copy of it "is valid" and named no test
+  of validity, while `[27.4-16]` and `[27.4-17]` beside it give the two facts a
+  reader can check. It now names them: the length that the copy's own first
+  field states, and a version the reader knows. `d113033`.
+- Two status labels put a section in the bracket where the document's format
+  puts a rule. Neither was the violation it looks like, because the checker
+  allows a section that has rules behind it, and in neither was the bracket the
+  difficulty. "Not met (§17)" stood beside a paragraph that did name `[17-1]`
+  and `[17-2]`, for the text installer; the medium that was never built now
+  sits in that paragraph, where a reader meets both failures at once. "Not met
+  (§17.9)" described a design decision and not a failure, so it is a plain
+  sentence. Removing the two moves the book's count of unmet paragraphs from
+  205 to 203. `d113033`.
+
+What was found and left, with the reason. A reader has to be able to tell a
+judgment from an oversight.
+
+- The one rule named in the sampled text that the register does not have is
+  `[6.3-6]`. Appendix D retires it, and a retired rule is named in the text
+  that retires it and is deliberately absent from the list of 1,260. Nothing is
+  missing.
+- `[22.7-13]` requires a game to have been started and a round played, on a new
+  account, on a machine with no network, in the session the edition starts by
+  itself, and leaves to the tester who makes the account and what counts as a
+  round. Left as it stands: the rule fixes the machine state, the act and the
+  record, which is that the page names the release on which it was done, the
+  same shape every other rule in section 22.7 uses for a trial. Defining a
+  round of a game in a rule about what a page must say would put the makers'
+  own definition in the wrong place, and would bind a procedure rather than a
+  result.
+
+The text changed, so the book was built again: 245 headings, 398 index entries,
+203 unmet and 10 undecided, hashed `ee3a3311` as HTML and `aa4902a3` as PDF.
+The review pages that quote a rule were regenerated from the register, and the
+only lines that moved in them are the three rules this round reworded.
+
+This round can settle whether a rule is checkable by somebody who has the
+section and not the rest of the document. It cannot settle whether the rule is
+right, which is the editor's judgment, and it did not reach sections 1 to 8, 10
+to 17, 19 to 21, 23 to 26, 28 or Appendices A, B, D and E.
