@@ -243,8 +243,8 @@ dependencies outside the declared key, and the live medium still compares no dig
 program at a time so two libraries in one process is invisible to it, and the boot and shutdown
 scripts run with the dynamic `bash` and `s6-linux-init`. Its negative control now fails with the
 reason written out where a closure carries none of the x86-64 names, instead of skipping, so [1-11]
-moved to checked in part: the check obeys the rule, and the 75 patches have no field in which an
-architecture they hold for could be declared.
+moved to checked in part: the check obeys the rule. At the reading recorded on 2026-12-30, the 75
+patches in scope had no field in which an architecture they hold for could be declared.
 
 **The control center:** The permission step takes only the names from the declaration and grants two
 fixed values, it reports nothing it changed, both views poll on a timer rather than subscribing,
@@ -266,7 +266,7 @@ small-step build is reached through the two mounts `/nn-driver` and `/nn-task`, 
 workstation provides.
 
 **Patches:** 77 entries stand for 76 files under `patches/` and one beside its package; a drop
-condition is named in three of them, and its own summary still says no patch has been sent to
+condition is named in three entries, and its own summary still says no patch has been sent to
 anyone.
 
 **Postures and confinement:** There is no posture in the tree for the table to have rows against, no
