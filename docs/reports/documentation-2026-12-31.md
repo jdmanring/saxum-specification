@@ -647,7 +647,7 @@ what was read.
 The real fault was in five rows of section 9.2, and it was mine. Each said that saxum-status emits none of the fields
 section 9.2 names. The page says something narrower and true: the report lacks supervised, satisfied, last_exit,
 death_tally and permanently_failed, reports ready for a service that declares no readiness, and reports up for a
-oneshot. Reading sites/status.nix at the current pin shows the page is right: the report takes up, ready, pid and
+oneshot. Reading site/status.nix at the current pin shows the page is right: the report takes up, ready, pid and
 for_seconds from s6-svstat, sets up for a service that is not a longrun from the boot down list, and records a probe
 that failed without raising it as a fault. So the register contradicted its own source, which is the one thing a
 register cannot do.
@@ -681,3 +681,26 @@ not applying, and it would have been tempting to let it cover this. It does not.
 was the bound on its depth that assumed a policy. Calling that a field that does not apply would have told an
 implementation to leave a tally out where the text wants one kept, to some depth.
 The text fix is `a62eb5f`, and the register regenerates unchanged beside it.
+
+## A check that three measurements refused to support
+
+The pass before this one ended by naming the gap I would close next: five rows of section 9.2 had drifted from the
+paragraph they were written against, and nothing compares a register result with its page. The obvious instrument is a
+mechanical rule, that a result asserting an absence must name where it looked, since all five drifting rows asserted an
+absence and named nothing.
+So it was measured before it was built, and the measurement is the answer. Three probes, each differing from the last
+only in its own pattern, counted the rows that assert an absence and name no file, line, rule or hash: 108, then 95,
+then a third that sorted the same population by what it cited instead and put 190 in the bucket that cites neither. The
+second probe had to widen for a bare `site/`, because the first required a path to continue past its slash. The third
+still missed `site/manifest.nix`, because its list of program names did not happen to include it. Each probe was wrong
+in its own way and none of them was wrong about the register.
+That is the same fault this record already describes twice: a verification that encodes the shape of what it looks for
+is blind to the wrong shape, and a count that moves when the matcher changes is a fact about the matcher. A rule built
+on that pattern would have failed a hundred rows that are sound, and the first person to run it would have learned to
+ignore it. It is not in the checker, and the reason is written here so that the next session does not build it either.
+What the probes do establish is smaller and worth keeping. Of the 318 not-met results that assert an absence, 66 say
+which search established it and 62 name a program or a target. The rest state the absence in the words the reading used,
+and no shape distinguishes those from the five that had drifted: the five were caught by reading the page, which is the
+one method this record keeps recommending and the one no checker here replaces.
+The proposal is therefore withdrawn rather than deferred. Nothing in the checker changed, and no row of the register
+moved.
