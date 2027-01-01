@@ -420,10 +420,13 @@ Needs the machine above, and a second build of the same paths for
 ### The reviews that a run cannot close: 63 rules
 
 Their check is a review, at each change or at each release: 48 read the
-document when it changes and 15 read what is published when a release is
-made. These are not backlog and cannot be finished, because they hold for
-as long as the project makes releases. Six of them are not met, and the
-paragraph that names each says what the review found.
+document when it changes and 15 read what is published when a release is made.
+These are not backlog and cannot be finished, because they hold for as long as
+the project makes releases. Two of them are met, four are not met ([2.1-20],
+[11.4-1], [14-9] and [18.3-28]), and the paragraph that names each says what
+the review found. The other 57 are not checked. Both counts are of the two
+wordings of the check in rule_register.tsv, counted by hand, because nothing
+gates them.
 
 The last review of each is kept where every other result is kept, in the
 result column of [rule_register.tsv](rule_register.tsv), with the day it ran and what it
