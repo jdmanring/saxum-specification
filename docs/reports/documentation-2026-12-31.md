@@ -597,3 +597,28 @@ against the register, and each holds: 315 met, 706 not met, 157 checked in part 
 release and 309 that can wait; 51 of the 706 are cited by another not-met rule; and
 the 761 dated results are 38 met, 67 checked in part and 656 not met.
 The correction is `e6b39ac`.
+
+## The gap that a one-at-a-time reading would never close
+
+A check in the register says how somebody would look. [18.10-7] had none, and that was taken one rule at a time; 547
+gate rows had none, and one at a time is not a plan. So the population was measured before a single cell was written.
+Of the 547, 214 name both a file and a command in their own recorded result: the way to look was found during the
+reading that moved them to not met, and never written into the column beside it. 57 name only a claim of absence, 11 a
+command alone, 7 a path alone, and 258 name neither. By cause, 273 of the 547 are the class the roadmap calls nothing
+started yet, 173 are a fault in what this project already writes, and 56 wait on the first signed release.
+That split decides where the work is. A row whose result names the file and the command is clerical: the reading
+happened and its apparatus was not kept. A row whose result names neither was never looked at with a command, and
+inventing one would be a claim about a system nobody has probed.
+The three largest families among the 214 were taken first, one coherent subject each: the generation (ten rules of
+19.7), the service graph (eight of 0.7) and the status report (eight of 9.2). Twenty-six checks, each written from what
+its own reading recorded, and each naming what it would see: a declaration in site/base/default.nix, a field in
+site/status.nix, or the run of scripts/boot-trial.sh that would settle it.
+The status report rows are the clearest case. Five of them carried the identical sentence, that site/status.nix carries
+no field for the state the rule asks about. Read together they are one observation and not five: the report emits none
+of the fields §9.2 names. Each check now says which field and which service state would show it, so a run against a
+built machine settles that rule and not its neighbor.
+185 of the 706 gate rows now carry a check, against 156 before this pass. The remaining 521 are 233 that hold the first
+release and 288 that can wait past it, and they wait on the implementation tree and a built machine rather than on this
+one. Nothing was written for them that could not be run.
+The register change is `b53500e`, and --register reproduces the edited file, so the twenty-six checks are not a hand
+edit that the next regeneration would drop.
