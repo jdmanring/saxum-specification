@@ -336,3 +336,36 @@ This round can settle whether a rule is checkable by somebody who has the
 section and not the rest of the document. It cannot settle whether the rule is
 right, which is the editor's judgment, and it did not reach sections 1 to 8, 10
 to 17, 19 to 21, 23 to 26, 28 or Appendices A, B, D and E.
+## What was still open when the three rounds ended
+
+Each round left findings it judged rather than fixed. Those were read again afterwards, and three of them turned out to
+be fixable from material already on disk.
+
+- The NVIDIA page said that the driver should not be on by default "while its own documents say that it can freeze the
+  computer", with no words to search for and no way to tell a report from an inference. The document was read at the
+  revision the page records and the warning is there, in a block under "Build nvdriver for your GPU": "a failed bring-up
+  can hang the machine or leave the GPU unusable until a power cycle." It is quoted and placed now. `aa953a2`.
+- The same page gave 225 against 113 TFLOPS attributed to "the same owner" and an issue named two sentences before,
+  which the earlier round counted as a link a reader could follow. It follows without following anything now: the
+  sentence names the issue. `aa953a2`.
+- figures/README.md told a reader that whoever changes a section looks at its figure and offered nothing to run, so the
+  earlier round recorded the gap as standing. It says now what publish.py does check, that there are four figures, that
+  each draws, and that the section named for each exists, and what no program reads: whether a drawing still describes
+  its section, which cannot drift from the SVG because the SVG is made from the `.dot` at every build. `aa953a2`.
+- A reader of the reference folder said that the count "eleven of these pages carry a reading" counts a page whose
+  measured line says that nothing was run. The sentence after it already says so: "where MEASURED says that nothing was
+  run, the page records what was read, and says so." Nothing changed, and this is written down so that the same reading
+  is not raised a third time.
+
+What is left is left on purpose, and a reader should know which.
+
+- ROADMAP.md states how many paragraphs of the implementation were read against the tree, and how many rows of a patch
+  list stand for how many files. Both are records of a reading of a tree that is not this repository, so neither is a
+  number a program here can recompute. A figure that cannot be re-derived should still be quotable, and the page says
+  what was read.
+- Three reference pages give a count with the date, the revision or the branch beside it but not the command that
+  produced it, and say themselves that the figure is a lower bound. Naming a command that was not recorded would be a
+  worse fault than its absence.
+- Four of the eight pages a reader would cite as evidence carry numbers that cannot be reproduced from the page alone.
+  Each is marked as a measurement and is honest about its scope. Closing that needs the apparatus recorded at the time
+  of the measurement, which cannot be recovered afterwards.
