@@ -174,10 +174,10 @@ Good, and work on them helps now:
 |---|---|---|
 | B21-3 | Controlling a Roku | Its rules have a sentence against programs of others. First step: read them again and ask |
 | B21-6 | Speaking to the television, with nothing leaving the house | `whisper-cpp` understands speech on this machine. First step: join it with the sealed assistant ([9.3-11]) |
-| B22-5 | One program that records for the house | TVHeadend is not in nixpkgs. First step: package it, and only this one |
-| B25-7 | Warnings in other countries | Many publish in the same form. First step: a list with the address of each authority |
+| B22-5 | One program that records for the house | TVHeadend has no package in nixpkgs, which I looked for on 2026-12-31. First step: package it, and only this one |
+| B25-7 | Warnings in other countries | Which of them publish a form to fill is not recorded. First step: a list with the address of each authority and its form |
 | B26-4 | A project that still opens in ten years | A check that names missing files and effects. First step: a text file beside one project that lists them |
-| B27-5 | Colors that are right | KDE can load a profile for a screen. First step: say in the list of [2.1-21] that XFCE cannot |
+| B27-5 | Colors that are right | KDE's own display settings load a color profile for a screen. First step: say in the list of [2.1-21] that XFCE cannot |
 
 Not in this form. Only an answer to what stands behind **To remove** helps:
 
@@ -211,7 +211,7 @@ so no earlier verdict exists to check its reason against.
 
 | idea | what it is | to whom |
 |---|---|---|
-| B26-5 | Effects made for Windows | implementation. `yabridge` runs them. It is an entry in the list and never needed |
+| B26-5 | Effects made for Windows | implementation. `yabridge`, which nixpkgs carries, runs them by its own description. It is an entry in the list and never needed |
 | B27-4 | Formats without fees, and which ones cost some | implementation. AV1 and FFV1 for keeping. A page of the guide |
 
 ## Part 7: what the specification has already

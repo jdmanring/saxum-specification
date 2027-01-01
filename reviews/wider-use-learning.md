@@ -173,11 +173,11 @@ Good, and work on them helps now:
 | idea | what it is | what is missing |
 |---|---|---|
 | B03-5 | What a course may do is said and limited | When Flatpak or `bubblewrap` confines programs (§18.4). First step: Flatpak on one edition |
-| B05-3 | Seeing and helping the pupils' screens | Veyon is made for this and is not in nixpkgs. First step: package it |
+| B05-3 | Seeing and helping the pupils' screens | Veyon is made for this, and has no package in nixpkgs, which I looked for on 2026-12-31. First step: package it |
 | B05-6 | Filters for the web | A list of names that `dnsmasq` refuses, for one account or the whole machine (§18.12). First step: try it on one guest. Encrypted questions from the browser go around it, and that has to be said |
 | B06-7 | Everybody can add entries of their own | When the store exists. First step: the store reads a second list from the person's own folder |
-| B08-4 | Languages on the text console | Kmscon draws the console with ordinary fonts. nixpkgs builds it with systemd. First step: see whether it can be built without |
-| B08-9 | Captions for films and conversations | The players show captions that exist. `whisper-cpp` can write new ones on this machine while somebody speaks. First step: try it with one film and one call |
+| B08-4 | Languages on the text console | Kmscon draws the console with ordinary fonts. In nixpkgs it is built against `libsystemd`. First step: see whether it can be built without |
+| B08-9 | Captions for films and conversations | The players show captions that exist. `whisper-cpp`, which nixpkgs carries, writes a transcript of speech as it goes. First step: try it with one film and one call |
 | B09-5 | Free manuals of real vehicles | Manuals of the United States Army for its trucks may be complete and free. First step: read the statement on the title page of three of them |
 
 ## Part 4: waiting
@@ -250,13 +250,13 @@ so no earlier verdict exists to check its reason against.
 | B05-3 | Seeing and helping the pupils' screens | [9.3-17]. Asked and shown |
 | B05-4 | No advertising, no profile of a pupil | [22.7-21], [22.7-23] |
 | B05-5 | Machines that are lent and come back | [18.6-13] |
-| B06-1 | A list of courses, books, and libraries, by subject, level, and language | [22.7-20], [22.7-22]. A first list with 94 sources exists. 42 of them still have to be looked at |
+| B06-1 | A list of courses, books, and libraries, by subject, level, and language | [22.7-20], [22.7-22]. The project's own first list names 94 sources, and 42 of them have not been looked at |
 | B06-2 | Free to look at is not free to pass on | [22.7-25] |
 | B06-3 | Copies for places without a network | [22.7-25]. The project Kiwix makes them, and each shows its date |
 | B06-6 | No course looks like a degree | [22.7-25] |
 | B07-1 | A course names its programs, and stays as it was when the year began | [3.4.3-1] |
 | B07-2 | A teacher hands over a course without knowing Nix | [3.4.3-5] |
-| B07-3 | How much a pupil's machine must download or compile | [3.4.3-3]. The first example would have compiled 206 packages |
+| B07-3 | How much a pupil's machine must download or compile | [3.4.3-3]. The first example would have compiled 206 packages, counted by the project |
 | B07-4 | A program checks exercises | [3.4.3-7]. Plain words, no score, nothing sent |
 | B08-1 | Letters for the common scripts, everywhere | [2.1-26]. Also at the login screen |
 | B08-2 | Typing Chinese, Japanese, and Korean | [2.1-27]. With fcitx5 |

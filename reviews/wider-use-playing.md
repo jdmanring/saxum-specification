@@ -179,9 +179,9 @@ Good, and work on them helps now:
 | B16-2 | Games in a plain terminal | The letters with which old games draw walls. First step: one roguelike on the text console at 80 by 24, with two language settings |
 | B16-5 | A source of 1990 that no compiler of today accepts | Kept sources are of no use then. First step: build one of them and write down what it needed |
 | B17-5 | Finding a game in the network by itself | The firewall is written and has to be seen on a built system. First step: the address on the screen ([7.3-3]) |
-| B17-9 | Two screens, two sets of controllers | §6 is written for one seat. First step: one screen that is shared, which works |
+| B17-9 | Two screens, two sets of controllers | §6 gives a person one session and says nothing about two screens. First step: one screen that is shared, which works |
 | B17-10 | Talking from room to room while playing | A small voice server for the house, such as Mumble. First step: two machines and an evening |
-| B18-7 | Networks, secret writing, and good manners online as subjects | Nothing in the list teaches them. First step: a table of six subjects with "none" where nothing is |
+| B18-7 | Networks, secret writing, and good manners online as subjects | No entry of `games.tsv` is a course on any of them. First step: a table of six subjects with "none" where nothing is |
 | B18-9 | A detective game about countries, as nobody has made one freely | When somebody wants to write it. First step: one case with ten countries, with every clue and its source in a table |
 | B28-4 | Guests see nothing of the host | Such an account beside the host's running session, without a password. First step: §6.3 for a second person |
 | B28-5 | Controllers of several makers | A page with their charge and order. First step: a test with three controllers, two of them of one model, and one that says it is a keyboard |
@@ -209,12 +209,12 @@ so no earlier verdict exists to check its reason against.
 
 | idea | what it is | to whom |
 |---|---|---|
-| B14-8 | A few games that are shown first | implementation. A list of about 300 games, each with its evidence |
+| B14-8 | A few games that are shown first | implementation. The 297 CATALOG and FLAGSHIP entries of `games.tsv`, each with its evidence |
 | B15-1 | A list by kind of game, with what each needs | implementation. 415 titles in `games.tsv`, among them Freespace 2 Open, Endless Sky, and Space Nerds in Space. A second table of the empty places by kind and decade is a short script |
-| B16-6 | Zork | implementation. The three games are under the MIT license since November 2025, with the story files. Their name and logo are not |
+| B16-6 | Zork | implementation. Microsoft released the three games under the MIT license on 20 November 2025, with the story files (<https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/>). Their name and logo are not |
 | B18-6 | A free replacement for the learning games people remember | implementation. A table: Number Munchers is GCompris "Gnumch", and so on |
-| B19-2 | The same facts for a Nix package and a Flatpak | implementation. The format AppStream has no field for "needs your own copy". Its free fields can carry five more facts |
-| B19-3 | Saved games stay, whatever happens to the program | implementation. `ludusavi` knows where thousands of games save |
+| B19-2 | The same facts for a Nix package and a Flatpak | implementation. The format AppStream has no field for "needs your own copy", as far as I can find. Its free fields can carry that instead |
+| B19-3 | Saved games stay, whatever happens to the program | implementation. `ludusavi`, which nixpkgs carries, keeps a list of where games put their saved files |
 
 ## Part 7: what the specification has already
 
