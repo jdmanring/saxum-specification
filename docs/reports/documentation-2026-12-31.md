@@ -147,13 +147,17 @@ The two reading tests ask whether a stranger can follow the pages. This pass ask
 every claim on them survives a program. It ran over all 46 tracked Markdown pages, and over the specification
 itself, in one afternoon after the tests.
 
-What held without a change, with the rule each number was counted by. Every relative link resolves: 144 by path
-and 3 within a page, out of 621 inline links, whose 474 absolute targets were not fetched. Every one of the 2,428
-rule citations and the 690 section citations on the review pages names a rule the register has and a section the
-specification has, read from the bracketed numbers and the section marks. All 1,000 rule lines that print a state
-match the register, the number and the state read from each line. No page has a heading that skips a level. Of the
-18 fixed lists of names that [SECTIONS.md](../../SECTIONS.md) locates by section, 16 hold the section's own
-wording and 2 are accurate paraphrase of it, each row read against the section it names. Every em dash and en
+What held as it stood, needing no correction, with the rule each number was counted by. Every relative link
+resolves: 144 by path and 3 within a page, out of 621 inline links, every link on a line outside a fenced block
+counted, and several lines carry two or three of them; the 474 absolute targets were not fetched. Every one of
+the 2,428 rule citations and the 690 section citations on the review pages names a rule the register has and a
+section the specification has, read from the bracketed numbers and the section marks. All 1,000 lines of the
+reviews that print a rule with its state match the register, the number and the state read from each line and
+compared with the state column. No page skips a heading level, a skip being a jump of more than one level between
+consecutive headings; several top-level headings on one page are normal, because each review page holds
+chapters. Of the 18 fixed lists of names that [SECTIONS.md](../../SECTIONS.md) locates by section, 16 hold the
+section's own wording and 2 give the same thing in other words: the two routes by which a service says it is
+ready, and the dispositions of a part of systemd, which the section also divides further. Every em dash and en
 dash in the repository sits inside a fenced block, and those blocks hold the proposals' own chapters; none is in
 prose of ours. A fence was counted as ending only on a line with nothing after its marks, since several open with
 a mark that names its language. The count in [ROADMAP.md](../../ROADMAP.md) that can be recomputed from the page,
@@ -162,9 +166,9 @@ and the contrast ratio beside it, are checked by the two programs rather than be
 What did not hold, with the commit that fixed each.
 
 - 29 lines in three reference pages ended mid sentence and carried on below, in 26 paragraphs. Joined and
-  rewrapped, and the word list compared before and after on each page: identical. `aa0e188`. 367 lines still pass
-  120 columns and each holds a link, which the width rule exempts; 19 short lines remain because the link that
-  follows cannot fit beside them.
+  rewrapped, and the word list compared before and after on each page: identical. `aa0e188`. 367 lines of the reference
+  pages still pass 120 columns, 365 of them in no-age-checks.md, and each holds a link, which the width rule
+  exempts; 19 short lines remain because the link that follows cannot fit beside them.
 - One line of the specification's front matter, which says where to report an error, was 81 columns against the
   79 the text keeps to. `a751dc2`.
 - A cold read of the review front page, given that page alone, could not tell what its four number columns
