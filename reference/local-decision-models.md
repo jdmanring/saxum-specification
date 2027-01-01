@@ -51,8 +51,8 @@ about one case: the median of each set, and the higher of the two.
   of 33 cases and left the other 58 open. Nemotron with 0.9 or more was right in 71 of 77.
 - **An ordinary model of 4B does the same work.** The benefit is in the closed question and not in the
   special kind of model.
-- **The two smallest are of no use here.** Both solve the easy example of their makers, 3 of 3, so the
-  test is sound. They are sure and wrong most of the time.
+- **The two smallest are of no use here.** Both solve the easy example of their makers, 3 of 3, which shows that the
+  test reaches them and that they answer. They are sure and wrong most of the time.
 - **They seldom say that a text does not show the cause.** Of the 6 cases with that label Clef Flash named
   3 and Nemotron 4.
 - **Knowledge that is not in the text stays unknown.** Set A has two tests for processor features of other

@@ -511,7 +511,7 @@ the computer. It is in a bill, it belongs to the state, and there is no register
 
 The other Colombian bill forbids the thing itself. The "Niños Sin Redes" bill bans ["publicidad basada en perfilamiento
 conductual"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos],
-advertising built on behavioural profiling, aimed at anyone under eighteen, along with the emotional inferences and the
+advertising built on behavioral profiling, aimed at anyone under eighteen, along with the emotional inferences and the
 deceptive designs that keep a child on the platform. It carries no fine: the Superintendencia de Industria y Comercio
 is given the ["funciones de inspección, vigilancia y control"](https://www.camara.gov.co/wp-content/uploads/2026/08/proyectos-ley/documentos/proyecto-36321/P.L.208-2026SC-NINOS-SIN-REDES.pdf)[^colombia-ninos]
 over it, which is the power to look and to act, and the bill leaves the amount of any sanction to that body.
