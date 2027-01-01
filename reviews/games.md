@@ -155,9 +155,10 @@ Games that may be passed on, how each is checked, how they are kept for later, a
 
 ## Part 2: questions of the project
 
-- **Licenses that rest on a hint.** In `games.tsv`, take the entries of the kind COMPLETE whose `license_data` only
-  names Debian. For each: the sentence that covers pictures, sounds, and levels, the address of the file, and the day.
-  Known: the entry names Debian's free part and no more. Ten entries are a good answer.
+- **Licenses that rest on a hint.** In `games.tsv`, take the entries of the kind COMPLETE whose `license_data` names
+  Debian and no other license. There are 45 of those, counted from `games.tsv` on 2026-12-31. For each: the sentence
+  that covers pictures, sounds, and levels, the address of the file, and the day. Known: the entry names Debian's free
+  part and no more. Ten of the 45 are a good answer, and say which ten you took.
 - **Fields that nobody has tried.** Take the entries with FLAGSHIP or CATALOG where `players` or `input` has a `?` or
   "verify". Start the game, or read its handbook or source, and say how many people can play on one screen and with
   what. Known: SuperTux has a local mode for several players since 0.7.0. For how many is not known.

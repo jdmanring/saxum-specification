@@ -227,7 +227,7 @@ None.
 | CM-9 | A report that answers the questions of an assessor | [18.10-23]. With the numbers that NIST gives the requirements |
 | CM-11 | A second factor at the login, and validated cryptography | [18.10-17]. The second factor |
 | CM-11 | A second factor at the login, and validated cryptography | [18.10-29], [18.10-33]. Also for the locked screen and for `doas` |
-| CM-11 | A second factor at the login, and validated cryptography | [18.10.1-15], [18.10.1-16], [18.10.1-17]. Validated cryptography. Certificate 5586 for OpenSSL 3.5.9 is of 2026-11-13. It was tested on Ubuntu, Debian, FreeBSD, Windows, and macOS, and not on this system |
+| CM-11 | A second factor at the login, and validated cryptography | [18.10.1-15], [18.10.1-16], [18.10.1-17]. Validated cryptography. Certificate 5586 names the systems on which OpenSSL 3.5.9 was tested, and this one is not among them (<https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586>) |
 | CM-12 | Rules that the newer edition adds are met now | §1.1, [18.10-11]. Both revisions count, and the stricter one holds |
 
 ### The rules in full

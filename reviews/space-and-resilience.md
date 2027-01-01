@@ -132,7 +132,7 @@ divide the work, a summary at the end, and praise.
 ## Part 1: the subject
 
 A strategy for systems that must keep working under attack, without a network, or with broken parts: from a ground
-station to a spacecraft. It is version 6, the newest.
+station to a spacecraft. It is version 6, by its own status line.
 
 **Decided for this subject:**
 
@@ -162,7 +162,7 @@ station to a spacecraft. It is version 6, the newest.
 names its evidence.
 
 - **What can go?** From its source, our server contains these parts that no service there uses. Accounts and login files
-  of the desktop. Font settings, and a directory for X11. The Nix daemon with eight build accounts, and git. Tools for a
+  of the desktop. Font settings, and a directory for X11. The Nix daemon with its build accounts, and git. Tools for a
   person: vim, less, man, htop, strace, readelf, patchelf. The languages of the whole world. Wi-Fi programs, and
   firmware for sound, television, and old Wi-Fi cards. The guest agent of a virtual machine, and a self-test at each
   start. A kernel made for desktops. For each: what breaks without it, and who would miss it on the day something fails?

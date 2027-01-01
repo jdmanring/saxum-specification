@@ -259,7 +259,7 @@ so no earlier verdict exists to check its reason against.
 | B34-4 | Copies, logs, encryption, records | §27.13, §18.10.1, §25.9 |
 | B34-7 | No claim that covers everything | [18.10-13], [18.10-14] |
 | B35-1 | One list of licenses for each image | [18.5-5], [18.3-3] |
-| B35-4 | What the license of SixOS and BusyBox asks | [18.3-3]. BusyBox is under version 2 of the GPL only, and not under 3 as the proposal says |
+| B35-4 | What the license of SixOS and BusyBox asks | [18.3-3]. BusyBox says of itself, in its license file, that "Version 2 is the only version of this license which this version of BusyBox (or modified versions derived from this one) may be distributed under" (<https://raw.githubusercontent.com/mirror/busybox/master/LICENSE>, read on 2026-12-31), and not version 3 as the proposal says |
 | B35-7 | Doubt stops the release | [18.3-4] |
 | B36-2 | Everything works without a center | [18.11-4] |
 | B36-5 | Taking back trust | [18.3-34] |
