@@ -622,3 +622,17 @@ release and 288 that can wait past it, and they wait on the implementation tree 
 one. Nothing was written for them that could not be run.
 The register change is `b53500e`, and --register reproduces the edited file, so the twenty-six checks are not a hand
 edit that the next regeneration would drop.
+The pass then went on to the two largest families left, the posture report (twelve rules of 18.10) and the fault object
+(nine of 26.1), which brought the count to 206 of the 706. Both families are the same shape as the status report: the
+reading records that a field is absent, and the check says which field and which surface would show it.
+One of the twenty-one is worth naming because it is the only place the class was wrong. [26.1-6] asks that the same
+crash get the same kind on every machine and that crashes in different places get different kinds, and its reading ends
+by saying that is "what the paragraph says", which is not a finding at all: the paragraph is what the rule asks. The
+check now says what a run would have to show, which is two crashes at different places giving different kinds, and an
+abort whose place is not found told apart from one in the C library. A reading that concludes the text means what the
+text says has verified nothing.
+Sixty-four rows are done and 148 of the class remain. They are clerical in the sense that the apparatus was found and
+not written down, and none of them can be closed from this tree: every one of the sixty-four ends in a run against a
+built machine, and forty-seven of them in a field that site/status.nix does not emit. That is the honest shape of the
+remainder, and it is why the count moved while the gate did not.
+The two commits are `b53500e` and `18d9194`.
