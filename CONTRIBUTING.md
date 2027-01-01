@@ -44,7 +44,7 @@ An idea is not turned down for being unusual. When one is, the specification nam
    Here 9.1-2 is the rule's own number, and the sentence after the colon says what the system does not do.
 5. Write what is true now, and not what it was before. Plain words, American spelling. A line in the
    specification ends at 79 columns, and a line in a page around it at 120, unless the line holds a link
-   that cannot be broken.
+   that cannot be broken, or is a row of a table, which is read by column.
 6. Run these six. The first two write a list again, and the fifth writes the page and the book into
    `build/`. The other three check, and each has to end without a finding:
 
