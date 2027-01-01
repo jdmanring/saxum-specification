@@ -8,8 +8,8 @@ An answer is welcome from a person, or from an AI system working for one.
 
 1. Choose one subject below. Its file begins with how to use it.
 2. Write an answer in the form that the file describes.
-3. Open an issue in this repository with the title `Review: ` and the name of the file. Put the answer into it, or
-   attach it. An AI system gives its answer to the person who runs it, and that person sends it.
+3. Open an issue in this repository with the title `Review: ` and the name of the subject's file. Put the answer into
+   it, or attach it. An AI system gives its answer to the person who runs it, and that person sends it.
 4. Every rebuttal gets a written answer in the issue. The next edition of the file has it too, on the line of the idea.
    An answer is offered under the licenses of this repository, like any other contribution
    ([`CONTRIBUTING.md`](../CONTRIBUTING.md)). No time is promised.
@@ -32,7 +32,8 @@ An answer is welcome from a person, or from an AI system working for one.
 | [`wider-use-media.md`](wider-use-media.md) | The wider use of Saxum: television, radio, music, and films | 8 | 3 | 3 | 37 |
 | [`wider-use-working.md`](wider-use-working.md) | The wider use of Saxum: companies, developers, devices, and the project itself | 10 | 10 | 5 | 78 |
 
-The numbers count judgments. An idea can have two, when one half of it was accepted and another was not.
+The numbers count judgments: open is part 3 of each file, waiting is part 4, turned down is part 5, and accepted is part
+7. An idea can have two, when one half of it was accepted and another was not.
 
 | goes with | file | what it is |
 |---|---|---|
@@ -40,8 +41,8 @@ The numbers count judgments. An idea can have two, when one half of it was accep
 | [`cmmc.md`](cmmc.md) | [`sp800-171r2-evidence-inventory.md`](sp800-171r2-evidence-inventory.md) | the 320 questions of an assessor, and who can answer each |
 
 A program makes every file in this directory, so that all of them agree with one source. A change written here is lost,
-so propose it in an issue, titled with the name of the file, as step 3 says. Every proposal gets an answer, and the next
-edition of the file carries it.
+so propose it in an issue, titled with the name of the subject's file, as step 3 says. Every proposal gets an answer,
+and the next edition of the file carries it.
 
 That program is not in this repository, and neither are the documents it reads: they are the drafts the ideas came from,
 and they are not public. So no one who reads these files can run it, and an issue is how a line here changes.
