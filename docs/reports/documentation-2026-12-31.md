@@ -199,3 +199,65 @@ The page and the book were rebuilt after the one text edit and hash to the same 
 
 Neither reading test above can settle this pass, and it cannot settle them: a program reads citations, widths,
 links and counts, and no program has yet said whether a page states a true thing well.
+## The second round, which read the reference pages
+
+The first round checked pages against programs. This one gave the reference folder and four pages around it to
+readers who had not seen the project, asked to use them as evidence rather than to check their markup. What they
+found was not formatting. It was claims a competent engineer could rely on and be wrong, because the measurement
+behind the number was not beside it.
+
+What held. Every measured page opens with SOURCE, MEASURED and SCOPE, and several state what they did not look at.
+The rule and gate counts in [ROADMAP.md](../../ROADMAP.md) reproduce from the two lists, and so does the contrast
+ratio. The four figures named in [figures/README.md](../../figures/README.md) exist and match the sections that
+publish.py draws them for. The route in SECURITY.md agrees with [CONTRIBUTING.md](../../CONTRIBUTING.md), and no page
+carries an em dash, an en dash or a buzzword that a grep finds.
+
+What was wrong, and the commit that carries each fix.
+
+- LICENSING.md and the README summarized the text as CC BY-SA 4.0 alone. CONTRIBUTING.md offers text and figures
+  under CC BY-SA 4.0 and under MPL-2.0, and gives the reason: so a sentence of a contributor's can move into the
+  programs. The page a reader consults to decide whether they may sell a product therefore answered a narrower
+  question than the repository does. Both now name both, say either may be taken, and say that a changed text stays
+  under the one it was taken under. 19f3b78.
+- The measurement page for the two desktops promised that its methods were named in each part, and named none.
+  Worse, its two process rows were the source figures in KiB relabelled MB, which is neither MiB nor MB: 196,980
+  KiB appeared as 197 MB. They are now 192 and 140 MiB, in the unit the whole-system rows use, and the instruments
+  are named: the guest's own /proc/meminfo, RSS from ps, utime and stime from /proc/<pid>/stat over 60 seconds, and
+  spicy-screenshot at half-second steps. A compositor zero now says its pid was alive and the same count came back
+  twice, so a reader can tell a measurement of no work from a reading that failed. 0656461.
+- The NVIDIA page gave four game figures as the new driver's performance without saying whose measurement they are;
+  its own source line says nothing was measured here and the numbers are the projects'. The sentence names
+  nvdriver-windows. 0656461.
+- The device managers page stated 119 commits with no word about how they were counted, and the comparison table
+  said no system built from Finix had been found to fail at starting, with nothing to say what was searched. Each
+  now names its material: git log at the revision in the source line, and the source and documents that page records
+  reading. 0656461 and 9072360.
+- The survey listed five distributions as running KDE Plasma without systemd, though its source line records that
+  three were run and two come from notes. The sentence now says which three. 9072360.
+- One page drew a conclusion from three cases: that both smallest models solve their makers' easy example, 3 of 3,
+  "so the test is sound". Three cases of a maker's choosing show that a question reaches a model and comes back
+  answered. They say nothing about whether the questions this page asks are sound. 737f544.
+- A spelling pass fixed one "behavioural" and left its sibling in the same page, four hundred lines later. 737f544.
+- Thirteen paragraphs of ROADMAP.md opened with a bolded fragment and a lowercase continuation. The term is a run-in
+  heading with a colon and a whole sentence after it. 7e239ab.
+- The width rule in CONTRIBUTING.md exempted a line holding a link and not a table row, so 342 rows of the
+  specification's own tables and 71 of the reference pages broke a rule the pages had always broken. The rule now
+  says what the pages do. 6e766c2.
+
+What was found and left, with the reason. A reader has to be able to tell a judgment from an oversight.
+
+- The NVIDIA page gives 225 against 113 TFLOPS for one card, attributed to an owner named two sentences earlier
+  with the issue number beside that name. The link is there, if a reader follows the paragraph rather than the
+  number.
+- Two pages give a count without the command that produced it, though both carry the date, the revision or the
+  branch, and both say the figure is a lower bound. Naming a command that was not recorded would be a worse fault
+  than the omission.
+- figures/README.md tells a reader that whoever changes a section looks at its figure, and offers nothing to run.
+  The figures are drawn from figures/*.dot at every build, so what can drift is the drawing against the section it
+  illustrates, which no program reads. That gap stands.
+- Four of the eight pages a reader would cite as evidence carry numbers that cannot be reproduced from the page
+  alone. They are marked as measurements and are honest about their scope; the gap is the method, and it is recorded
+  here rather than closed.
+
+Neither round can settle whether a page states a true thing well. Both can settle whether it states something a
+program can check, and whether the number it prints came from where it says.
