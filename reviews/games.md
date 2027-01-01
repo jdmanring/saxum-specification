@@ -185,7 +185,7 @@ Good, and work on them helps now:
 
 | idea | what it is | what is missing |
 |---|---|---|
-| G-7 | Mods run boxed | No game is confined here yet, because Flatpak is not built ([18.4] says that no application is confined). First step, on any Linux with Flatpak: one game with mods that are programs. Write down which files and which network a mod can reach, and what stops working when both are taken away |
+| G-7 | Mods run boxed | No game is confined here yet, because Flatpak is not built (§18.4 says that no application is confined). First step, on any Linux with Flatpak: one game with mods that are programs. Write down which files and which network a mod can reach, and what stops working when both are taken away |
 | G-22 | What a game asks of a body: sight, hearing, hands, speed | No rule asks about play with one hand, words for sounds, meaning by color alone, or flashing pictures. First step: answer these four for ten entries, each by playing |
 
 ## Part 4: waiting

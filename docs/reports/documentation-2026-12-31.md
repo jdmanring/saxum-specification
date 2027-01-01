@@ -150,7 +150,7 @@ itself, in one afternoon after the tests.
 What held as it stood, needing no correction, with the rule each number was counted by. Every relative link
 resolves: 144 by path and 3 within a page, out of 621 inline links, every link on a line outside a fenced block
 counted, and several lines carry two or three of them; the 474 absolute targets were not fetched. Every one of
-the 2,428 rule citations and the 690 section citations on the review pages names a rule the register has and a
+the 2,428 rule citations and the 691 section citations on the review pages names a rule the register has and a
 section the specification has, read from the bracketed numbers and the section marks. All 1,000 lines of the
 reviews that print a rule with its state match the register, the number and the state read from each line and
 compared with the state column. No page skips a heading level, a skip being a jump of more than one level between
@@ -167,8 +167,8 @@ What did not hold, with the commit that fixed each.
 
 - 29 lines in three reference pages ended mid sentence and carried on below, in 26 paragraphs. Joined and
   rewrapped, and the word list compared before and after on each page: identical. `aa0e188`. 367 lines of the reference
-  pages still pass 120 columns, 365 of them in no-age-checks.md, and each holds a link, which the width rule
-  exempts; 19 short lines remain because the link that follows cannot fit beside them.
+  pages outside their tables still pass 120 columns, 365 of them in no-age-checks.md, and each holds a link,
+  which the width rule exempts; 19 short lines remain because the link that follows cannot fit beside them.
 - One line of the specification's front matter, which says where to report an error, was 81 columns against the
   79 the text keeps to. `a751dc2`.
 - A cold read of the review front page, given that page alone, could not tell what its four number columns
@@ -182,6 +182,13 @@ What did not hold, with the commit that fixed each.
   beside the repository it swept the wrong tree and stopped on its own population floor. It resolves against
   the script now, and prints the same 230 lines from either directory. The floor still refuses a short sweep.
   `9a356ff`.
+- A third read of this section, applying each stated rule literally, found one citation on the review pages that
+  named no rule. `reviews/games.md` cited `[18.4]`, which is a section number in the marks of a
+  rule, and the register has 18.4-2 to 18.4-6 and no 18.4. The sentence paraphrases that section's own statement
+  that Flatpak is not built, so it cites the section now. Corrected where it is written, a proposal, at `d046a13`,
+  and the page regenerated in this commit. The check that reported every citation resolving looked only for
+  rule-shaped citations, so the wrong shape was invisible to it; it now counts both kinds, 2,428 rules and 691
+  sections, none unresolved.
 
 Vale reports no errors over the 28 pages outside the generated reviews, and five warnings: each is inside a
 quotation, from the Indian draft guidelines, the Irish regulator, a news report, a release title, and the Nix
