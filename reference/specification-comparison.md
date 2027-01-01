@@ -1,10 +1,9 @@
 # How this specification compares with others
 
-This page compares the Saxum specification with the documents that other systems and standards bodies
-publish. It says where they are better, where this one is, and what was changed because of them. The
-comparison was made with version 0.9. The rule numbers are permanent, so they lead to the present text. It binds
-nothing. A rule that came from here is in the specification under its own
-number.
+This page compares the Saxum specification with the documents that other systems and standards bodies publish. It says
+where they are better, where this specification stands, and what was changed because of them. The comparison was made
+with version 0.9. The rule numbers are permanent, so they lead to the present text. It binds nothing. A rule that came
+from here is in the specification under its own number.
 
 All documents were read on 2026-12-23. "In part" means that only some chapters were read, and nothing
 is said here about the rest.
@@ -35,11 +34,10 @@ is said here about the rest.
 | W3C Specification Guidelines | 2005 | rules for conformance clauses | in part |
 | NASA Systems Engineering Handbook, Appendix C | 2016 | how to write a requirement | that appendix in full |
 
-Among the distributions looked at, none publishes one document of requirements for the finished system.
+Among the distributions named in the table above, none publishes one document of requirements for the finished system.
 Others may: the end of this page says what was not read. Debian and Fedora publish rules for packages, Fedora adds
-conditions for a release, and FreeBSD
-publishes a handbook and reference pages. The nearest relatives of this document are the Android
-definition and the protection profile.
+conditions for a release, and FreeBSD publishes a handbook and reference pages. The nearest relatives of this document
+are the Android definition and the protection profile.
 
 ## Where others are better
 

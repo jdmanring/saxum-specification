@@ -23,7 +23,7 @@ For these cards all four load closed firmware of NVIDIA into the card.
 
 ## nvdriver
 
-The repository began on 2026-11-27. AI systems write much of it. It says that it lifts locks which NVIDIA sets in
+The repository began on 2026-11-27. It says that it lifts locks which NVIDIA sets in
 software: more video streams at once, direct transfers between two cards, the whole memory of the card visible to the
 processor.
 

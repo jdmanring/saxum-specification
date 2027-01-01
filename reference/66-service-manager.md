@@ -11,9 +11,9 @@ SCOPE: how a service is described, how services are grouped, what the two distri
   how far one distribution's services work on another. The program that carries it out was not examined
 ```
 
-66 is a service manager by Eric Vidal, who also makes the distribution Obarun. A person writes one file for each
-service, in sections with keys, and 66 makes the directories for the supervisor from it. Up to the release 0.8.2.2,
-that supervisor is s6. 66 resolves dependencies itself: no file under `src/` at f2ee469 names
+By the project's own pages, 66 is a service manager by Eric Vidal, who also makes the distribution Obarun. A person
+writes one file for each service, in sections with keys, and 66 makes the directories for the supervisor from it. Up to
+the release 0.8.2.2, that supervisor is s6. 66 resolves dependencies itself: no file under `src/` at f2ee469 names
 s6-rc, and `doc/66-upgrade.md` records that support for it was removed. 66 and s6-rc are two answers to the same
 question.
 
@@ -22,9 +22,9 @@ question.
 this page. Everything on this page that was seen on a running system is about
 0.8.2.1 and 0.8.2.2, with s6 below.
 
-Saxum does not use 66. It is not in nixpkgs, and it enables and disables services while the system runs, which
-§0.8 forbids. It is worth reading for its list of fields: they show what a real system has to be able to say about
-a service. This page binds nothing.
+Saxum does not use 66. 66 is not in nixpkgs, and 66 enables and disables its services while the system runs, which §0.8
+forbids. It is worth reading for its list of fields: they show what a real system has to be able to say about a service.
+This page binds nothing.
 
 ## How a service is described
 
@@ -110,8 +110,8 @@ What each field means for Saxum:
 | whether the service has a logger | `Options` | §9.1, `logger` |
 | settings of 66 itself | `Build`, `Flags` | not taken |
 
-In practice the loggers are not set for each service. On Obarun no service file had a section `[Logger]`
-(2026-08-07). Every logger ran with the values that are built into 66: 3 old files of 1 MB.
+In practice the loggers are not set for each service. Among the Obarun service files read on 2026-08-07, none had a
+section `[Logger]`. Every logger ran with the values that are built into 66: 3 old files of 1 MB.
 
 ## Trees and modules
 
@@ -154,9 +154,9 @@ antiX 26 lets a person choose the init system in the boot menu. Its default is r
 start sysvinit, s6-rc, 66, or dinit. Each of these four has a directory of its own under `/lib`, with its own
 `halt`, `poweroff`, `reboot`, and `shutdown`. So five of them live side by side without a conflict.
 
-The archive has 60 packages with the name `66-service-*`. A desktop as installed had 16 of them. Among the 60 are
-the parts of a desktop: `sddm`, `greetd`, `lightdm`, `elogind`, `consolekit`, `seatd`, `turnstiled`, `rtkit`,
-`network-manager`, `colord`, and `gvfs`. The module `boot` is the one of Obarun, version 3.8.1.
+The archive has 60 packages with the name `66-service-*`. A desktop as installed had 16 of them. Among the 60 are the
+parts of a desktop: `sddm`, `greetd`, `lightdm`, `elogind`, `consolekit`, `seatd`, `turnstiled`, `rtkit`,
+`network-manager`, `colord`, and `gvfs`. The archive read for this page names the Obarun `boot` module at version 3.8.1.
 
 They hold 170 service files, counted once on 2026-08-04:
 
@@ -210,11 +210,11 @@ On the antiX machine, new sessions stopped working: over the network, with `su`,
 network login was accepted, and then nothing happened. `su` was ended after 10 seconds of waiting, and had used 8
 milliseconds of processor time.
 
-- `/etc/pam.d/common-session` contained `session optional pam_turnstile.so`. This module asks the daemon
-  `turnstiled` to start the person's services, and waits for its answer. Its
-  source sets no time limit for that (read 2026-12-26 in the main branch of turnstile).
-- `optional` did not help. The word decides what the answer of a module counts for. A module that never answers
-  holds up the login all the same.
+- `/etc/pam.d/common-session` contained `session optional pam_turnstile.so`. This module asks the daemon `turnstiled` to
+  start the person's services, and waits for its answer. The source of `pam_turnstile` sets no time limit for that (read
+  2026-12-26 in the main branch of turnstile).
+- `optional` did not help. The word decides what the answer of a module counts for. A module that never answers holds up
+  the login all the same.
 - The repair needed `sudo`, and `sudo` waits for the same module. Only a restart helped.
 
 The state arose after a large copy over the network was broken off. How that stopped the daemon was not found, so

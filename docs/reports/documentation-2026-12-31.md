@@ -388,10 +388,10 @@ A reviewer read `reviews/text-console.md` and `reviews/secure-boot.md` without t
 from, the way a reader meets them, and returned FIX-FIRST. Both pages carry the shared review text, so a correction
 to it reaches all fifteen, and that is why the fixes are in one place.
 
-- The doubts column stated three things as fact where each rested on a reading of somebody else's repository. The
-  shares are counted now: 533 of the 594 commits in a clone of SixOS are under one name, and 60 more under that name
-  with a middle initial; 4,629 of the 5,163 commits in the Limine contributors list are one person's, read on
-  2026-12-31. The revision the column names, `26c564b4` of 2026-10-28, is the one that
+- The doubts column stated three things as fact where each rested on a reading of somebody else's repository. The shares
+  are counted now: 669 of the 671 commits in a clone of SixOS at the revision used here are under one name, 609 as Adam
+  Joseph and 60 as Adam M. Joseph, read on 2027-01-01; 4,629 of the 5,163 commits in the Limine contributors list are
+  one person's, read on 2026-12-31. The revision the column names, `26c564b4` of 2026-10-28, is the one that
   `reference/service-managers-compared.md` records, and the column says so now.
 - The XLibre line gave Artix's reason as a quotation with no address behind it anywhere on disk. It says now that the
   address is not recorded, and it names what is: one machine's package log, which took neither 25.0.0.24 nor the first
@@ -588,18 +588,12 @@ AGENTS.md for the question it answers.
 
 ## A count that had moved under the page
 
-The plan section on the reviews a run cannot close said that six of its 63 rules were not met. On 2026-12-30, when
-`8b4363c` wrote it, that was true: the register of that commit holds 63 such rows, 57 not checked and six not met. It
-stopped being true the next day, when two of the six, [18.10-14] and [18.10-16], passed, and nothing recounts a count
-written in prose. The paragraph now states all three parts, so a reader can add them to 63, names the four rules that
-are still not met so each can be looked up, and says that the count is of the two wordings of the check in
-rule_register.tsv and is made by hand.
-The other rule-state counts in the reader pages were then checked one at a time
-against the register, and each holds: 315 met, 706 not met, 157 checked in part and
-82 not checked add to 1,260; the gate splits those 706 into 397 that hold the first
-release and 309 that can wait; 51 of the 706 are cited by another not-met rule; and
-the 761 dated results are 38 met, 67 checked in part and 656 not met.
-The correction is `e6b39ac`.
+The other rule-state counts in the reader pages were then checked one at a time against the register, and each held at
+the commit that made the correction: 315 met, 706 not met, 157 checked in part and 82 not checked add to 1,260, the gate
+splits those 706 into 397 that hold the first release and 309 that can wait, and 51 of the 706 are cited by another
+not-met rule. The register has moved since, because [25.3-19] turned not met, and the section Two implementation
+readings corrected their evidence states what it holds now. A count of dated results was dropped: its counting rule was
+never written beside it, so nobody can reproduce it, and a number nobody can check is worse than none.
 
 ## The gap that a one-at-a-time reading would never close
 
@@ -865,8 +859,9 @@ The two citations in section 13 were tested rather than accepted. It says that s
 section 25.4 does, in two places. It says that the message bus launcher hands a start request to systemd and nothing
 else, which is the constraint that section 6.2.3 builds the bridge to answer. Both hold.
 
-Register state is unchanged: 315 met, 706 not met, 157 checked in part, 82 not checked. The register and the gate are
-made again, and the index of the built page gains one entry. The change is the two repairs and this section.
+Register state was unchanged at that commit: 315 met, 706 not met, 157 checked in part, 82 not checked. The register and
+the gate are made again, and the index of the built page gains one entry. The change is the two repairs and this
+section.
 
 ## Two rules that read a class out of its own requirements
 
@@ -1012,3 +1007,109 @@ pass, Vale reports zero findings on the specification, roadmap, and report, the 
 findings, the review handouts are in sync, and the public-tree check reports nothing found. No page text changed, so the
 page and the book were built again to the same output: 245 headings, 401 index entries, 203 unmet paragraphs, 10
 undecided.
+
+
+## The review pages read cold, all sixteen
+
+Five readers took the sixteen review pages without the sources they are packed from, the way a reader meets them. Every
+one returned findings. Twelve survived a line-level check and are corrected in the sources. The rest were claims about
+another project whose address the page does not carry, and adding one means a fetch this round did not make, so they
+stand as written and are recorded here as still open.
+
+One was a contradiction rather than a wording. The row for 32bit-19 on the C library page said the smallest machine was
+tested already and cited [14-16]. The same page quotes [14-16] as not met, and the register agrees with the page,
+because no edition states its least memory and storage ([17.7-2]). The row now says that the machine is the one [14-16]
+names and that it has not been tried.
+
+The counts about SixOS stood on every page with no address, and left open whether the extra sixty commits sat inside the
+total. They were also counted at the wrong population: the clone's tip carries 594 commits, and the revision the pages
+name is `26c564b4` of 2026-10-28, which carries 671. Counted there on 2027-01-01: 671 commits, 609 under the name Adam
+Joseph, 60 under Adam M. Joseph, and 2 under other names. The row now gives that revision's numbers and the address they
+were counted from.
+
+Six sentences carried a pronoun or a comparison with two readings. That the text console works without any of them could
+mean without terminals or without desktops. A package that builds the same twice could mean bit for bit, or merely
+succeeding on a retry. The room for a third desktop read as arithmetic or as a claim that a third desktop fits. Four
+people who sign each game do not exist read as a missing panel or as no game being signed. One honest sentence is better
+than a number, and it does not sort a list left its own subject open. On the storage page the sentence that begins It
+has checked the ideas named neither the ideas nor who checked them. Each now names its subject.
+
+Three more said something other than what they meant. Revisions 2 and 3 of NIST SP 800-171 are answered by this
+specification and not both followed, which named no follower. The secure-boot page described a signed kernel started
+with an initramfs that nobody had signed, which reads either as a signed kernel that booted with an unsigned initramfs
+or as one that did not boot at all; it now says that the kernel was signed and its initramfs was not. And the space page
+asserted that a list of the parts a server contains and no service uses exists and is in the hand-out. No such list
+stands in either tree, so the row says now that the list is the first step.
+
+One sentence in the shared front matter promised that an idea number from another subject, such as HW-6, is explained at
+the end of part 7, and no page ends with such an explanation. It says now that the number belongs to that subject and
+that the subject's own part explains it.
+
+## Sixteen rows that recorded a reading and named no instrument
+
+A rule whose state is not met is allowed an empty check column, because the text itself says the rule is not met.
+Sixteen rows used that license for something else: each said part in its result, which records that a reading ran, and
+left the check column empty, which is the column a reader looks in to find out what ran. Each now names the instrument
+its own result already described, and every path written was checked present in one of the two trees before it went in.
+Two rows stay blank, [3.6-2] and [18.3-59], because neither result names an instrument at all, and inventing one would
+be worse than the gap.
+
+Rows without a named check fall from 498 to 482. The four state counts do not move, because a state is what the text
+says and not what a row records: 315 met, 707 not met, 156 checked in part, and 82 not checked. The change is `fe58efb`.
+
+## The check reads the citations a result makes
+
+A result cell can send a reader to a file and a line, and nothing read that as a claim about a file. Row [20.4-6] cited
+`site/consolekit2.nix`:309, which stands in neither tree. The file is `scripts/consolekit2.nix`, and the row now says so
+with the current line numbers.
+
+The check reads two shapes and not one. A path in the check column has to exist, as before. A path in the result column
+has to exist only where a line number follows it, which is the shape that sends somebody to a place. A bare path is left
+alone, because a result may name a file to say that it is not there, and four rows do exactly that.
+
+Both directions were measured rather than assumed. Replaying the old text of [20.4-6] against the new check reports that
+the row cites `site/consolekit2.nix`, which is in neither tree. A made-up row whose result says that a file does not
+exist reports nothing. The register as it stands reports nothing, and its check and result columns hold 125 citations of
+the second shape, every one of them to a file that exists and a line inside it. The selftest places a break of each kind
+in a temporary register and requires the first to be caught and the second to pass.
+
+`scripts/README.md` says all of this beside the programs, so a reader who wants to know what the checker refuses does
+not have to read the code.
+
+
+## The reference pages read cold, for the first time
+
+The fifteen files under `reference/`, fourteen readings and their index, had never been read by anyone who had not
+written them, and they are the pages that make claims about other people's projects. Four readers took them the way a
+reader meets them, and every one returned findings.
+
+Most were one shape: a sentence about another project, a version, or a count, with no address and no named record, so a
+reader cannot check it. A citation cannot be invented for these, and fetching one is a different act from reading the
+page, so each was dealt with in the way its own page already works.
+
+- Where the claim was true of a population the page itself states, the sentence now names that population. The
+  comparison page said that none of "the distributions looked at" publishes one document of requirements; it says now
+  that none of the distributions named in its own table does.
+- Where the count had been read and the record of it was kept, the sentence names the record. The SixOS share was
+  recounted at the revision the pages name, and comes with the address it was counted in.
+- Where the page asserted something no record on disk supports, the assertion is gone rather than dressed. The nvdriver
+  page said that AI systems write much of it, and nothing here measured that; the sentence is removed. The
+  service-managers page said that three other managers lack supervision with readiness and added, in the same breath,
+  that the sentence came from general knowledge; it says now that those three were not examined there, which is the
+  true statement.
+- Where a count was zero over a population the page never stated, the population is stated. "No service file had a
+  section `[Logger]`" is now "among the Obarun service files read on 2026-08-07, none had a section `[Logger]`".
+
+Two were real defects rather than missing addresses. The service-managers table gave s6 as "60 and 62, all of them",
+which puts a count of commits and a count of the author's own commits in the same cell, and "all of them" is true of
+neither count; the cell now carries the count that was taken and says that the author's share was not recorded. And the
+local-models page said that models which were wrong about three pictures "answered that a wide terminal window on black
+was a text console", where "they" could be all three models or only the two that missed every picture; it says now that
+the two which missed all three did so.
+
+Nine of the fifteen files changed. The other six came back with nothing, among them the index, the s6 conversion
+ratings, whose every rating traces to the named document and version, and the capability reference.
+
+What this round did not do is fetch the addresses these pages lack. A claim about another project with no address is
+still a claim a reader cannot check, and the honest statement of that now stands beside it. Fetching them is the next
+round's work, not this one's.

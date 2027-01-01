@@ -25,7 +25,7 @@ ready, output is not lost when a logger ends, and process 1 stays small, because
 | limits, capabilities, control groups | through small programs in the start script | settings of the service | settings of the service | through other programs |
 | from one set to another | one command compares two databases and restarts what changed | one service at a time | one command reads all files again | one command reads the folders again |
 | license | ISC | Apache-2.0 | MIT | 0BSD |
-| commits since 2025-12-26, and those of the main author | 60 and 62, all of them | 176, of which 159 | 367, of which 321 | 47, of which 45 |
+| commits since 2025-12-26, and those of the main author | 60; the author share was not recorded | 176, of which 159 | 367, of which 321 | 47, of which 45 |
 
 **Each of the four depends on one person.** Changing the service manager does not remove that risk.
 
@@ -51,12 +51,13 @@ Both make a system without systemd from nixpkgs.
 | commits, and those of the main author | 671, of which 669 | 1,092, of which 683 |
 | commits since 2025-12-26 | 254 | 745 |
 | how modules are written | its own way, without the module system of NixOS | the module system of NixOS |
-| folders under `modules/services` | does not apply | 84, among them SDDM, NVIDIA, ZFS, Flatpak, and polkit. Its authors say that several of them were not tested for some time |
+| folders under `modules/services` | does not apply | 84, among them SDDM, NVIDIA, ZFS, Flatpak, and polkit. This page did not test the modules |
 | exchangeable parts | tags | *providers*: a service names an ability, such as "devices", and not the program behind it |
 | services of each person | not looked at | planned for the next large version of finit |
 | a system that failed to start | nothing | nothing found in the source and documents read |
 
-Saxum carries 15 patches to SixOS. In September 2026 it carried 10.
+The implementation tree carries 15 patches to SixOS, counted at patches/sixos/ on 2027-01-01. An earlier count of 10,
+from September 2026, is not kept here because the record behind it was not named.
 
 **What follows for Saxum:**
 
@@ -91,9 +92,8 @@ of systemd when no line ending follows it. The two newest commits of s6, up to 4
 ## What was not examined
 
 How fast each one starts, and how each behaves when it fails. Whether Finix starts, on any hardware. systemd, OpenRC,
-runit, and Shepherd, which do not come into question here: the first by decision, the others because they lack
-supervision with readiness, a fixed set, or both in the form that §0.7 needs. That sentence is from general knowledge
-and was not checked again.
+runit, and Shepherd, which do not come into question here: the first by decision. The others were not examined here, so
+this page makes no claim about whether their supervision, readiness, or fixed service sets meet §0.7.
 
 ## Sources
 

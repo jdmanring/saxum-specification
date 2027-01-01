@@ -68,7 +68,8 @@ of a device, and nearly all of these rules do. Its looser modes write lines that
 - **libudev-garden** is a fork of libudev-zero that reads the database. libudev-zero itself is maintained
 - **keventd** is written by the author of finit, with repairs from two other people since October. One pull request is
   open, for names with spaces
-- **eudev** had no release between October 2023 and September 2026, and now follows systemd closely
+- **eudev**, in the release records read for this page, had no release between October 2023 and September 2026, and now
+  follows systemd closely
 
 ## What follows
 

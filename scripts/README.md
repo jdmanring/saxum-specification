@@ -29,6 +29,11 @@ implementation, which is kept beside this repository and is not part of it. Wher
 every row naming a commit is reported as citing one it cannot find: that is all a fresh clone reports, and
 it says nothing against the text.
 
+It also reads the register's two written columns as claims about files. Every file that a check names has to stand in
+this repository or in the implementation beside it, and every file that a result cites with a line number has to stand
+there too: a citation to a place that does not exist reads exactly like one that does. A file named with no line after
+it may be there to say that it is absent, and that is no finding.
+
 A draft is named in one place, `VERSION` at the top of [docform.py](docform.py): the file name of the text, the
 names of the pair in `build/`, and the version on the page and on the cover all come from it, and publish.py
 imports it rather than keeping one of its own. Raising the number means renaming the text to match.

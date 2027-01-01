@@ -45,7 +45,8 @@ Some words in the tables:
 - A *working paper* is a note of the project that is not public. You do not need it. A page whose name begins with
   `reference/` is in the folder of that name, in the same repository as this file.
 - `infuse` is the small Nix library with which SixOS changes a description. Its author also wrote SixOS.
-- The number of an idea that belongs to another subject, such as HW-6, is explained at the end of part 7.
+- An idea that belongs to another subject keeps the number it was given in that subject, such as HW-6, and that part
+  explains it rather than this one.
 - An idea can stand in several parts, because one half of it is accepted and another was turned down. The last column
   then says which half is meant. It can also have several lines in one part, one for each rule or half.
 
@@ -63,7 +64,7 @@ overcome.
 | dates | None are given | not on record | A date for the next step only could help a reader more than it harms |
 | services | s6 and s6-rc start and watch them. Nothing of systemd runs, and no elogind (§0.7, [0.9-19], §25.4) | James, before the document existed | None about s6. Each part that expects systemd costs a replacement that this project then maintains |
 | age and identity | The system never asks for an age, a day of birth, or an identity document, never keeps one, and never tells a program about it (§18.12, [18.12-8] to [18.12-10]) | James, on record | None. This is settled: a proposal that adds such a check, also as an option, is not taken |
-| building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS: 533 of the 594 commits in a clone of it are under one name, and 60 more under that name with a middle initial. The revision used here, `26c564b4`, is of 2026-10-28, as `reference/service-managers-compared.md` records. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
+| building | Nix builds every package from a written recipe. SixOS, a set of Nix files, makes a system with s6 out of them. nix-ninja splits large packages into small steps, so that an interrupted build goes on (§3.2) | SixOS: not on record | One person wrote nearly all of SixOS: 669 of its 671 commits at the revision used here are under one name, 609 of them as Adam Joseph and 60 as Adam M. Joseph, counted in a clone of <https://codeberg.org/amjoseph/sixos> on 2027-01-01. The revision used here, `26c564b4`, is of 2026-10-28, as `reference/service-managers-compared.md` records. The project carries patches to it. A layer of our own for the services is decided, and the parts of SixOS that reach the system are to be written again. I doubt that one person finishes this soon |
 | C library | glibc on every edition, because the desktops, the graphics driver, and Steam need it. The programs that run before the services, and the emergency shell, are to be static, with musl today (§1, [1-12]). James also wants an experiment with a third C library. LLVM's is the one that a proposal names (32bit-2) | James, on record. LLVM's library was not compared when glibc was chosen | The reasons for glibc do not hold for a server by themselves. There the argument is that people install the same packages of nixpkgs, which are built and tested with glibc |
 | processors | 64-bit x86. One set of packages for AMD Zen 4, and one for every 64-bit PC (§18.3) | James, on record | None. This is settled. CachyOS has offered packages for Zen 4 and Zen 5 since July 2024, names 5 to 20 percent for `x86-64-v3` over the lowest level, and more with AVX-512 where a program uses it (<https://wiki.cachyos.org/features/optimized_repos/>, read on 2026-12-26). The set for every 64-bit PC is there for the other machines |
 | bootloader | Limine, because its menu is a plain list without a script language (§5.1) | the editor, on a question of James, 2026-12-27 | One person makes about nine of ten of its changes: 4,629 of the 5,163 commits in the forge's contributor list for it, which names 82 people (<https://github.com/limine-bootloader/limine/graphs/contributors>, read on 2026-12-31). It holds no selection for one start on old computers ([19.7-36]), and that needs a change to Limine. It does not open encrypted disks, which §25.9 answers. With Secure Boot its menu cannot show versions before Limine 13 ([18.10-46]) |
@@ -196,7 +197,7 @@ Not in this form. Only an answer to what stands behind **To remove** helps:
 |---|---|---|
 | 32bit-1 | A Linux kernel for 32-bit computers, kept alive by this project | James decides. With IBP-26. The document itself is the plan for it |
 | 32bit-4 | Qt 6 for 32-bit computers | James decides. With IBP-26 |
-| 32bit-19 | Six classes of hardware, from old laptop to workstation | §14. A third class of machines comes with the second package set, for newer processors. The smallest machine is tested already ([14-16]). It is decided: `x86-64-v1` ([18.3-16]). It waits until that set is built |
+| 32bit-19 | Six classes of hardware, from old laptop to workstation | §14. A third class of machines comes with the second package set, for newer processors. The smallest machine is the one that [14-16] names, and it is not tried yet, because no edition states its least memory and storage ([17.7-2]). It is decided: `x86-64-v1` ([18.3-16]). It waits until that set is built |
 | 32bit-21 | Old 32-bit programs can read the directories of a new filesystem | James decides. A 32-bit system of our own, with 32bit-1. It counts time and the size of files in 64 bits, and what programs and the kernel exchange has fixed widths. First step: R2.5 to R2.9 of the document, when that system begins |
 | 32bit-32 | An honest table of which browser runs on which old computer | James decides. The table for old computers, with 32bit-1 |
 
@@ -350,6 +351,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
   magnification, and high contrast (§2.1)
 - **[17.6-1]** (not met) The installer MUST determine, about the machine it installs on: the graphics processor (NVIDIA,
   AMD, or Intel); the audio hardware; the network interfaces; the storage devices; the processor and the memory
+- **[17.7-2]** (checked in part) each edition MUST state the least memory and storage it needs, and the installer MUST
+  refuse a machine that has less
 - **[18.3-16]** (checked in part) Saxum Linux MUST have both sets. The reach set exists so that a machine that is not a
   Zen 4 can run this system
 - **[18.3-22]** (not met) each patch MUST have a record: where it comes from, what it corrects or changes, the version

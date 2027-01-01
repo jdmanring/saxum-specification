@@ -110,7 +110,7 @@ council [approved an amendment](https://www.zawya.com/en/world/saudi-shoura-coun
 that would require platforms to verify the ages of users seeking access or registration; the council approves, and
 the decree would come after. Russia's regulator [sent a draft bill](https://meduza.io/en/news/2026/10/27/russia-s-internet-regulator-proposes-limiting-screen-time-for-children-under-14-and-requiring-social-media-platforms-to-verify-users-ages)[^russia]
 to the Duma proposing identification of children on social networks. The Duma has not taken it up,
-and Russia has a duty to classify content but none to check who a user is. Gabon [became the first African country
+and nothing read here records a Russian duty to check who a user is. Gabon [became the first African country
 to require age checks](https://www.biometricupdate.com/202604/gabon-institutes-social-media-age-verification-for-under-16s)[^gabon]
 of people using social media, by an ordinance signed in February 2026, with a year for the platforms to comply. South
 Africa's communications minister told Parliament in September 2026 that there is [no irrefutable indication](https://www.biometricupdate.com/202609/south-africa-rejects-blanket-social-media-age-verification-for-under-16s)[^south-africa]
@@ -549,7 +549,7 @@ pay Alabama up to $300
 million](https://www.biometricupdate.com/202610/tiktok-gave-children-placebo-safety-controls-in-undisclosed-experiments-new-york-alleges)[^tiktok-placebo]
 and to change the platform for teenagers, to settle a similar state case.
 
-That is the ground on which these laws are built. A person's age would be collected by the computer, held in a
+That is the model these laws would make possible. A person's age would be collected by the computer, held in a
 form that programs can read, and passed to whoever asks. The record above is what has happened to data collected for
 safety when advertising wanted it, and no company in it has said no.
 
@@ -675,7 +675,7 @@ proudly speaking up to protect kids". This was about chatbots, and not about ope
 percent](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)[^ms-openai]
 of OpenAI in October 2025. Nothing read here says that Microsoft took part in this.
 
-In the pages linked above, each of the four gives the safety of children or teenagers as the reason.
+In the pages linked above, each of Meta, Google, Microsoft, and OpenAI gives the safety of children or teenagers as the reason.
 
 Brazil shows the same trade at work where somebody was watching. The Chamber of Deputies passed the children's online
 safety bill, PL 2628/2022, on 20 August 2025, and the Agencia Publica published an account of what that day in the
@@ -840,7 +840,8 @@ Everyone on both sides of this wants children to be safe. The question is whethe
   teenagers were still on the services, Meta said it had removed access to [1.5 million infringing Facebook and
   Instagram
   profiles](https://www.sbs.com.au/news/article/social-media-ban-one-year/v4342dioq)[^sbs] as of 30 November. The Parliament passed a wider law the same month, a duty of care that takes effect in November
-  2027, and the researcher named that, not the ban, as the better instrument.
+  2027, and the researcher named that, not the ban, as the better instrument. This page did not record the
+  address of that wider law.
 - **So the countries move on to a check at the level of the system.** In Canada, Meta's own director of public policy
   told the federal government that a check in the app store is ["by far the most effective, privacy-protective,
   efficient way"](https://www.biometricupdate.com/202511/meta-lobbies-canadas-government-to-put-age-assurance-at-the-app-store-level)[^curran].

@@ -13,11 +13,11 @@ Nothing here binds Saxum.
 
 ## What such a model is
 
-It gets a text or a picture together with a question and a fixed list of answers, and it returns a
-probability for each answer. It writes no text. The one that made the idea known, Jev, is a commercial service, and its
-weights are not published. The request that it takes, `POST /v1/systemone`, has become the common one:
-`llama-server` 1.1.1 and Ollama 0.40.22 answer it, pictures included, and nixpkgs packages both. So a
-system can offer it without a program of its own.
+It gets a text or a picture together with a question and a fixed list of answers, and it returns a probability for each
+answer. It writes no text. The service that made the idea known, Jev, is commercial and publishes no weights. The
+request that this page uses, `POST /v1/systemone`, is also answered by `llama-server` and by Ollama, pictures included,
+so a system can offer it without a program of its own. The versions tried, and the source that says both accept it, were
+not recorded here.
 
 An ordinary language model can be used in the same way when it is asked for one letter. The table below
 has one for comparison.
@@ -68,10 +68,9 @@ wallpaper are gone, and windows stand on plain black, as when the program that d
 picture is black, and three were damaged on purpose, in the way of a graphics driver with a wrong line
 length.
 
-Asked "what does this picture show", with seven answers to choose from, d1-Omni-2B was right in 16 of 21
-cases, and Clef Flash and Qwen3.5-4B in 18. Clef Flash and d1-Omni-2B were **wrong about all three
-pictures of the real fault**, and Qwen about one of them. They answered that a
-wide terminal window on black was a text console.
+Asked "what does this picture show", with seven answers to choose from, d1-Omni-2B was right in 16 of 21 cases, and Clef
+Flash and Qwen3.5-4B in 18. Clef Flash and d1-Omni-2B were **wrong about all three pictures of the real fault**, and
+Qwen about one of them. The two that missed all three described a wide terminal window on black as a text console.
 
 Four narrow questions with the answer yes or no about the same pictures gave this:
 
@@ -112,13 +111,13 @@ the four questions:
 ## What this does not show
 
 - The cases come from one project, and one reader labeled them. 35 and 13 are small numbers.
-- Three cases are about "would the same build succeed if it were started again". That is too few to say
-  anything about this question.
+- Three cases are about "would the same build succeed if it were started again". That is too few to say anything about
+  this question.
 - No model that is made for logs, and none below 2B that takes pictures, was tried.
-- Perplexity's Decider Flash was not measured. The published files of its version 1.2 are not accepted by
-  `llama-server` as a model for decisions, and those of 1.3 need a changed llama.cpp.
-- An encoder such as V-JEPA 2 or DINOv2 answers another question, whether two pictures are alike. It was
-  not compared here.
+- Perplexity's Decider Flash was not measured here. The files available to this page for version 1.2 were not accepted
+  by `llama-server` as a model for decisions, and those for 1.3 needed a changed llama.cpp.
+- An encoder such as V-JEPA 2 or DINOv2 answers another question, whether two pictures are alike. It was not compared
+  here.
 
 ## Sources
 

@@ -67,8 +67,8 @@ remember_last_entry: yes
     kernel_cmdline: quiet root=UUID=... rootflags=subvol=@ rw
 ```
 
-There are no conditions and no functions in this file, whereas the configuration of GRUB is a script. That matters
-to Saxum, whose boot menu must show entries and decide nothing (§5.1).
+There are no conditions and no functions in the configuration shown above, whereas the GRUB configuration read for
+comparison is a script. That matters to Saxum, whose boot menu must show entries and decide nothing (§5.1).
 
 ## Control programs of two distributions
 

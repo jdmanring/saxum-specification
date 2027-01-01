@@ -68,6 +68,10 @@ RULE_ID = re.compile(r"\[(\d+(?:\.\d+)*-\d+)\]")
 # "parts/" or "etc/xdg" in prose is not read as a path.
 CHECK_PATH = re.compile(r"\b((?:scripts|site|tests|docs|reference|reviews|figures)/"
                         r"[\w./-]+\.(?:nix|sh|py|md|json|tsv))")
+# A file that a result CITES, which is a file and a line. The line is what makes it a citation
+# rather than a mention: a result may name a file to say that it does not exist, and a check
+# that refused those would refuse the sentences that record an absence.
+CITED_PATH = re.compile(CHECK_PATH.pattern + r":\d+")
 RULE_START = re.compile(r"^ *(?:- |\d+\. )?\[(\d+(?:\.\d+)*-\d+)\]", re.M)
 RULE_LABEL = re.compile(r"^\*\*Rules?\b[^.]*:\*\*$")
 # A range such as [1-2] to [1-5], which promises a rule for each number between them.
@@ -317,7 +321,8 @@ def register_findings(text, path, history=None):
 
 
 def check_path_findings(root, impl=None):
-    """Every file that a check names is a file that exists, or nobody can follow it."""
+    """Every file that a check names, and every file that a result cites with a line, is a file
+    that exists, or nobody can follow it."""
     impl = IMPL if impl is None else impl
     reg = root / REGISTER
     if not reg.exists() or not impl.exists():
@@ -325,11 +330,14 @@ def check_path_findings(root, impl=None):
     out = []
     for row in reg.read_text(encoding="utf-8").split("\n")[1:]:
         f = row.split("\t")
-        if len(f) != 6 or not f[3].strip():
+        if len(f) != 6:
             continue
         for name in CHECK_PATH.findall(f[3]):
             if not ((root / name).exists() or (impl / name).exists()):
                 out.append(f"CHECKPATH [{f[0]}] names {name}, which is in neither tree")
+        for name in CITED_PATH.findall(f[4]):
+            if not ((root / name).exists() or (impl / name).exists()):
+                out.append(f"CHECKPATH [{f[0]}] cites {name}, which is in neither tree")
     return out
 
 def citation_findings(text):
@@ -1132,6 +1140,21 @@ def selftest():
         (root / REGISTER).write_text(
             head + "1-1\tMUST\tnot checked\trun site/gone.nix\t\tx\n", encoding="utf-8")
         assert "names site/gone.nix" in " ".join(check_path_findings(root, impl))
+        # A result that cites a file AND a line is read the same way, because that is how a reader
+        # is sent to a place. The bare path is not: a result may name a file to say it is absent,
+        # which is the sentence the check has to be able to read.
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tnot met\t\tnot met: site/gone.nix does not exist\tx\n",
+            encoding="utf-8")
+        assert check_path_findings(root, impl) == [], "a path denied in a result is not a citation"
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tnot met\t\tnot met 2026-01-01: site/gone.nix:12 does not answer\tx\n",
+            encoding="utf-8")
+        assert "cites site/gone.nix" in " ".join(check_path_findings(root, impl))
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tpart\t\tpart 2026-01-01, read here: site/here.nix:1\tx\n",
+            encoding="utf-8")
+        assert check_path_findings(root, impl) == [], "the implementation holds that one"
         # Without the implementation every path it holds would read as missing, so it asks nothing.
         assert check_path_findings(root, impl / "no") == []
 
