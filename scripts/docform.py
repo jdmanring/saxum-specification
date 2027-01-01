@@ -60,9 +60,14 @@ DEFAULT = f"saxum_system_reference_v{VERSION}.md"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTS = ROOT.parent / "saxum/docs/systemd-parts.json"       # in the implementation, beside this repository
 PUBLISHED = ROOT.parent / "saxum-data/public"    # its cleaned history, which the register's commits name
+IMPL = ROOT.parent / "saxum"                     # the implementation, whose files a check names
 MD_HEADER = re.compile(r"^#{2,6} (\d+(?:\.\d+)*)\.? \S")     # "### 0.3 System truth model"
 KEYWORD = re.compile(r"\b(?:MUST|SHALL|SHOULD|MAY|RECOMMENDED)\b")
 RULE_ID = re.compile(r"\[(\d+(?:\.\d+)*-\d+)\]")
+# A file that a check names. The folder has to be one of these, so a bare
+# "parts/" or "etc/xdg" in prose is not read as a path.
+CHECK_PATH = re.compile(r"\b((?:scripts|site|tests|docs|reference|reviews|figures)/"
+                        r"[\w./-]+\.(?:nix|sh|py|md|json|tsv))")
 RULE_START = re.compile(r"^ *(?:- |\d+\. )?\[(\d+(?:\.\d+)*-\d+)\]", re.M)
 RULE_LABEL = re.compile(r"^\*\*Rules?\b[^.]*:\*\*$")
 HEAD = re.compile(r"^#{1,6} ")
@@ -305,6 +310,22 @@ def register_findings(text, path, history=None):
                            f"and no other project brings a commit of its own")
     return out
 
+
+def check_path_findings(root, impl=None):
+    """Every file that a check names is a file that exists, or nobody can follow it."""
+    impl = IMPL if impl is None else impl
+    reg = root / REGISTER
+    if not reg.exists() or not impl.exists():
+        return []
+    out = []
+    for row in reg.read_text(encoding="utf-8").split("\n")[1:]:
+        f = row.split("\t")
+        if len(f) != 6 or not f[3].strip():
+            continue
+        for name in CHECK_PATH.findall(f[3]):
+            if not ((root / name).exists() or (impl / name).exists()):
+                out.append(f"CHECKPATH [{f[0]}] names {name}, which is in neither tree")
+    return out
 
 # rule_gate.tsv sorts every rule the text marks not met into the act that clears it.
 # A cause of the first kind the release waits for; of the second it can wait past.
@@ -839,7 +860,8 @@ def form(root):
     return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
             + register_findings(text, root / REGISTER, in_history) + example_findings(text)
             + component_findings(text) + gate_findings(text, root) + roadmap_findings(root)
-            + table_findings(root) + section_group_findings(root) + link_findings(root))
+            + table_findings(root) + section_group_findings(root) + link_findings(root)
+            + check_path_findings(root))
 
 
 def selftest():
@@ -1055,6 +1077,26 @@ def selftest():
         assert "stands in no group" in " ".join(section_group_findings(root))
         groups.unlink()
         assert "ASKED NOTHING" in section_group_findings(root)[0]
+    # A check that names a file nobody can open is a check nobody can run. The file may stand
+    # in either tree, and a tree without the implementation asks nothing rather than failing all.
+    with tempfile.TemporaryDirectory() as one, tempfile.TemporaryDirectory() as two:
+        root, impl = pathlib.Path(one), pathlib.Path(two)
+        (impl / "site").mkdir()
+        (impl / "site" / "here.nix").write_text("x", encoding="utf-8")
+        (root / "there.md").write_text("x", encoding="utf-8")
+        head = "rule\tstrength\tstate\tcheck\tresult\ttext\n"
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tnot checked\trun there.md\t\tx\n", encoding="utf-8")
+        assert check_path_findings(root, impl) == [], check_path_findings(root, impl)
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tnot checked\trun site/here.nix\t\tx\n", encoding="utf-8")
+        assert check_path_findings(root, impl) == [], "the implementation holds that one"
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tnot checked\trun site/gone.nix\t\tx\n", encoding="utf-8")
+        assert "names site/gone.nix" in " ".join(check_path_findings(root, impl))
+        # Without the implementation every path it holds would read as missing, so it asks nothing.
+        assert check_path_findings(root, impl / "no") == []
+
     # A relative link that points at nothing sends a reader to a file that is not there, and the
     # index pages are mostly links. An address, and a place in the page itself, is no file here.
     with tempfile.TemporaryDirectory() as tmp:
@@ -1146,6 +1188,9 @@ def main():
     if not (PUBLISHED / ".git").exists():
         print("docform: the commits that results cite were not resolved, because "
               "the published history is not beside this repository", file=sys.stderr)
+    if not IMPL.exists():
+        print("docform: the files that a check names were not looked for, because the "
+              "implementation is not beside this repository", file=sys.stderr)
     print("\n".join(found) or f"docform: clean, {len(rules(text))} rules, "
                                f"{len(terms(text))} terms")
     return 1 if found else 0
