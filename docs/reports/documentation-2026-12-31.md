@@ -770,3 +770,36 @@ dash arm fails, giving one finding where two are expected, and the same reading 
 finding with no message in it for a plus. Each arm therefore fails where the subject executes, which the population
 reading could never have shown.
 The change is `f38e7de` and the arms are `40e7e66`, in the tree that holds the guard.
+
+## Three cold reads of the page itself
+
+The audits above read the documents around the specification and the pages it generates. What had never been read cold
+was the specification itself, section by section, by a reader with no stake in how it reads. Three readers took sections
+0, 6 with 9, and 19, each with the same brief: name every place where a competent implementer would have to guess, and
+rule out everything that is only an implementation gap, which the page records on purpose.
+They returned nineteen findings between them. Three were the same fact read twice by two readers, so nineteen findings
+made sixteen distinct. Two of those did not survive a check against the text: one held that a role can be required
+without the text saying what makes a role required, and the text says; the other wanted a number justified where the
+text already gives its reason. That left fourteen, and every one of them named a real fork: two readings of one
+sentence, both grammatical, producing different systems.
+The worst was in the boot rules. [19.7-26] restarts a machine when the confirmation test has not passed within a
+declared time, and [19.7-17] requires the test to wait for a time the implementation declares. Nothing said which time
+is longer. Read one way, an unattended machine restarts into fallback before the test can possibly pass, and every
+update reverts itself, silently, forever. One sentence settles it: the declared time before restart MUST be longer than
+the hold time. The one-start trial had the same fault, stated in step 1 as one boot and in [19.7-33] as surviving a
+first passphrase wait; the text now says a restart by panic, watchdog or timeout does not use the start up, and
+[19.7-29] is what ends a trial.
+The rest are smaller and the same shape: [6.3-4] rooted the per-user tree in a directory it never named, and the
+implementation has always used /run/six/user; [9.2-17] and [18.2-7] each spoke of a declared number and a declared time
+for failed logins, and now share one window; [19.7-29] held the selection by the firmware only, which on a BIOS machine
+is impossible and made the rule dead there, so it names the bootloader of [19.7-36]; step 1 of the confirmation sequence
+promised FALLBACKBOOT at every boot after the new one, which contradicted the trial it introduces. [0.7-29] demanded
+every service declare a limit, while [0.7-23] gives the undeclared the kernel limits; the demand is now only on a
+service that needs more than the kernel allows.
+One rule was read as a finding and left alone on purpose: [19.3-4] refuses releases older than a time the project
+declares, and the reader wanted the place named. The place is the signed statement of [19.3-3], and its fields are
+closed; adding a freshness age is a policy decision about the project's own releases, not a wording fork, and it is not
+taken here.
+The texts of ten rules changed. No state moved, because a rule that a reader could not implement is not met either way;
+what moved is that the two readings are now one. rule_register.tsv and rule_gate.tsv are made again from the page, and
+three review pages are packed again from them. The change is `852dd35`.
