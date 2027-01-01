@@ -488,3 +488,38 @@ links and no link to the list.
 The corrections are `4bb764e` and `5d3009f` for the first two findings, `4540e6d` and `8d88049` for the
 fifteen rows, `e46528b` for the table check, `8b05157` for the groups check, and `97b205b` for the link and the
 declaration its arrival required.
+
+## The companion pages and the indexes
+
+Two reviewers finished the reading of the reviews folder: one took the two pages that travel with it, the games guide
+and the evidence inventory for SP 800-171, and one took the three index pages, the sections list, the map of the docs
+folder, and the reviews index. The indexes returned SIGN-OFF: every relative link resolves, every count a page states
+matches the files it counts, and every closed set in the sections list matches the section that defines it. The
+companions returned FIX-FIRST with four findings, and each was real.
+
+- The games guide said the `nixpkgs` column of the games table holds a package name or "no". Eight rows hold "?", which
+  the same page defines as nobody knowing it. The column's description says all three now.
+- The guide's EmuTOS note gave a license and a purpose with nothing behind either. Hatari's own document carries
+  both: EmuTOS is "a replacement for the TOS images needed for using the emulators", under the GPL. The note quotes
+  that, names the file it came from and the day it was read, and records that nixpkgs carries no package for EmuTOS,
+  which was checked the same day.
+- The guide's C-Dogs note said the nixpkgs recipe does not remove the Wolfenstein 3D data, and the recipe shows it: one
+  patch step that fixes interpreter lines, nothing removed. The note names the package file and the day it was read.
+- The evidence inventory states that its evidence column follows from the class of each row, and six rows broke that:
+  three rows of one class and two of another carried the artifact of a mechanism, and one row classed as assistance
+  described what the system's own network separation does. Each row follows the rule now, the class totals moved with
+  the one row that changed class, 173 and 96, and a dated note beside the table names the six rows and why.
+
+The index reading measured that every relative link on those pages resolves, and that measurement is a standing check
+in `scripts/docform.py` now: a relative link in any markdown file that points at a file the repository does not hold
+is reported. One lesson went into it, learned the hard way: a page reached through a link IS the file at the other
+end, so a tree that mirrors another by links does not report every link in it as broken. Its selftest places a link
+that resolves, a link to a page that is gone, a quoted link, a link with a place after it, and a page that is itself
+only a link to another file.
+
+A studio standard asks sixty words at most to a paragraph on the pages a reader meets first, and nothing read that
+rule until the studio's gate did. Twelve paragraphs on the three entry pages were over it, the largest at 104 words.
+Each now breaks where its second topic starts; no fact, number or link changed.
+
+The corrections are `71c8e01` in the tree that holds the sources and `b5ea064` for the two pages written from them,
+`f0eb0e6` for the paragraphs, and `87c6e80` for the link check.
