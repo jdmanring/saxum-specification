@@ -136,6 +136,51 @@ done.
 ## Erratum
 
 The paragraph above that begins "There is no `docs/README.md` here" was true when these tests ran, and
-it is left as it was written, by the rule that a record is not edited afterward. [`docs/README.md`](../README.md) was added in 99ed95b:
+it is left as it was written, by the rule that a record is not edited afterward. [`docs/README.md`](../README.md)
+was added in `99ed95b`:
 it lists every page by the question it answers, and the front page now sends a reader to it rather than to its own
 table.
+
+## The mechanical audit that followed
+
+The two reading tests ask whether a stranger can follow the pages. This pass asked a different question: whether
+every claim on them survives a program. It ran over all 46 tracked Markdown pages, and over the specification
+itself, in one afternoon after the tests.
+
+What held without a change. All 145 relative links resolve, anchors included. Every one of the 2,428 rule
+citations and 690 section citations on the review pages names a rule the register has and a section the
+specification has. All 1,000 rule lines that print a state match the register. No page has a heading that skips a
+level. Of the 18 fixed lists of names that [SECTIONS.md](../../SECTIONS.md) locates by section, 16 hold the
+section's own wording and 2 are accurate paraphrase of it. Every em dash and en dash in the repository sits
+inside a fenced quotation, none in prose of ours. The count in [ROADMAP.md](../../ROADMAP.md) that can be
+recomputed from the page, and the contrast ratio beside it, are checked by the two programs rather than believed.
+
+What did not hold, with the commit that fixed each.
+
+- 29 lines in three reference pages ended mid sentence and carried on below, in 26 paragraphs. Joined and
+  rewrapped, and the word list compared before and after on each page: identical. `aa0e188`. 367 lines still pass
+  120 columns and each holds a link, which the width rule exempts; 19 short lines remain because the link that
+  follows cannot fit beside them.
+- One line of the specification's front matter, which says where to report an error, was 81 columns against the
+  79 the text keeps to. `aa0e188`.
+- A cold read of the review front page, given that page alone, could not tell what its four number columns
+  counted, and read "the name of the file" in step 3 as possibly the front page itself. Both sentences now name
+  the part and the file. `aa0e188`, with the generator that writes them at `98357fd`.
+- The workshop's own checker could not complete its selftest. An arm required the literal "unrecognised" above
+  every sibling script's dispatch, and publish.py has always said "unrecognized". Measured on a copy holding
+  docform.py as it stood before the spelling was changed, it failed then too, so the defect predates that
+  change. The arm now accepts either spelling and names the file it rejects. `9a356ff`.
+- The same checker read the governed pages relative to the working directory, so run by absolute path from
+  beside the repository it swept the wrong tree and stopped on its own population floor. It resolves against
+  the script now, and prints the same 230 lines from either directory. The floor still refuses a short sweep.
+  `9a356ff`.
+
+Vale reports no errors over the 28 pages outside the generated reviews, and five warnings: each is inside a
+quotation, from the Indian draft guidelines, the Irish regulator, a news report, a release title, and the Nix
+manual, so each stays as quoted.
+
+The page and the book were rebuilt after the one text edit and hash to the same pair as before it, `b46035e1` and
+`191c8273`, which is what a line break moving and no word changing looks like.
+
+Neither reading test above can settle this pass, and it cannot settle them: a program reads citations, widths,
+links and counts, and no program has yet said whether a page states a true thing well.
