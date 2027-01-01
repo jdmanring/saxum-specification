@@ -196,33 +196,33 @@ back by itself, the three overlay sets built without the systemd substitution, b
 terminal programs, the root file system mounted with its access time being written, and the
 NetworkManager build that leaves the ConsoleKit switch alone.
 
-**Bootloader.** no service declares where its stored data lies or which versions read it, the BIOS
+**Bootloader:** No service declares where its stored data lies or which versions read it, the BIOS
 menu has its five seconds but nothing makes the fallback the default again after the disk
 passphrase, and `delete-generations` removes generations by number without comparing them against
 the three protected ones.
 
-**Logging.** the four daemons that write to the system log socket come after none of the services
+**Logging:** The four daemons that write to the system log socket come after none of the services
 that make it, the boot time in the status report is the current time minus `/proc/uptime`, one
 logger is an `s6-cat` that writes no boot identifier, and the early-boot log in `/run` is read by
 nothing and kept by nothing.
 
-**Activation.** `bin/activate` is SixOS's and this tree overrides none of it, so the disturbed set,
+**Activation:** `bin/activate` is SixOS's and this tree overrides none of it, so the disturbed set,
 the refusal when the two databases disagree, the report of configuration that changed with no
 service, and the list of parts that cannot be exchanged are all absent. The one thing kept across an
 activation is the escalation program, and it reads its policy through a link into the new generation
 rather than a copy.
 
-**The first programs.** the bus forks the Exec= line of each service file itself and none of those
+**The first programs:** The bus forks the Exec= line of each service file itself and none of those
 names is in the service database, none of the project's own programs is translated or tested with a
 screen reader, six of the project's programs are written in C and one of them is compiled into the
 power-button target that runs as root, and no wrapper keeps busybox's `init` off the default PATH.
 
-**The service model.** one service is marked essential, and it is the device manager, whose own
+**The service model:** One service is marked essential, and it is the device manager, whose own
 definition by SixOS marks it while its after list names the two mounts and the oneshot that makes
 the paths for foreign programs rather than being named by it; no capability is declared, so four
 services name ConsoleKit rather than what they need from it; and no role field exists at all.
 
-**Editions and the build.** The closure check does fail on a compiler or a linker in a built system
+**Editions and the build:** The closure check does fail on a compiler or a linker in a built system
 and names what holds it, but it is a release gate rather than part of a build, so [3.2-7] moved to
 checked in part and [3.2-5] stands on the last server built. The build width is worked out at every
 start from the processor count and the free memory, while `system-features` in the same file still
@@ -231,19 +231,19 @@ the paragraph beside [3.2.2-3] and [3.2.2-4] was rewritten to that. `lock-fd` an
 are still arguments that `mkFunnel` never writes, the status report still prints `runs_as` and
 dependencies outside the declared key, and the live medium still compares no digest.
 
-**The C library.** one script reads a built system's closure and no build runs it, it reads one
+**The C library:** One script reads a built system's closure and no build runs it, it reads one
 program at a time so two libraries in one process is invisible to it, and the boot and shutdown
 scripts run with the dynamic `bash` and `s6-linux-init`. Its negative control now fails with the
 reason written out where a closure carries none of the x86-64 names, instead of skipping, so [1-11]
 moved to checked in part: the check obeys the rule, and the 75 patches have no field in which an
 architecture they hold for could be declared.
 
-**The control center.** the permission step takes only the names from the declaration and grants two
+**The control center:** The permission step takes only the names from the declaration and grants two
 fixed values, it reports nothing it changed, both views poll on a timer rather than subscribing,
 their sign follows the process rather than readiness, a dead supervisor is read as a down service,
 and neither lists everything that starts with a session.
 
-**The installer.** It does determine the processor and the memory and refuse where either does not
+**The installer:** It does determine the processor and the memory and refuse where either does not
 fit, it does list the storage devices, and the system on the medium is verified by both installers
 before the disk is touched; only the machine declaration is unverified there, and only the graphical
 installer leaves it out. The chapter of the user guide about the password now says what a person
@@ -251,16 +251,16 @@ sees and what to do when it does not, as does the one about adding software, whi
 printer, sound and browser chapters still say only the first half. Encryption is still not offered,
 and a person still adds software with the commands of Nix.
 
-**Nix.** both lists are declared in nix.conf and `trusted-users` names `james` on every development
+**Nix:** Both lists are declared in nix.conf and `trusted-users` names `james` on every development
 desktop, which section 18.10 allows only root to be, and nothing reports the grant; `kvm` and
 `uid-range` sit in `system-features` with no rule selecting the packages that want them; and the
 small-step build is reached through the two mounts `/nn-driver` and `/nn-task`, which only the
 workstation provides.
 
-**Patches.** so 76 rows stand for 75 files with a drop condition named in two of them, and its own
+**Patches:** 76 rows stand for 75 files with a drop condition named in two of them, and its own
 summary still says no patch has been sent to anyone.
 
-**Postures and confinement.** there is no posture in the tree for the table to have rows against, no
+**Postures and confinement:** There is no posture in the tree for the table to have rows against, no
 file selects the console shell or refuses it, the development desktops still give `wheel` `permit
 nopass` with nothing reporting it, and the boot menu's editor is on by every edition, with the note
 beside the menu saying so. `scripts/module-request.sh` refuses eight patterns and loads every other
@@ -268,7 +268,7 @@ name it is asked for, recording it. The account numbers are per-group constants 
 ranges, nothing takes an account from a directory service, nothing strips a control character from a
 log line before printing it, and konsole's clipboard is left at its own default.
 
-**Assurance.** wrong. Both rules about what a text claims are met: the compliance page and the
+**Assurance:** Wrong. Both rules about what a text claims are met: the compliance page and the
 pillars page each say that a company is certified and never an operating system, and both sentences
 a person reads after a return name what was measured rather than asserting that an update failed.
 The storage rules stand: no backend that can hold a root has a written capability declaration, no
