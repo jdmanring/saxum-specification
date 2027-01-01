@@ -294,7 +294,9 @@ def register_findings(text, path, history=None):
         if state != "not met" and marked(result) not in ("", "passed", "part"):
             out.append(f"REGISTER  [{num}] is {state} on a result that begins \"{marked(result)}\": "
                        f"write it as passed, or as part of the reading")
-        for m in re.finditer(r"(?<![0-9a-f])([0-9a-f]{7,40})(?![0-9a-f])", result):
+        # A hash stands as a word of its own. Without the letter guard a word of a to f
+        # letters, such as succeeded, reads as a commit and the row is refused.
+        for m in re.finditer(r"(?<![0-9A-Za-z])([0-9a-f]{7,40})(?![0-9A-Za-z])", result):
             sha = m.group(1)
             # A commit of another project is named with that project before it (SixOS 26c564b4b).
             before = result[max(0, m.start() - 40):m.start()]
@@ -921,6 +923,10 @@ def selftest():
         assert findings("part 2026-01-01: SixOS 58bdc553d was read") == []
         assert "no commit" in " ".join(findings("part 2026-01-01: read at 0badf00d"))
         assert "write it as passed" in findings("failed 2026-01-01")[0]
+        # A word is not a commit: every letter of it can be a hexadecimal digit. One made
+        # only of a to f letters still reads as one, and there the writer puts another word.
+        assert findings("part 2026-01-01: a oneshot that succeeded") == [], findings("x")
+        assert "no commit" in findings("part 2026-01-01: read at (0badf00d)")[0]
         assert findings("part 2026-01-01: read at " + known[:10]) == []
         assert findings("") == []
         # The placed break: 0-2 has neither a check nor a result, and no other row does.
