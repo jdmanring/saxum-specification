@@ -113,13 +113,14 @@ nearly everything; a full build has not been timed here.
 | [`scripts/`](scripts/README.md) | two programs: one checks the text, and one makes the web page and the book. Its [README.md](scripts/README.md) says what each flag does |
 | [`figures/`](figures/README.md) | the drawings, as text for Graphviz, and the section each one belongs under |
 | [`docs/`](docs/README.md) | the map of this documentation, every page by the question it answers, and the records of reading it with no knowledge of it |
-| [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 for the text and MPL-2.0 for the code, and what that means for you |
+| [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt) | CC BY-SA 4.0 and MPL-2.0 for the text, MPL-2.0 for the code, and what that means for you |
 
 ## License
 
-**You may build a system from this specification, sell it, and license it as you like.** The text is CC BY-SA 4.0, so
-you may copy it, change it and sell it, and when you publish a changed copy you name the author, link this source, and
-say what you changed. A block of code that you copy from the text stays under MPL-2.0. [LICENSING.md](LICENSING.md)
-says which license covers what.
+**You may build a system from this specification, sell it, and license it as you like.** The text is under CC BY-SA
+4.0 and under MPL-2.0, and you may take it under either, so you may copy it, change it and sell it. When you publish
+a changed copy you name the author, link this source, and say what you changed, and it stays under the license you
+took it under. A block of code that you copy from the text stays under MPL-2.0. [LICENSING.md](LICENSING.md) says
+which license covers what.
 
 The names of other products are the trademarks of their owners. No owner of any of them has reviewed this text.
