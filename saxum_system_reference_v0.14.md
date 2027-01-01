@@ -4030,7 +4030,7 @@ STATUS: REQUIRED
 | pid | its process |
 | for_seconds | how long it has been in its current state |
 | last_exit | how the previous process ended |
-| death_tally | recorded deaths, with the time and cause of each, as far back as the restart policy needs (§0.7) |
+| death_tally | recorded deaths, with the time and cause of each, as far back as the restart policy needs (§0.7); for a service that has no restart policy, as far back as the count and the time that the system declares ([0.7-37]) |
 | permanently_failed | whether the supervisor gave up on it |
 | faults | what is wrong, for each service and for the system |
 | generation | once for the system: the generation it reports to be, and the one that was booted |
