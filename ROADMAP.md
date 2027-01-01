@@ -409,7 +409,7 @@ the port's own. No fault found by reading is open.
 
 Needs the maintainer's hardware and a Zen 4 target, which is decided. The
 act is the implementation session. Everything that is a fault in a package
-or service this project writes, 264 rules, is cleared with it, as are the
+or service this project writes, 265 rules, is cleared with it, as are the
 16 that only a started machine can show.
 
 ### The first release, built twice and signed: 93 rules
