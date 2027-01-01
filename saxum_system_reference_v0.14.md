@@ -1295,7 +1295,7 @@ launcher is patched to need no systemd library.
 - [2.1-5] the bus MUST be an ordinary supervised service, started early.
   Nothing uses it before PID 1 is running
 
-#### Starting a service through the system bus
+#### Starting a service that a bus asks for
 
 A program that the session bus starts is another matter. It runs as the person
 who is logged in and belongs to the session, like the desktop portals.
@@ -1308,11 +1308,12 @@ who is logged in and belongs to the session, like the desktop portals.
 - [2.1-7] the system bus MUST hand a request to the supervisor and MUST NOT
   start the process itself. A process the bus starts is not supervised, not
   restarted, absent from the service graph, and outside the shutdown order
-- [2.1-8] a daemon started this way MUST be a supervised service that is down
-  until it is asked for. A helper that does its work and exits is not a
-  service. It MUST run through `s6-sudod` with a fixed command, behind an
-  access check that admits one user. `s6-sudod` appends the arguments of the
-  caller to the command, so the command MUST be a script that ignores them
+- [2.1-8] a daemon that the session bus starts MUST be a supervised service
+  that is down until it is asked for. A helper that does its work and exits
+  is not a service. It MUST run through `s6-sudod` with a fixed command,
+  behind an access check that admits one user. `s6-sudod` appends the
+  arguments of the caller to the command, so the command MUST be a script
+  that ignores them
 - [2.1-9] a supervised service MUST NOT also be started by the bus itself
   (§6.2.3)
 
@@ -1320,8 +1321,9 @@ Not met ([2.1-6] to [2.1-8]): the launcher still starts these programs itself.
 
 **Rule:**
 
-[2.1-10] Anything that a service started through the bus has to read MUST be
-reachable from the environment the bus was started with. A session cannot add
+[2.1-10] Anything that a service started through the session bus has to read
+MUST be reachable from the environment the bus was started with. A session
+cannot add
 to it. The bus accepts `UpdateActivationEnvironment`, reports success, and
 changes nothing. That is deliberate: such configuration belongs in the bus's
 search path.
@@ -1361,8 +1363,9 @@ there.
 - [2.1-21] each edition MUST contain this list in a form for programs. It says
   for each area whether the edition has it, and what a person can use instead
   where it does not. The settings pages MUST agree with it
-- [2.1-24] a person MUST be able to hold back all notices that are not urgent,
-  or those of one program, and to read afterward what was held back
+- [2.1-24] a person MUST be able to hold back the notices that are not urgent,
+  all of them or those of one program, and to read afterward what was held
+  back
 - [2.1-22] a screen reader MUST NOT be listed as provided unless it says which
   window is active, which control has the focus, and what state the control is
   in, at the login screen and in the desktop

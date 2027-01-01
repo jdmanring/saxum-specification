@@ -804,3 +804,23 @@ The texts of eleven rules changed, and three passages that carry no rule number:
 sequence, a new paragraph on restart, and the retention paragraph of section 19.8. No state moved, because a rule that a
 reader could not implement is not met either way; what moved is that the two readings are now one. rule_register.tsv and
 rule_gate.tsv are made again from the page, and three review pages are packed again from them. The change is `852dd35`.
+
+The rest of the page then had the same treatment, in four parts: sections 1 and 2, section 3, sections 5, 16 and 17, and
+sections 7, 8 and 10 to 15. These readers found far less. They returned seven findings and dropped thirty-two after
+checking them against the text, because another rule already answered them or because both readings led to the same
+system. Most of the sections came back with nothing at all.
+Five of the seven are repaired here. The largest was in section 2.1, where a block headed for the system bus carried two
+rules that only make sense on the session bus: a daemon run through s6-sudod behind a check that admits one user, and a
+bus that accepts UpdateActivationEnvironment, reports success, and changes nothing because a session cannot add to its
+own environment. Every rule now names its bus, and the heading says that a bus asks for the service.
+The other four are small. [17.9] said that the machine declaration carries the accounts and the values of section 25.6
+only, while the table in the same section gives it the storage layout, the early drivers, the software, and the devices
+that can hurt somebody; it now points at the table. [3.1-14] asked a setting that both sessions can carry out to hold in
+both, which can mean one value or one effect, and now says that a change made in one session applies in the other.
+[14-13] said that one worse than in the release before must be explained, where one could be the figure or a single kept
+measurement, and now says the figure. [2.1-24] let a person hold back the notices of one program without saying whether
+its urgent ones go too, and now says that they stay.
+Two are left alone. [3.3-4] leaves a wait to a time that is declared, and only the machine that waits can declare a time
+it waits, so the other reading cannot be built. [2.1-31] asks a browser choice to say how much is loaded, which can be
+memory or network traffic; either is a true thing to show, and which one belongs to whoever writes that page rather than
+to a reader of this one.

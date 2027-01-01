@@ -329,8 +329,8 @@ None.
   language that prevents errors of memory. §18.8 is stricter for one that has more rights than its caller
 - **[2.1-21]** (not met) each edition MUST contain this list in a form for programs. It says for each area whether the
   edition has it, and what a person can use instead where it does not. The settings pages MUST agree with it
-- **[2.1-24]** (checked in part) a person MUST be able to hold back all notices that are not urgent, or those of one
-  program, and to read afterward what was held back
+- **[2.1-24]** (checked in part) a person MUST be able to hold back the notices that are not urgent, all of them or
+  those of one program, and to read afterward what was held back
 - **[3.1-1]** (met) the compositor MUST be xfwl4, by decision of the system owner. It implements the protocols private
   to XFCE. labwc, the other candidate, is not shipped
 - **[3.1-12]** (not met) The system MUST provide all three, by decision of the system owner.
