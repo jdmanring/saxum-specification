@@ -10,6 +10,7 @@
     docform.py --terms       write Appendix E, the list of terms, from the text
     docform.py --register    write rule_register.tsv, the list of rules, from the text
     docform.py --gate        print what the first release waits for, by cause
+    docform.py --keys        print the gate rules that other gate rules wait on
     docform.py --selftest    check this script
 
 A RULE is a list item or a paragraph that stands under **Rule:** or **Rules:**, or
@@ -35,11 +36,15 @@ THE GATE, rule_gate.tsv, stands every rule the text marks not met in one cause,
 the act that clears it. A cause is "gate" when the first release waits for the
 rule and "deferred" when it can wait past it. A row cites the line of the
 paragraph the cause was read from, so a reader can check it, and the claim of
-the gate is that no rule is met without it.
+the gate is that no rule is met without it. `--keys` prints those
+gate rules that another gate rule names, which are the ones another rule
+waits on.
 
 WHAT THIS DOES NOT SEE. It cannot tell that a rule was changed so much that it
 is another rule and needs a new number. A key word in a table row has no number
-and is reported, because the row cannot be cited.
+and is reported, because the row cannot be cited. A rule that waits on another
+is counted only where the other number stands in its own text, so a debt told
+in a paragraph is not seen.
 """
 import json
 import pathlib
@@ -397,6 +402,48 @@ def gate_report(root):
                 print(f"\n  {cause} ({len(nums)})")
                 for n in nums:
                     print(f"    [{n}] {left.get(n, '?')}, line {gate[n][2]}")
+
+
+def keys(reg, gate):
+    """The gate rules another gate rule cites, and which rules name each one.
+
+    A rule outside the gate is met or deferred, so citing it holds nothing back.
+    """
+    rows = [r.split("\t") for r in reg.split("\n")[1:]
+            if len(r.split("\t")) == 6]
+    in_gate = {r.split("\t")[0] for r in gate.split("\n")[1:] if r.strip()}
+    cited = {}
+    for num, *_, text in rows:
+        if num not in in_gate:
+            continue
+        for m in RULE_ID.finditer(text):
+            if m.group(1) != num and m.group(1) in in_gate:
+                cited.setdefault(m.group(1), set()).add(num)
+    return sorted(((n, sorted(d)) for n, d in cited.items()),
+                  key=lambda x: (-len(x[1]), x[0]))
+
+
+def keys_report(root):
+    """What the gate waits on, by which other rule names it."""
+    reg = (root / REGISTER).read_text(encoding="utf-8")
+    gate = (root / "rule_gate.tsv").read_text(encoding="utf-8")
+    at = {r.split("\t")[0]: r.split("\t")[3]
+          for r in gate.split("\n")[1:] if r.strip()}
+    body = {r.split("\t")[0]: r.split("\t")[5] for r in reg.split("\n")[1:]
+            if len(r.split("\t")) == 6}
+    ranked = keys(reg, gate)
+    if not ranked:
+        print(f"docform: none of the {len(at)} gate rules cites another, "
+              "so no rule holds more than itself")
+        return
+    print(f"{len(ranked)} of {len(at)} gate rules are cited by another; "
+          "the rest hold nothing but themselves.")
+    for num, deps in ranked:
+        one = len(deps) == 1
+        print(f"\n  [{num}] {len(deps)} rule{'' if one else 's'} "
+              f"{'waits' if one else 'wait'} on it, line {at[num]}")
+        print("    " + body.get(num, ""))
+        print("    named by " + ", ".join(f"[{d}]" for d in deps))
 
 
 def number_findings(text, before=""):
@@ -828,6 +875,18 @@ def selftest():
     assert "only a section with no rule" in unmet_findings(shown.replace("[0-1], §1", "§9"))[0]
     assert unmet(shown.replace("it MUST have a third.", "\n- one\n- two"))[0][1] == "- one - two"
     assert named("[1.2-3] to [1.2-5], [2-1]") == ["1.2-3", "1.2-4", "1.2-5", "2-1"]
+    # A rule that another gate rule cites is one that rule waits on. A rule
+    # outside the gate is met or deferred, so a citation of it holds nothing.
+    cited_rows = ("rule\tstrength\tstate\tcheck\tresult\ttext"
+                  "\n0-1\tMUST\tnot met\trun it\tnot met\tthe first MUST hold"
+                  "\n0-2\tMUST\tnot met\trun it\tnot met\twhat [0-1] asks MUST follow"
+                  "\n0-3\tMUST\tmet\t\t\tthis is met and cites [0-1]")
+    holds = ("rule\tscope\tcause\twhere"
+             "\n0-1\tgate\tx\t1"
+             "\n0-2\tgate\tx\t2")
+    assert keys(cited_rows, holds) == [("0-1", ["0-2"])], keys(cited_rows, holds)
+    assert keys(cited_rows.replace("[0-1] asks", "[0-2] asks"), holds) == [], "cited by itself"
+    assert keys(cited_rows, holds.replace("\n0-2\tgate\tx\t2", "")) == [], "outside the gate"
     reg = register(shown)
     assert [x.split("\t")[:3] for x in reg.split("\n")[1:3]] == [["0-1", "MUST", "not met"], ["0-2", "MAY", "not checked"]]
     mine = reg.replace("0-1\tMUST\tnot met\t\t", "0-1\tMUST\tnot met\trun it\tfailed")
@@ -1019,17 +1078,19 @@ def selftest():
 
 def main():
     unknown = [a for a in sys.argv[1:] if a not in ("--selftest", "--rules", "--unmet", "--number",
-                                                "--terms", "--register", "--gate", "--help", "-h")]
+                                                "--terms", "--register", "--gate", "--keys",
+                                                "--help", "-h")]
     if unknown or len(sys.argv) > 2:
-        print("usage: docform.py [--selftest | --rules | --unmet | --number | --terms | --register | --gate]\n"
+        print("usage: docform.py [--selftest | --rules | --unmet | --number | --terms | --register | --gate | --keys]\n"
               f"unrecognized argument: {(unknown or sys.argv[2:])[0]}", file=sys.stderr)
         return 2
     if "--help" in sys.argv or "-h" in sys.argv:
-        print("usage: docform.py [--rules | --unmet | --gate | --number | --terms | --register | --selftest]\n"
+        print("usage: docform.py [--rules | --unmet | --gate | --keys | --number | --terms | --register | --selftest]\n"
               "\n"
               "  --rules     every rule, with its strength and its text\n"
               "  --unmet     every rule the system does not meet yet, and how many there are\n"
               "  --gate      what the first release waits for, by act, and what can wait past it\n"
+              "  --keys      the gate rules that other gate rules wait on, the most waited on first\n"
               "  --number    gives a number to each new rule\n"
               "  --terms     writes the list of terms again\n"
               "  --register  writes rule_register.tsv and rule_gate.tsv again\n"
@@ -1066,6 +1127,9 @@ def main():
         return 0
     if "--gate" in sys.argv:
         gate_report(ROOT)
+        return 0
+    if "--keys" in sys.argv:
+        keys_report(ROOT)
         return 0
     found = form(ROOT)
     if not PARTS.exists():

@@ -90,6 +90,13 @@ who is not building this can act on now.
 The acts are a reading of the text. A program checks that every rule not
 met stands in exactly one act and that the line it cites names it; it cannot
 check that the reading is the right one.
+Some rules wait on others inside the gate. `python3 scripts/docform.py --keys`
+prints them. Of the 706, 51 are named by another rule that is also not met,
+and the rest hold nothing but themselves. The one that holds most is
+[18.10-7], because stopping a generation with a known flaw from booting is
+what [18.10-26], [18.10-38], [18.10-44] and [5-10] each assume. A reader
+who asks whether the order of the work matters can read the answer there
+instead of taking it from an argument.
 
 ## What is left, in the order it is done
 

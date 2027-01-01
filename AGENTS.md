@@ -26,6 +26,7 @@ documents here are judgments, measurements, and notes.
 | what is known not to work yet | `python3 scripts/docform.py --unmet` |
 | what nobody has checked yet | "not checked" in the third column of [rule_register.tsv](rule_register.tsv). Do not call it working |
 | what the first release waits for | `python3 scripts/docform.py --gate`, read from [rule_gate.tsv](rule_gate.tsv) |
+| which rule another rule waits on | `python3 scripts/docform.py --keys`, counted by rule |
 | an idea, such as IBP-2 | search [reviews/](reviews/) for the number; its part says what became of it |
 | why something was turned down | "Not chosen" in the section, and [reviews/](reviews/) |
 | where a claim comes from | [reference/sources.md](reference/sources.md) |
@@ -60,6 +61,10 @@ edit made by hand is lost.
 The counts, when you need one: `python3 scripts/docform.py --unmet` prints every rule the
 system does not meet, and then how many there are. `--gate` prints a smaller number, the
 rules that hold the first release, and it is not that total.
+
+`--keys` answers the question a plan asks: of the rules that are not
+met, which ones another not-met rule names, and so which come first. Four
+name [18.10-7], more than any other.
 
 ## Check the repository before you call it sound
 
