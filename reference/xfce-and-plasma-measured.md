@@ -3,7 +3,8 @@
 SOURCE: the KDE edition and the XFCE edition of Saxum in virtual machines, xfwl4 4.21.1 on Artix Linux
 in another one, xfce4-settings 4.20.5, xdg-desktop-portal 1.22.1, and nixpkgs, whose
 revision was not recorded
-MEASURED: 2026-08-12, 2026-08-13, and 2026-08-23, by the methods named in each part
+MEASURED: 2026-08-12, 2026-08-13, and 2026-08-23, by the instruments named in the parts that measure;
+the part on the icon theme records what the theme packages and GTK itself do
 SCOPE: what the two desktops cost, how the screen is captured, and two traps in the settings of XFCE.
 Which programs each edition has is in the implementation's `site/base/parts/`
 
