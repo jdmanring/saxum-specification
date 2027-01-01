@@ -675,6 +675,37 @@ def section_group_findings(root):
                for s, names in sorted(where.items(), key=lambda kv: order(kv[0])) if len(names) > 1])
 
 
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)")
+
+
+def link_findings(root):
+    """Every relative link in a markdown file that points at a file which is not there."""
+    out = []
+    for path in sorted(root.rglob("*.md")):
+        if ".git" in path.parts or path.relative_to(root).parts[0] in ("build", "graphify-out"):
+            continue
+        fence = False
+        for n, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+            if line.startswith("~~~~") or line.startswith("```"):
+                fence = not fence
+                continue
+            if fence:
+                continue
+            for m in LINK.finditer(line):
+                target = m.group(1).strip("<>")
+                # An address, and a place in the page itself, is no file to look for here.
+                if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith("#"):
+                    continue
+                name = target.split("#", 1)[0]
+                # A page reached through a symlink is the file at the other end, and its links are
+                # relative to where that file lives: one tree that mirrors another by links would
+                # otherwise report every link in it as broken.
+                if name and not (path.resolve().parent / name).exists():
+                    out.append(f"LINK      {path.relative_to(root)}:{n} points at {name}, "
+                               f"which is not beside it")
+    return out
+
+
 def committed(root):
     """The document as the last commit has it, under whatever version name."""
     def git(*a):
@@ -759,7 +790,7 @@ def form(root):
     return (number_findings(text, committed(root)) + unmet_findings(text) + term_findings(text)
             + register_findings(text, root / REGISTER, in_history) + example_findings(text)
             + component_findings(text) + gate_findings(text, root) + roadmap_findings(root)
-            + table_findings(root) + section_group_findings(root))
+            + table_findings(root) + section_group_findings(root) + link_findings(root))
 
 
 def selftest():
@@ -959,6 +990,30 @@ def selftest():
         assert "stands in no group" in " ".join(section_group_findings(root))
         groups.unlink()
         assert "ASKED NOTHING" in section_group_findings(root)[0]
+    # A relative link that points at nothing sends a reader to a file that is not there, and the
+    # index pages are mostly links. An address, and a place in the page itself, is no file here.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        page = root / "index.md"
+        (root / "there.md").write_text("# There\n", encoding="utf-8")
+        page.write_text("[a](there.md) and [b](https://example.org/x) and [c](#top)\n",
+                        encoding="utf-8")
+        assert link_findings(root) == [], link_findings(root)
+        page.write_text("[a](gone.md)\n", encoding="utf-8")
+        assert "points at gone.md" in " ".join(link_findings(root)), link_findings(root)
+        page.write_text("~~~~text\n[a](gone.md)\n~~~~\n", encoding="utf-8")
+        assert link_findings(root) == [], link_findings(root)
+        page.write_text("[a](there.md#a-place)\n", encoding="utf-8")
+        assert link_findings(root) == [], link_findings(root)
+        # A tree that mirrors another by links: the page IS the file at the other end, so a link
+        # beside that file resolves even though it resolves to nothing beside the link.
+        other = root / "mirror"
+        other.mkdir()
+        (other / "neighbour.md").write_text("# N\n", encoding="utf-8")
+        (other / "real.md").write_text("[a](neighbour.md)\n", encoding="utf-8")
+        page.unlink()
+        page.symlink_to(other / "real.md")
+        assert link_findings(root) == [], link_findings(root)
     print("docform: selftest passed")
 
 
