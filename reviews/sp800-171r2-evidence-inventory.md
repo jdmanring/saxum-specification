@@ -440,7 +440,7 @@ the rule.
 | 3.13.14[a] | IMPL | MECH | E-CFG+E-VER | use of Voice over Internet Protocol (VoIP) technologies is controlled. |
 | 3.13.14[b] | IMPL | MECH | E-CFG+E-VER | use of Voice over Internet Protocol (VoIP) technologies is monitored. |
 | 3.13.15[-] | IMPL | MECH | E-CFG+E-VER | the authenticity of communications sessions is protected. |
-| 3.13.16[-] | IMPL | MECH | E-CFG+E-VER | the confidentiality of CUI at rest is protected.
+| 3.13.16[-] | IMPL | MECH | E-CFG+E-VER | the confidentiality of CUI at rest is protected. |
 
 ### 3.14 System and Information Integrity
 
