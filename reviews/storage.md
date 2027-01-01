@@ -1,6 +1,6 @@
 # Storage
 
-`storage.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`storage.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -511,7 +511,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
   refuse it
 - **[27.4-15]** (not met) the exact form of the records MUST be written down before the first one is made, so that a
   reader can be written by somebody who has not seen the writer
-- **[27.4-16]** (not met) a record MUST begin with the version of its form and with its length
+- **[27.4-16]** (not met) a record MUST begin with its length and then the version of its form, so that a truncated copy
+  still reports its length
 - **[27.4-17]** (not met) a reader that meets a version it does not know MUST pass over that record. It MUST NOT start
   the generation, and MUST NOT delete the record or anything that could belong to it
 - **[27.4-19]** (not met) every record MUST be stored twice, in different blocks of the disk, so that one damaged block

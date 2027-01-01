@@ -945,3 +945,46 @@ placed. [25.3-19] therefore needed its act named by hand, in the row for what th
 Register state moved for the first time in this stretch: 707 not met and 156 checked in part, and the numbers in
 ROADMAP.md and its table of acts follow the measurement rather than the reverse. The paragraph that counts the rules
 another rule waits on also moved, from 51 to 53, which is what python3 scripts/docform.py --keys prints.
+
+## The last three sections
+
+Three ranges were left when the last round closed: section 9.3, section 26, and section 27. One reader took each. They
+returned five findings, and all five are repaired here. With them, every numbered section from 0 to 27 and all five
+appendices has had at least one cold read.
+
+The worst was in section 27, and it is the only high-confidence finding of the whole sweep. [27.4-16] said a record must
+begin with the version of its form and with its length; [27.4-24] says a copy counts when that copy's length agrees with
+its own first field. In that order the first field is the version, and a length never agrees with a version number, so
+either no record ever counts and no generation can be committed, or an implementer silently reorders the two fields
+against the rule they were told to follow. The record now begins with its length, which is the only order in which a
+truncated copy can still report how long it should have been.
+
+Section 9.3 gave one description of the desktop to every program, and a permission table that keeps window titles and
+contents behind a permission. The description was never told to leave them out, so an implementation that described
+windows fully would hand every program the content the table reserves, and one that described only their structure would
+not. The rule now names what the description leaves out.
+
+Two more in the same subsection. [9.3-12] said that a sealed assistant may keep what the person asks it to remember,
+with the assistant as the subject, and in the next breath promised that the person could read and erase every note; read
+one way the note dies with the assistant, which makes the promise empty. The rule now says the desktop keeps the note.
+[9.3-15] required a person to agree before a sealed assistant hands text to another program, qualified by the other
+program possibly having a network, which invites an implementer to skip the agreement whenever it can tell that the
+program has none. The qualifier is gone, because the hand-off itself is the act the person is being asked about.
+
+The last is in section 26, where a fault is named by the thing that failed, the disk it is on, and the boot it was
+recorded in. [26.2-1] then said the identifier must be the one section 3.8 puts on every log line, which reads either as
+the fault's whole identity or as the boot's share of it. Read the first way the list above it describes metadata rather
+than identity, and two faults in one boot cannot be told apart. The rule now says the boot identity is added to the
+identity of what failed.
+
+Fifteen candidates were dropped across the three reads. In section 27 they were a recovery rule whose both readings gate
+the same verification, an aside about how another filesystem stores equal blocks, and three groups of retention and
+deletion rules that constrain the same action. In section 9.3 the narrowing clause that may act, the
+screen-versus-window overlap in the look row, the phrase the same checks, and one unresolved antecedent that the
+surrounding rules settle. In section 26 an error class the system cannot see until it sees it, a quota that reads the
+same either way, and four candidates that resolve themselves in their own sentence.
+
+Register state is unchanged: 315 met, 707 not met, 156 checked in part, 82 not checked. No rule in these five moved
+state, because each already recorded its gap. The register and the gate are made again, four review pages that quote
+these rules are packed again, and the page and the book are built: 245 headings, 401 index entries, 203 unmet
+paragraphs, 10 undecided.

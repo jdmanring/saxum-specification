@@ -4181,7 +4181,9 @@ asks the person.
 - [9.3-1] one command MUST describe the desktop in a form for programs, with
   the version of that form: the windows and workspaces, the screens and how
   they are arranged, the settings in force, the parts of the desktop that run,
-  and the portals that answer
+  and the portals that answer. What is under `watch`, the titles and places of
+  windows, what they contain, and pictures of them, MUST be left out unless the
+  program that reads the description has that permission
 - [9.3-2] it MUST read each of these where the desktop itself keeps it, and
   MUST NOT keep a copy. What it cannot read MUST be shown as unknown
 - [9.3-3] it MUST be the same command on every desktop edition. What only one
@@ -4239,20 +4241,21 @@ system can hold it to it. Such an assistant is *sealed*.
   that computes for it (§3.6) then have no network, and MUST reach other
   programs only through this interface
 - [9.3-12] when a sealed assistant ends, everything that it wrote MUST be gone,
-  and what it saw MUST NOT reach the swap space or a record of a crash. It MAY
-  keep what the person tells it to remember through an action of the desktop's
-  own. The desktop itself, and not the assistant, MUST show each such note and
-  ask before it is kept, because an order can also stand in a text on the
-  screen ([9.3-15]). The person MUST be able to read and erase every note
+  and what it saw MUST NOT reach the swap space or a record of a crash. An
+  assistant MAY remember what the person tells it to through an action of the
+  desktop's own, and the desktop keeps each such note. The desktop itself, and
+  not the assistant, MUST show each such note and ask before it is kept,
+  because an order can also stand in a text on the screen ([9.3-15]). The
+  person MUST be able to read and erase every note
 - [9.3-13] a sealed assistant MAY be allowed to see all windows, the marked
   ones ([18.2-19]) included. The person decides that once
 - [9.3-14] the desktop MUST show whether an assistant is sealed, and MUST know
   it from the system and not from the assistant
 - [9.3-15] text on the screen can come from a stranger and can be written to
-  give an assistant orders. Before a sealed assistant that may act hands text
-  or a file to another program, which may have a network, the person MUST see
-  it and agree. The same holds before it changes a setting, because a setting
-  stays, and every program may read it
+  give an assistant orders. Before a sealed assistant hands text or a file to
+  another program, the person MUST see it and agree. The other program may have
+  a network, and the text or the file may carry an order. The same holds before
+  it changes a setting, because a setting stays, and every program may read it
 - [9.3-16] the seal MUST be tested from the inside, by a program that tries to
   reach the network, to leave a file behind, and to leave text in a setting
   unasked. The same program outside the seal MUST succeed
@@ -10224,9 +10227,10 @@ A fault names what failed by an identity that already exists:
 
 **Rules:**
 
-- [26.2-1] the identifier MUST be the one that §3.8 puts on every log line. A
-  second scheme for the same question is a defect. A fault that cannot name its
-  boot cannot be matched with the log beside it
+- [26.2-1] every fault MUST name its boot by the identifier that §3.8 puts on
+  every log line. That boot identity is added to the identity of what failed,
+  named in the list above. A second scheme for the same question is a defect. A
+  fault that cannot name its boot cannot be matched with the log beside it
 - [26.2-2] a record MUST have an identifier that a person can quote
 
 ### 26.3 Telemetry and diagnosis are separate
@@ -10440,8 +10444,8 @@ finds what this month's program wrote.
 - [27.4-15] the exact form of the records MUST be written down before the first
   one is made, so that a reader can be written by somebody who has not seen the
   writer
-- [27.4-16] a record MUST begin with the version of its form and with its
-  length
+- [27.4-16] a record MUST begin with its length and then the version of its
+  form, so that a truncated copy still reports its length
 - [27.4-17] a reader that meets a version it does not know MUST pass over that
   record. It MUST NOT start the generation, and MUST NOT delete the record or
   anything that could belong to it

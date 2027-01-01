@@ -385,7 +385,8 @@ None.
   able to read it before it goes anywhere
 - **[9.3-1]** (not met) one command MUST describe the desktop in a form for programs, with the version of that form: the
   windows and workspaces, the screens and how they are arranged, the settings in force, the parts of the desktop that
-  run, and the portals that answer
+  run, and the portals that answer. What is under `watch`, the titles and places of windows, what they contain, and
+  pictures of them, MUST be left out unless the program that reads the description has that permission
 - **[9.3-2]** (not met) it MUST read each of these where the desktop itself keeps it, and MUST NOT keep a copy. What it
   cannot read MUST be shown as unknown
 - **[9.3-3]** (not met) it MUST be the same command on every desktop edition. What only one desktop has MUST be marked

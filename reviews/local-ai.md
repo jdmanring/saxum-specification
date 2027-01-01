@@ -1,6 +1,6 @@
 # A model that sees the screen
 
-`local-ai.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`local-ai.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -257,7 +257,8 @@ None.
   programs
 - **[9.3-1]** (not met) one command MUST describe the desktop in a form for programs, with the version of that form: the
   windows and workspaces, the screens and how they are arranged, the settings in force, the parts of the desktop that
-  run, and the portals that answer
+  run, and the portals that answer. What is under `watch`, the titles and places of windows, what they contain, and
+  pictures of them, MUST be left out unless the program that reads the description has that permission
 - **[9.3-2]** (not met) it MUST read each of these where the desktop itself keeps it, and MUST NOT keep a copy. What it
   cannot read MUST be shown as unknown
 - **[9.3-3]** (not met) it MUST be the same command on every desktop edition. What only one desktop has MUST be marked
@@ -279,17 +280,18 @@ None.
 - **[9.3-11]** (not met) a person MUST be able to start an assistant sealed. It and the model that computes for it
   (§3.6) then have no network, and MUST reach other programs only through this interface
 - **[9.3-12]** (not met) when a sealed assistant ends, everything that it wrote MUST be gone, and what it saw MUST NOT
-  reach the swap space or a record of a crash. It MAY keep what the person tells it to remember through an action of the
-  desktop's own. The desktop itself, and not the assistant, MUST show each such note and ask before it is kept, because
-  an order can also stand in a text on the screen ([9.3-15]). The person MUST be able to read and erase every note
+  reach the swap space or a record of a crash. An assistant MAY remember what the person tells it to through an action
+  of the desktop's own, and the desktop keeps each such note. The desktop itself, and not the assistant, MUST show each
+  such note and ask before it is kept, because an order can also stand in a text on the screen ([9.3-15]). The person
+  MUST be able to read and erase every note
 - **[9.3-13]** (not met) a sealed assistant MAY be allowed to see all windows, the marked ones ([18.2-19]) included. The
   person decides that once
 - **[9.3-14]** (not met) the desktop MUST show whether an assistant is sealed, and MUST know it from the system and not
   from the assistant
 - **[9.3-15]** (not met) text on the screen can come from a stranger and can be written to give an assistant orders.
-  Before a sealed assistant that may act hands text or a file to another program, which may have a network, the person
-  MUST see it and agree. The same holds before it changes a setting, because a setting stays, and every program may read
-  it
+  Before a sealed assistant hands text or a file to another program, the person MUST see it and agree. The other program
+  may have a network, and the text or the file may carry an order. The same holds before it changes a setting, because a
+  setting stays, and every program may read it
 - **[9.3-16]** (not met) the seal MUST be tested from the inside, by a program that tries to reach the network, to leave
   a file behind, and to leave text in a setting unasked. The same program outside the seal MUST succeed
 - **[14-21]** (not met) such a test MUST first ask the desktop (§9.3) and the interface for screen readers, and only
