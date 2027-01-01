@@ -378,3 +378,36 @@ What is left is left on purpose, and a reader should know which.
 - Four of the eight pages a reader would cite as evidence carry numbers that cannot be reproduced from the page alone.
   Each is marked as a measurement and is honest about its scope. Closing that needs the apparatus recorded at the time
   of the measurement, which cannot be recovered afterwards.
+
+## The cold read of two of the review pages
+
+A reviewer read `reviews/text-console.md` and `reviews/secure-boot.md` without the sources they were written
+from, the way a reader meets them, and returned FIX-FIRST. Both pages carry the shared review text, so a correction
+to it reaches all fifteen, and that is why the fixes are in one place.
+
+- The doubts column stated three things as fact where each rested on a reading of somebody else's repository. The
+  shares are counted now: 533 of the 594 commits in a clone of SixOS are under one name, and 60 more under that name
+  with a middle initial; 4,629 of the 5,163 commits in the Limine contributors list are one person's, read on
+  2026-12-31. The revision the column names, `26c564b4` of 2026-10-28, is the one that
+  `reference/service-managers-compared.md` records, and the column says so now.
+- The XLibre line gave Artix's reason as a quotation with no address behind it anywhere on disk. It says now that the
+  address is not recorded, and it names what is: one machine's package log, which took neither 25.0.0.24 nor the first
+  25.1 while it was updated often until 20 July, then 25.0.0.25 on 4 August and 25.1.9 on 18 August. What nobody has
+  shown is still said to be unshown.
+- A reviewer could not tell the column's judgment from its evidence, and two of its lines are judgment: that a desktop
+  is years of work for one person, and that Microsoft's key is too much for a project of one person. The column says
+  which of its lines carry a source and which are the editor's, the Microsoft line says "in my judgment", and the
+  review it asked for is the test of the rest.
+- The sentence on the states named two of the four. `met` and `checked in part` stood undefined on pages that print
+  both beside rules, so a reader could not tell a rule that a check had passed from one that nobody had settled. All
+  four are defined now, and the sentence points at `rule_register.tsv`, which names the check and the result for each.
+- The reviewer read the em dash at `reviews/secure-boot.md`:546 as a fault. It is inside the fence that quotes the
+  submitter's own file, and the 195-column line beside it is in the same fence. Editing a quotation to obey a rule
+  about our prose would make the page say that its source wrote something it did not, so both stay.
+- The words that the "what does not help" row holds up as filler tripped the style check as prose, twice in each of the
+  fifteen pages. They are code spans now, cited rather than written. `vale` reports one warning across the folder, on a
+  game whose makers spell its name the British way, which is their spelling and not ours.
+
+The corrections are `292fd5c` in the tree that holds the shared text and `a1fc567` for the pages written from it. The
+guard that reads a commit message before it leaves this repository refused the first attempt, because the message named
+the folder the pages are generated in; the message says what was regenerated instead.
