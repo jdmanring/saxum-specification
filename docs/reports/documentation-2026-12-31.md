@@ -411,3 +411,40 @@ to it reaches all fifteen, and that is why the fixes are in one place.
 The corrections are `292fd5c` in the tree that holds the shared text and `a1fc567` for the pages written from it. The
 guard that reads a commit message before it leaves this repository refused the first attempt, because the message named
 the folder the pages are generated in; the message says what was regenerated instead.
+
+## Two more cold reads, and the table that a page cannot show
+
+Two reviewers read four more of the review pages without the sources, the way a reader meets them, and both returned
+FIX-FIRST. Three of the findings were about the shared text and so reached all fifteen pages; the rest were about one
+page each.
+
+- The bootloader row gave a count of commits with the day it was read, which says when but not where. It gives the
+  address of the forge's contributor list and says that the list names 82 people, so the share can be recounted.
+- The X11 row quoted Artix's reason for going back to X.Org and said that the address of that announcement was not
+  recorded. It is recorded now, at `https://artixlinux.org/news.php`, read on 2026-12-31, which gives the reason as
+  "due to the unusually high amount of XLibre-related bug reports on our forum" and dates the switch to the 2026.08
+  ISO. The same sentence was corrected in the project's own record of its decisions, and the package log that the timeline comes from is named by
+  its path, `/var/log/pacman.log`, so that a reader knows whose machine it is.
+- The storage page pointed at step P14 of the HAMMER2 port's roadmap for "a snapshot that can be proved genuine".
+  P14 is logical encryption; the step it meant is P24, "snapshots an operator can rely on". The page names that step.
+- The build page gave two sizes, 10.7 MB and 5.5 MB, for the lists that nixpkgs publishes with each channel version,
+  with no measuring party and no day. Neither can be measured here: the channel is not fetched from a machine this
+  repository owns, and a size that nobody present measured would be a number with a source invented for it. The sizes
+  are gone and the fact they illustrated stays, that each channel version carries such a list.
+- One finding did not hold. The reviewer said that the local-model measurement in the local-ai page gives "18 of 18"
+  in the decided facts and puts the caveat, that the narrow questions were written after the first answers were known,
+  in the editor's doubts. The caveat is in the facts bullet itself, in the proposal source and in the page, and has
+  been there since the proposals were added. Nothing changed.
+
+The reviewers' own reading of the tree found two rows that the rendered page loses a cell from, which no check in the
+repository could see: the row for Google's 2026 settlement on the age page carried four fields where its table
+declares three, and the last row of the 3.13 table in the CMMC inventory had no closing pipe at all. Both are fixed
+and the inventory page is regenerated.
+
+`scripts/docform.py` reads every table row in every markdown file against the header of its table now, outside fences
+and outside the build output, with a selftest that places a good table, an overflowing row, a short row, a quoted
+table and a row with no delimiter under it, and a fault injected into a copy of the whole tree, which reports six rows
+in the age page and leaves the exit code red.
+
+The corrections are `152f4b0` in the tree that holds the proposals and the decisions, `007e7e0` and `65753a0` for the
+two rows, `e46528b` for the table check, and `2e9f58a` for the pages written again from the corrected sources.
