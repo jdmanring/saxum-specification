@@ -33,11 +33,13 @@ documents here are judgments, measurements, and notes.
 | what is planned | [ROADMAP.md](ROADMAP.md) |
 | what a file here is for | [README.md](README.md), "What is here" |
 
-[rule_register.tsv](rule_register.tsv) has one row for each rule: its strength, its state, how it
-was checked, and the result. A result that begins with "part" is not a pass;
-it says how far the reading got. A row that names neither a check nor a result
-is refused, so "not checked" always says how somebody would look. [reviews/](reviews/)
-is a conversation about proposals, and nothing in it is a requirement.
+[rule_register.tsv](rule_register.tsv) has one row for each rule: its
+strength, its state, how it was checked, and the result.
+
+A result that begins with "part" is not a pass; it says how far the reading
+got. A row that names neither a check nor a result is refused, so "not
+checked" always says how somebody would look. [reviews/](reviews/) is a
+conversation about proposals, and nothing in it is a requirement.
 
 The specification has more than 10,000 lines. Search it, and read one
 section at a time. Name the number of the rule in your answer, so that
@@ -46,11 +48,14 @@ so.
 
 ## The two tables
 
-[rule_register.tsv](rule_register.tsv) has a column for each of `rule`, `strength`, `state`, `check`, `result`, and the text of
-the rule. [rule_gate.tsv](rule_gate.tsv) has `rule`, `scope` (`gate`, or `deferred` for a rule that can wait past the first release),
-`cause` (the kind of act that clears it), and `where` (the line of the specification
-that describes what is not met). Both are written by
-`python3 scripts/docform.py --register`, so an edit made by hand is lost.
+[rule_register.tsv](rule_register.tsv) has a column for each of `rule`,
+`strength`, `state`, `check`, `result`, and the text of the rule.
+
+[rule_gate.tsv](rule_gate.tsv) has `rule`, `scope` (`gate`, or `deferred` for
+a rule that can wait past the first release), `cause` (the kind of act that
+clears it), and `where` (the line of the specification that describes what is
+not met). Both are written by `python3 scripts/docform.py --register`, so an
+edit made by hand is lost.
 
 The counts, when you need one: `python3 scripts/docform.py --unmet` prints every rule the
 system does not meet, and then how many there are. `--gate` prints a smaller number, the

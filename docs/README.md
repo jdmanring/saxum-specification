@@ -56,8 +56,10 @@ anybody.
 | [reports/documentation-2026-12-31.md](reports/documentation-2026-12-31.md) | the two reading tests, what each asked and the score of each run; every gap with the line that failed it, and what was changed for it; then each audit that followed, by a program or by a reader who had not seen the sources the pages were written from, with its findings and the commit for every fix |
 
 A reading test is given to a reader that has not seen the project: it gets one named page and no other, and answers the
-questions a stranger would ask of it. The result goes into [reports/](reports/), named for the day it ran, and is never
-edited afterward. Where a gap was fixed, the record names the commit that fixed it.
+questions a stranger would ask of it.
+
+The result goes into [reports/](reports/), named for the day it ran, and is never edited afterward. Where a gap was
+fixed, the record names the commit that fixed it.
 
 Two of the pages above are generated rather than written: [rule_register.tsv](../rule_register.tsv) and
 [rule_gate.tsv](../rule_gate.tsv) come from the text by `python3 scripts/docform.py --register`, so a change made to

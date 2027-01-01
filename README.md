@@ -2,23 +2,28 @@
 
 Saxum Linux is a Linux distribution without systemd. Nix builds the whole system from one description, s6 supervises the
 services, and s6-rc starts them in the order of a graph compiled when the system is built; Limine is the bootloader.
-Section 25 takes every part of systemd in turn and records what replaces it, or why it is out of scope here. Three
-editions are in development: KDE Plasma 6, XFCE, and server. A machine keeps its earlier generations, so an update that
-goes wrong is undone by starting one of them (section 19.7).
+
+Section 25 takes every part of systemd in turn and records what replaces it, or why it is out of scope here.
+
+Three editions are in development: KDE Plasma 6, XFCE, and server. A machine keeps its earlier generations, so an update
+that goes wrong is undone by starting one of them (section 19.7).
 
 [![License: CC BY-SA 4.0](https://img.shields.io/github/license/jdmanring/saxum-specification.svg)](LICENSING.md)
 
 This repository says what the system has to be, and why. **There is no release yet**, and nothing has run on real
-hardware; this is draft 0.14 of the text. The system is developed by one person, James Manring, with the assistance of
-AI tools. The first release of the system will be an alpha for developers. The goal is a desktop that would replace
-Windows or macOS without asking the person to adapt (section 22.9).
+hardware; this is draft 0.14 of the text.
+
+The system is developed by one person, James Manring, with the assistance of AI tools. The first release of the system
+will be an alpha for developers. The goal is a desktop that would replace Windows or macOS without asking the person to
+adapt (section 22.9).
 
 ## Age and identity checks
 
-Saxum Linux is not offered for download where the law requires an operating system to ask a person's age or to
-check who they are. It asks no one's age and checks no one's identity. [Why it will never ask your
-age](reference/no-age-checks.md) shows who wants such laws, what was done with such data before, and who
-refuses; section 18.12 has the rules.
+Saxum Linux is not offered for download where the law requires an operating system to ask a person's age or to check who
+they are. It asks no one's age and checks no one's identity.
+
+[Why it will never ask your age](reference/no-age-checks.md) shows who wants such laws, what was done with such data
+before, and who refuses; section 18.12 has the rules.
 
 ## Where to start
 
@@ -36,16 +41,21 @@ refuses; section 18.12 has the rules.
 | argue with a judgment about a proposal | [`reviews/`](reviews/README.md) |
 
 GitHub shows the whole specification as one page, and a reference such as [9.1-2] does not lead to the rule it names;
-search the page for it, brackets included. The [Releases
-page](https://github.com/jdmanring/saxum-specification/releases) has the last published draft as a web page, with a
-table of contents, a link on every reference, and an index, and as a book in PDF. Both are the draft that page names,
-and neither is a release of the system. `python3 scripts/publish.py --pdf` makes both in `build/`.
+search the page for it, brackets included.
+
+The [Releases page](https://github.com/jdmanring/saxum-specification/releases) has the last published draft as a web
+page, with a table of contents, a link on every reference, and an index, and as a book in PDF. Both are the draft that
+page names, and neither is a release of the system.
+
+`python3 scripts/publish.py --pdf` makes both in `build/`.
 
 ## Start
 
 Nothing can be installed yet. There is no release of the system, and the source of the system is in a private
-repository, so no command here builds or starts it. What this repository holds is the text and the two programs that
-check it, and the only command a reader can run is the one that writes the web page and the book:
+repository, so no command here builds or starts it.
+
+What this repository holds is the text and the two programs that check it, and the only command a reader can run is the
+one that writes the web page and the book:
 
 ```sh
 python3 scripts/publish.py --pdf
@@ -68,12 +78,12 @@ leaves no choice. One marked SHOULD can be set aside for a stated reason, and on
 - **Not decided**, in the text, marks an open question
 - **Not chosen**, in the text, marks an idea that was considered and turned down, with the reason given
 
-A state is what the text says about a rule. It is not evidence that anybody
-tested the system. [`rule_register.tsv`](rule_register.tsv) has one row for each
-rule, and says how it was checked and what came of it. Most rows are readings
-of the source rather than runs of a system. A row that names neither a check
-nor a result is refused by the checker. A result that begins with "part" is not
-a pass: it says how far the reading got, and the rule is not counted as met.
+A state is what the text says about a rule. It is not evidence that anybody tested the system.
+[`rule_register.tsv`](rule_register.tsv) has one row for each rule, and says how it was checked and what came of it.
+
+Most rows are readings of the source rather than runs of a system. A row that names neither a check nor a result is
+refused by the checker. A result that begins with "part" is not a pass: it says how far the reading got, and the rule is
+not counted as met.
 
 The text came first. The system is built to it, so where the system does not do
 what a rule asks, the rule stays in place and the register says it is not met.
@@ -81,17 +91,21 @@ what a rule asks, the rule stays in place and the register says it is not met.
 ## What has been run
 
 In virtual machines, and never on real hardware: the server edition has been installed and started, on a plain disk and
-with its root on OpenZFS, and the OpenZFS root came back from a power cut taken during writes; the live medium booted as
-a BIOS CD and as a UEFI disk, and opened its desktop; an install from it restarted with the medium gone. Those runs used
-systems built before this draft was finished, in places with files changed by hand to match the text, so each proves a
-mechanism rather than an edition. No system has been built from the present text.
+with its root on OpenZFS, and the OpenZFS root came back from a power cut taken during writes.
+
+The live medium booted as a BIOS CD and as a UEFI disk, and opened its desktop; an install from it restarted with the
+medium gone.
+
+Those runs used systems built before this draft was finished, in places with files changed by hand to match the text, so
+each proves a mechanism rather than an edition. No system has been built from the present text.
 
 ## The source
 
-This repository has the text and not the system. The source of the system is in the repository `saxum`, which
-is private while its public copy is prepared. That copy will have the instructions for building, and this page
-will lead to them. The commits, scripts, and paths that the register cites belong to it, and its commit numbers
-are those of the public copy's cleaned history.
+This repository has the text and not the system. The source of the system is in the repository `saxum`, which is private
+while its public copy is prepared.
+
+That copy will have the instructions for building, and this page will lead to them. The commits, scripts, and paths that
+the register cites belong to it, and its commit numbers are those of the public copy's cleaned history.
 
 A build waits on [nix-ninja](https://github.com/jdmanring/nix-ninja), the program that compiles the packages file by
 file, so that a build that was stopped can go on. No public cache has the finished packages either, so a build compiles
@@ -117,10 +131,11 @@ nearly everything; a full build has not been timed here.
 
 ## License
 
-**You may build a system from this specification, sell it, and license it as you like.** The text is under CC BY-SA
-4.0 and under MPL-2.0, and you may take it under either, so you may copy it, change it and sell it. When you publish
-a changed copy you name the author, link this source, and say what you changed, and it stays under the license you
-took it under. A block of code that you copy from the text stays under MPL-2.0. [LICENSING.md](LICENSING.md) says
-which license covers what.
+**You may build a system from this specification, sell it, and license it as you like.** The text is under CC BY-SA 4.0
+and under MPL-2.0, and you may take it under either, so you may copy it, change it and sell it.
+
+When you publish a changed copy you name the author, link this source, and say what you changed, and it stays under the
+license you took it under. A block of code that you copy from the text stays under MPL-2.0. [LICENSING.md](LICENSING.md)
+says which license covers what.
 
 The names of other products are the trademarks of their owners. No owner of any of them has reviewed this text.
