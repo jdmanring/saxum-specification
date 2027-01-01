@@ -582,3 +582,18 @@ floor and not a total, and saying so is the difference between a measurement and
 
 The mode is `68e0d9d` in this tree. It arrived with a paragraph in ROADMAP that names [18.10-7], and with a row in
 AGENTS.md for the question it answers.
+
+## A count that had moved under the page
+
+The plan section on the reviews a run cannot close said that six of its 63 rules were not met. On 2026-12-30, when
+`8b4363c` wrote it, that was true: the register of that commit holds 63 such rows, 57 not checked and six not met. It
+stopped being true the next day, when two of the six, [18.10-14] and [18.10-16], passed, and nothing recounts a count
+written in prose. The paragraph now states all three parts, so a reader can add them to 63, names the four rules that
+are still not met so each can be looked up, and says that the count is of the two wordings of the check in
+rule_register.tsv and is made by hand.
+The other rule-state counts in the reader pages were then checked one at a time
+against the register, and each holds: 315 met, 706 not met, 157 checked in part and
+82 not checked add to 1,260; the gate splits those 706 into 397 that hold the first
+release and 309 that can wait; 51 of the 706 are cited by another not-met rule; and
+the 761 dated results are 38 met, 67 checked in part and 656 not met.
+The correction is `e6b39ac`.
