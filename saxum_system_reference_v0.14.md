@@ -1719,7 +1719,8 @@ session, and the compositor runs inside that session.
   same rules. A Wayland session and an X11 session of one desktop can be in one
   generation
 - [3.1-14] where a desktop offers both, a setting that both sessions can carry
-  out MUST hold in both. The settings that hold in only one MUST be listed
+  out MUST hold in both, so that a change made in one session applies in the
+  other. The settings that hold in only one MUST be listed
 
 #### Display protocols
 
@@ -4500,9 +4501,9 @@ STATUS: REQUIRED
   working login, and the numbers of services that run as root and of those that
   accept connections from a network
 - [14-13] each figure MUST be measured several times and published with its
-  spread, and every single measurement MUST be kept. One that is worse than in
-  the release before by more than the spread MUST be explained in the release
-  notes
+  spread, and every single measurement MUST be kept. A figure that is worse
+  than the one for the release before by more than that spread MUST be
+  explained in the release notes
 - [14-14] a criterion about hardware MUST be tested on hardware of that kind. A
   virtual machine does not count for it
 - [14-15] the results MUST be published with the release: what was tested, on
@@ -5113,8 +5114,8 @@ start undoes the change.
   edition was built with. It MUST be reported as a fault (§9.2), and the
   accounts in use stay
 
-The file carries the accounts and the values of §25.6 only. The disk and its
-filesystem are given to the installer separately.
+The file carries the accounts and the values that the table above names. The
+disk and its filesystem are given to the installer separately.
 
 #### Two kinds of identity
 

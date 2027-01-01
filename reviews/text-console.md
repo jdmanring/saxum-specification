@@ -1,6 +1,6 @@
 # The text console
 
-`text-console.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`text-console.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -259,8 +259,8 @@ An idea below marked (in part) is refused in part. The same number stands in par
 - **[14-12]** (not met) so MUST these: the time from a failed start of a new generation to a working login, and the
   numbers of services that run as root and of those that accept connections from a network
 - **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single
-  measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in
-  the release notes
+  measurement MUST be kept. A figure that is worse than the one for the release before by more than that spread MUST be
+  explained in the release notes
 - **[17.4-3]** (not met) the chosen keyboard layout MUST hold in the installer, when a disk is unlocked, on the console,
   at the login screen, and in the desktop. A layout that cannot type a password in ASCII is installed second, behind
   `us`

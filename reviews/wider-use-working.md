@@ -392,8 +392,8 @@ so no earlier verdict exists to check its reason against.
   time from power-on to the login screen, the time an update takes to become active, and the share of late frames in a
   named game. A release that is worse than the one before MUST say so
 - **[14-13]** (not met) each figure MUST be measured several times and published with its spread, and every single
-  measurement MUST be kept. One that is worse than in the release before by more than the spread MUST be explained in
-  the release notes
+  measurement MUST be kept. A figure that is worse than the one for the release before by more than that spread MUST be
+  explained in the release notes
 - **[14-25]** (not met) the checks of a release MUST be a published list with a version, and the number of a check MUST
   NOT change. Two releases can then be compared
 - **[14-34]** (not met) a published comparison of models MUST name the runtime and its version, the form in which the

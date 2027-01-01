@@ -800,6 +800,7 @@ One rule was read as a finding and left alone on purpose: [19.3-4] refuses relea
 declares, and the reader wanted the place named. The place is the signed statement of [19.3-3], and its fields are
 closed; adding a freshness age is a policy decision about the project's own releases, not a wording fork, and it is not
 taken here.
-The texts of ten rules changed. No state moved, because a rule that a reader could not implement is not met either way;
-what moved is that the two readings are now one. rule_register.tsv and rule_gate.tsv are made again from the page, and
-three review pages are packed again from them. The change is `852dd35`.
+The texts of eleven rules changed, and three passages that carry no rule number: the first step of the confirmation
+sequence, a new paragraph on restart, and the retention paragraph of section 19.8. No state moved, because a rule that a
+reader could not implement is not met either way; what moved is that the two readings are now one. rule_register.tsv and
+rule_gate.tsv are made again from the page, and three review pages are packed again from them. The change is `852dd35`.

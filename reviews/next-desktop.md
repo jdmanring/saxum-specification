@@ -1,6 +1,6 @@
 # The next desktop: neXtFCE
 
-`next-desktop.md`, made on 2026-12-31 from draft 0.14 of the specification.
+`next-desktop.md`, made on 2027-01-01 from draft 0.14 of the specification.
 
 ## How to use this file
 
@@ -337,8 +337,8 @@ None.
 - **[3.1-13]** (not met) it MUST be recorded which Wayland protocols each part of the edition needs, and which
   compositors offer them. For one that only xfwl4 offers, the record MUST say what would replace it. Nobody can
   otherwise say what a different compositor would break
-- **[3.1-14]** (met) where a desktop offers both, a setting that both sessions can carry out MUST hold in both. The
-  settings that hold in only one MUST be listed
+- **[3.1-14]** (met) where a desktop offers both, a setting that both sessions can carry out MUST hold in both, so that
+  a change made in one session applies in the other. The settings that hold in only one MUST be listed
 - **[3.1-15]** (met) the edition MUST come with an image viewer, an archive tool, a calculator, and a document viewer,
   each from XFCE or made with GTK as XFCE is
 - **[3.5-1]** (not met) every such interface that the desktop of an edition asks for MUST be listed, with what answers
