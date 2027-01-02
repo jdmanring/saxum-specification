@@ -1876,3 +1876,42 @@ service out of the restart set and still wants the count of mounts that wait,
 so leaving the mounts alone silently fails it.
 
 None of the six is marked as run, and the state of every one stays not met.
+
+## Section 25, where every row already carried a reading
+
+Rows without a named check fall from 324 to 313, and the share of them that
+stands in the release gate from 59 to 48. Eleven rows across section 25 and its
+subsections, and every one already carried a dated reading, so the batch wrote
+procedures for findings that had been made.
+
+Four of the eleven have no subject yet and say so before giving the procedure,
+which is the treatment the register settled on for a feature that does not
+exist: no edition sets an encrypted disk, so the passphrase question, the
+recovery key and the two rules about a security chip describe a machine that
+has not been built. The reading beside the installer is the one worth keeping
+in view, because it says what would be wrong once encryption lands: the
+question is on the serial port only and in the US layout.
+
+Two cells are about a list rather than a machine. [25.2-3] asks for the setup
+that systemd's init does itself to be enumerated, and docs/without-systemd.md
+gives a row to every part systemd ships while having no section for the setup
+before any unit runs, so the page is nearly the artifact the rule wants and the
+missing section is the rule. [25.15-5] asks for an order over the services that
+need confinement, and nothing marks a service by what it takes from outside, so
+the order has no input.
+
+[25.6-1] is the sharpest of the eleven because its counterexample is already
+recorded one rule away: nothing sets the owner and mode of /run/lock, which the
+component it replaced did. The rule is general over every row of the page, and
+the reading beside it names the single instance found. Its check therefore does
+both, the general reading of each row against what its component did, and the
+particular one that a machine can show.
+
+Two cells had to be written so that the check does not contradict the rule.
+[25.4-5] fails an option left to its default even when the default is right
+today, because the rule says set and not correct. [25.7-7] allows a satellite
+receiver to be the only source on a machine declared without a network, and its
+check keeps that exception rather than counting the receiver as one source
+among several.
+
+None of the eleven is marked as run, and the state of every one stays not met.
