@@ -1799,3 +1799,43 @@ rule is read when something is broken, so the check requires the banner to be
 readable on a machine whose desktop does not start.
 
 None of the ten is marked as run, and the state of every one stays not met.
+
+## Secure Boot, where seven rows already carried a reading and no check
+
+Rows without a named check fall from 337 to 330, and the share of them that
+stands in the release gate from 72 to 65. Section 18.10 had 7 gate rows without
+a check and has none.
+
+This batch was unlike the last four. Each of the seven rows already carried a
+dated reading in its result, written on 2026-12-30 and 2026-12-31, so the
+question was never whether the thing exists and always what a person would do
+to look. Nothing in those readings needed correcting, which is worth saying
+after three batches where a search for a rule's words found the thing under
+other words: these seven were read from the tree and stand.
+
+The readings and the checks had to agree, so a few checks are shaped by what
+the reading found rather than by the rule alone. [18.10-3] is the clearest. The
+rule itself says the refusal is checked on the running system, because the
+service that opens the shell is not in the compiled database of section 9, and
+the reading found no file in site/ naming emergency, rescue, sulogin or a
+console shell. So the check cannot be a reading of a build at all: it names
+each way to a shell that needs no service and requires a deployment to declare
+a refusal, applied and then tried on the machine.
+
+Four of the seven are about a firmware nobody has signed anything for. There is
+no program that adds a key, keeps the maker's keys or lists Microsoft's; no
+report says an older signed bootloader can still start what its own menu names;
+no menu of the bootloader at site/tags/is-bootloader-limine.nix is signed; and
+no repair medium exists to sign. Each cell therefore records the absence and
+then gives the procedure for the machine that has Secure Boot, including the
+two readings a person cannot guess at: whether the firmware will be in force
+after the next start rather than being in force now, and which maker keys were
+present before an owner's key was added.
+
+[18.10-24] and [18.10-28] are the two where the rule's reason decides the shape
+of the check. A change that leaves one maker key out fails even when the
+machine still starts, because the graphics card or the laptop signed with it
+stops at its next update, and a repair medium that needs Secure Boot off cannot
+repair the machine whose firmware will not start what it is meant to repair.
+
+None of the seven is marked as run, and the state of every one stays not met.
