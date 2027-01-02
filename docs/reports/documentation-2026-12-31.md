@@ -1915,3 +1915,38 @@ check keeps that exception rather than counting the receiver as one source
 among several.
 
 None of the eleven is marked as run, and the state of every one stays not met.
+
+## The desktop session, and a gate whose population is the wrappers
+
+Rows without a named check fall from 313 to 301, and the share of them that
+stands in the release gate from 48 to 36. Twelve rows across 3, 3.1, 3.7, 6.2.1
+and 6.2.3, every one of which already carried a dated reading.
+
+The batch found a defect in a gate, which is why [6.2.3-4] took two reads
+rather than one. The reading records that the exclusion of supervised names
+from bus activation is applied by hand to three packages and that the
+intersection is computed at runtime. There is also a build-time gate,
+scripts/test-bus-activation.sh, and its declared set is built by grepping the
+noBusActivation call sites in site/base/default.nix. That makes the population
+the wrappers rather than the supervised service database, so a supervised
+daemon nobody wrapped is in neither set: absent from the declared names and
+present in the profile, which is exactly the pair the rule forbids. A gate
+whose population is the thing being checked is the shape this register has
+recorded before, and the cell now says so and asks for the set to come from the
+service database.
+
+Two cells are about a decision that has not been made rather than an artifact
+that is missing. The standalone X server is not in the tree at all, the DEFER
+for its vendoring was evaluated and found not fired, and the decision the rule
+above it rests on, which edition offers the X11 session, is recorded as not
+made. So [3.1-12] and [3.1-10] describe a machine that cannot exist until
+somebody decides, and the cells say that rather than pretending the absence is
+a task.
+
+[6.2.1-9] is the rare rule that forbids something the tree does deliberately
+and explains why the distinction matters: a program may be started by a store
+path, and a directory may not be put in a variable. The sessions do put store
+bin directories into PATH and set LD_PRELOAD to a store library, so the repair
+is in the variables and not in the paths.
+
+None of the twelve is marked as run, and the state of every one stays not met.
