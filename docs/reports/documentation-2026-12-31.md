@@ -1364,3 +1364,37 @@ Three rounds is where this stops, and one thing is left for a reader to know. Th
 above was written after the last read of them, so it carries findings applied and not read again. The class of
 defect is known and named, and the next hand that touches these rows should look for it first: a population
 fixed by the cell, and no demand beyond the words of the rule.
+
+## Ten rules about the shape of the service graph
+
+Section 23.2 asks things about the graph of services that no single file answers: no service depends on a masked
+one, an essential service depends only on essential ones, each capability has exactly one provider, two services
+that declare a conflict are not both present, each required role has exactly one holder, no service raises a
+limit above its ceiling, and a service keeps at least as many recorded deaths as its restart policy counts.
+
+Seven of the ten below now name the comparison between the declarations and the compiled database. The other
+three are different instruments: [23.2-16] reads every shipped program with readelf for the libraries it names,
+[23.8-6] is five refusals in a disposable virtual machine whose firmware holds the owner's key, and [24.2-1]
+reads /proc/mounts for every btrfs subvolume, and reads it again after a remount and after a switch.
+
+**One reading, and what became of it.** Seven findings, six of them held, in the two directions the earlier
+batches taught us to expect. The first mattered most. Five of the ten told the reader to take the masked set, or
+the capabilities, or the conflicts, or the roles, or the limits from the service declarations, and those
+declarations carry no such field, so the population was empty in every build and each of the five would have
+passed a system that breaks its rule. The cells now read the emitted service document that site/manifest.nix
+builds, and where the field is absent they record the rule as not met, because a declaration that cannot
+express the thing is the answer rather than an empty set to pass.
+
+Two were too strict, and cost a system that keeps its rule. [23.2-9] read a service that counts no deaths and
+keeps no record as not meeting its rule, where nothing required and nothing owed is the rule kept; the cell now
+names max_death_tally and what its null means. [23.2-8] read a service that sets no limit as not meeting its
+rule, which it does not, and the cell now asks for a ceiling only where a limit was set. [23.2-16] resolved a
+soname against the program's own search path alone, which fails a library found through the loader's cache,
+and its exception is now limited to a program the project does not build. [23.8-6] now says the machine it
+refuses boots on can be thrown away.
+
+One was declined. [23.2-4] and [23.2-6] were said to reduce to a single test, and they share a shape, but one
+counts the providers of a capability and the other the holders of a role, and each needs its own field read.
+
+The ten are not marked as run. Every one keeps the reading of 2026-12-30 or 2026-12-31 that says what is absent
+and where, and the state column does not move.
