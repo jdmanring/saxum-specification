@@ -1642,3 +1642,54 @@ emergency stop, and nothing says where a stop is either.
 
 None of the eighteen is marked as run, and the state of every one stays not
 met.
+
+## The editions, and a checker that was reading the wrong tree
+
+Rows without a named check fall from 369 to 358, and the share of them that
+stands in the release gate from 104 to 93. Section 2.1 is the second section
+closed: it had 11 gate rows without a check and has none.
+
+The batch found a defect in the checker rather than in the register. Two cells
+name reviews/games.md and reviews/local-ai.md, and the form checks refused both
+as "in neither tree" while both pages sit in this repository. The path check
+resolved a name against the tree it was handed and the implementation, and the
+tree it was handed is the other repository, which links the document, the
+register and the gate: so every check about their CONTENT read the right bytes
+while a page that lives only here read as absent. Measured: of every path the
+register names, 397 resolve in the implementation tree, 7 here and in the other
+repository together, and 2 here alone.
+
+The first repair moved that single root, and it was wrong twice over. It
+stopped searching the tree the checker was handed, so a name that resolves
+there would have been refused, and it hid the shape of the fault, which is that
+the check knew two trees and the project has three. The check now searches all
+three, and an arm holds both directions, one page that lives here and one that
+lives nowhere.
+
+That defect is worth the note for its other direction. It reported a file that
+exists as missing, which is loud. Had the other repository gained a stale copy
+of a directory this one also has, the same code would have accepted a page that
+no longer exists, and nothing would have said so.
+
+The eleven cells themselves: two are about the bus and its supervisor. [2.1-6]
+is half a gate already, since scripts/test-bus-activation.sh refuses a BUILT
+system in which a package of the merged profile ships an activation file for a
+name a supervised daemon owns, and takes its declared set by grepping the
+noBusActivation call sites rather than keeping a second list. [2.1-7] and
+[2.1-8] have nothing, and the tree says so itself at
+site/base/default.nix:6526-6533, a DEFER whose route would be fifteen declared
+nodes and an s6-sudod service, evaluated 2026-08-11 as not fired.
+
+Four cells are about a program a person uses: the settings page at site/kcm.nix
+and the applet at site/plasmoid.nix are graphical programs of this project, and
+nothing compares either with the guidelines of the desktop it is made for,
+reaches it with the keyboard, reads it with a screen reader, or shows its state
+without color. The screen reader half of [2.1-16] cannot be tried until
+[2.1-22] is met, which reviews/local-ai.md:152 records.
+
+[2.1-23] needed a search for its own words to be read before it could be
+written: the only two places the tree says fuzz are git apply's fuzz in
+scripts/lint-patch-hunks.py:9 and a kernel struct field in scripts/hardware-
+quirks.c:123, and neither fuzzes anything of ours.
+
+None of the eleven is marked as run, and the state of every one stays not met.
