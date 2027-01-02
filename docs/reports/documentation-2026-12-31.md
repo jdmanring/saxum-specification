@@ -1398,3 +1398,60 @@ counts the providers of a capability and the other the holders of a role, and ea
 
 The ten are not marked as run. Every one keeps the reading of 2026-12-30 or 2026-12-31 that says what is absent
 and where, and the state column does not move.
+
+## Nine rules about the desktop
+
+Section 24.5 asks for things a person needs from a desktop and the editions do not offer: a way back to the
+settings of the edition, a copy of an arrangement before a program replaces it, one file for the panel that can
+be applied and handed on, one place that lists the keyboard shortcuts and shows a key two programs share, one
+place that counts when two toolkits keep the same setting, one action that changes the theme everywhere,
+settings that can be written out as text and applied on another machine, and no password inside what is written
+out.
+
+Nine cells now name those, and each is built around the negative case rather than the happy one, because in
+every one of them the happy case is the easy half. [24.5-14] holds more than one unsaved document open while it
+resets one part and then all of them. [24.5-15] restores from a virtual terminal with no desktop running,
+because the change that made the desktop unusable is the case the rule is about, and then renames the kept copy
+and restores again, since a restore that succeeds without its copy never read it. [24.5-16] applies each panel
+file on a second machine, takes it back, and then hands that machine one naming a widget the edition does not
+install, so a refusal that names the widget is what is tested, rather than an acceptance that proves nothing.
+[24.5-20] hands the reader a KDE panel script that sets an entry, writes a key outside the panel and starts a
+program, and requires two of the three to be left out and named, and what was stored to be data.
+
+Three of the nine reach for a population a hand-kept list would get wrong. [24.5-17] takes the shortcuts from
+the settings files of the programs themselves, the KDE shortcut file and the XFCE channel. [24.5-18] takes the
+settings both toolkits keep, from whichever source the system declares and checked against their own files, so an
+undeclared shared setting is caught. [24.5-21] takes the programs from the edition's own declarations, with the
+window decoration and the panel named separately, and reads each twice: after the action with nothing restarted,
+and then after a restart.
+
+The last two are a pair. [24.5-19] writes the settings out and applies them on a second machine, and checks the
+claim the text makes against the settings files of the edition, so a text carrying three settings and claiming
+three is not taken for the whole desktop. [24.5-22] puts a known test value, and never a real secret, into each
+place the edition's settings files and keyring descriptors name, writes the settings out, and searches the text
+for each value; the program that needs each left-out value must be named.
+
+**One reading, eighteen findings, all applied.** They fell into the classes the earlier batches had already
+named, and the largest was again the instrument. Six cells told the reader to run something that does not exist:
+a command that returns the desktop to its edition, a command that restores an arrangement, a facility that
+exports settings and applies them, a reader for a panel arrangement, and the program whose refusal names a
+missing widget. Each of those now opens by saying that a system offering none does not meet the rule and that
+there is nothing to run, so the cell answers today as well as describing what to do when the thing is built.
+That is the same treatment five rules of section 23.2 got in the batch before, and it is the honest form: a
+check for an unmet rule either produces the finding or it pretends.
+
+Three findings went the other way, and cost a system that keeps its rule. Two cells required the copy of a
+replaced setting to be at a path the program prints, where the rule says only that the copy is kept; the copy
+must now be findable, by whatever means, and the printing is gone. [24.5-17] required the list of shortcuts to be
+built from the programs' own settings files, and [24.5-18] required the shared settings to be found key by key,
+where neither rule says how a system may build its list; both now test completeness and let the construction
+alone.
+
+Three populations were left to the tester and are now taken from the edition's own declarations: the places
+that hold a secret, the panel files a desktop writes, and the programs that follow a theme. One cell passed a
+system that breaks its rule by checking one unsaved document where the rule says a document, and one passed a
+restore that regenerated what it had never read; the first now opens every document and the second renames the
+copy. Two changed a machine without saying it could be lost, and now say so.
+
+None of the nine is marked as run. Rows without a named check fall from 429 to 420, and the share of them that
+stands in the release gate falls from 164 to 155, the rest being deferred with a cause.
