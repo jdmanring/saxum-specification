@@ -1520,3 +1520,44 @@ already carried.
 None of the seven is marked as run. Rows without a named check fall from 420 to
 413, and the share of them that stands in the release gate falls from 155 to
 148, the rest being deferred with a cause.
+
+## Nine rules about notices, the clipboard, recordings and ports
+
+Section 18.2 is where the specification deals with the surfaces that can leak
+what a person does: a locked screen that repeats what a notification said, a
+clipboard history that keeps what a password store marked secret, a recording
+nobody on the machine can see, a port that gives access to memory, and a device
+that appears while the screen is locked. Nine rules, and no edition meets any
+of them.
+
+Each cell opens by recording that the tree does not do the thing, and then says
+what to do when it does, the treatment the absence classes have had since the
+batch on the desktop rules. The programs are taken from the package list rather
+than assumed, since a check that names a notifier the edition does not ship
+cannot be carried out: xfce4-notifyd at site/base/parts/xfce.nix:226 and
+xfce4-clipman-plugin at site/base/parts/xfce.nix:242 are the two the XFCE
+edition carries, and the KDE edition's own are named as such.
+
+[18.2-22] is the most cited row left without a check, six other rules relying
+on it, and its cell covers all four of its clauses: the question before a
+device connects, no question where the kernel says the IOMMU protects the port,
+a new device that waits while the screen is locked in either case, and the
+deployment option that demands the question on every machine. [18.2-20] is
+built around the lock state, with the device that was in use before as its
+control, since a cell that only shows a new device refused passes a system that
+breaks every device on a lock. [18.2-18] refuses the recording as well as
+allowing it, because a portal that asks and then captures anyway is the failure
+the rule is written against.
+
+Three of the nine were changed after being read against their rules. [18.2-14]
+now says that an edition keeping no clipboard history meets its rule, so a
+system is not failed for having nothing to keep. [18.2-19] now requires the
+program marked to be one that knows nothing of marking, such as a terminal,
+where the draft took whichever program came first and would have passed a
+system that only marks programs built to cooperate. [18.2-24] now separates the
+SHOULD from the MUST: a program that does not mark its own window is not a
+failure of the rule, and the surface that shows and lifts a mark is.
+
+None of the nine is marked as run. Rows without a named check fall from 413 to
+404, and the share of them that stands in the release gate falls from 148 to
+139.
