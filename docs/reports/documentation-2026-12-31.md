@@ -1839,3 +1839,40 @@ stops at its next update, and a repair medium that needs Secure Boot off cannot
 repair the machine whose firmware will not start what it is meant to repair.
 
 None of the seven is marked as run, and the state of every one stays not met.
+
+## The activation, where the tree adds one hook and no comparison
+
+Rows without a named check fall from 330 to 324, and the share of them that
+stands in the release gate from 65 to 59. Section 0.8 had 6 gate rows without a
+check and has none.
+
+Every one of the six already carried a dated reading, so the batch was writing
+procedures for findings that were made and not re-making them. The readings
+share one cause and it is worth stating plainly because five cells rest on it:
+the tree overrides no part of an activation except the pre-activate hook at
+site/base/default.nix:7532, so the disturbed set, the comparison with what was
+restarted, the treatment of a service that mounts, and the report of
+configuration that changed alone are all SixOS's, and this project adds to none
+of them. The restart radius that scripts/vm-deploy.sh computes at line 113 is a
+deploy tool's for a test machine, which is the half a reader finds first and
+would mistake for the activation.
+
+[0.8-16] is the one with something to build on, and its cell says what already
+holds. The pre-activate hook parses the incoming doas.conf with the doas that
+still works, because /etc/doas.conf is a symlink into the new generation and
+the doas that doas.previous restores reads that same file; one syntax error
+would leave nobody able to become root on hardware. scripts/test-doas-conf.sh
+holds the readings that check rests on, which is the shape this project wants:
+a test that fails here rather than on a real machine. What the rule adds and
+nothing tries is the case across three activations, reading doas.previous after
+each, and the first boot where CURRENT_SYSTEM does not exist.
+
+Two cells are shaped by a reason the rule gives and a check could easily
+contradict. [0.8-13] asks for a report of configuration changed with no service
+changed and forbids nothing else, so its check requires the line and requires
+that nothing be restarted on the strength of it; a check that restarted the
+daemon would fail the rule it was written for. [0.8-12] keeps a mounting
+service out of the restart set and still wants the count of mounts that wait,
+so leaving the mounts alone silently fails it.
+
+None of the six is marked as run, and the state of every one stays not met.
