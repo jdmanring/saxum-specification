@@ -1184,8 +1184,10 @@ is not the instrument for this rule: it fetches the packages of one table, not e
 would have been an instrument that cannot answer the question, so the row now carries the procedure the reading used
 instead, with the address that answers a browser challenge counted as one that does not answer a program.
 
-What is left of the 1,260 rules: 470 name no check. Every one of the 470 stands in an act of the gate, so there is no
-longer a row outside it whose check is missing. The four state counts do not move, and neither does the gate.
+What is left of the 1,260 rules: 470 name no check. Every one of the 470 has a row in rule_gate.tsv, so no rule stands
+in no act at all. That file carries two scopes, and the 470 divide between them: 205 in the release gate and 265
+deferred with a cause. Both numbers are counted from the register as this commit leaves it. The four state counts do
+not move, and neither does the gate.
 
 The ten procedures were also read by someone who had not written them, before they stood: an acceptance-test
 reading of each cell against the words of its own rule. It returned six findings and five were applied.
@@ -1204,3 +1206,161 @@ reading of each cell against the words of its own rule. It returned six findings
 The sixth was declined. [5-11] asks that the actions be tested on a disk somebody has changed so the medium would run
 or trust something from it, and the audit asked the cell to require the medium to name what it will not take. That
 requirement is [5-7]'s, checked there, and a cell that demanded it here would fail a system that meets this rule.
+
+## Thirty-one rules that could not be checked now can be
+
+Stage 5 asks the register to name, for every rule, either a test that exists and the command that runs it, or what a
+person does to check the rule and what they have to see. Four hundred and seventy rules named neither. Thirty-one of
+them now do, in three groups a reader can act on without a built system of this project.
+
+Every one of the thirty-one is the gate's fourth cause, "a package or service this project writes and gets wrong", the
+row the roadmap already calls the one a reader who is not building this can act on now.
+
+**The audit trail, eight rules.** Section 18.10.1 carries its own conformance sentence, "perform the operation and find
+its record", and a rule that is loaded is not evidence that it sees anything. Each cell is built on that: the operation
+is performed and the record is looked for with `ausearch`. [18.10.1-5] performs the six events of its own list and
+reads each record for the six fields the rule names. [18.10.1-14] performs its six and requires a refusal to read as a
+refusal rather than as a success. [18.10.1-18] to [18.10.1-20] need a second machine of the owner, and separate what
+arrives while an event happens from what arrives in a batch, because only the first is what that rule asks.
+[18.10.1-22] logs in three ways and then builds a machine that declares no text, so a text appearing without a
+declaration is caught. [18.10.1-12] draws the list of requests from the confined program's own interface rather than
+from the requests one run happened to send, which is the fault that rule exists to name.
+
+**The logs and the device groups, thirteen rules.** [3.8-2] starts a service that writes to `/dev/log` with the socket
+absent, because a service ordered after nothing loses the line and looks identical to one that is ordered. [3.8-11]
+reads one line of every logger and not a sample, which is how a single logger without the boot identifier is found.
+[3.8-14] plants a fault with the reader on and with the reader off, so a reader which never runs is told apart from one
+that finds nothing. [25.3-13] and [25.3-15] read the group list from the instant a device appears rather than after it
+settles, because a device that passes through `dialout` for part of a second is the fault. [25.3-16] runs the same
+course in a virtual machine and on a real one and requires a place a person reads, not the firmware's own strings.
+
+**The rest of section 18, ten rules.** [18.6-10] reads every account and group number one at a time against the two
+declared ranges, because one account outside a range is the fault and a count of accounts inside it says nothing about
+that. [18.4-2] gives each program that shows text it did not make an escape in three places: a log line, a unit name and
+a file name. [18.2-12] starts a listener no declaration names and requires it to appear in the report, which separates a
+list drawn from the machine from a list drawn from what was declared. The four Secure Boot and guide rules are kept
+distinct: [18.10-21] reads what the guide says, [18.10-34] carries each case out in a virtual machine by the guide's
+words and adds what it did not say, and [18.10-38] shows three of them by a start rather than by reading configuration.
+
+Instruments already in the implementation were named where they answer the rule and left out where they do not:
+`scripts/fetch-patch-sources.py` was not named for [18.3-59] in the round before this one, for the same reason.
+
+None of the thirty-one is marked as run. Every one is still `not met`, and each keeps its reading of 2026-12-30 or
+2026-12-31 that says what is absent and where. Rows without a named check fall from 470 to 439. Of the 439, 174 are in
+the release gate and 265 are deferred with a cause. The four state counts and the gate counts do not move.
+
+Each group was read by a reviewer who had not written it, and what became of every finding is recorded below.
+
+**The audit trail, read again.** Eight findings came back and every one held.
+
+- [18.10.1-14] required a refusal-shaped outcome for all six events. Only two of the six are refusals; the
+  other four are a change of generation, a restore, a key, and the state of Secure Boot. A system that meets
+  the rule would have failed it, which is the worse of the two directions a check can be wrong in.
+- [18.10.1-1] fixed the population at two postures where the rule says each posture, and read the rows
+  against this section's own prose rather than against what the reference systems ship. A capability nobody
+  here thought of was therefore the one thing the check could not see.
+- [18.10.1-18] proved only the receiver's identity, and the rule says each side, so a one-way arrangement
+  passed. It also turned sending on itself without reading the state before the owner acts.
+- [18.10.1-12] demanded the signals a program handles and the files it opens, which that rule does not ask
+  for, and looked for a denial without requiring enforce mode, so in complain mode a profile that allows
+  everything passed.
+- [18.10.1-5] said six events where the rule lists seven, the start of auditing and its stop being two.
+- Four of the cells edit a trail, replace a trusted key, change the state of Secure Boot or add an account,
+  and none said that the machine is one that can be thrown away. Each says so now.
+
+What held: the six fields of [18.10.1-5] and its rule that a loaded rule is not evidence, the
+tamper-resistance steps of [18.10.1-19], the held and since-when steps of [18.10.1-20] with its restore and
+its negative control, and the three ways of logging in that [18.10.1-22] reads.
+
+**The logs, the device groups and the rest of section 18, read again.** Two readings came back together, and
+both found the same class of defect: a check whose population was whatever the tester happened to do.
+
+- [18.2-12] read the report against itself. It now takes an independent list of every socket that accepts a
+  connection, from the machine, and requires the two to agree one for one, so a report that agrees with itself
+  and differs from the machine is caught.
+- [18.3-23] required only that every entry carry a mark. Every patch could be called Saxum's own, and the
+  obligation to offer it to its authors would never arise. The diff and the upstream source are read now, so
+  the classification is the reading rather than the label.
+- [18.4-2] tested three inputs. The rule says text the program did not make, so the inputs are listed before
+  the test and a fourth one that exists fails the rule.
+- [18.6-10] tested containment only. A range drawn round numbers that were already typed contains them and is
+  not a range they came from, so the assignment is read first and the listing is read against it.
+- [3.8-8] could not tell a figure computed from the current time and uptime, once, from one read out of the
+  recorded boot event, because neither moves when the clock jumps. The figure is compared with the record.
+- [3.8-11] read one line of each logger. A logger that writes the identifier on its first line only passed, so
+  several lines are read, and again after a rotation.
+- [25.9-5] let the tester choose which boot file to change. Every file the generation puts there is changed in
+  turn now, so partial signature coverage cannot pass.
+- [25.3-15] polled the group list, which cannot see an interval shorter than its period. The group is read from
+  a record the device manager writes as it assigns it.
+- Three cells asked for more than their rules do. [18.4-3] required a configuration file where the rule forbids
+  a behavior, so a terminal whose own default refuses both would have failed. [25.3-14] required the addition
+  and the grant to be logged, which that rule does not ask. [25.3-16] required a particular place, and the
+  rule's words are "show all the time", which a line written once at the start does not meet either.
+- Three more mutate a machine: they start a listener, stop a directory service, jump the clock, change a boot
+  file and edit a chain. Each says now that it runs on a machine that can be thrown away.
+
+One finding was declined. [18.10-38] was to be made to read the user guide for a case it does not cover. That
+is [18.10-21]'s question, and the three behaviors of [18.10-38] are shown by a start; the cell now says that
+it runs in the virtual machine of [18.10-34] and that the guide is not read here, so the two are not merged
+into one reading that would answer neither rule.
+
+## A page whose Sources covered a third of its own table
+
+The survey of distributions without systemd tables nine of them and its Sources section named three. The source
+line at the top of the page named the record for the rest, the notes kept with each virtual machine, so the page
+was not wrong; a reader who went to Sources for the record of a row about KaOS or MX found three addresses and
+nothing saying that the other rows were somewhere else.
+
+It says now that the three were run here, that every other row comes from those notes, and that Void was not
+looked at at all, which the page's closing paragraph already said. It also says what the addresses are not: they
+are the projects' own and they are not the record of a row. No address was fetched for this, because a project's
+home page does not support a claim about which login screen a distribution ships, and an address that cannot
+carry the claim would be worse than the gap it filled.
+
+**A third reading, of the corrected cells.** Fourteen of the thirty-one were rewritten again, and this round
+found four more ways a broken system could pass.
+
+- [3.8-17] flooded a logger without requiring the flood to exceed what the service keeps, so a logger that keeps
+  only the newest lines never had to drop the beginning. The flood exceeds the kept bytes now, and the first
+  cause line is identified by its own time rather than by having survived.
+- [25.3-16] could be satisfied by the value printed once at the start, which is still on screen when it is read.
+  Two samples are taken now, early and late.
+- [25.9-4] said the swap must not be readable from a medium, which a machine with no tooling satisfies. The
+  mapping that opens it is read instead.
+- [3.8-14] is read at one boot for both cases, so a reader that names every message it sees fails as one that
+  names none does.
+
+Four were too strict, which fails a system that meets its rule. [3.8-2] required the socket to be absent, which
+a conforming dependency prevents, so the socket-maker is stopped by hand on a machine that can be lost.
+[18.10.1-22] required all three ways of logging in on every edition rather than the ways that edition offers.
+[25.6-4] failed a declared interface that is mounted lazily. [18.10-1] and [18.10.1-1] were told apart properly:
+they are two tables, the posture table of section 18.10 and the parity table of 18.10.1, and neither now stands
+for the other.
+
+Two findings were declined. [25.3-16] was to be moved off a real machine, and the rule compares a real machine
+with a simulated one, so it is read where the rule puts it. [25.3-15] was said to name no instrument, and the
+instrument is the device manager's own record of the assignment, which the cell now names.
+
+**The third reading, and the last one this round is allowed.** Five findings held and all five were applied,
+and they were the same two directions as before.
+
+Three were too broad in what they demanded of a conforming system: [18.10-1] asked for every property that
+differs between two postures where the rule says a security property; [3.8-2] asked for the dependency to
+appear in the after list where the rule says the service depends on the one that opens the socket; [25.6-4]
+left the population of interfaces to the reader's memory and now requires the search of the text and its hits
+to be recorded.
+
+Two were too narrow in what they checked: [25.3-13] opened one node of a receiver family where the rule covers
+the family, and [25.3-16] took two samples, between which a value could be absent, where the rule says all the
+time. Both now cover the whole population, and the second takes samples the run is not told about.
+
+The same reading reported eight of the fourteen as not executable, because the declaration, the group, the
+posture or the field they need does not exist in the tree. That is not a defect in a check: it is the rule
+being not met, which the result column already says, and stage 5 allows a result that is not run when what
+prevents it is named. What it does mean is that these are procedures for a system that will exist.
+
+Three rounds is where this stops, and one thing is left for a reader to know. The wording of the five cells
+above was written after the last read of them, so it carries findings applied and not read again. The class of
+defect is known and named, and the next hand that touches these rows should look for it first: a population
+fixed by the cell, and no demand beyond the words of the rule.

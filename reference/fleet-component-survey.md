@@ -115,3 +115,7 @@ Slackware, and Guix System.
 - Chimera Linux: <https://chimera-linux.org/>
 - Alpine: <https://alpinelinux.org/>
 - Artix Linux: <https://artixlinux.org/>
+
+The three above were run here. Every other row of the table comes from the notes kept with each virtual
+machine, which the source line names, and Void was not looked at at all. The addresses are the projects'
+own and are not the record of a row.
