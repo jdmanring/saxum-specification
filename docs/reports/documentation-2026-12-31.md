@@ -1693,3 +1693,26 @@ scripts/lint-patch-hunks.py:9 and a kernel struct field in scripts/hardware-
 quirks.c:123, and neither fuzzes anything of ours.
 
 None of the eleven is marked as run, and the state of every one stays not met.
+
+## The path check learns a third tree, and a repair that would have been worse
+
+The first repair of the path check moved the root the checker hands it, and a
+review of the committed change named the fault in it before the batch was
+pushed: switching the single root fixes the symptom, a page of this repository
+read as in neither tree, and silently stops searching the tree the checker
+actually holds, so a name that resolves there would have been refused next. The
+same edit also hides the shape of the fault, which was never that the root was
+wrong but that the check knew two trees while the project has three.
+
+The check searches three trees now: the caller's, this one, and the
+implementation. A page that lives only here is found, and a page that lives
+nowhere is still reported, and the selftest holds both directions because
+either alone passes on the old code. The earlier root switch was reverted in
+the same commit that landed the real fix, and the other repository's own
+account of it was corrected, which is the direction the record travels when a
+repair is replaced rather than extended.
+
+The public guard caught the first draft of this entry naming the checker, which
+is one of the names the register's rules keep out of the published tree. The
+entry now says what the repair did and which trees it reads, which is the part
+a reader of the public repository can check.
