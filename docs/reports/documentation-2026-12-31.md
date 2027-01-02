@@ -1455,3 +1455,68 @@ copy. Two changed a machine without saying it could be lost, and now say so.
 
 None of the nine is marked as run. Rows without a named check fall from 429 to 420, and the share of them that
 stands in the release gate falls from 164 to 155, the rest being deferred with a cause.
+
+## Seven rules about limits on an account
+
+Section 18.12 is the one place the specification allows a limit on what a
+person may do, and it surrounds the limit with restrictions: the person whose
+account it is must see it in plain words with who set it and since when, the
+setter must not learn what the person does, a limit that ends a session must
+warn five minutes ahead and let the person save, no file of the account may
+change when a limit is set or removed, only the privilege of section 18.6 may
+set one, and the system must say what a limit does not prevent.
+
+No edition has any of this. The one program that would offer it is refused at
+evaluation, at site/base/parts/no-systemd.nix:75, because it asks for the age
+of a child, which [18.12-8] forbids, so the seven cells are procedures for a
+system that will have limits. Each opens by recording that a system offering
+none does not meet its rule, which is the treatment the absence classes got in
+the two batches before this, and each then says what to do when the thing
+exists.
+
+The cells are built so that the easy passing answer is not available. [18.12-1]
+takes the limits from the place the tool writes rather than from the screen,
+and has a second administrator set one more, so the author and the date are
+exercised rather than a single label being read. [18.12-2] acts under the
+account in three distinctive ways, a file whose name is unique, a program whose
+name is unique and a unique string written into a file, and then reads
+everything the setter can see: none of the three may appear, and the counted
+time is the one thing allowed across.
+
+[18.12-3] reads the clock of the machine against the time the warning names, so
+a warning at the wrong moment is caught, and it carries the other case too: a
+limit that ends no session must warn nobody. [18.12-4] records every file of
+the account five ways, its name, contents, mode, owner and modification time,
+once with the account logged in and once with it out, because a tool that
+tidies a session can touch a file either way.
+
+[18.12-5] attempts to set, change and remove a limit without the privilege,
+through every interface the generation ships rather than a list kept by hand,
+and then grants the privilege to a second account and requires that account to
+succeed, which is what tells a refusal of privilege from the absence of a
+feature. [18.12-6] tests the case the rule itself names, another system started
+from a stick, rather than a principle. [18.12-12] tests each of the three
+things a limit permits by what it permits, and requires a limit set by an age
+rating alone to be refused or shown as derived, since the rule says a rating
+describes a program.
+
+A reading of the seven, made against each rule's own words, found a dozen
+places to change and all were applied. Two cells demanded more than their rule:
+[18.12-2] required the counted time to be shown although the rule makes the
+count optional, and [18.12-3] required the warning in a particular place and to
+name a time, where the rule fixes five minutes and says nothing of either. Two
+would have passed a system that breaks its rule: [18.12-2] looked only for the
+names of the three actions, so a setter told that three programs ran passed,
+and [18.12-4] compared the attributes of the files it found, so a file the
+limit added to the account passed. Two instructed a change to a machine without
+saying the machine could be discarded, the second administrator of [18.12-1]
+and the privilege granted in [18.12-5]. [18.12-6] demanded the stick be named
+where the rule says such as, and now asks that the statement cover the boot the
+test performs. [18.12-12] asserted that an end day is not required without
+testing it, and now sets a limit with none. [18.12-5] and [18.12-12] gain the
+sentence that says what to record where no limit exists, which the other five
+already carried.
+
+None of the seven is marked as run. Rows without a named check fall from 420 to
+413, and the share of them that stands in the release gate falls from 155 to
+148, the rest being deferred with a cause.
