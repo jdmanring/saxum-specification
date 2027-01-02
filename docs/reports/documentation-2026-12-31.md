@@ -2028,3 +2028,43 @@ that stops working with the index off fails the rule the index was meant to
 help.
 
 None of the ten is marked as run, and the state of every one stays not met.
+
+## The last sixteen, and the gate closed
+
+Rows without a named check fall from 281 to 265, and every one of the 265 is
+deferred: the release gate has no row without a check. It had 139 when this
+context began, and the register carried 404 rows without one.
+
+That is the whole of stage 5's population. A gate row without a check was the
+defect the roadmap named as the thing that held the specification back, because
+a rule nobody can test is a rule nobody can claim, and the count had gone down
+a few rows at a time for weeks. Twelve batches in this context moved 129 rules
+from none to a named check, and the last sixteen are worth a note of their own
+because they are the ones that had no section to borrow a shape from.
+
+Three of the sixteen already have their instrument and fail it. scripts/test-
+closure-purity.sh fails on a build tool in a closure and prints the path that
+holds it, and scripts/release-gate.sh runs it for each edition and image; the
+last built server still carries a compiler, a linker and an assembler. The
+cells say so rather than describing a check to be written, and their second
+half is what a check needs to be worth running: the holding path, and the
+exception an edition declares where it offers a compiler to a person.
+
+Four more record the same defect from four sides, which is why they were done
+together. The restart policy reaches one program rather than every service; no
+failure is passed to a wider scope and no scope exists to pass one to; a
+service declares how it is stopped and not what happens when it fails for good;
+and the two properties the build layer accepts are never written into a service
+directory. That is one shape, a declaration the build reads and does not act
+on, and the four cells each name the place where it would have to become an
+artifact.
+
+Two cells are about a name that means nothing. Four of the ten settings the
+table names are not tags at all, and of the tags that exist only one is read by
+a service. The rule asks a setting to name something this system builds and to
+be read by the build, which is the smallest possible requirement and is the one
+the table does not meet.
+
+None of the sixteen is marked as run, and the state of every one stays not met.
+What has changed is not the state of the system but whether a reader can tell
+what would settle each rule.
