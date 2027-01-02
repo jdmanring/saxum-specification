@@ -1113,3 +1113,53 @@ ratings, whose every rating traces to the named document and version, and the ca
 What this round did not do is fetch the addresses these pages lack. A claim about another project with no address is
 still a claim a reader cannot check, and the honest statement of that now stands beside it. Fetching them is the next
 round's work, not this one's.
+
+## Every rule in section 5 now names a check
+
+Stage 5 of the roadmap asks that the register name, for every rule, a test that exists and the command that runs it, or
+what a person does to check the rule and what they have to see. Section 5, the boot path, held more rules and fewer
+instruments than any other section: ten of its sixteen rules carried no check at all, and every one of the ten is a rule
+about a task a person does with a live medium, or with an installed disk in trouble. No program in either tree does
+those tasks. So the check has to be the second kind, and that is what these ten rows now carry.
+
+The rule a check cell obeys was settled before a word was written. A check may name a file, and then that file has to
+exist in one of the two trees: `docform.py` reports `CHECKPATH` for a check that names a file nobody can open, because
+a check nobody can run is not a check. A cell that describes a procedure therefore names no file, and says what to
+prepare, what to do, and what to watch, in the voice the four filled cells of the section already use: [5-1], [5-3],
+[5-12] and [5-15].
+
+The ten, and what each has to see:
+
+- [5-4]: two machines that differ; each generation carries the early drivers of its own machine and none that only the
+  other declares. Two generations with the same list fail.
+- [5-5]: an installed disk, encrypted and not, on UEFI and on BIOS; list the generations, erase a boot entry and write
+  it again and start from it, copy a home folder with a colon, another alphabet and a link, and compare. A run in which
+  the disk's own program runs is a failure.
+- [5-6]: every action waits for the person, and says which disk, which file and which bytes it will write before it
+  writes them; the screen is photographed before and after.
+- [5-7]: the same actions on a root that cannot be mounted, on a damaged boot filesystem, and on an invalid machine
+  declaration; the medium names what the damage makes impossible and does the rest.
+- [5-8]: one byte of the image changed, and the medium stops and says the digest differs; then an image and a menu
+  exchanged together, under a signed menu.
+- [5-9]: the newest release and the one before it; the way the guide names leads to a medium that can still be fetched
+  and that carries another kernel and another bootloader.
+- [5-10]: a boot file the owner's key signed goes back without a key; a new one asks for the key; a key found on the
+  disk is not used without asking; a menu that can start a stopped generation is refused unless it is named and
+  confirmed.
+- [5-11]: a disk somebody changed so that the medium would run or trust something from it; the medium names what it will
+  not take and leaves it alone.
+- [5-13]: the repair entry on an installed disk, with no medium at hand; and an install whose boot filesystem has
+  no room for it, which has to say so and offer to write a medium.
+- [5-14]: a machine that refuses the open console, on an encrypted disk and on one that is not; the recovery key before
+  anything is shown or changed, no entry where the disk is not encrypted, and the person told that a live medium offers
+  the same repairs.
+
+Each of those is a run that can fail, and each states what a false pass would look like: one list of drivers on two
+machines, a medium that trusts the disk it opens, an action that writes before it says what it will write, an installer
+silent about the entry it left out.
+
+None of the ten is marked as run. Every one of them is not met in the state column, unchanged, and each keeps the
+reading of 2026-12-31 that says what is absent and where. A procedure is what stage 5 asks for beside a rule the system
+does not meet; it is not evidence that the system meets it, and the register keeps the two apart.
+
+Rows without a named check fall from 482 to 472. The four state counts and the gate counts do not move.
