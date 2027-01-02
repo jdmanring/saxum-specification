@@ -1758,3 +1758,44 @@ nothing makes: a third verified source could be added with its key fetched from
 the same place it came from.
 
 None of the eleven is marked as run, and the state of every one stays not met.
+
+## The console, and a generation that records the mechanism instead of the sink
+
+Rows without a named check fall from 347 to 337, and the share of them that
+stands in the release gate from 82 to 72. Section 6.5 is the fourth section
+closed: it had 10 gate rows without a check and has none.
+
+One cell records an inversion rather than an absence, which is the sharper
+finding of the batch. [6.5-7] asks the generation to record where a service's
+output ends up, and says in the rule's own words that it must record the sink
+reached and not the mechanism used. The tree records exactly the mechanism:
+site/modules/service-expectations.nix gives every service a logs_to with five
+values, own-logger, syslog, nothing, on-demand and errors-only, each with its
+reason and measurement, and the path is computed at build time by
+site/base/parts/var-logger.nix as /var/log/<name>/ and never written into
+site/manifest.nix. So the record exists and answers a different question from
+the one a person reading a generation needs to answer.
+
+[6.5-8] and [6.5-9] are satisfied by that same construction and by nothing
+else. Every system service's sink is /var/log/<name>/, which is absolute,
+outside world-writable space and outside every home; the services of each
+person write to /var/log/user-tree/NUMBER. Both rules want the reading rather
+than the construction, so both cells ask for a program that takes every sink
+the generation and the running machine have and tests it, because a path
+assembled from a service name is text a person can change.
+
+Two cells record what the machine decides rather than what a person chooses.
+The console font is free of the kernel's own limitation, being pkgs.kbd's
+LatGrkCyr-8x16 with Latin, Greek and Cyrillic at
+site/base/default.nix:6697-6701, and its size follows showconsolefont -i: a
+screen with small dots gets the double size. That is the hardware choosing, and
+[6.5-14] puts the choice in a person's hands. The font script does keep a
+console usable when one refuses, which is [6.5-11] half answered, though
+nothing tests a refusal.
+
+Nothing prints before a login at all: agetty stands in the tree only as util-
+linux's program at site/base/parts/utmps.nix:89, and no file sets a banner. The
+rule is read when something is broken, so the check requires the banner to be
+readable on a machine whose desktop does not start.
+
+None of the ten is marked as run, and the state of every one stays not met.
