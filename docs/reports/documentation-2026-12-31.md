@@ -1950,3 +1950,40 @@ bin directories into PATH and set LD_PRELOAD to a store library, so the repair
 is in the variables and not in the paths.
 
 None of the twelve is marked as run, and the state of every one stays not met.
+
+## The status report, and a policy that is declared but not granted
+
+Rows without a named check fall from 301 to 291, and the share of them that
+stands in the release gate from 36 to 26. Ten rows across 9, 9.1, 9.2, 19.7 and
+19.10, each of which already carried a dated reading.
+
+[9-11] records the sharpest shape in this batch: a permission policy that
+exists and does not reach the grant. The three permissions are declared per
+service in svpermsPolicyFor, with a status default of public, a control default
+of owner and events null, and the five services a desktop manages given the
+group svctl. The step that applies them takes only the names and passes -o for
+every service and -O svctl -E svctl for the named ones, so two of the three
+values are fixed in a shell command and the declaration is a comment on them.
+The tree says so itself at site/base/default.nix:6288, where a note observes
+that a changed value would alter what the report expects and not what is
+granted. A declaration that a later reader would take for the policy is the
+shape worth naming, because the report and the grant then agree with each other
+and not with the declaration.
+
+Three cells in section 19.10 rest on one fact and are stronger for it: BUILD_ID
+is the constant rolling, written for every build, so a generation cannot name
+the revision it came from, a list of generations cannot distinguish two, and
+two generations cannot be compared. The third of those is a rule about showing
+what differs, and its check asks for the comparison to come from the two
+closures and to show a version that changed as changed rather than as a removal
+beside an addition.
+
+Three cells are about a report that answers less than it appears to. The status
+report carries supervised and supervised_undefined and none of the fields the
+section names, so a service can be missing from it entirely; the manifest
+carries no enablement, provides or role, so it describes what exists rather
+than what each service is for; and nothing compares a session's entries with
+what the generation declared, so an entry a person did not install runs their
+session unreported.
+
+None of the ten is marked as run, and the state of every one stays not met.
