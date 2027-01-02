@@ -1987,3 +1987,44 @@ what the generation declared, so an entry a person did not install runs their
 session unreported.
 
 None of the ten is marked as run, and the state of every one stays not met.
+
+## Paired tests, timers, and an edition with no portal backend
+
+Rows without a named check fall from 291 to 281, and the share of them that
+stands in the release gate from 26 to 16. Ten rows across 6.6, 7.1, 18.1, 21.3
+and 21.7, each of which already carried a dated reading.
+
+[18.1-1] is the clearest statement in the register of a check that cannot fail,
+which is why its cell gives the shape rather than the finding. The refusal half
+exists and is thorough: scripts/test-release-images.py makes the attack three
+times, with an image changed after it was signed, a signature from the wrong
+key, and a signature made for another purpose, and each is refused. What
+decides whether that shows anything is missing, because a check that refuses
+everything passes the first half and proves nothing. So the cell asks for a
+pair of runs per row and for the off run to produce the file the on run
+refused, which is the only reading that separates a working check from an inert
+one.
+
+[7.1-2] is the one row where an edition is right and the reason is written
+where a reader will find it. XFCE ships xdg-desktop-portal-luminous with a
+configuration that names it for Screenshot and ScreenCast, and the file records
+why gtk cannot serve either. The KDE edition has no backend of its own at all,
+so a Plasma ScreenCast request reaches only gtk, which does not implement it,
+and capture fails with nothing saying why. Nothing has yet captured a frame on
+either edition, so the cell asks for both the configuration and a recorded
+file.
+
+[21.7-1] found a defect that a search for the rule's words would have missed,
+because the tree does not say poll anywhere: the settings page and the applet
+carry timers of 2 and 15 seconds and subscribe to nothing, while both the
+supervisor and the message bus can tell them a service changed. The cell's
+check therefore requires the subscription and requires the screen to say it is
+out of date when the subscription drops, rather than to fall back to a timer.
+
+Two cells had to keep a rule's own limit. [18.1-3] asks what held without a
+protection, so a row whose protection turns out to do nothing fails it rather
+than passing quietly. [21.7-4] makes the file index an addition, so a search
+that stops working with the index off fails the rule the index was meant to
+help.
+
+None of the ten is marked as run, and the state of every one stays not met.
