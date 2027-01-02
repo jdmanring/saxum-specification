@@ -1599,3 +1599,46 @@ through systemd's path at site/base/default.nix:271. [19.7-16] requires the
 rollback menu not to claim it warned anybody, since that menu cannot.
 
 None of the seven is marked as run, and the state of every one stays not met.
+
+## Section 14, the release record and the tests of a screen
+
+Rows without a named check fall from 397 to 369, and the share of them that
+stands in the release gate from 132 to 104. Section 14 is the first section
+closed: it had 28 gate rows without a check and has none.
+
+Four of the eighteen cells were corrected before they were committed, and the
+correction is the part worth keeping. The drafts said no figure of section 14
+is measured anywhere. It is: reference/xfce-and-plasma-measured.md measures the
+memory in use after a login and the time from the login to a visible clock, for
+both editions, with the instrument each reading came from and the days they
+were taken. The same page measures in two virtual machines, so [14-14], which
+says a virtual machine does not count for a criterion about hardware, is not a
+rule about an empty set: the readings exist and are of the kind the rule
+refuses. Both cells now say what the page holds before saying what it does not.
+
+That is the third batch in a row where a cell claimed an absence the tree
+contradicts, and the cause is the same each time: a search for the words of a
+rule finds nothing, and the thing is present under other words. The memory of
+two desktops is measured under "what each desktop costs" and never uses the
+word memory of the rule's sense. [14-2] demanded the same machine and method as
+the release before, which the rule does not require; it now requires the record
+to say when they differ.
+
+The rest of the section splits three ways. Eight cells are about a figure and
+the record: the minimum machine of [14-16], input latency, the fixed set of
+work, the limits set before the second release. Seven are about how a screen is
+tested, and each keeps the three outcomes apart, so that a picture that is old,
+missing, or uncertain is reported as not tested and never as passed. Three are
+about a release being a thing other people can check: the record is signed on a
+machine that does not hold the key, its machine is listed with its firmware,
+and the signing machine is not the one tested.
+
+Two cells record what the tree holds. reference/specification-comparison.md
+takes its statements about Saxum Linux from the rules and has a section of
+sources, and gives one date for the reading of all of them rather than the date
+each was read, and says nothing of what remains if the person who maintains the
+project stops. No user guide exists, so nothing calls any part of the system an
+emergency stop, and nothing says where a stop is either.
+
+None of the eighteen is marked as run, and the state of every one stays not
+met.
