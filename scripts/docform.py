@@ -322,21 +322,34 @@ def register_findings(text, path, history=None):
 
 def check_path_findings(root, impl=None):
     """Every file that a check names, and every file that a result cites with a line, is a file
-    that exists, or nobody can follow it."""
+    that exists, or nobody can follow it.
+
+    A NAME IS SEARCHED FOR IN EVERY TREE THE PROJECT HAS, not in the caller's tree and the
+    implementation only. The checker in the other repository hands its own tree here as `root`,
+    and that tree holds links to the document, the register and the gate but no docs/, reviews/ or
+    tests/ of its own: the checks about their CONTENT read the right bytes, while a cell naming a
+    page of one of those three read as "in neither tree". Measured 2027-01-02 on two cells naming
+    review pages that are present in this repository.
+
+    So the tree ADDED is this one, where the document and the register live. The caller's tree
+    stays searched, because a cell may legitimately name a file of that one, and a name that
+    resolves in none of them is still reported. Moving the single root instead would have fixed
+    the symptom and quietly stopped searching the caller's tree, which is not the same check."""
     impl = IMPL if impl is None else impl
     reg = root / REGISTER
     if not reg.exists() or not impl.exists():
         return []
+    trees = (root, ROOT, impl)
     out = []
     for row in reg.read_text(encoding="utf-8").split("\n")[1:]:
         f = row.split("\t")
         if len(f) != 6:
             continue
         for name in CHECK_PATH.findall(f[3]):
-            if not ((root / name).exists() or (impl / name).exists()):
+            if not any((t / name).exists() for t in trees):
                 out.append(f"CHECKPATH [{f[0]}] names {name}, which is in neither tree")
         for name in CITED_PATH.findall(f[4]):
-            if not ((root / name).exists() or (impl / name).exists()):
+            if not any((t / name).exists() for t in trees):
                 out.append(f"CHECKPATH [{f[0]}] cites {name}, which is in neither tree")
     return out
 
@@ -1134,6 +1147,16 @@ def selftest():
         (root / REGISTER).write_text(
             head + "1-1\tMUST\tnot checked\trun there.md\t\tx\n", encoding="utf-8")
         assert check_path_findings(root, impl) == [], check_path_findings(root, impl)
+        # A PAGE THAT LIVES IN THIS REPOSITORY IS FOUND while the root is the other one, which is
+        # the state the checker runs in: that tree links the document, the register and the gate and
+        # has no docs/, reviews/ or tests/ at all. The page named here is this repository's own
+        # reviews index, so the arm is coupled to a file the register would notice going.
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tnot checked\trun reviews/README.md\t\tx\n", encoding="utf-8")
+        assert check_path_findings(root, impl) == [], "this repository holds that page"
+        (root / REGISTER).write_text(
+            head + "1-1\tMUST\tnot checked\trun reviews/no-such-page.md\t\tx\n", encoding="utf-8")
+        assert "names reviews/no-such-page.md" in " ".join(check_path_findings(root, impl)),             "a page in none of the trees is still reported"
         (root / REGISTER).write_text(
             head + "1-1\tMUST\tnot checked\trun site/here.nix\t\tx\n", encoding="utf-8")
         assert check_path_findings(root, impl) == [], "the implementation holds that one"
