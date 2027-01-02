@@ -1716,3 +1716,45 @@ The public guard caught the first draft of this entry naming the checker, which
 is one of the names the register's rules keep out of the published tree. The
 entry now says what the repair did and which trees it reads, which is the part
 a reader of the public repository can check.
+
+## The reproducible build, and two programs whose names invert the rule
+
+Rows without a named check fall from 358 to 347, and the share of them that
+stands in the release gate from 93 to 82. Section 18.3 is the third section
+closed: it had 11 gate rows without a check and has none.
+
+This batch was searched before it was written, and the search produced the
+opposite of an absence twice. scripts/refuse-duplicate-builds.py reads as the
+program that would record two builds, and its subject is inverted: it REFUSES a
+round that builds one thing twice for one architecture, as waste, and holds a
+baseline of duplicated builds. scripts/check-toolchain-rebuild.sh reads as the
+program that would build the compiler twice, and it answers whether the next
+round has a compiler rebuild queued, and prices the hours. Both cells name the
+program and say what it does instead, because a reader who searches for the
+rule's words finds these two and would otherwise take one of them for the
+check.
+
+The rest of the section is a set of things that exist as mechanism and have
+never been exercised. The sandbox is pinned at site/base/default.nix:6601-6602
+as sandbox = true with sandbox-fallback = false, and scripts/lint-bare-nix.py
+refuses the bare command that reverts in silence. The PKGBUILD-derived kernel
+is fetched as a tarball with a hash at site/kernel-cachyos.json, so nothing of
+the PKGBUILD runs. nix-ninja is a flake input by revision at flake.nix:82 and
+stands in flake.lock. The Nix that builds the system is patched in
+patches/nix/build-daemon/, moved onto each revision by scripts/rebase-nix-
+patches.sh, and nixpkgs is patched at flake.nix:112.
+
+So the cells are about verification rather than existence: build twice and
+compare output hashes, keep one record of which of the four states each package
+is in, name in the release notes every component built once of the eight, keep
+the key beside every source whose signature is checked, and keep the build
+tools in the published sources at the revision the release was built from.
+
+One cell is a count that happens to come out right today and is still not met.
+Exactly two sources have their signature checked, Brave and Ladybird, verified
+in scripts/browser.sh, and exactly two keys are kept, site/base/keys/brave.asc
+and ladybird.asc. What the rule needs is the join between those two sets, which
+nothing makes: a third verified source could be added with its key fetched from
+the same place it came from.
+
+None of the eleven is marked as run, and the state of every one stays not met.
