@@ -1561,3 +1561,41 @@ failure of the rule, and the surface that shows and lifts a mark is.
 None of the nine is marked as run. Rows without a named check fall from 413 to
 404, and the share of them that stands in the release gate falls from 148 to
 139.
+
+## Seven rules the document leans on, which named no check
+
+Rows without a named check fall from 404 to 397, and the share of them that
+stands in the release gate from 139 to 132. The seven are the ones other rules
+cite most and that named no check: [20.4-5] and [20.4-6] at five citations
+each, [25.9-7] at five, and [25.9-10], [18.11-1], [7.1-4] and [19.7-16] at
+four. A rule that other rules rest on is worth a check before one that nothing
+refers to, which is how this order was chosen rather than by section.
+
+Each cell opens with what the tree does today, per the absence classes, and
+then gives the procedure for the system that does not exist yet. [20.4-5] is
+the one that is half here: site/status.nix reads every file of
+/sys/devices/system/cpu/vulnerabilities/ and the microcode line of
+/proc/cpuinfo, and the report of 18.10 that has to carry the same values does
+not exist. Its check compares the report against the kernel's own set of files
+rather than against itself, so a flaw the kernel names and the report omits
+fails.
+
+[20.4-6] hands the program two bad files rather than one, an unsigned one and
+one whose signature is altered while its checksum still matches, because a
+checksum alone lets the second through. [25.9-10] takes each of the four
+actions the rule names and starts each of the three starts after it, then
+breaks the measurement on purpose and requires the passphrase and the screen to
+say why, then picks a boot entry no action prepared as the control. [25.9-7]
+has no subject yet, since no edition ships a disk that opens without a
+passphrase, and the cell says so before naming the three shells it would
+forbid.
+
+[18.11-1] builds its population from what the machine actually sends, read from
+another machine on the segment rather than from the settings of the programs
+that send it, and allows the two kinds the rule allows: a request for the time
+and a request for a package. [7.1-4] names two items that fail with the
+component installed, the hardware encoder of OBS Studio and gamemode asking
+through systemd's path at site/base/default.nix:271. [19.7-16] requires the
+rollback menu not to claim it warned anybody, since that menu cannot.
+
+None of the seven is marked as run, and the state of every one stays not met.
