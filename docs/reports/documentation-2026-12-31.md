@@ -1163,3 +1163,44 @@ reading of 2026-12-31 that says what is absent and where. A procedure is what st
 does not meet; it is not evidence that the system meets it, and the register keeps the two apart.
 
 Rows without a named check fall from 482 to 472. The four state counts and the gate counts do not move.
+
+## Two counts that contradicted the page they described
+
+The patch record rule [18.3-22] asks each patch for five things: where it comes from, what it corrects, the version
+it was made for, whether the authors were told, and what has to happen before it can be dropped. Its row said the
+patch page "carries 76 rows for the 75 patch files" and that "two entries name that condition in their own text". The
+roadmap had just been corrected to 77 entries, 76 files, one patch beside its package, and three entries with a drop
+condition, so the two pages disagreed about the same page of the same tree.
+
+The row is now measured rather than counted by eye, and it says so. Of the 77 entries, 37 say where the patch comes
+from, 37 whether the authors were told, 8 the version it was made for, and 3 what has to happen before it can be
+dropped: `nixpkgs-linux-headers-7.4`, `sddm-no-vt-signals-to-the-session`, and
+`nixpkgs-boost-1.93-single-musl-fix`. The reading of 2026-12-30 is kept and the recount is dated 2027-01-01, because
+the population moved between them and neither date should be made to stand for the other.
+
+[18.3-59] is the one rule in the register that stands in no act of the gate and still carried no check. The
+implementation has `scripts/fetch-patch-sources.py`, which realizes the sources the patch-apply check reads, and it
+is not the instrument for this rule: it fetches the packages of one table, not every source of a build. Naming it
+would have been an instrument that cannot answer the question, so the row now carries the procedure the reading used
+instead, with the address that answers a browser challenge counted as one that does not answer a program.
+
+What is left of the 1,260 rules: 470 name no check. Every one of the 470 stands in an act of the gate, so there is no
+longer a row outside it whose check is missing. The four state counts do not move, and neither does the gate.
+
+The ten procedures were also read by someone who had not written them, before they stood: an acceptance-test
+reading of each cell against the words of its own rule. It returned six findings and five were applied.
+
+- [5-14]'s check read the instruction out of a conditional, so a machine that told nobody would have passed a MUST.
+  It now reads the installer's last screen and the pages of the guide for the sentence itself.
+- [5-5] lost the difference between a boot entry on a UEFI machine and one on a BIOS machine when it was tightened,
+  and writing the entry again is a different act on each. Both are back, and the file-name cases stay in [5-12], which
+  is the rule that asks for them.
+- [5-10] and [5-14] damage a boot file and a disk. Both now say the machine is one that can be lost.
+- [5-4] said to read the early drivers out of the initramfs and named no way to do it. It names the way now.
+- [5-13] and [5-4] mix a SHOULD with a MUST, and the strength column says MUST because `docform.py` records the
+  strongest word in the rule. The column is generated, so a hand correction is lost at the next `--register`; the cell
+  says which half is which instead.
+
+The sixth was declined. [5-11] asks that the actions be tested on a disk somebody has changed so the medium would run
+or trust something from it, and the audit asked the cell to require the medium to name what it will not take. That
+requirement is [5-7]'s, checked there, and a cell that demanded it here would fail a system that meets this rule.
